@@ -1,4 +1,4 @@
-<#
+﻿<#
 Zweck:
     Prüft vor der Freigabe einer neuen Version die automatisierbaren Tore aus
     docs/freigabe.yaml (G1 Code, G2 Kommentare, G6 Lokal, G7 Git) und
@@ -511,7 +511,7 @@ foreach ($tor in @("G3", "G4", "G5")) {
     if ($s.Nein -gt 0) { $text += " (Nein: $($s.NeinNr -join ', '))" }
     if ($s.Unlesbar -gt 0) { $text += " (unlesbar, Ergebnis-Spalte nicht gefunden: $($s.UnlesbarNr -join ', '))" }
     if ($summe -eq 0) { $text = "${sichtungName}: keine Prüfpunkte für $tor gefunden" }
-    elseif ($s.Ja -eq $summe) { $text += "; vollständig, Bestätigung durch Bernd mit G8" }
+    elseif ($s.Ja -eq $summe -and $torUnbekannt.Count -eq 0) { $text += "; vollständig, Bestätigung durch Bernd mit G8" }
     # Nie bestanden: Die Sichtung ist ein menschlicher Nachweis, keine Automatik.
     Add-Pruefung $tor $torNamen[$tor] "offen" $text
 }

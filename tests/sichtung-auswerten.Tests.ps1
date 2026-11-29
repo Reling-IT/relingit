@@ -1,4 +1,4 @@
-# Pester-Tests für scripts/sichtung-auswerten.ps1 (Zielversion Pester 5, läuft auch mit Pester 3.4).
+﻿# Pester-Tests für scripts/sichtung-auswerten.ps1 (Zielversion Pester 5, läuft auch mit Pester 3.4).
 # Ausführen im Projektordner: Invoke-Pester -Path tests/sichtung-auswerten.Tests.ps1
 # Die Funktion wird direkt aufgerufen: kein Mini-Projekt, kein Git, keine Unterprozesse.
 
@@ -75,6 +75,33 @@ Describe "Get-SichtungAuswertung" {
     It "trennt Zellen nicht an maskierten Strichen" {
         $a = Get-SichtungAuswertung ($script:Kopf + "| W01 | G4 | a \| b | Nein | |")
         Assert-Gleich (Get-Zahlen $a "G4") "0/1/0/0" "G4"
+    }
+
+    It "wertet in Ergebnis-Tabellen jede Datenzeile, unabhängig von der Nummer (M1)" {
+        $a = Get-SichtungAuswertung ($script:Kopf + @("| V01 | G5 | x | Nein | |", "| W02a | G4 | x | Nein | |", "| `W03` | G4 | x | Ja | |", "|  | G3 | x |  | |"))
+        Assert-Gleich ($a.Tore["G5"].NeinNr -join ",") "V01" "G5 NeinNr"
+        Assert-Gleich (Get-Zahlen $a "G4") "1/1/0/0" "G4"
+        Assert-Gleich (Get-Zahlen $a "G3") "0/0/1/0" "G3"
+        Assert-Gleich $a.TorUnbekannt.Count 0 "TorUnbekannt"
+    }
+
+    It "meldet eine Datenzeile ohne Nummer und ohne Tor mit ihrer Zeile und übergeht leere Zeilen (M1)" {
+        $a = Get-SichtungAuswertung ($script:Kopf + @("|  |  |  |  |  |", "|  | S9 | x | Nein | |"))
+        Assert-Gleich ($a.TorUnbekannt -join ",") "Zeile 4" "TorUnbekannt"
+    }
+
+    It "verliert außerhalb erkannter Tabellen keine Nein-Zeile und kein Tor mit Zusatz (Soll 2)" {
+        $a = Get-SichtungAuswertung @("| Nummer | Tor | Ergebnis |", "|---|---|---|", "| W01 | G4 UI | Nein |", "", "| W02 |  | **Nein** |", "", "> | W03 | G3 | Nein |", "", "| Nr | Tor | Status |", "|---|---|---|", "| X1 | G5 Inhalt | offen |")
+        Assert-Gleich ($a.Tore["G4"].UnlesbarNr -join ",") "W01" "G4"
+        Assert-Gleich ($a.Tore["G3"].UnlesbarNr -join ",") "W03" "G3"
+        Assert-Gleich ($a.Tore["G5"].UnlesbarNr -join ",") "X1" "G5"
+        Assert-Gleich ($a.TorUnbekannt -join ",") "W02" "TorUnbekannt"
+    }
+
+    It "übergeht Übersichtstabellen je Tor ohne Prüfnummer" {
+        $a = Get-SichtungAuswertung @("| Tor | Stand | Beleg |", "|---|---|---|", "| G3 Layout | offen | Liste unten |", "| G4 UI | Nein | x |", "| **G5 Inhalt** | bestätigt | wie G3 |")
+        foreach ($tor in @("G3", "G4", "G5")) { Assert-Gleich (Get-Zahlen $a $tor) "0/0/0/0" $tor }
+        Assert-Gleich $a.TorUnbekannt.Count 0 "TorUnbekannt"
     }
 
     It "nimmt eine leere Liste an" {

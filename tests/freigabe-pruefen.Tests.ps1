@@ -1,4 +1,4 @@
-# Pester-Tests für scripts/freigabe-pruefen.ps1 und scripts/vorschau.ps1 (Zielversion Pester 5, läuft auch mit Pester 3.4).
+﻿# Pester-Tests für scripts/freigabe-pruefen.ps1 und scripts/vorschau.ps1 (Zielversion Pester 5, läuft auch mit Pester 3.4).
 # Ausführen im Projektordner: Invoke-Pester -Path tests
 # Die Tests laufen im temporären Mini-Projekt mit eigenem Git-Repository und
 # einem lokalen Bare-Repository als origin. Kein Netzwerkzugriff, kein gh
