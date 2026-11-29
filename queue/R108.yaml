@@ -4,7 +4,7 @@ art: code-pr
 gate: ja
 abhaengig_von: []
 status: geplant
-stand: 2026-11-28 09:55
+stand: 2026-11-29 08:00
 planer: Claude (Planer-Session)
 ziel: Die Agenten-Demo soll alle Informationen im Buch schnell und mit genauer Fundstelle finden. Der Buchtext fuer die Agenten wird nicht mehr von Hand erzeugt, sondern aus der veroeffentlichten Buchfassung gebaut und nennt Version und Datum.
 schritte:
@@ -16,4 +16,4 @@ schritte:
 nachweis: Draft-PR mit gruener CI, Testprotokoll, Bericht mit Abschnittszahl und Groesse
 grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten, keine Personennamen ausser Rollen und Figuren des Buches, keine Kosten. Kein Vektorindex, kein externer Dienst, kein Aufruf eines Sprachmodells im Skript. Hoechstens 3 offene Agenten-PRs; Start nur durch den Product Owner.
 repo: Reling-IT/relingit
-hinweis: 'Entscheidung Product Owner 28.11.2026: Buchindex ja, als geplant, faellig vor Veroeffentlichung P1; kleines Agentenverzeichnis statt Suchindex. Befund: Der bisherige Buchtext der Demo wurde von Hand erzeugt (36 Abschnitte), die Suche findet Woerter, keine Bedeutungen.'
+hinweis: 'Entscheidung Product Owner 28.11.2026: Buchindex ja, als geplant, faellig vor Veroeffentlichung P1; kleines Agentenverzeichnis statt Suchindex. Befund: Der bisherige Buchtext der Demo wurde von Hand erzeugt (36 Abschnitte), die Suche findet Woerter, keine Bedeutungen. Entscheidung Product Owner 29.11.2026: nach dem Muster des lesenden Agenten der TDF-Trainingsbibliothek bauen (Abzug per Skript, kleine Abschnitte mit Fundstelle, Katalog nur mit Metadaten, Testfragen mit erwarteter Fundstelle).'
