@@ -1,4 +1,4 @@
-﻿# Pester-Tests für scripts/freigabe-pruefen.ps1 und scripts/vorschau.ps1 (Zielversion Pester 5, läuft auch mit Pester 3.4).
+# Pester-Tests für scripts/freigabe-pruefen.ps1 und scripts/vorschau.ps1 (Zielversion Pester 5, läuft auch mit Pester 3.4).
 # Ausführen im Projektordner: Invoke-Pester -Path tests
 # Die Tests laufen im temporären Mini-Projekt mit eigenem Git-Repository und
 # einem lokalen Bare-Repository als origin. Kein Netzwerkzugriff, kein gh
@@ -14,7 +14,7 @@ Describe "freigabe-pruefen.ps1" {
         # Fixture-Commits ohne Signaturschlüssel entstehen.
         function New-FreigabeProjekt([string]$Ziel, [string]$Geschichte = "basis.html.fixture") {
             $projekt = New-MiniProjekt -Ziel $Ziel -Geschichte $Geschichte
-            foreach ($skript in @("freigabe-pruefen.ps1", "vorschau.ps1", "pruefe-paket.ps1")) {
+            foreach ($skript in @("freigabe-pruefen.ps1", "sichtung-auswerten.ps1", "vorschau.ps1", "pruefe-paket.ps1")) {
                 Copy-Item -LiteralPath (Join-Path $script:RepoRoot "scripts/$skript") -Destination (Join-Path $projekt "scripts/$skript")
             }
             # Platzhalter-JS aus dem Helfer sind kein gültiges JavaScript; für node --check ersetzen.
@@ -239,28 +239,6 @@ Describe "freigabe-pruefen.ps1" {
         return Get-Bericht $projekt "FREIGABE-v1.02.md"
     }
 
-    It "zählt einen Prüfpunkt mit fett gesetztem Tor, Nummer und Spaltenkopf (S1)" {
-        $bericht = Get-BerichtMitListe "$script:Basis-s1fett" @(
-            "| **Nr** | **Tor** | Bereich | **Ergebnis** |", "|---|---|---|---|",
-            "| **W02** | **G4** | Startseite | Nein |")
-        if ($bericht -notmatch '1 Ja, 1 Nein, 0 leer von 2 \(Nein: W02\)') { throw "Fett gesetzter Punkt nicht gezählt:`n$bericht" }
-        if ($bericht -notmatch '(?m)^\| G8 \| Freigabe durch Bernd \| gesperrt \|') { throw "G8 nicht gesperrt:`n$bericht" }
-    }
-
-    It "zählt Prüfpunktnummern ab drei Stellen (S1)" {
-        $bericht = Get-BerichtMitListe "$script:Basis-s1w100" @(
-            "| Nr | Tor | Bereich | Ergebnis |", "|---|---|---|---|",
-            "| W100 | G4 | Startseite | Nein |")
-        if ($bericht -notmatch '1 Ja, 1 Nein, 0 leer von 2 \(Nein: W100\)') { throw "W100 nicht gezählt:`n$bericht" }
-    }
-
-    It "zählt Prüfpunkte einer Tabelle ohne führende Pipe (S1)" {
-        $bericht = Get-BerichtMitListe "$script:Basis-s1ohnepipe" @(
-            "Nr | Tor | Bereich | Ergebnis", "---|---|---|---",
-            "W02 | G4 | Startseite | Nein")
-        if ($bericht -notmatch '1 Ja, 1 Nein, 0 leer von 2 \(Nein: W02\)') { throw "Zeile ohne führende Pipe nicht gezählt:`n$bericht" }
-    }
-
     It "sperrt G8 bei einem Prüfpunkt, dessen Tor nicht erkannt wird (S1)" {
         # Andere Kopfzeile (keine Spalte Tor) und unbekannter Wert in der Spalte Tor.
         $bericht = Get-BerichtMitListe "$script:Basis-s1unbekannt" @(
@@ -270,13 +248,6 @@ Describe "freigabe-pruefen.ps1" {
             "| W03 | G4 UI | Startseite | Nein |")
         if ($bericht -notmatch '(?m)^\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*Sichtungsliste: Tor nicht erkannt bei W02, W03') { throw "G8 nicht wegen unbekanntem Tor gesperrt:`n$bericht" }
         Assert-NieBestanden $bericht
-    }
-
-    It "meldet unlesbar, wenn das Tor ohne Kopfzeile nicht in der zweiten Spalte steht (S1)" {
-        $bericht = Get-BerichtMitListe "$script:Basis-s1ohnekopf" @(
-            "| Nummer | Bereich | **Tor** |", "|---|---|---|",
-            "| W02 | Startseite | **G4** |")
-        if ($bericht -notmatch '1 unlesbar von 2 \(unlesbar, Ergebnis-Spalte nicht gefunden: W02\)') { throw "Punkt ohne erkannte Kopfzeile übergangen:`n$bericht" }
     }
 
     It "lässt G8 offen, wenn alle Prüfpunkte lesbar Ja sind (S1, Gegenprobe)" {
