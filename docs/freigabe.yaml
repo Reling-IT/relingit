@@ -14,7 +14,7 @@ ergebniswerte:
 ausgabe:
   bericht: "reports/FREIGABE-v{version}.md"
   sichtung: "reports/SICHTUNG-v{version}.md"
-  sichtung_auswertung: "Spalten Tor und Ergebnis je Tabelle aus der Kopfzeile (erste Zelle Nr oder Spalten Tor und Ergebnis); Tabellen ohne Ergebnis-Spalte zählen nicht; Prüfpunkt G3 bis G5 ohne lesbares Ergebnis ist unlesbar und sperrt G8 (R78). Jede Datenzeile einer Tabelle mit Ergebnis-Spalte (Kopf mit Nr oder mit Spalte Tor) zählt; ohne Tor G3 bis G5 sperrt sie G8. Außerhalb sperrt eine Zeile mit Prüfnummer und Tor G3 bis G5 oder Nein."
+  sichtung_auswertung: "Spalten Tor und Ergebnis je Tabelle aus der Kopfzeile (erste Zelle Nr, oder Spalten Tor und Ergebnis mit Tor nicht vorn); Tabellen ohne Ergebnis-Spalte zählen nicht; Prüfpunkt G3 bis G5 ohne lesbares Ergebnis ist unlesbar und sperrt G8 (R78). Jede Datenzeile einer Tabelle mit Ergebnis-Spalte (Kopf mit Nr oder mit Spalte Tor, nicht als erste) zählt; ohne Tor G3 bis G5 sperrt sie G8. Außerhalb sperrt eine Zeile mit Prüfnummer und Tor G3 bis G5 oder Nein."
   hinweis: "reports/ ist in .gitignore eingetragen; die Berichte werden nicht in main committet."
 tore:
   - id: G1

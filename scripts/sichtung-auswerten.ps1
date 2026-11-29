@@ -6,7 +6,7 @@
 # Zelle "Nr", oder die Zeile nennt Tor und Ergebnis), nicht aus einer festen Position: Von Hand vorbereitete Listen haben
 # andere Spalten (v1.39: "Stelle" statt "Breite", zusätzliche Spalten) und
 # Hilfstabellen, deren Zeilen ebenfalls mit W01, P09 oder I03 beginnen. Regeln:
-# - Tabelle mit Kopf "Nr ... Ergebnis" oder mit den Spalten Tor und Ergebnis: Jede Datenzeile zählt, gleich wie ihre Nummer
+# - Tabelle mit Kopf "Nr ... Ergebnis" oder mit den Spalten Tor (nicht vorn) und Ergebnis: Jede Datenzeile zählt, gleich wie ihre Nummer
 #   aussieht (v1.40 hat auch V01 bis V06). Ist ihr Tor nicht G3, G4 oder G5, steht
 #   sie in TorUnbekannt und sperrt G8. Ganz leere Zeilen zählen nicht.
 # - Zeile mit weniger Zellen als die Ergebnis-Spalte: unlesbar.
@@ -38,7 +38,10 @@ function Get-SichtungAuswertung([string[]]$Zeilen) {
         if ($zeile -notmatch '(?<!\\)\|') { $spalten = $null; continue }
         if ($zeile -match '^[\s:|-]+$') { continue }
         $zellen = @(Split-Tabellenzeile $zeile | ForEach-Object { ($_ -replace '\*', '').Trim() })
-        if ($zellen[0] -match '^Nr\.?$' -or ($zellen -match '^Tor$' -and $zellen -match '^Ergebnis')) {
+        # Ohne "Nr" ist es nur dann ein Kopf, wenn Tor nicht vorn steht (sonst Übersicht
+        # je Tor) und keine Zelle ein Tor nennt (sonst Datenzeile).
+        $kopfOhneNr = $zellen[0] -ne 'Tor' -and $zellen -match '^Tor$' -and $zellen -match '^Ergebnis' -and -not ($zellen -match '^G[1-8]$')
+        if ($zellen[0] -match '^Nr\.?$' -or $kopfOhneNr) {
             $torIndex = [array]::FindIndex([string[]]$zellen, [Predicate[string]] { param($z) $z -match '^Tor$' })
             $ergebnisIndex = [array]::FindIndex([string[]]$zellen, [Predicate[string]] { param($z) $z -match '^Ergebnis' })
             $spalten = if ($ergebnisIndex -ge 0) { @{ Tor = $torIndex; Ergebnis = $ergebnisIndex } } else { $null }

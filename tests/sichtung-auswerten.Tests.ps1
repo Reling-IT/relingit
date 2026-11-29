@@ -117,6 +117,17 @@ Describe "Get-SichtungAuswertung" {
         Assert-Gleich $a.TorUnbekannt.Count 0 "TorUnbekannt"
     }
 
+    It "übergeht eine Übersicht je Tor auch mit Spalte Ergebnis" {
+        $a = Get-SichtungAuswertung @("| Tor | Name | Ergebnis | Nachweis |", "|---|---|---|---|", "| G1 Code | Code | bestanden | x |", "| G3 Layout | Layout | offen | x |", "| G8 | Freigabe | gesperrt | x |")
+        foreach ($tor in @("G3", "G4", "G5")) { Assert-Gleich (Get-Zahlen $a $tor) "0/0/0/0" $tor }
+        Assert-Gleich $a.TorUnbekannt.Count 0 "TorUnbekannt"
+    }
+
+    It "hält eine Datenzeile mit den Wörtern Tor und Ergebnis nicht für eine Kopfzeile" {
+        $a = Get-SichtungAuswertung ($script:Kopf + @("| I01 | G5 | x | Ja | |", "| I02 | G5 | Tor | Nein | Ergebnis der Szene |", "| I03 | G5 | x | Nein | |"))
+        Assert-Gleich (Get-Zahlen $a "G5") "1/2/0/0" "G5"
+    }
+
     It "nimmt eine leere Liste an" {
         $a = Get-SichtungAuswertung @()
         Assert-Gleich (Get-Zahlen $a "G4") "0/0/0/0" "G4"
