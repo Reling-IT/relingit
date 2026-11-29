@@ -19,8 +19,9 @@ Eingabe:
                     .gitignore eingetragen).
     -AudioOrdner    Ordner mit den lokalen Podcast-MP3 (Standard:
                     <Projekt>/assets/audio).
-    -Paket          Upload-Paket aus scripts/build-upload.ps1 (ZIP oder
-                    Ordner). Standard: das jüngste
+    -Paket          Upload-Paket aus scripts/build-upload.ps1: das ZIP, oder
+                    ein Ordner, neben dem das gleichnamige ZIP liegt (dann
+                    wird dieses ZIP geprüft). Standard: das jüngste
                     <Projekt>/output/ftp/relingit-upload-v<Version>-*.zip.
                     Ein Paket ohne Audio (Name endet auf -ohne-audio oder
                     Manifest mit Zeile "Ohne Audio:") macht die MP3-Prüfung
@@ -309,6 +310,17 @@ if ($Paket) {
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($kandidat) { $paketPfad = $kandidat.FullName }
 }
+# Nacharbeit S2 zu R68 (Entscheidung Product Owner 27.11.2026): Wird ein Ordner
+# übergeben, gilt das gleichnamige ZIP daneben als Paket. Fehlt es, bleibt die
+# Manifestprüfung offen.
+$paketOrdnerHinweis = ""
+if ($paketPfad -and (Test-Path -LiteralPath $paketPfad -PathType Container)) {
+    $paketPfad = $paketPfad.TrimEnd('\', '/')
+    if (Test-Path -LiteralPath "$paketPfad.zip" -PathType Leaf) {
+        $paketOrdnerHinweis = "; geprüft wurde das ZIP neben dem übergebenen Ordner"
+        $paketPfad = "$paketPfad.zip"
+    }
+}
 $paketName = if ($paketPfad) { Split-Path -Leaf $paketPfad } else { "" }
 $paketOhneAudio = $false
 $paketMp3 = @()
@@ -345,7 +357,7 @@ $paketKennung = ""
 if (-not $paketPfad) {
     Add-Pruefung "G6" "Upload-Paket gegen Manifest" "offen" "kein Upload-Paket gefunden (output/ftp/relingit-upload-v$Version-*.zip oder -Paket)"
 } elseif (Test-Path -LiteralPath $paketPfad -PathType Container) {
-    Add-Pruefung "G6" "Upload-Paket gegen Manifest" "offen" "Paket $paketName ist ein Ordner; scripts/pruefe-paket.ps1 prüft nur das ZIP"
+    Add-Pruefung "G6" "Upload-Paket gegen Manifest" "offen" "Paket $paketName ist ein Ordner; $paketName.zip daneben fehlt (scripts/pruefe-paket.ps1 prüft nur das ZIP)"
 } elseif (-not (Test-Path -LiteralPath $paketPruefer)) {
     Add-Pruefung "G6" "Upload-Paket gegen Manifest" "nicht bestanden" "scripts/pruefe-paket.ps1 fehlt"
 } else {
@@ -356,10 +368,10 @@ if (-not $paketPfad) {
     $eintraegeZahl = if ($eintragZeile -match '^\| Einträge \| (?<n>\d+)') { $Matches.n } else { "unbekannt" }
     $paketKennung = "$paketName, SHA-256 $zipHash, $eintraegeZahl Einträge"
     if ($pp.ExitCode -eq 0) {
-        Add-Pruefung "G6" "Upload-Paket gegen Manifest" "bestanden" "${paketKennung}; jede Datei gleich UPLOAD-MANIFEST.txt (pruefe-paket.ps1 Exit 0)"
+        Add-Pruefung "G6" "Upload-Paket gegen Manifest" "bestanden" "${paketKennung}; jede Datei gleich UPLOAD-MANIFEST.txt (pruefe-paket.ps1 Exit 0)$paketOrdnerHinweis"
     } else {
         $meldungen = ($pp.Ausgabe | Where-Object { $_ -match '^\s+- |^Abbruch' } | Select-Object -First 3) -join "; "
-        Add-Pruefung "G6" "Upload-Paket gegen Manifest" "nicht bestanden" "${paketKennung}; pruefe-paket.ps1 Exit $($pp.ExitCode): $meldungen"
+        Add-Pruefung "G6" "Upload-Paket gegen Manifest" "nicht bestanden" "${paketKennung}; pruefe-paket.ps1 Exit $($pp.ExitCode): $meldungen$paketOrdnerHinweis"
     }
 }
 
@@ -490,9 +502,13 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
 # mit W01, P09 oder I03 beginnen. Regeln:
 # - Tabelle mit Kopf "Nr ... Tor ... Ergebnis": Zeilen mit Nummer werden gezählt.
 # - Tabelle ohne Ergebnis-Spalte (z. B. Seitenverweise): Zeilen werden übergangen,
-#   es sei denn, die zweite Zelle nennt ein Tor G3 bis G5. Dann zählt die Zeile als
+#   es sei denn, eine Zelle nennt genau ein Tor G3 bis G5. Dann zählt die Zeile als
 #   unlesbar und sperrt G8 wie ein leerer Punkt (fail-closed).
 # - Zeile mit weniger Zellen als die Ergebnis-Spalte: unlesbar.
+# - Nacharbeit S1: Eine Zeile mit Nummer in einer Tabelle mit Ergebnis-Spalte, deren
+#   Tor nicht G3, G4 oder G5 ist, sperrt G8. Fettschrift (**) wird in Kopf, Nummer
+#   und Tor ignoriert, Nummern haben mindestens zwei Stellen, und Tabellen ohne
+#   führende Pipe zählen mit.
 function Split-Tabellenzeile([string]$Zeile) {
     $inhalt = $Zeile.Trim()
     if ($inhalt.StartsWith('|')) { $inhalt = $inhalt.Substring(1) }
@@ -502,26 +518,28 @@ function Split-Tabellenzeile([string]$Zeile) {
 $sichtung = @{}
 foreach ($tor in @("G3", "G4", "G5")) { $sichtung[$tor] = [ordered]@{ Ja = 0; Nein = 0; Leer = 0; Unlesbar = 0; NeinNr = @(); UnlesbarNr = @() } }
 $spalten = $null
+$torUnbekannt = @()
 foreach ($zeile in (Get-Content -LiteralPath $sichtungPfad -Encoding utf8)) {
-    if ($zeile -notmatch '^\s*\|') { $spalten = $null; continue }
-    if ($zeile -match '^\s*\|[\s:|-]+$') { continue }
-    $zellen = Split-Tabellenzeile $zeile
+    if ($zeile -notmatch '(?<!\\)\|') { $spalten = $null; continue }
+    if ($zeile -match '^[\s:|-]+$') { continue }
+    $zellen = @(Split-Tabellenzeile $zeile | ForEach-Object { ($_ -replace '\*', '').Trim() })
     if ($zellen[0] -match '^Nr\.?$') {
         $torIndex = [array]::FindIndex([string[]]$zellen, [Predicate[string]] { param($z) $z -match '^Tor$' })
         $ergebnisIndex = [array]::FindIndex([string[]]$zellen, [Predicate[string]] { param($z) $z -match '^Ergebnis' })
-        $spalten = if ($torIndex -ge 0 -and $ergebnisIndex -ge 0) { @{ Tor = $torIndex; Ergebnis = $ergebnisIndex } } else { $null }
+        $spalten = if ($ergebnisIndex -ge 0) { @{ Tor = $torIndex; Ergebnis = $ergebnisIndex } } else { $null }
         continue
     }
-    if ($zellen[0] -notmatch '^[WPI]\d{2}$') { continue }
+    if ($zellen[0] -notmatch '^[WPI]\d{2,}$') { continue }
     $nr = $zellen[0]
     if ($null -eq $spalten) {
-        if ($zellen.Count -gt 1 -and $sichtung.ContainsKey($zellen[1])) { $sichtung[$zellen[1]].Unlesbar++; $sichtung[$zellen[1]].UnlesbarNr += $nr }
+        $genannt = $zellen | Where-Object { $sichtung.ContainsKey($_) } | Select-Object -First 1
+        if ($genannt) { $sichtung[$genannt].Unlesbar++; $sichtung[$genannt].UnlesbarNr += $nr }
         continue
     }
-    $tor = if ($zellen.Count -gt $spalten.Tor) { $zellen[$spalten.Tor] } else { "" }
-    if (-not $sichtung.ContainsKey($tor)) { continue }
+    $tor = if ($spalten.Tor -ge 0 -and $zellen.Count -gt $spalten.Tor) { $zellen[$spalten.Tor] } else { "" }
+    if (-not $sichtung.ContainsKey($tor)) { $torUnbekannt += $nr; continue }
     if ($zellen.Count -le $spalten.Ergebnis) { $sichtung[$tor].Unlesbar++; $sichtung[$tor].UnlesbarNr += $nr; continue }
-    $wert = ($zellen[$spalten.Ergebnis] -replace '\*', '').Trim()
+    $wert = $zellen[$spalten.Ergebnis]
     if ($wert -match '^(?i)ja$') { $sichtung[$tor].Ja++ }
     elseif ($wert -match '^(?i)nein$') { $sichtung[$tor].Nein++; $sichtung[$tor].NeinNr += $nr }
     else { $sichtung[$tor].Leer++ }
@@ -554,6 +572,7 @@ foreach ($tor in @("G3", "G4", "G5")) {
         $sperrgruende += "$tor Sichtung unvollständig ($($s.Nein) Nein, $($s.Leer) leer$unlesbarText)"
     }
 }
+if ($torUnbekannt.Count -gt 0) { $sperrgruende += "Sichtungsliste: Tor nicht erkannt bei $($torUnbekannt -join ', ')" }
 # R68: "nicht zutreffend" für G2 und G7 auf main öffnet G8 nie. Freigegeben wird
 # auf dem Feature-Branch vor dem Merge; ein Lauf auf main ist nur ein Nachweis.
 if ($aufMain -or $branch -eq "main") {

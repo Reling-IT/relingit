@@ -14,7 +14,7 @@ ergebniswerte:
 ausgabe:
   bericht: "reports/FREIGABE-v{version}.md"
   sichtung: "reports/SICHTUNG-v{version}.md"
-  sichtung_auswertung: "Spalten Tor und Ergebnis je Tabelle aus der Kopfzeile (erste Zelle Nr); Tabellen ohne Ergebnis-Spalte zählen nicht; Prüfpunkt G3 bis G5 ohne lesbares Ergebnis ist unlesbar und sperrt G8 (R78)."
+  sichtung_auswertung: "Spalten Tor und Ergebnis je Tabelle aus der Kopfzeile (erste Zelle Nr); Tabellen ohne Ergebnis-Spalte zählen nicht; Prüfpunkt G3 bis G5 ohne lesbares Ergebnis ist unlesbar und sperrt G8 (R78). Zeile mit Nummer in einer Tabelle mit Ergebnis-Spalte, aber ohne Tor G3 bis G5, sperrt G8."
   hinweis: "reports/ ist in .gitignore eingetragen; die Berichte werden nicht in main committet."
 tore:
   - id: G1
@@ -74,7 +74,7 @@ tore:
       - "Lokale Vorschau möglich: scripts/vorschau.ps1 vorhanden, Python gefunden"
       - "Upload-Paket (ZIP) mit scripts/pruefe-paket.ps1 gleich UPLOAD-MANIFEST.txt; SHA-256 und Einträge im Bericht; ohne Paket offen (R68)"
     nachweis: "Prüfsummenvergleich je Datei bzw. Paketname mit Begründung nicht zutreffend, gefundener Python-Pfad"
-    paket: "-Paket <ZIP oder Ordner>, sonst das jüngste output/ftp/relingit-upload-v{version}-*.zip. Ohne Audio: Name endet auf -ohne-audio oder UPLOAD-MANIFEST.txt enthält die Zeile 'Ohne Audio:'. Ein so gekennzeichnetes Paket mit MP3 ist nicht bestanden."
+    paket: "-Paket <ZIP>; bei einem Ordner wird das gleichnamige ZIP daneben geprüft (ohne dieses ZIP offen; Entscheidung des Product Owners 27.11.2026), sonst das jüngste output/ftp/relingit-upload-v{version}-*.zip. Ohne Audio: Name endet auf -ohne-audio oder UPLOAD-MANIFEST.txt enthält die Zeile 'Ohne Audio:'. Ein so gekennzeichnetes Paket mit MP3 ist nicht bestanden."
     entscheidung: "Bernd, 10.11.2026 (Auftrag R54): Bei einem Paket ohne Audio gilt die MP3-Prüfung als nicht zutreffend."
   - id: G7
     name: Git

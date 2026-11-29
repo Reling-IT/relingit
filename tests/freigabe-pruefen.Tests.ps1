@@ -221,6 +221,96 @@ Describe "freigabe-pruefen.ps1" {
         Assert-NieBestanden $bericht
     }
 
+    # Nacharbeit S1 zu R78: Kein Prüfpunkt darf still übergangen werden. Je Fall ist
+    # sonst alles Ja; die zusätzliche Nein-Zeile muss gezählt werden oder G8 sperren.
+    function Get-BerichtMitListe([string]$Ziel, [string[]]$Zusatz) {
+        $projekt = New-FreigabeProjekt $Ziel
+        [void](New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07-ohne-audio" -OhneAudioZeile)
+        $liste = @(
+            "# Sichtungsliste v1.02", "",
+            "| Nr | Tor | Bereich | Ergebnis (Ja/Nein) | Bemerkung |",
+            "|---|---|---|---|---|",
+            "| W01 | G4 | Startseite | Ja | |",
+            "| P01 | G3 | PDF | Ja | |",
+            "| I01 | G5 | Szene | Ja | |", ""
+        ) + $Zusatz
+        Write-Utf8Datei (Join-Path $projekt "reports/SICHTUNG-v1.02.md") (($liste -join "`n") + "`n")
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+        return Get-Bericht $projekt "FREIGABE-v1.02.md"
+    }
+
+    It "zählt einen Prüfpunkt mit fett gesetztem Tor, Nummer und Spaltenkopf (S1)" {
+        $bericht = Get-BerichtMitListe "$script:Basis-s1fett" @(
+            "| **Nr** | **Tor** | Bereich | **Ergebnis** |", "|---|---|---|---|",
+            "| **W02** | **G4** | Startseite | Nein |")
+        if ($bericht -notmatch '1 Ja, 1 Nein, 0 leer von 2 \(Nein: W02\)') { throw "Fett gesetzter Punkt nicht gezählt:`n$bericht" }
+        if ($bericht -notmatch '(?m)^\| G8 \| Freigabe durch Bernd \| gesperrt \|') { throw "G8 nicht gesperrt:`n$bericht" }
+    }
+
+    It "zählt Prüfpunktnummern ab drei Stellen (S1)" {
+        $bericht = Get-BerichtMitListe "$script:Basis-s1w100" @(
+            "| Nr | Tor | Bereich | Ergebnis |", "|---|---|---|---|",
+            "| W100 | G4 | Startseite | Nein |")
+        if ($bericht -notmatch '1 Ja, 1 Nein, 0 leer von 2 \(Nein: W100\)') { throw "W100 nicht gezählt:`n$bericht" }
+    }
+
+    It "zählt Prüfpunkte einer Tabelle ohne führende Pipe (S1)" {
+        $bericht = Get-BerichtMitListe "$script:Basis-s1ohnepipe" @(
+            "Nr | Tor | Bereich | Ergebnis", "---|---|---|---",
+            "W02 | G4 | Startseite | Nein")
+        if ($bericht -notmatch '1 Ja, 1 Nein, 0 leer von 2 \(Nein: W02\)') { throw "Zeile ohne führende Pipe nicht gezählt:`n$bericht" }
+    }
+
+    It "sperrt G8 bei einem Prüfpunkt, dessen Tor nicht erkannt wird (S1)" {
+        # Andere Kopfzeile (keine Spalte Tor) und unbekannter Wert in der Spalte Tor.
+        $bericht = Get-BerichtMitListe "$script:Basis-s1unbekannt" @(
+            "| Nr | Freigabetor | Bereich | Ergebnis |", "|---|---|---|---|",
+            "| W02 | G4 | Startseite | Nein |",
+            "", "| Nr | Tor | Bereich | Ergebnis |", "|---|---|---|---|",
+            "| W03 | G4 UI | Startseite | Nein |")
+        if ($bericht -notmatch '(?m)^\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*Sichtungsliste: Tor nicht erkannt bei W02, W03') { throw "G8 nicht wegen unbekanntem Tor gesperrt:`n$bericht" }
+        Assert-NieBestanden $bericht
+    }
+
+    It "meldet unlesbar, wenn das Tor ohne Kopfzeile nicht in der zweiten Spalte steht (S1)" {
+        $bericht = Get-BerichtMitListe "$script:Basis-s1ohnekopf" @(
+            "| Nummer | Bereich | **Tor** |", "|---|---|---|",
+            "| W02 | Startseite | **G4** |")
+        if ($bericht -notmatch '1 unlesbar von 2 \(unlesbar, Ergebnis-Spalte nicht gefunden: W02\)') { throw "Punkt ohne erkannte Kopfzeile übergangen:`n$bericht" }
+    }
+
+    It "lässt G8 offen, wenn alle Prüfpunkte lesbar Ja sind (S1, Gegenprobe)" {
+        $bericht = Get-BerichtMitListe "$script:Basis-s1allesja" @(
+            "| Punkt | Stelle | Seite |", "|---|---|---|", "| P09 | Personenliste | 4 |",
+            "", "Hinweis: Breite | Höhe frei wählbar.")
+        if ($bericht -match 'Tor nicht erkannt') { throw "Hilfstabelle oder Fließtext als Prüfpunkt gewertet:`n$bericht" }
+        if ($bericht -notmatch '\| G4 \| Sichtung Webseiten in 390, 768 und 1280 px \| offen \| SICHTUNG-v1\.02\.md: 1 Ja, 0 Nein, 0 leer von 1; vollständig') { throw "G4 falsch:`n$bericht" }
+        if ($bericht -match '(?m)^\| G8 \|[^\n]*G[345] Sichtung') { throw "G8 wegen Sichtung gesperrt:`n$bericht" }
+    }
+
+    # Nacharbeit S2 zu R68 (Entscheidung Product Owner 27.11.2026).
+    It "prüft bei -Paket <Ordner> das gleichnamige ZIP daneben (S2)" {
+        $projekt = New-FreigabeProjekt "$script:Basis-s2ordner"
+        $zip = New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07-ohne-audio" -OhneAudioZeile
+        $ordner = $zip -replace '\.zip$', ''
+        Expand-Archive -LiteralPath $zip -DestinationPath $ordner
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh", "-Paket", "$ordner\"))
+        $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch "\| G6 \| Upload-Paket gegen Manifest \| bestanden \| relingit-upload-v1\.02-2026-11-07-ohne-audio\.zip, SHA-256 $hash, 2 Einträge") { throw "ZIP neben dem Ordner nicht geprüft:`n$bericht" }
+        if ($bericht -notmatch 'geprüft wurde das ZIP neben dem übergebenen Ordner') { throw "Hinweis auf das geprüfte ZIP fehlt:`n$bericht" }
+    }
+
+    It "lässt die Paketprüfung bei einem Ordner ohne ZIP daneben offen (S2)" {
+        $projekt = New-FreigabeProjekt "$script:Basis-s2ohnezip"
+        $ordner = Join-Path $TestDrive "nur-ordner"
+        Write-Utf8Datei (Join-Path $ordner "index.html") "Platzhalter für Tests`n"
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh", "-Paket", $ordner))
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| offen \| Paket nur-ordner ist ein Ordner; nur-ordner\.zip daneben fehlt') { throw "Ordner ohne ZIP nicht offen:`n$bericht" }
+        if ($bericht -notmatch '(?m)^\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*G6 offen') { throw "G8 nicht gesperrt:`n$bericht" }
+    }
+
     It "legt den Download-Link für das Handout auf Startseite und handout-pdf.html (W07 bis W09, R78)" {
         $projekt = New-FreigabeProjekt "$script:Basis-handout"
         [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
