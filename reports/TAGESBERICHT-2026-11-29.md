@@ -98,3 +98,7 @@ Roadmap:
   Sprints_bis_BSF: unklar
   Sprints_bis_MVP: unklar
 ```
+
+## Nachtrag
+
+Pilot-Stunden 29.11.2026 (Angabe des Product Owners): 2. Eintrag in `docs/PILOT.md` als Entwurfs-PR, Head `d795499f1cefd7ddd5be49be5e35781bbbcfa338`, ohne Zweitpruefung. Damit 3 offene PRs (Grenze erreicht). Frage 4 ist beantwortet.
