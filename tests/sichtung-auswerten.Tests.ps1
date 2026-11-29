@@ -91,7 +91,7 @@ Describe "Get-SichtungAuswertung" {
     }
 
     It "verliert außerhalb erkannter Tabellen keine Nein-Zeile und kein Tor mit Zusatz (Soll 2)" {
-        $a = Get-SichtungAuswertung @("| Nummer | Tor | Ergebnis |", "|---|---|---|", "| W01 | G4 UI | Nein |", "", "| W02 |  | **Nein** |", "", "> | W03 | G3 | Nein |", "", "| Nr | Tor | Status |", "|---|---|---|", "| X1 | G5 Inhalt | offen |")
+        $a = Get-SichtungAuswertung @("| Nummer | Tor | Stand |", "|---|---|---|", "| W01 | G4 UI | Nein |", "", "| W02 |  | **Nein** |", "", "> | W03 | G3 | Nein |", "", "| Nr | Tor | Status |", "|---|---|---|", "| X1 | G5 Inhalt | offen |")
         Assert-Gleich ($a.Tore["G4"].UnlesbarNr -join ",") "W01" "G4"
         Assert-Gleich ($a.Tore["G3"].UnlesbarNr -join ",") "W03" "G3"
         Assert-Gleich ($a.Tore["G5"].UnlesbarNr -join ",") "X1" "G5"
@@ -100,6 +100,19 @@ Describe "Get-SichtungAuswertung" {
 
     It "übergeht Übersichtstabellen je Tor ohne Prüfnummer" {
         $a = Get-SichtungAuswertung @("| Tor | Stand | Beleg |", "|---|---|---|", "| G3 Layout | offen | Liste unten |", "| G4 UI | Nein | x |", "| **G5 Inhalt** | bestätigt | wie G3 |")
+        foreach ($tor in @("G3", "G4", "G5")) { Assert-Gleich (Get-Zahlen $a $tor) "0/0/0/0" $tor }
+        Assert-Gleich $a.TorUnbekannt.Count 0 "TorUnbekannt"
+    }
+
+    It "wertet jede Tabelle mit den Spalten Tor und Ergebnis, auch ohne Nr in der ersten Spalte" {
+        $a = Get-SichtungAuswertung @("| Punkt | Tor | Ergebnis |", "|---|---|---|", "| Deckblatt | G3 | Nein |", "", "| # | **Tor** | Ergebnis (Ja/Nein) |", "|---|---|---|", "| 1 | G4 | Nein |", "| 2 | G5 | Ja |")
+        Assert-Gleich ($a.Tore["G3"].NeinNr -join ",") "Deckblatt" "G3 NeinNr"
+        Assert-Gleich ($a.Tore["G4"].NeinNr -join ",") "1" "G4 NeinNr"
+        Assert-Gleich (Get-Zahlen $a "G5") "1/0/0/0" "G5"
+    }
+
+    It "hält Tornamen G1 bis G8 nicht für Prüfnummern" {
+        $a = Get-SichtungAuswertung @("| Tor | Stand | Beleg |", "|---|---|---|", "| G8 | gesperrt | G3 bis G5 offen |", "| G6 | Nein | x |", "| G1 | Nein | x |")
         foreach ($tor in @("G3", "G4", "G5")) { Assert-Gleich (Get-Zahlen $a $tor) "0/0/0/0" $tor }
         Assert-Gleich $a.TorUnbekannt.Count 0 "TorUnbekannt"
     }
