@@ -73,3 +73,17 @@ Roadmap:
 5. Zielrahmen: Entwurf nach `vorlagen/zielrahmen.md` als Entwurfs-PR, nach den Merges (PR-Grenze).
 
 Für die Planer-Session: R93, R96, R100 auf `erledigt` setzen; R107 nach Entscheidung 4.
+
+## Nachtrag: Merges (30.11.2026)
+
+Merge durch den Product Owner per `gh pr merge --match-head-commit`, Befehle von der KI-Sitzung vorbereitet (Projektregel: KI mergt nicht). Nach jedem Merge `gh pr update-branch` (strikte Statuschecks), Änderungszeilen (`git diff -U0`) gegen den geprüften Head verglichen: gleich; Head-Wechsel je PR als Kommentar.
+
+| PR | Geprüfter Head | Gemergter Head | Merge-Commit | CI |
+| --- | --- | --- | --- | --- |
+| #51 | 03c3583 | 03c3583 | ee171d0 | bestanden |
+| #52 | e5e40e0 | 8d7978c | e3a15ca | bestanden |
+| #53 | d795499 | 3da1b46 | 6935f32 | bestanden |
+
+Am neuen Head von #52 und #53 keine neue inhaltliche Zweitprüfung (eigene Änderungen unverändert). CI auf `main` 6935f32 bestanden. Offene PRs: 0. Remote-Branches von GitHub gelöscht.
+
+Aufräumen nach R13 (Freigabe im Chat): Worktrees `r68-nacharbeit`, `r94-podcast`, `pilot-2911` und lokale Branches entfernt; vorher keine ungesicherten oder ignorierten Dateien, Branches in `origin/main` enthalten. Arbeitsklon `main` auf 6935f32. Verbleibend: `paket-v139` (R53), `queue`, `rep`.
