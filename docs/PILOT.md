@@ -2,7 +2,7 @@
 
 Vorlage nach `REPOSITORY_BASISHYGIENE.md` („Mindestausstattung je Art“) und `SITZUNGSROUTINE.md` (TA-09) aus `bmarnau-standards/ai-development-governance`, Datei `vorlagen/pilot-steckbrief.md`. Ablage im Repository als `docs/PILOT.md`, Pfad im Projektprofil (`steckbrief` in [CLAUDE.md](../CLAUDE.md)). Nur belegte Angaben; Unbekanntes als `unklar`.
 
-Stand: 29.11.2026 (Tagesabschluss, Stunden 29.11.); zuvor 27.11.2026 (Stunden 24. und 27.11.), korrigiert am 24.11.2026 (Auftrag R92), angelegt am 12.11.2026 mit Auftrag R73 (`queue/R73.yaml` auf dem Branch `ops/queue`). Berichte, auf die verwiesen wird, liegen unter `reports/` auf dem Branch `ops/reports`.
+Stand: 30.11.2026 (Verweis auf den Zielrahmen `docs/ZIELE.yaml`); zuvor 29.11.2026 (Tagesabschluss, Stunden 29.11.), zuvor 27.11.2026 (Stunden 24. und 27.11.), korrigiert am 24.11.2026 (Auftrag R92), angelegt am 12.11.2026 mit Auftrag R73 (`queue/R73.yaml` auf dem Branch `ops/queue`). Berichte, auf die verwiesen wird, liegen unter `reports/` auf dem Branch `ops/reports`.
 
 ## Kurzprofil
 
@@ -38,7 +38,7 @@ Summe bisher: 22 (12., 14., 15., 16., 23., 24., 27. und 29.11.2026; für andere 
 
 - Was kann die Anwendung heute, das vorher nicht ging? Belegt ist der Funktionsumfang: Die Geschichte lässt sich im Browser lesen und als PDF laden, dazu gibt es ein Workshop-Handout, einen Podcast und ein Rückmeldeformular ohne Kontaktdaten; eine neue Fassung wird über den Admin-Bereich veröffentlicht, ohne FTP-Upload ([README.md](../README.md)). Was davon vorher nicht ging: unklar.
 - Wer hat sie zuletzt wann benutzt? unklar.
-- Woran wird Nutzen gemessen? unklar. Das Projektprofil führt `ziel: offen`; eine Ziel- oder Meilensteindatei gibt es im Repository nicht ([CLAUDE.md](../CLAUDE.md)).
+- Woran wird Nutzen gemessen? An den Kriterien im Zielrahmen [ZIELE.yaml](ZIELE.yaml); Status und offene Kriterien stehen dort.
 
 ## Erkenntnisse
 
@@ -55,6 +55,6 @@ Was dieser Pilot über den Aufwand zeigt. Je Eintrag Datum und Beleg (PR, Commit
 ## Nächster Meilenstein
 
 - Erreicht: Version 1.40 ist live, geprüft und getaggt (R09, R89, R88); ein Tag v1.39 entfällt (R52). Der vorherige Rahmen vom 16.11.2026 lautete „Upload und Tag v1.39, danach Upload v1.40 als kleine Korrekturfassung“. Beleg: R09-NACHPRUEFUNG-v1.40.md, R88-BERICHT.md, `queue/R52.yaml`; Auftrag R73, Schritt 4.
-- Nächstes Ziel: unklar (vom Product Owner noch nicht festgelegt).
-- Abnahmekriterium: unklar (für diesen Meilenstein nicht festgelegt). Allgemein gilt: Tore G1 bis G8 bestanden beziehungsweise erteilt, siehe [FREIGABE.md](FREIGABE.md).
+- Nächstes Ziel: erste Veröffentlichung nach v1.40 (P1, Auftrag R107), Meilenstein in [ZIELE.yaml](ZIELE.yaml).
+- Abnahmekriterium: live, Tore G1 bis G8 bestanden beziehungsweise erteilt (siehe [FREIGABE.md](FREIGABE.md)) und getaggt.
 - Entscheidung „weiter / einfrieren / einstellen“: **weiter** (Product Owner, 16.11.2026). Die bisher geplante Pause bis zum Jahresende ist verschoben, ein neuer Termin ist offen. Beleg: `ops/queue` ea666f2 (`hinweis_owner`), `reports/STATUS.yaml` (Feld `entscheidung_weiter`).

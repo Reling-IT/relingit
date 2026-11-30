@@ -1,0 +1,66 @@
+# Zielrahmen: Die Fahrt zum Kunden (Reling IT)
+# Vorlage: bmarnau-standards/ai-development-governance, vorlagen/zielrahmen.md
+# (AI_WORKFLOW.md Schritt 1; SITZUNGSROUTINE.md TS-05, TS-08, TA-10, TA-11).
+# Pfad im Projektprofil: Feld ziel in CLAUDE.md.
+# Der Product Owner formuliert, die KI entwirft. Fehlende Angaben stehen als offen.
+# Eine KI-Sitzung setzt kein Kriterium mit Abnahme selbst auf erfuellt, sondern vermerkt "wartet auf Abnahme".
+
+zielrahmen:
+  stand: 2026-11-30
+  status: entwurf
+  hauptziel:
+    name: Die Geschichte fortsetzen
+    wofuer: >-
+      Nach dem Workshop geht die Kurzgeschichte weiter. Neue Fassungen erscheinen
+      geprüft auf der Website, als Lesefassung und als PDF.
+    fuer_wen: Kolleginnen und Kollegen sowie Workshop-Teilnehmende (laut docs/PILOT.md); später offen.
+    nutzen:
+      - Leserinnen und Leser bekommen neue Episoden, im Browser und als PDF.
+      - Rückmeldungen über das Formular ohne Kontaktdaten bleiben möglich.
+    kriterien: offen       # legt der Product Owner fest (Entscheidung 30.11.2026)
+  nebenziele:
+    - name: Verlässliche Freigabe
+      nutzen: >-
+        Die Freigabetore sperren zuverlässig. Eine fehlerhafte Fassung kommt nicht
+        unbemerkt auf die Website.
+      kriterien:
+        - kriterium: Die Pester-Tests laufen in der GitHub-CI und sind auf main grün (Auftrag R80).
+          beleg: CI-Lauf auf main mit Pester-Schritt
+        - kriterium: >-
+            Pester-Tests für G2 und G7 auf main und für Nein-, leere und unlesbare
+            Punkte der Sichtungsliste sind vorhanden und grün (Test für einen leeren
+            Punkt, der G8 sperrt, fehlt noch, Stand 30.11.2026). Der Freigabebericht der
+            nächsten Veröffentlichung enthält keinen Sperrgrund, den der Product Owner
+            als falsch einstuft.
+          beleg: Pester-Lauf auf main (lokal oder nach R80 in der CI), Freigabebericht der nächsten Veröffentlichung
+          abnahme: Product Owner (Freigabebericht)
+          herkunft: Vorschlag der KI
+    - name: Agenten Navis und Lumen
+      nutzen: offen        # formuliert der Product Owner
+      bekannt: Die Agenten arbeiten nur lesend; der Plan liegt im Claude-Projekt (Aufträge R97, R101, R108).
+      kriterien:
+        - kriterium: Die Demo erfüllt AGT-13 und AGT-33 des Entwurfs-Standards KI-Agenten in Apps (Auftrag R101).
+          beleg: Browserlauf-Vermerk, PR im privaten Repository
+        - kriterium: offen (weitere Schritte S1 bis S7 nach dem Plan; Kriterium legt der Product Owner fest)
+          beleg: offen
+    - name: Barrierefreiheit Podcast
+      nutzen: Zu jeder Podcast-Folge gibt es eine Textfassung (WCAG 1.2.1).
+      kriterien:
+        - kriterium: Für jede veröffentlichte Folge (derzeit vier) liegt ein redaktionell geprüftes Transkript vor und ist verlinkt (Auftrag R42).
+          beleg: Git-Stand, Verlinkung auf der Website
+          abnahme: Product Owner (redaktionelle Prüfung)
+  meilensteine:
+    - name: Erste Veröffentlichung nach v1.40 (P1)
+      kriterien:
+        - kriterium: >-
+            Die erste Veröffentlichung nach v1.40 (P1 aus Auftrag R107) ist live,
+            hat die Tore G1 bis G8 bestanden beziehungsweise erteilt und ist getaggt.
+          beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
+          abnahme: Product Owner (G8)
+      termin: offen
+      fest: ''
+  ideen_fuer_die_zukunft: []
+  nichtziele: []
+  messung:
+    rhythmus: Tagesabschluss kurz (eine Zeile Ziel-Stand), Meilenstein ausführlich
+    stufen: [erfuellt, teilweise, offen]
