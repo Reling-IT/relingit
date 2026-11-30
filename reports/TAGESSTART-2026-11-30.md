@@ -87,3 +87,11 @@ Merge durch den Product Owner per `gh pr merge --match-head-commit`, Befehle von
 Am neuen Head von #52 und #53 keine neue inhaltliche Zweitprüfung (eigene Änderungen unverändert). CI auf `main` 6935f32 bestanden. Offene PRs: 0. Remote-Branches von GitHub gelöscht.
 
 Aufräumen nach R13 (Freigabe im Chat): Worktrees `r68-nacharbeit`, `r94-podcast`, `pilot-2911` und lokale Branches entfernt; vorher keine ungesicherten oder ignorierten Dateien, Branches in `origin/main` enthalten. Arbeitsklon `main` auf 6935f32. Verbleibend: `paket-v139` (R53), `queue`, `rep`.
+
+## Nachtrag: Zielrahmen (30.11.2026)
+
+Festlegungen des Product Owners im Chat: Hauptziel „Die Geschichte fortsetzen“, Kriterium des Hauptziels offen; erster Meilenstein „Erste Veröffentlichung nach v1.40 (P1, R107)“ live mit G1 bis G8 und getaggt; Nebenziele Verlässliche Freigabe, Agenten Navis und Lumen, Barrierefreiheit Podcast; Nichtziele keine genannt.
+
+Umsetzung: `docs/ZIELE.yaml` (Status `entwurf`), Profilfeld `ziel: docs/ZIELE.yaml`, `docs/TAGESSTART.md` Schritt 5, `docs/PILOT.md`. PR #54, Zweitprüfung in drei Runden durch Unteragenten mit eigenem Kontext (Runde 3 am Head adc2b0f: kein Muss, kein Soll; Ergebnisse als PR-Kommentare). Merge durch den Product Owner mit `--match-head-commit adc2b0f`, Merge-Commit 4fe5d0f. Arbeitsklon `main` auf 4fe5d0f. Offene PRs: 0.
+
+Ziel-Stand: Hauptziel offen (Kriterium offen). Meilenstein P1 offen. Verlässliche Freigabe teilweise (Tests für G2, G7, Nein und unlesbar vorhanden; Test für leere Punkte und Pester in der CI fehlen). Agenten offen. Podcast offen.
