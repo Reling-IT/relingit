@@ -27,7 +27,7 @@ sitzungsroutine:
     - scripts/ci-check.ps1
     - ops/reports, reports/STATUS.yaml
     - ops/reports, letzter reports/TAGESBERICHT-JJJJ-MM-TT.md
-  ziel: docs/ZIELE.yaml   # Zielrahmen, Status entwurf (30.11.2026)
+  ziel: docs/ZIELE.yaml   # Zielrahmen; Status steht in der Datei
   steckbrief: docs/PILOT.md
   geschuetzt: [main, ops/queue, ops/reports]
   protokoll:
