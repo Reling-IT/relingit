@@ -1,0 +1,65 @@
+# Tagesstart 30.11.2026 (Claude Code)
+
+Rolle: KI-Sitzung. Nur gelesen; einzige Schreibaktion ist diese Datei. Grundlage: ADG `SITZUNGSROUTINE.md` (main 8989a8a), `docs/TAGESSTART.md`. Letztes Protokoll: `TAGESBERICHT-2026-11-29.md`.
+
+## TS-01 Umgebung
+
+Umgebung: ok. Git 2.55.0, gh angemeldet, PowerShell 7.7.0. Profilpfade auf `origin/main`, `origin/ops/queue` und `origin/ops/reports` vorhanden. Skills `tagesstart` und `tagesabschluss` gleich ADG `vorlagen/skills/` (main 8989a8a). Pester und Poppler heute nicht geprüft (kein Testlauf geplant).
+
+## TS-02 Aufgaben (`origin/ops/queue` 365005f, INDEX-Stand 28.11. 10:10, nach `git fetch`)
+
+| Status | erledigt | geplant | bereit | in_arbeit | blockiert | wartet_auf_voraussetzung | wartet_auf_entscheidung |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Anzahl | 80 | 18 | 5 | 2 | 1 | 1 | 1 |
+
+Bereit laut Warteschlange: R29, R93, R96, R98, R100. Davon laut `STATUS.yaml` und Berichten ausgeführt: R93, R96 (identity-rbac-standard #17), R100; R29 ist wiederkehrend. Effektiv offen: R29, R98 (Start nur durch den Product Owner). In Arbeit: R53, R94. Neu geplant: R108.
+
+## TS-03 Git und lokal (nach `git fetch --prune`)
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Arbeitsklon | `main` 653585d, 6 hinter `origin/main` 438134d, sauber |
+| Worktrees | `r78-r68`, `pilot-2711` (Branch auf GitHub gelöscht, sauber); `paket-v139` (2 vor, 27 hinter `origin/main`, Entscheidung in R53); `queue` 11 hinter; `rep` aktuell; `r68-nacharbeit`, `r94-podcast`, `pilot-2911` gehören zu offenen PRs |
+| Gemergte Remote-Branches | keine |
+| Weitere Klone desselben Remotes | keine (`relingit-intern` ist ein anderes Repository) |
+
+## TS-04 Plan und Doku
+
+- `reports/STATUS.yaml` Stand 29.11. 07:54, nicht mehr als 14 Tage hinter `main`.
+- Abweichung: Warteschlange führt R93, R96, R100 noch als `bereit`, `STATUS.yaml` als `erledigt`. Nachzug durch die Planer-Session.
+- `docs/PILOT.md` vorhanden; Eintrag 29.11. liegt in PR #53.
+
+## TS-05 Zielbezug
+
+Kein Zielrahmen (`ziel: offen`). #52: Freigabetore sperren zuverlässig. #51: Doku stimmt mit der Ablage. #53: Pilot-Steckbrief aktuell. R29: Wartung. R98: anderes Repository, kein Bezug zum Produkt dieses Projekts.
+
+## TS-06 Offene Merges und Fragen
+
+Offene PRs: 3 von 3 (Grenze erreicht). Keine neuen Aufträge in diesem Repository bis zur Entscheidung.
+
+| PR | Head | CI | Zustand | Zweitprüfung | Empfehlung |
+| --- | --- | --- | --- | --- | --- |
+| #51 | 03c3583 | erfolgreich | Entwurf, CLEAN | vorhanden | mergen |
+| #52 | e5e40e0 | erfolgreich | Entwurf, CLEAN | vorhanden (4 Runden) | mergen |
+| #53 | d795499 | erfolgreich | Entwurf, CLEAN | keine | Zweitprüfung, dann mergen |
+
+CI auf `main` 438134d grün. Offene Fragen aus dem Tagesbericht: Merges, Aufräumen der Worktrees (R13), Workshop-Stand, Zielrahmen.
+
+## TS-08 Termine
+
+Nicht berechenbar: Die Warteschlange führt keine Termine für offene Aufträge; zum Workshop steht nur „Ende November 2026“ (Handout).
+
+Heute dran (Vorschlag): Entscheidung zu #51 bis #53; danach `main` lokal nachziehen, Aufräumen über R13, R29.
+
+```yaml
+Reifegrad: v1.40 auf main, CI gruen; drei Entwurfs-PRs offen
+Projektstatus: PR-Grenze erreicht, wartet auf Merge-Entscheidung
+Offene_Fragen:
+  - Merge von 51, 52, 53
+  - Aufraeumen der gemergten Worktrees
+  - Workshop-Stand
+  - Zielrahmen
+Roadmap:
+  Sprints_bis_BSF: unklar
+  Sprints_bis_MVP: unklar
+```
