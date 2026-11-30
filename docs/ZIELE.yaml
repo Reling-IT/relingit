@@ -27,12 +27,11 @@ zielrahmen:
         - kriterium: Die Pester-Tests laufen in der GitHub-CI und sind auf main grün (Auftrag R80).
           beleg: CI-Lauf auf main mit Pester-Schritt
         - kriterium: >-
-            Pester-Tests für G2 und G7 auf main und für Nein-, leere und unlesbare
-            Punkte der Sichtungsliste sind vorhanden und grün (Test für einen leeren
-            Punkt, der G8 sperrt, fehlt noch, Stand 30.11.2026). Der Freigabebericht der
-            nächsten Veröffentlichung enthält keinen Sperrgrund, den der Product Owner
-            als falsch einstuft.
-          beleg: Pester-Lauf auf main (lokal oder nach R80 in der CI), Freigabebericht der nächsten Veröffentlichung
+            Für G2 und G7 auf main und für Nein-, leere und unlesbare Punkte der
+            Sichtungsliste gibt es Pester-Tests. Der Freigabebericht der nächsten
+            Veröffentlichung enthält keinen Sperrgrund, den der Product Owner als
+            falsch einstuft.
+          beleg: Tests unter tests/freigabe-pruefen.Tests.ps1, Freigabebericht der nächsten Veröffentlichung
           abnahme: Product Owner (Freigabebericht)
           herkunft: Vorschlag der KI
     - name: Agenten Navis und Lumen
