@@ -14,7 +14,7 @@ Describe "freigabe-pruefen.ps1" {
         # Fixture-Commits ohne Signaturschlüssel entstehen.
         function New-FreigabeProjekt([string]$Ziel, [string]$Geschichte = "basis.html.fixture") {
             $projekt = New-MiniProjekt -Ziel $Ziel -Geschichte $Geschichte
-            foreach ($skript in @("freigabe-pruefen.ps1", "vorschau.ps1", "pruefe-paket.ps1")) {
+            foreach ($skript in @("freigabe-pruefen.ps1", "sichtung-auswerten.ps1", "vorschau.ps1", "pruefe-paket.ps1")) {
                 Copy-Item -LiteralPath (Join-Path $script:RepoRoot "scripts/$skript") -Destination (Join-Path $projekt "scripts/$skript")
             }
             # Platzhalter-JS aus dem Helfer sind kein gültiges JavaScript; für node --check ersetzen.
@@ -219,6 +219,67 @@ Describe "freigabe-pruefen.ps1" {
         if ($bericht -notmatch 'SICHTUNG-v1\.02\.md: 1 Ja, 0 Nein, 0 leer, 1 unlesbar von 2 \(unlesbar, Ergebnis-Spalte nicht gefunden: W02\)') { throw "Unlesbarer Punkt nicht gemeldet:`n$bericht" }
         if ($bericht -notmatch '\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*G4 Sichtung unvollständig \(0 Nein, 0 leer, 1 unlesbar\)') { throw "G8 nicht wegen unlesbarem Punkt gesperrt:`n$bericht" }
         Assert-NieBestanden $bericht
+    }
+
+    # Nacharbeit S1 zu R78: Kein Prüfpunkt darf still übergangen werden. Je Fall ist
+    # sonst alles Ja; die zusätzliche Nein-Zeile muss gezählt werden oder G8 sperren.
+    function Get-BerichtMitListe([string]$Ziel, [string[]]$Zusatz) {
+        $projekt = New-FreigabeProjekt $Ziel
+        [void](New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07-ohne-audio" -OhneAudioZeile)
+        $liste = @(
+            "# Sichtungsliste v1.02", "",
+            "| Nr | Tor | Bereich | Ergebnis (Ja/Nein) | Bemerkung |",
+            "|---|---|---|---|---|",
+            "| W01 | G4 | Startseite | Ja | |",
+            "| P01 | G3 | PDF | Ja | |",
+            "| I01 | G5 | Szene | Ja | |", ""
+        ) + $Zusatz
+        Write-Utf8Datei (Join-Path $projekt "reports/SICHTUNG-v1.02.md") (($liste -join "`n") + "`n")
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+        return Get-Bericht $projekt "FREIGABE-v1.02.md"
+    }
+
+    It "sperrt G8 bei einem Prüfpunkt, dessen Tor nicht erkannt wird (S1)" {
+        # Andere Kopfzeile (keine Spalte Tor) und unbekannter Wert in der Spalte Tor.
+        $bericht = Get-BerichtMitListe "$script:Basis-s1unbekannt" @(
+            "| Nr | Freigabetor | Bereich | Ergebnis |", "|---|---|---|---|",
+            "| W02 | G4 | Startseite | Nein |",
+            "", "| Nr | Tor | Bereich | Ergebnis |", "|---|---|---|---|",
+            "| W03 | G4 UI | Startseite | Nein |")
+        if ($bericht -notmatch '(?m)^\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*Sichtungsliste: Tor nicht erkannt bei W02, W03') { throw "G8 nicht wegen unbekanntem Tor gesperrt:`n$bericht" }
+        Assert-NieBestanden $bericht
+    }
+
+    It "lässt G8 offen, wenn alle Prüfpunkte lesbar Ja sind (S1, Gegenprobe)" {
+        $bericht = Get-BerichtMitListe "$script:Basis-s1allesja" @(
+            "| Punkt | Stelle | Seite |", "|---|---|---|", "| P09 | Personenliste | 4 |",
+            "", "Hinweis: Breite | Höhe frei wählbar.")
+        if ($bericht -match 'Tor nicht erkannt') { throw "Hilfstabelle oder Fließtext als Prüfpunkt gewertet:`n$bericht" }
+        if ($bericht -notmatch '\| G4 \| Sichtung Webseiten in 390, 768 und 1280 px \| offen \| SICHTUNG-v1\.02\.md: 1 Ja, 0 Nein, 0 leer von 1; vollständig') { throw "G4 falsch:`n$bericht" }
+        if ($bericht -match '(?m)^\| G8 \|[^\n]*G[345] Sichtung') { throw "G8 wegen Sichtung gesperrt:`n$bericht" }
+    }
+
+    # Nacharbeit S2 zu R68 (Entscheidung Product Owner 27.11.2026).
+    It "prüft bei -Paket <Ordner> das gleichnamige ZIP daneben (S2)" {
+        $projekt = New-FreigabeProjekt "$script:Basis-s2ordner"
+        $zip = New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07-ohne-audio" -OhneAudioZeile
+        $ordner = $zip -replace '\.zip$', ''
+        Expand-Archive -LiteralPath $zip -DestinationPath $ordner
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh", "-Paket", "$ordner\"))
+        $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch "\| G6 \| Upload-Paket gegen Manifest \| bestanden \| relingit-upload-v1\.02-2026-11-07-ohne-audio\.zip, SHA-256 $hash, 2 Einträge") { throw "ZIP neben dem Ordner nicht geprüft:`n$bericht" }
+        if ($bericht -notmatch 'geprüft wurde das ZIP neben dem übergebenen Ordner') { throw "Hinweis auf das geprüfte ZIP fehlt:`n$bericht" }
+    }
+
+    It "lässt die Paketprüfung bei einem Ordner ohne ZIP daneben offen (S2)" {
+        $projekt = New-FreigabeProjekt "$script:Basis-s2ohnezip"
+        $ordner = Join-Path $TestDrive "nur-ordner"
+        Write-Utf8Datei (Join-Path $ordner "index.html") "Platzhalter für Tests`n"
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh", "-Paket", $ordner))
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| offen \| Paket nur-ordner ist ein Ordner; nur-ordner\.zip daneben fehlt') { throw "Ordner ohne ZIP nicht offen:`n$bericht" }
+        if ($bericht -notmatch '(?m)^\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*G6 offen') { throw "G8 nicht gesperrt:`n$bericht" }
     }
 
     It "legt den Download-Link für das Handout auf Startseite und handout-pdf.html (W07 bis W09, R78)" {
