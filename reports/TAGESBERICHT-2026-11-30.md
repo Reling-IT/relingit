@@ -143,3 +143,9 @@ Merge durch den Product Owner mit `--match-head-commit`:
 | #58 | 7ea28b0 | 52f51cf (Update branch, Änderungszeilen gleich) | 0d41947 |
 
 Arbeitsklon `main` auf 0d41947, CI auf `main` 0d41947 bestanden. Worktrees `ziel-kriterien` und `pilot-3011` mit Branches entfernt (eigene, gemergt, keine ungesicherten oder ignorierten Dateien). Offene PRs: 0. Worktrees jetzt: `queue`, `rep`. Offene Fragen damit: Papierkorb leeren (R53), Start R109.
+
+## Nachtrag: Antworten des Product Owners (Chat, 30.11.2026)
+
+1. Papierkorb (R53): Der Product Owner sichtet und leert ihn selbst; R53 wird danach auf seinen Hinweis erledigt.
+2. R109: Start in der nächsten Sitzung (erster Schritt des Arbeitspakets).
+3. Worktree `queue` per Fast-Forward auf `origin/ops/queue` nachgezogen (nur lokal).
