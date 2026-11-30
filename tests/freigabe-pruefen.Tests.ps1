@@ -172,6 +172,21 @@ Describe "freigabe-pruefen.ps1" {
         Assert-NieBestanden $bericht
     }
 
+    It "sperrt G8, solange die Sichtung einen leeren Punkt enthält" {
+        $projekt = New-FreigabeProjekt "$script:Basis-leer"
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+        # W01 bekommt nur eine Bemerkung, das Ergebnis bleibt leer; alle anderen Punkte Ja.
+        Set-SichtungErgebnis $projekt "" "W01"
+        Set-SichtungErgebnis $projekt "Ja"
+        $sichtung = Get-Bericht $projekt "SICHTUNG-v1.02.md"
+        if ($sichtung -notmatch '(?m)^\| W01 \|[^\n]*\|  \| Test \|$') { throw "W01 nicht leer vorbereitet:`n$sichtung" }
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch '\| G4 \| Sichtung Webseiten in 390, 768 und 1280 px \| offen \| SICHTUNG-v1\.02\.md: 17 Ja, 0 Nein, 1 leer von 18 \|') { throw "Leerer Punkt nicht ausgewertet:`n$bericht" }
+        if ($bericht -notmatch '\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*G4 Sichtung unvollständig \(0 Nein, 1 leer\)') { throw "G8 nicht wegen leerem Punkt gesperrt:`n$bericht" }
+        Assert-NieBestanden $bericht
+    }
+
     It "liest Tor und Ergebnis aus der Kopfzeile, auch bei 8 Spalten (R78)" {
         $projekt = New-FreigabeProjekt "$script:Basis-achtspalten"
         # Von Hand vorbereitete Liste mit zusätzlicher Spalte Adresse: Ergebnis steht in Spalte 7, nicht 6.
