@@ -95,3 +95,14 @@ Festlegungen des Product Owners im Chat: Hauptziel „Die Geschichte fortsetzen�
 Umsetzung: `docs/ZIELE.yaml` (Status `entwurf`), Profilfeld `ziel: docs/ZIELE.yaml`, `docs/TAGESSTART.md` Schritt 5, `docs/PILOT.md`. PR #54, Zweitprüfung in drei Runden durch Unteragenten mit eigenem Kontext (Runde 3 am Head adc2b0f: kein Muss, kein Soll; Ergebnisse als PR-Kommentare). Merge durch den Product Owner mit `--match-head-commit adc2b0f`, Merge-Commit 4fe5d0f. Arbeitsklon `main` auf 4fe5d0f. Offene PRs: 0.
 
 Ziel-Stand: Hauptziel offen (Kriterium offen). Meilenstein P1 offen. Verlässliche Freigabe teilweise (Tests für G2, G7, Nein und unlesbar vorhanden; Test für leere Punkte und Pester in der CI fehlen). Agenten offen. Podcast offen.
+
+## Nachtrag: offene Fragen (30.11.2026)
+
+1. R53, `paket-v139` (Entscheidung Product Owner): Inhalt geprüft (alle 23 hinzugefügten Zeilen der beiden Merges vom 16.11. auf `origin/main`, Branches auf GitHub gelöscht; `output/` nur Upload-Paket v1.39 mit Trailer, überholt). ZIP nach `archive/_gesichert-2026-11-30` kopiert (lokal, nicht in Git), SHA-256 CDF23C5F…9218 gleich. Danach Worktree (159 Dateien) in den Papierkorb, lokaler Branch `paket-v139` (a39d2a1) entfernt. Offen in R53: Papierkorb leeren (Entscheidung Product Owner).
+2. R80 (Pester in der CI): freigegeben als Entwurfs-PR.
+3. Test „leerer Sichtungspunkt sperrt G8“: freigegeben als eigener kleiner Entwurfs-PR.
+4. R98: später.
+5. Hinweise der Zweitprüfung zu `docs/ZIELE.yaml`: nach R80 und Test in einem kleinen PR nachziehen.
+6. Skill `tagesabschluss-reling-it` (claude.ai): Ergänzung Ziel-Stand (TA-10) als Text an den Product Owner geliefert; Einfügen durch den Product Owner.
+
+Worktrees jetzt: `queue`, `rep`.
