@@ -92,6 +92,25 @@ Describe "freigabe-pruefen.ps1" {
             }
             Write-Utf8Datei $pfad (($zeilen -join "`n") + "`n")
         }
+
+        # Nacharbeit S1 zu R78 (Hilfsfunktion im BeforeAll, damit Pester 5 sie in der Ausführungsphase kennt):
+        # Kein Prüfpunkt darf still übergangen werden. Je Fall ist sonst alles Ja; die zusätzliche
+        # Nein-Zeile muss gezählt werden oder G8 sperren.
+        function Get-BerichtMitListe([string]$Ziel, [string[]]$Zusatz) {
+            $projekt = New-FreigabeProjekt $Ziel
+            [void](New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07-ohne-audio" -OhneAudioZeile)
+            $liste = @(
+                "# Sichtungsliste v1.02", "",
+                "| Nr | Tor | Bereich | Ergebnis (Ja/Nein) | Bemerkung |",
+                "|---|---|---|---|---|",
+                "| W01 | G4 | Startseite | Ja | |",
+                "| P01 | G3 | PDF | Ja | |",
+                "| I01 | G5 | Szene | Ja | |", ""
+            ) + $Zusatz
+            Write-Utf8Datei (Join-Path $projekt "reports/SICHTUNG-v1.02.md") (($liste -join "`n") + "`n")
+            [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+            return Get-Bericht $projekt "FREIGABE-v1.02.md"
+        }
     }
 
     It "schreibt Freigabebericht und Sichtungsliste und gibt G3, G4, G5 und G8 nie als bestanden aus" {
@@ -219,24 +238,6 @@ Describe "freigabe-pruefen.ps1" {
         if ($bericht -notmatch 'SICHTUNG-v1\.02\.md: 1 Ja, 0 Nein, 0 leer, 1 unlesbar von 2 \(unlesbar, Ergebnis-Spalte nicht gefunden: W02\)') { throw "Unlesbarer Punkt nicht gemeldet:`n$bericht" }
         if ($bericht -notmatch '\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*G4 Sichtung unvollständig \(0 Nein, 0 leer, 1 unlesbar\)') { throw "G8 nicht wegen unlesbarem Punkt gesperrt:`n$bericht" }
         Assert-NieBestanden $bericht
-    }
-
-    # Nacharbeit S1 zu R78: Kein Prüfpunkt darf still übergangen werden. Je Fall ist
-    # sonst alles Ja; die zusätzliche Nein-Zeile muss gezählt werden oder G8 sperren.
-    function Get-BerichtMitListe([string]$Ziel, [string[]]$Zusatz) {
-        $projekt = New-FreigabeProjekt $Ziel
-        [void](New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07-ohne-audio" -OhneAudioZeile)
-        $liste = @(
-            "# Sichtungsliste v1.02", "",
-            "| Nr | Tor | Bereich | Ergebnis (Ja/Nein) | Bemerkung |",
-            "|---|---|---|---|---|",
-            "| W01 | G4 | Startseite | Ja | |",
-            "| P01 | G3 | PDF | Ja | |",
-            "| I01 | G5 | Szene | Ja | |", ""
-        ) + $Zusatz
-        Write-Utf8Datei (Join-Path $projekt "reports/SICHTUNG-v1.02.md") (($liste -join "`n") + "`n")
-        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
-        return Get-Bericht $projekt "FREIGABE-v1.02.md"
     }
 
     It "sperrt G8 bei einem Prüfpunkt, dessen Tor nicht erkannt wird (S1)" {

@@ -93,7 +93,7 @@ Describe "aufraeumen-pruefen.ps1" {
             $z.Worktrees = (G @("worktree", "list", "--porcelain")) -join "`n"
             $z.Objekte = (G @("count-objects", "-v")) -join "`n"
             foreach ($pfad in @($script:Repo, $script:WtGemergt, $script:WtOffen, $script:WtNeu, $script:WtLos)) {
-                $z["status $pfad"] = (& git -C $pfad status --porcelain --ignored 2>&1) -join "`n"
+                $z["status $pfad"] = (& git --no-optional-locks -C $pfad status --porcelain --ignored 2>&1) -join "`n"
             }
             $indexDateien = @(Get-Item -LiteralPath (Join-Path $script:Repo ".git/index")) + @(Get-ChildItem -Path (Join-Path $script:Repo ".git/worktrees") -Recurse -Filter index -File)
             foreach ($i in $indexDateien) { $z["index $($i.FullName)"] = $i.LastWriteTimeUtc.Ticks }

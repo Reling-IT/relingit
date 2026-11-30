@@ -141,7 +141,10 @@ foreach ($relativePath in $publicFiles) {
 }
 Set-Content -LiteralPath (Join-Path $packageDirectory "UPLOAD-MANIFEST.txt") -Value $manifestLines -Encoding utf8
 
-Compress-Archive -Path (Join-Path $packageDirectory "*") -DestinationPath $zipPath -CompressionLevel Optimal
+# Einträge einzeln mit -Force: Ein Platzhalter (*) lässt unter Linux Dateien mit Punkt am Anfang
+# (.htaccess) aus; die Kontrolle unten würde dann abbrechen.
+$packageEntries = @(Get-ChildItem -LiteralPath $packageDirectory -Force | ForEach-Object FullName)
+Compress-Archive -LiteralPath $packageEntries -DestinationPath $zipPath -CompressionLevel Optimal
 
 # Die Kontrolle liest das fertige ZIP erneut ein. Jede enthaltene Nutzdatei muss
 # bytegenau ihrer aktuellen Quelle entsprechen; fehlende oder zusätzliche
