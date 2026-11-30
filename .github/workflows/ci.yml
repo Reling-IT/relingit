@@ -36,6 +36,33 @@ jobs:
         shell: pwsh
         run: ./scripts/ci-check.ps1
 
+      # Variante mit Poppler: pdftotext für die PDF-Tests in tests/publish-release.Tests.ps1.
+      # Ohne Poppler würden sich diese Tests selbst überspringen (-Skip), und G1 wäre auf GitHub nur teilweise belegt.
+      - name: Poppler für die PDF-Tests bereitstellen
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends poppler-utils
+          pdftotext -v
+
+      # G1 (docs/FREIGABE.md): Ein roter Pester-Test macht die CI rot.
+      - name: Pester-Tests
+        shell: pwsh
+        run: |
+          $mindest = [version]"5.7.1"
+          $hoechst = [version]"5.99.99"
+          $vorhanden = Get-Module -ListAvailable Pester | Where-Object { $_.Version -ge $mindest -and $_.Version -le $hoechst }
+          if (-not $vorhanden) {
+            Install-Module Pester -MinimumVersion $mindest -MaximumVersion $hoechst -Scope CurrentUser -Force -SkipPublisherCheck
+          }
+          Import-Module Pester -MinimumVersion $mindest -MaximumVersion $hoechst
+          "Pester $((Get-Module Pester).Version)"
+          $konfiguration = New-PesterConfiguration
+          $konfiguration.Run.Path = "tests"
+          $konfiguration.Run.Exit = $true
+          $konfiguration.Output.Verbosity = "Detailed"
+          $konfiguration.Output.CIFormat = "GithubActions"
+          Invoke-Pester -Configuration $konfiguration
+
       - name: JavaScript-Syntax prüfen
         run: |
           node --check assets/js/app.js
