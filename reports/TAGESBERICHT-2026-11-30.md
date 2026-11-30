@@ -132,3 +132,14 @@ Roadmap:
 ```
 
 Hygiene: gemergte Remote-Branches 0; offene PRs 2 (#57, #58), beide Entwurf.
+
+## Nachtrag: Merges nach dem Tagesabschluss
+
+Merge durch den Product Owner mit `--match-head-commit`:
+
+| PR | Geprüfter Head | Gemergter Head | Merge-Commit |
+| --- | --- | --- | --- |
+| #57 | 3332318 | 3332318 | a4bcd0e |
+| #58 | 7ea28b0 | 52f51cf (Update branch, Änderungszeilen gleich) | 0d41947 |
+
+Arbeitsklon `main` auf 0d41947, CI auf `main` 0d41947 bestanden. Worktrees `ziel-kriterien` und `pilot-3011` mit Branches entfernt (eigene, gemergt, keine ungesicherten oder ignorierten Dateien). Offene PRs: 0. Worktrees jetzt: `queue`, `rep`. Offene Fragen damit: Papierkorb leeren (R53), Start R109.
