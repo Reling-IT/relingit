@@ -1,4 +1,4 @@
-stand: 2026-11-29T07:54+01:00
+stand: 2026-11-30T07:55+01:00
 repo: Reling-IT/relingit
 quelle_queue: 'origin/ops/queue 71cfb3d (Stand 16.11. 06:10, Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert), vorher e94d7c5, vorher 103c0f6, vorher 25506ea, vorher 75c5d53, vorher 750ce73, 02cbacf (Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert); vorher origin/ops/queue 59aac02; vorher origin/ops/queue ab9e873 (vorher 3a99d68, a071da7, f355790, 0f77f9f) (Planer Claude, Cloud-Sitzung, Co-Authored-By und Claude-Session-Link; Commit nicht signiert)'
 hinweis_queue: 'Commit 08ec617 ("x", Konto claude, Signatur verifiziert) traegt weder Co-Authored-By noch Claude-Session-Link. Inhalt unauffaellig und deckungsgleich mit dem Owner-Auftrag vom 06.11.2026; ausgefuehrt auf ausdrueckliche Anweisung des Owners, als Abweichung gemeldet.'
@@ -560,7 +560,7 @@ auftraege:
     bericht: reports/R90-BERICHT.md
   - id: R53
     status: in_arbeit
-    hinweis: 'einzige Kopien nach C:\dev\relingit\archive\_gesichert-2026-11-23 gesichert (163 Dateien); entfernt: zweiter Klon, Worktrees r60 und trailer mit Branches, OneDrive-Klon; offen: paket-v139 (R52), Papierkorb'
+    hinweis: 'einzige Kopien nach C:\dev\relingit\archive\_gesichert-2026-11-23 gesichert (163 Dateien); entfernt: zweiter Klon, Worktrees r60 und trailer mit Branches, OneDrive-Klon; 30.11.: paket-v139 geprueft (Code auf main), ZIP nach archive\_gesichert-2026-11-30 (SHA-256 gleich), Worktree in den Papierkorb, Branch entfernt; offen: Papierkorb leeren (Entscheidung Product Owner)'
     bericht: reports/R53-VORBEREITUNG.md
   - id: R102
     status: erledigt
@@ -601,8 +601,8 @@ auftraege:
   - id: R91
     status: wartet_auf_entscheidung
   - id: R94
-    status: in_arbeit
-    hinweis: 'PILOT.md erledigt (PR #50); PODCAST.md als Entwurfs-PR #51; STATUS.yaml am 29.11. nachgezogen'
+    status: erledigt
+    hinweis: 'PILOT.md (PR #50); PODCAST.md PR #51 gemergt 30.11. (ee171d0); STATUS.yaml nachgezogen'
   - id: R96
     status: erledigt
     hinweis: 'bmarnau-standards/identity-rbac-standard #17 gemergt 29.11. (eb5dd63)'
@@ -615,6 +615,22 @@ auftraege:
   - id: R29
     status: erledigt
     bericht: reports/R29-20261129-BERICHT.md
+  - id: R80
+    status: erledigt
+    ende: 2026-11-30T06:52+01:00
+    branch: auftrag-R80-pester-ci
+    pr: https://github.com/Reling-IT/relingit/pull/55
+    hinweis: 'gemergt 30.11. (8026048), Head 7ad7290; Pester 5 in der CI, 100 bestanden, 1 uebersprungen; Gegenprobe rot; Zweitpruefung 2 Runden; build-upload.ps1 fuer Linux angepasst (Product Owner akzeptiert), Paket inhaltsgleich; Bericht im TAGESBERICHT-2026-11-30.md'
+  - id: R29
+    status: erledigt
+    ende: 2026-11-30
+    hinweis: 'Tagesabschluss 30.11.: ci-check auf main 71c51ee Exit 0, CI gruen, keine Aenderung an Webseiten; Ergebnis im TAGESBERICHT-2026-11-30.md'
+  - id: R107
+    status: bereit
+    hinweis: 'laut ops/queue fc54ad9 bereit; Texte liefert der Product Owner'
+  - id: R109
+    status: bereit
+    hinweis: 'neu 30.11. (Kriterium Hauptziel P1 bis P4); Start nur durch den Product Owner'
 leerlauf:
   - zeit: 2026-11-10T07:16+01:00
     hinweis: 'Tagesabschluss 10.11.: R29-Pruefung (R29-20261110-BERICHT.md, ein Muss-Befund C1 zur Merge-Reihenfolge 26/27), Tagesbericht TA-01 bis TA-07; 0 Auftraege bereit; Ablage-Worktrees entfernt.'
