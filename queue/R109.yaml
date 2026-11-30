@@ -1,0 +1,18 @@
+id: R109
+titel: 'Zielrahmen: Kriterium fuer das Hauptziel "Die Geschichte fortsetzen" in docs/ZIELE.yaml eintragen (Draft-PR)'
+art: code-pr
+gate: ja
+abhaengig_von: []
+status: bereit
+stand: 2026-11-30 07:45
+planer: Claude (Planer-Session)
+ziel: Das Hauptziel bekommt das vom Product Owner am 30.11.2026 festgelegte Kriterium. Nicht jede Fassung wird veroeffentlicht; gezaehlt werden nur Veroeffentlichungen, keine Arbeitsfassungen.
+schritte:
+- 'In docs/ZIELE.yaml unter zielrahmen.hauptziel den Wert "kriterien: offen" ersetzen durch ein Kriterium: "Die vier Veroeffentlichungen P1 bis P4 sind live, jede hat die Tore G1 bis G8 bestanden beziehungsweise erteilt und ist getaggt. Arbeitsfassungen (v1.41 usw.) zaehlen nicht." Beleg: Freigabebericht und PR-Kommentar zu G8 je Veroeffentlichung, Git-Tag, Live-Pruefung. Abnahme: Product Owner (G8 je Veroeffentlichung). Herkunft: Entscheidung Product Owner 30.11.2026.'
+- Meilenstein P1 bleibt unveraendert der erste Meilenstein; keine Termine eintragen (termin bleibt offen).
+- Kein Kriterium auf erfuellt setzen. stand auf das Datum der Aenderung setzen, status bleibt entwurf.
+- YAML mit einem Parser pruefen, ci-check, Draft-PR, Bericht auf ops/reports (reports/R109-BERICHT.md).
+nachweis: Draft-PR mit Diff von docs/ZIELE.yaml, YAML-Pruefung, Bericht
+grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten, keine Personennamen ausser Rollen, keine Kosten. Nur docs/ZIELE.yaml aendern. Hoechstens 3 offene Agenten-PRs; Start nur durch den Product Owner.
+repo: Reling-IT/relingit
+hinweis: 'Entscheidung Product Owner 30.11.2026: Hauptziel erfuellt mit P1 bis P4 (nicht jede Version wird veroeffentlicht).'
