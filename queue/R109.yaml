@@ -15,4 +15,4 @@ schritte:
 nachweis: Draft-PR mit Diff von docs/ZIELE.yaml, YAML-Pruefung, Bericht
 grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten, keine Personennamen ausser Rollen, keine Kosten. Nur docs/ZIELE.yaml aendern. Hoechstens 3 offene Agenten-PRs; Start nur durch den Product Owner.
 repo: Reling-IT/relingit
-hinweis: 'Entscheidung Product Owner 30.11.2026: Hauptziel erfuellt mit P1 bis P4 (nicht jede Version wird veroeffentlicht).'
+hinweis: 'Entscheidung Product Owner 30.11.2026: Hauptziel erfuellt mit P1 bis P4 (nicht jede Version wird veroeffentlicht). Ergaenzung 30.11.2026: Eine noch nicht veroeffentlichte Fassung ist kein Stopper; die Arbeit an den naechsten Arbeitsfassungen laeuft weiter, gesperrt ist nur die Veroeffentlichung selbst (G1 bis G8). Im Zielrahmen optional als Satz unter hauptziel.wofuer ergaenzen.'
