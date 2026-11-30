@@ -52,7 +52,7 @@ jobs:
           $hoechst = [version]"5.99.99"
           $vorhanden = Get-Module -ListAvailable Pester | Where-Object { $_.Version -ge $mindest -and $_.Version -le $hoechst }
           if (-not $vorhanden) {
-            Install-Module Pester -MinimumVersion $mindest -MaximumVersion $hoechst -Scope CurrentUser -Force -SkipPublisherCheck
+            Install-Module Pester -Repository PSGallery -MinimumVersion $mindest -MaximumVersion $hoechst -Scope CurrentUser -Force
           }
           Import-Module Pester -MinimumVersion $mindest -MaximumVersion $hoechst
           "Pester $((Get-Module Pester).Version)"

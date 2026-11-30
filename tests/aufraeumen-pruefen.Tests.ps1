@@ -99,7 +99,7 @@ Describe "aufraeumen-pruefen.ps1" {
             foreach ($i in $indexDateien) { $z["index $($i.FullName)"] = $i.LastWriteTimeUtc.Ticks }
             return $z
         }
-        # git status kann den Index beim ersten Aufruf auffrischen; danach ist der Stand stabil.
+        # Erster Aufruf zum Aufwärmen; die Messung nutzt --no-optional-locks und frischt den Index nicht auf.
         Get-Zustand | Out-Null
         $script:Vorher = Get-Zustand
         $script:Ergebnis = Invoke-MiniSkript -Projekt $script:SkriptOrt -Skript "aufraeumen-pruefen.ps1" -Argumente @("-Projekt", $script:Repo, "-Markdown")
