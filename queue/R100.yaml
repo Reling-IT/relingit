@@ -3,8 +3,8 @@ titel: 'Pruefauftrag Zielweg Sprachmodell: Bedrock EU, Vertex Europa, lokales Mo
 art: lesen
 gate: ja
 abhaengig_von: []
-status: bereit
-stand: 2026-11-27 07:10
+status: erledigt
+stand: 2026-11-30 07:00
 planer: Claude (Planer-Session)
 ziel: 'Fuer die Zielstufe mit Echtdaten (ab Gate G-E) je Weg belegen: Verfuegbarkeit in einer EU-Region, Modellversion, Vertragsrahmen, Abrufdatum. Befund 27.11.: direkte Claude API ohne EU-Option; Bedrock nur Geo-Profil EU, nicht In-Region; Vertex und lokales Modell nicht geprueft.'
 schritte:
@@ -13,4 +13,4 @@ schritte:
 nachweis: Bericht mit Quellen und Abrufdatum
 grenzen: Nur lesen. Keine Konten, keine Zugangsdaten, keine Kosten- oder Vertragsangaben in der Queue (oeffentliches Repo).
 repo: Reling-IT/relingit
-hinweis: 'Entscheidung Bernd 27.11.2026: Pruefauftrag ja, heute lauffaehig (nur lesen).'
+hinweis: 'Entscheidung Bernd 27.11.2026: Pruefauftrag ja, heute lauffaehig (nur lesen). Erledigt: reports/R100-BERICHT.md (29.11.2026).'

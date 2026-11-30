@@ -10,8 +10,9 @@ schritte:
 - FTP-Pakete 1.38 und 1.39 aus output/ftp in das lokale Archiv verschieben (Pruefsumme vorher und nachher); nur 1.40 bleibt in output/ftp.
 nachweis: Bericht mit Liste vorher/nachher und Pruefsummen
 grenzen: 'Nicht anfassen: Worktree paket-v139, Papierkorb-Inhalt, Upload-Paket 1.40, Podcast-MP3 in der OneDrive-Ablage, Archiv _gesichert-2026-11-23. Nichts endgueltig loeschen. Keine Zugangsdaten.'
-status: bereit
-stand: 2026-11-24 07:30
+status: erledigt
+stand: 2026-11-30 07:00
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 freigabe_bernd_2026_11_24: Bernd hat die drei Teile am 24.11.2026 einzeln freigegeben (Worktree, Vorschau-Kopien und Trailer-Vorschau, FTP-Pakete verschieben).
+hinweis: Erledigt laut reports/R95-R93-BERICHT.md und STATUS.yaml (29.11.2026).

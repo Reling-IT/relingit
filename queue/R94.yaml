@@ -10,8 +10,8 @@ schritte:
 - reports/STATUS.yaml aus queue/INDEX.yaml nachziehen (25 Abweichungen laut R29, PO-TRAILER und PO-LINK-FAHRT, R70 Teil 2); Abweichungen vorher in einer Tabelle zeigen; YAML mit Parser pruefen.
 nachweis: Draft-PR mit gruener CI, STATUS.yaml-Abgleich als Tabelle im Bericht
 grenzen: Kein Merge, kein Tag, kein FTP, keine Zugangsdaten. Hoechstens 3 offene Agenten-PRs; R78/R68 hat Vorrang.
-status: in_arbeit
-stand: 2026-11-27 08:00
+status: erledigt
+stand: 2026-11-30 07:00
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
-hinweis: 'Stand 27.11.2026: Teil PILOT.md erledigt (PR #50 gemergt, main 8c4ca14, Freigabe Bernd je Head 0c11cee). Offen: PODCAST.md Ablageort pruefen und STATUS.yaml nachziehen; Bericht fehlt.'
+hinweis: 'Stand 27.11.2026: Teil PILOT.md erledigt (PR #50 gemergt, main 8c4ca14, Freigabe Bernd je Head 0c11cee). Offen: PODCAST.md Ablageort pruefen und STATUS.yaml nachziehen; Bericht fehlt. Erledigt: PILOT.md (#50), PODCAST.md (#51, Merge ee171d0 am 30.11.2026), STATUS.yaml abgeglichen (29.11.2026); Bericht reports/R94-BERICHT.md.'

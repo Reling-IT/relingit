@@ -1,4 +1,4 @@
-stand: 2026-11-28 10:10
+stand: 2026-11-30 07:00
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -591,7 +591,7 @@ auftraege:
   titel: Pester in die CI aufnehmen (Vorschlag reports/VORSCHLAG-PESTER-CI.md)
   art: code-pr
   gate: ja
-  status: geplant
+  status: in_arbeit
   abhaengig_von:
   - R77
 - id: R81
@@ -670,13 +670,13 @@ auftraege:
   titel: 'Lokal aufraeumen nach R92 (nur Papierkorb bzw. Verschieben, Freigabe Bernd 24.11.)'
   art: lokal-loeschen
   gate: ja
-  status: bereit
+  status: erledigt
   abhaengig_von: []
 - id: R94
   titel: 'Stunden 24.11. in PILOT.md, PODCAST.md gegen OneDrive-Ablage pruefen, STATUS.yaml nachziehen (Draft-PR)'
   art: code-pr
   gate: nein
-  status: in_arbeit
+  status: erledigt
   abhaengig_von: []
 - id: R95
   titel: 'Workshop-Feedback-Vorlage (eine Seite, Draft-PR docs)'
@@ -688,7 +688,7 @@ auftraege:
   titel: 'identity-rbac-standard: Personenname im CHANGELOG durch Rolle ersetzen (Draft-PR)'
   art: code-pr
   gate: nein
-  status: bereit
+  status: erledigt
   abhaengig_von: []
 - id: R97
   titel: 'Navis und Lumen in Sysingboard und Hub integrieren (Planung, Sprint 1 ohne Anbindung)'
@@ -713,7 +713,7 @@ auftraege:
   titel: 'Pruefauftrag Zielweg Sprachmodell: Bedrock EU, Vertex Europa, lokales Modell (nur lesen)'
   art: lesen
   gate: ja
-  status: bereit
+  status: erledigt
   abhaengig_von: []
 - id: R101
   titel: 'Agenten-Demo: Pilot-Maengel AGT-13 und AGT-33 beheben (vor S1)'
@@ -755,7 +755,7 @@ auftraege:
   titel: 'Naechste Buchfassung nach v1.40: Idee 20, Arbeitsfassungen v1.41 bis v1.43 auf einem Release-Zweig (Entwurfs-PR, Veroeffentlichung P1 erst mit G8)'
   art: code-pr
   gate: ja
-  status: geplant
+  status: bereit
   abhaengig_von: []
 - id: R108
   titel: 'Buchindex aus der Buchquelle: Buchtext fuer die Agenten per Skript erzeugen, Abschnitte mit Ankern, Index mit Stichwoertern (Draft-PR, vor Veroeffentlichung P1)'
