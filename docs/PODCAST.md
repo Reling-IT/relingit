@@ -46,10 +46,15 @@ Größen aus `SHA256SUMS.txt`; nur lesend, kein FTP):
 
 ## Ablageort
 
-- Arbeitsstand: `C:\Users\bmarn\OneDrive\HTML\reling it\assets\audio\` und
-  `…\assets\img\reling-it-podcast-cover.png`
-- Kopie im selben OneDrive: `output/ftp/relingit-upload-v1.37-2026-09-05-podcast/`
-  (keine unabhängige Sicherung, weil derselbe Speicherort)
+- Arbeitsstand der MP3: `C:\Users\bmarn\OneDrive\HTML\reling it\assets\audio\`
+  (am 29.11.2026 geprüft: alle vier gleich `SHA256SUMS.txt`; die
+  OneDrive-Synchronisation wurde nicht geprüft)
+- Cover: versioniert im Repository unter
+  `assets/img/reling-it-podcast-cover.png`. Im OneDrive-Ordner lag es am
+  29.11.2026 nicht, ebenso wenig die frühere Paketkopie
+  `output/ftp/relingit-upload-v1.37-2026-09-05-podcast/`.
+- Unabhängige Kopie: GitHub-Release, siehe
+  [Sicherung](#sicherung-github-release)
 - Live: `https://berndmarnau.de/relingit/assets/audio/<datei>.mp3`
 
 Für einen Paketbau mit Audio aus einem anderen Klon die vier MP3 an die oben
