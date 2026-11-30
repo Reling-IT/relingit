@@ -63,3 +63,13 @@ Roadmap:
   Sprints_bis_BSF: unklar
   Sprints_bis_MVP: unklar
 ```
+
+## Nachtrag: Entscheidungen des Product Owners (Chat, 30.11.2026)
+
+1. Merges #51, #52, #53: freigegeben; Merge durch den Product Owner (Projektregel: keine KI-Merges nach `main`). Vorbereitung: Zweitprüfung #53 am Head d795499 ohne Muss und Soll (PR-Kommentar); Probemerge #51 + #52 + #53 auf `origin/main` 438134d ohne Konflikt, `ci-check.ps1` Exit 0, Pester nicht ausgeführt.
+2. Aufräumen nach R13: Worktrees `r78-r68`, `pilot-2711` und lokale Branches `auftrag-R78-R68` (7338b18), `pilot-2026-11-27` (0c11cee) entfernt; vorher keine ignorierten Dateien, beide in `origin/main` enthalten.
+3. Arbeitsklon `main` per Fast-Forward auf 438134d.
+4. Workshop hat stattgefunden. Keine Pause: R91 bleibt `wartet_auf_entscheidung`; R107 kann von der Planer-Session auf `bereit` gesetzt werden.
+5. Zielrahmen: Entwurf nach `vorlagen/zielrahmen.md` als Entwurfs-PR, nach den Merges (PR-Grenze).
+
+Für die Planer-Session: R93, R96, R100 auf `erledigt` setzen; R107 nach Entscheidung 4.
