@@ -93,13 +93,13 @@ Describe "aufraeumen-pruefen.ps1" {
             $z.Worktrees = (G @("worktree", "list", "--porcelain")) -join "`n"
             $z.Objekte = (G @("count-objects", "-v")) -join "`n"
             foreach ($pfad in @($script:Repo, $script:WtGemergt, $script:WtOffen, $script:WtNeu, $script:WtLos)) {
-                $z["status $pfad"] = (& git -C $pfad status --porcelain --ignored 2>&1) -join "`n"
+                $z["status $pfad"] = (& git --no-optional-locks -C $pfad status --porcelain --ignored 2>&1) -join "`n"
             }
             $indexDateien = @(Get-Item -LiteralPath (Join-Path $script:Repo ".git/index")) + @(Get-ChildItem -Path (Join-Path $script:Repo ".git/worktrees") -Recurse -Filter index -File)
             foreach ($i in $indexDateien) { $z["index $($i.FullName)"] = $i.LastWriteTimeUtc.Ticks }
             return $z
         }
-        # git status kann den Index beim ersten Aufruf auffrischen; danach ist der Stand stabil.
+        # Erster Aufruf zum Aufwärmen; die Messung nutzt --no-optional-locks und frischt den Index nicht auf.
         Get-Zustand | Out-Null
         $script:Vorher = Get-Zustand
         $script:Ergebnis = Invoke-MiniSkript -Projekt $script:SkriptOrt -Skript "aufraeumen-pruefen.ps1" -Argumente @("-Projekt", $script:Repo, "-Markdown")

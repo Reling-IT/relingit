@@ -19,7 +19,7 @@ Die öffentliche Landingpage wird manuell per FTP bei DomainFactory gehostet. Gi
 - `scripts/pdf`: freiwillige Werkzeuge zum Erzeugen und Prüfen der PDF (siehe [docs/PDF-ERZEUGEN.md](docs/PDF-ERZEUGEN.md))
 - `source`: ursprüngliche Quelldateien, die nicht veröffentlicht werden
 - `supabase`: Datenbank, RLS, Edge Function und Sicherheitsprüfungen
-- `tests`: Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1` und `live-pruefen.ps1`
+- `tests`: Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1` und `pruefe-paket.ps1`
 - Projektstamm: öffentlich aufrufbare Seiten mit `.htaccess`, README, Lizenz, Wartungsskript, `CLAUDE.md` (Hinweise und Sitzungsroutine für KI-Sitzungen) sowie `.gitignore` und `.gitattributes`
 
 Inhalte unter `archive/` werden nicht zu GitHub übertragen und dürfen nicht auf den DomainFactory-Webspace kopiert werden. Die genaue Ablageregel steht in `archive/README.md`.
@@ -61,7 +61,7 @@ Diese Werkzeuge sind freiwillig und keine Voraussetzung für `ci-check.ps1`.
 `publish-release.ps1` braucht dagegen `pdfinfo` und `pdftotext` aus Poppler
 (Einrichtung: [docs/PDF-ERZEUGEN.md](docs/PDF-ERZEUGEN.md), Schritt 4).
 
-Die Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1` und `live-pruefen.ps1` laufen im Projektordner mit `Invoke-Pester -Path tests` (Zielversion Pester 5, läuft auch mit dem in Windows mitgelieferten Pester 3.4; die PDF-Tests brauchen `pdftotext`). Sie nutzen nur kleine Fixtures unter `tests/fixtures` in einem temporären Mini-Projekt.
+Die Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1` und `pruefe-paket.ps1` laufen im Projektordner mit `Invoke-Pester -Path tests` (Zielversion Pester 5, läuft auch mit dem in Windows mitgelieferten Pester 3.4; die PDF-Tests brauchen `pdftotext`). Die CI führt sie bei jedem Lauf mit Pester 5 und `pdftotext` aus poppler-utils aus; ein roter Test macht die CI rot. Sie nutzen nur kleine Fixtures unter `tests/fixtures` in einem temporären Mini-Projekt.
 
 ### Veröffentlichung über Supabase
 
@@ -125,4 +125,4 @@ Nach eigenen Änderungen werden diese zuerst committed und anschließend zu GitH
 
 ## Continuous Integration
 
-GitHub Actions führt bei jedem Push auf `main`, bei Pull Requests und manuell die Workflow-Datei `.github/workflows/ci.yml` aus. Der Job heißt „Website prüfen“ im Workflow „Website CI“. Geprüft werden Pflichtdateien, die Übereinstimmung von Versionsnummer, Veröffentlichungsdatum und Seitenzahl, die Vollständigkeit der Buchquelle (Deckblatt, Inhaltsverzeichnis, Personenliste, Versionshistorie), Podcast-Dateien und Quellenangabe, lokale HTML-Verweise, doppelte IDs, PDF-Kennung, JavaScript-Syntax, Git-Whitespace, Geheimnismuster sowie wesentliche MFA-, RLS- und Rate-Limit-Invarianten. Der öffentliche Publishable Key ist zulässig; Secret- und Service-Role-Keys sind es nicht. `main` darf nur über einen Pull Request mit erfolgreicher CI geändert werden.
+GitHub Actions führt bei jedem Push auf `main`, bei Pull Requests und manuell die Workflow-Datei `.github/workflows/ci.yml` aus. Der Job heißt „Website prüfen“ im Workflow „Website CI“. Geprüft werden Pflichtdateien, die Übereinstimmung von Versionsnummer, Veröffentlichungsdatum und Seitenzahl, die Vollständigkeit der Buchquelle (Deckblatt, Inhaltsverzeichnis, Personenliste, Versionshistorie), Podcast-Dateien und Quellenangabe, lokale HTML-Verweise, doppelte IDs, PDF-Kennung, JavaScript-Syntax, Git-Whitespace, Geheimnismuster, die Pester-Tests unter `tests/` sowie wesentliche MFA-, RLS- und Rate-Limit-Invarianten. Der öffentliche Publishable Key ist zulässig; Secret- und Service-Role-Keys sind es nicht. `main` darf nur über einen Pull Request mit erfolgreicher CI geändert werden.
