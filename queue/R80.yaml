@@ -10,9 +10,9 @@ schritte:
 - 'Nach Freigabe: Draft-PR; Bericht.'
 nachweis: Draft-PR nach Freigabe
 grenzen: Workflows nur nach ausdruecklicher Freigabe von Bernd. Kein Merge, kein Tag, kein FTP, kein Upload.
-status: in_arbeit
-stand: 2026-11-30 07:00
+status: erledigt
+stand: 2026-12-01 05:30
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 hinweis_lage_2026_11_16: Erst bei freiem PR-Platz und nach ausdruecklicher Freigabe von Bernd (beruehrt .github/workflows).
-hinweis: 'In Arbeit: Entwurfs-PR #55 (Freigabe der Workflow-Aenderung durch den Product Owner am 30.11.2026).'
+hinweis: 'In Arbeit: Entwurfs-PR #55 (Freigabe der Workflow-Aenderung durch den Product Owner am 30.11.2026). Stand 01.12.2026: erledigt mit PR #55 (gemergt 30.11.2026), Folge-PR #56 Test leerer Sichtungspunkt (gemergt 30.11.).'

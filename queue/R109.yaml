@@ -3,8 +3,8 @@ titel: 'Zielrahmen: Kriterium fuer das Hauptziel "Die Geschichte fortsetzen" in 
 art: code-pr
 gate: ja
 abhaengig_von: []
-status: bereit
-stand: 2026-11-30 07:45
+status: erledigt
+stand: 2026-12-01 05:30
 planer: Claude (Planer-Session)
 ziel: Das Hauptziel bekommt das vom Product Owner am 30.11.2026 festgelegte Kriterium. Nicht jede Fassung wird veroeffentlicht; gezaehlt werden nur Veroeffentlichungen, keine Arbeitsfassungen.
 schritte:
@@ -15,4 +15,4 @@ schritte:
 nachweis: Draft-PR mit Diff von docs/ZIELE.yaml, YAML-Pruefung, Bericht
 grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten, keine Personennamen ausser Rollen, keine Kosten. Nur docs/ZIELE.yaml aendern. Hoechstens 3 offene Agenten-PRs; Start nur durch den Product Owner.
 repo: Reling-IT/relingit
-hinweis: 'Entscheidung Product Owner 30.11.2026: Hauptziel erfuellt mit P1 bis P4 (nicht jede Version wird veroeffentlicht). Ergaenzung 30.11.2026: Eine noch nicht veroeffentlichte Fassung ist kein Stopper; die Arbeit an den naechsten Arbeitsfassungen laeuft weiter, gesperrt ist nur die Veroeffentlichung selbst (G1 bis G8). Im Zielrahmen optional als Satz unter hauptziel.wofuer ergaenzen.'
+hinweis: 'Entscheidung Product Owner 30.11.2026: Hauptziel erfuellt mit P1 bis P4 (nicht jede Version wird veroeffentlicht). Ergaenzung 30.11.2026: Eine noch nicht veroeffentlichte Fassung ist kein Stopper; die Arbeit an den naechsten Arbeitsfassungen laeuft weiter, gesperrt ist nur die Veroeffentlichung selbst (G1 bis G8). Im Zielrahmen optional als Satz unter hauptziel.wofuer ergaenzen. Stand 01.12.2026: erledigt mit PR #59 (gemergt 01.12.2026, main ef6b8a0), Bericht reports/R109-BERICHT.md.'

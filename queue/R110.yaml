@@ -1,0 +1,18 @@
+id: R110
+titel: 'Zielrahmen: Meilensteine P2 bis P4 in docs/ZIELE.yaml nach dem Muster von P1, ohne Termin (Draft-PR #60)'
+art: code-pr
+gate: ja
+abhaengig_von:
+- R109
+status: in_arbeit
+stand: 2026-12-01 05:30
+planer: Claude (Planer-Session)
+ziel: P2, P3 und P4 als Meilensteine im Zielrahmen fuehren, Kriterien wie bei P1 (live, G1 bis G8, getaggt). Termine offen, kein Kriterium erfuellt.
+schritte:
+- 'Nachgetragen: Start durch den Product Owner im Chat am 01.12.2026, PR #60 (Head 4b7b316) liegt als Entwurf vor.'
+- Inhalt je Veroeffentlichung nur nach Entscheidung des Product Owners eintragen (siehe hinweis).
+- CI abwarten, Merge nur nach Einzelfreigabe je Head durch den Product Owner.
+nachweis: 'PR #60, CI-Lauf, Bericht'
+grenzen: Nur docs/ZIELE.yaml. Kein Merge ohne Freigabe je Head, keine Termine, keine Personennamen ausser Rollen.
+repo: Reling-IT/relingit
+hinweis: 'Nachtrag der Planer-Session 01.12.2026. Laut Planung (Entscheidung Product Owner 28.11.2026) sind die Veroeffentlichungen benannt: P1 Nora I, P2 Fehler, P3 Nora II (erst nach Gate G-K2), P4 Abschluss; ob diese Namen in inhalt eingetragen werden, entscheidet der Product Owner.'
