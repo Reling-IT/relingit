@@ -51,4 +51,4 @@ Rolle: KI-Sitzung. Start nach Vorgabe des Product Owners vom 01.12.2026, sobald 
 
 ## Nachtrag: Merge (01.12.2026)
 
-Der Product Owner hat `relingit-intern#3` als Squash-Merge mit `--match-head-commit 8e3355a` gemergt. Merge-Commit b1e3f45 auf `main` (Elternteil 18e6350); der Baum ist gleich dem geprüften Head, Python-Cache liegt nicht auf `main`. Offen bleiben der Zweig `r108-buchindex` auf GitHub und der lokale Worktree `C:\dev\wtelingit-intern108` (Entfernen nur nach Freigabe).
+Der Product Owner hat `relingit-intern#3` als Squash-Merge mit `--match-head-commit 8e3355a` gemergt. Merge-Commit b1e3f45 auf `main` (Elternteil 18e6350); der Baum ist gleich dem geprüften Head, Python-Cache liegt nicht auf `main`. Offen bleiben der Zweig `r108-buchindex` auf GitHub und der lokale Worktree `C:\dev\wt\relingit-intern\r108` (Entfernen nur nach Freigabe).
