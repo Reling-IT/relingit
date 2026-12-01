@@ -128,3 +128,10 @@ Roadmap:
 ```
 
 Hygiene: gemergte Remote-Branches 0; offene PRs aus KI-Sitzungen 2 (`relingit#62`, `relingit-intern#2`), beide Entwurf.
+
+## Nachtrag: Zweitprüfungen nach dem Tagesabschluss
+
+| PR | Geprüfter Head | Urteil | Offen |
+| --- | --- | --- | --- |
+| `relingit#62` | a98bdb8 | Runde 2 ohne Muss, ohne Soll (Runde 1 mit Muss: Summe, behoben) | Merge durch den Product Owner; Beleg für den 12.11. in der Belegliste (Idee, eigener PR) |
+| `relingit-intern#2` | dabcd82 | ohne Muss, ohne Soll | Freigabe der Illustration; Zeigelinie durch die linke Tasse (Hinweis); `ci-check.ps1`/`publish-release.ps1` vor P1/G8 wiederholen |
