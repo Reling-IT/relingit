@@ -135,3 +135,7 @@ Hygiene: gemergte Remote-Branches 0; offene PRs aus KI-Sitzungen 2 (`relingit#62
 | --- | --- | --- | --- |
 | `relingit#62` | a98bdb8 | Runde 2 ohne Muss, ohne Soll (Runde 1 mit Muss: Summe, behoben) | Merge durch den Product Owner; Beleg für den 12.11. in der Belegliste (Idee, eigener PR) |
 | `relingit-intern#2` | dabcd82 | ohne Muss, ohne Soll | Freigabe der Illustration; Zeigelinie durch die linke Tasse (Hinweis); `ci-check.ps1`/`publish-release.ps1` vor P1/G8 wiederholen |
+
+## Nachtrag: Merge #62
+
+Der Product Owner hat `relingit#62` gemergt (`--merge`, `--match-head-commit` a98bdb8, Merge-Commit cd123fd). CI auf `main` cd123fd grün (Lauf 46591230795). Arbeitsklon per Fast-Forward nachgezogen, Worktree `pilot` und lokaler Branch entfernt; der Remote-Branch war bereits automatisch gelöscht. Offene PRs aus KI-Sitzungen: 1 (`relingit-intern#2`, Entwurf).
