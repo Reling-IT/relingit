@@ -1,4 +1,4 @@
-stand: 2026-12-01 05:40
+stand: 2026-12-01 05:50
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -761,7 +761,7 @@ auftraege:
   titel: 'Buchindex aus der Buchquelle: Buchtext fuer die Agenten per Skript erzeugen, Abschnitte mit Ankern, Index mit Stichwoertern (Draft-PR, vor Veroeffentlichung P1)'
   art: code-pr
   gate: ja
-  status: geplant
+  status: bereit
   abhaengig_von: []
 - id: R109
   titel: 'Zielrahmen: Kriterium fuer das Hauptziel in docs/ZIELE.yaml eintragen (P1 bis P4, Draft-PR)'
