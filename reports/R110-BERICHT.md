@@ -24,3 +24,7 @@ Rolle: KI-Sitzung. Start durch den Product Owner am 01.12.2026 (Chat, Arbeitsauf
 ## Vorschläge und Ideen (Claude)
 
 - Die Bedingung bei P3 („erst nach Gate G-K2“) könnte später ein eigenes Kriterium werden (Hinweis 4 der Zweitprüfung).
+
+## Nachtrag: Merge (01.12.2026)
+
+Merge durch den Product Owner mit `--match-head-commit`: geprüfter Head gleich gemergtem Head 81434a1, Merge-Commit c3d29a6. CI auf `main` erfolgreich (Lauf 46579053843). R110 erledigt; den Nachweis in der Warteschlange stellt die Planer-Session auf #61 um.
