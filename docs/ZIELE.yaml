@@ -6,18 +6,28 @@
 # Eine KI-Sitzung setzt kein Kriterium mit Abnahme selbst auf erfuellt, sondern vermerkt "wartet auf Abnahme".
 
 zielrahmen:
-  stand: 2026-11-30
+  stand: 2026-12-01
   status: entwurf
   hauptziel:
     name: Die Geschichte fortsetzen
     wofuer: >-
       Nach dem Workshop geht die Kurzgeschichte weiter. Neue Fassungen erscheinen
-      geprüft auf der Website, als Lesefassung und als PDF.
+      geprüft auf der Website, als Lesefassung und als PDF. Eine noch nicht
+      veröffentlichte Fassung ist kein Stopper: Die Arbeit an den nächsten
+      Arbeitsfassungen läuft weiter, gesperrt ist nur die Veröffentlichung selbst
+      (G1 bis G8).
     fuer_wen: Kolleginnen und Kollegen sowie Workshop-Teilnehmende (laut docs/PILOT.md); später offen.
     nutzen:
       - Leserinnen und Leser bekommen neue Episoden, im Browser und als PDF.
       - Rückmeldungen über das Formular ohne Kontaktdaten bleiben möglich.
-    kriterien: offen       # legt der Product Owner fest (Entscheidung 30.11.2026)
+    kriterien:
+      - kriterium: >-
+          Die vier Veröffentlichungen P1 bis P4 sind live, jede hat die Tore G1 bis
+          G8 bestanden beziehungsweise erteilt und ist getaggt. Arbeitsfassungen
+          (v1.41 usw.) zählen nicht.
+        beleg: 'Freigabebericht und PR-Kommentar zu G8 je Veröffentlichung, Git-Tag, Live-Prüfung'
+        abnahme: Product Owner (G8 je Veröffentlichung)
+        herkunft: Entscheidung Product Owner 30.11.2026
   nebenziele:
     - name: Verlässliche Freigabe
       nutzen: >-
