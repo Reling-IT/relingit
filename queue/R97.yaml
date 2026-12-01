@@ -11,7 +11,7 @@ schritte:
 nachweis: Entscheidung Bernd je Punkt; kein Code in diesem Auftrag
 grenzen: Nur Planung. Kein Code, keine Anbindung, kein Schreiben, keine Zugangsdaten, keine Kosten- oder Vertragsangaben in der Queue (oeffentliches Repo). Keine Aenderung in bmarnau/sysingdashboard oder bmarnau/hub ohne Freigabe.
 status: geplant
-stand: 2026-11-27 06:55
+stand: 2026-12-01 06:00
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
-hinweis: '27.11.2026: Bernd lernt alles zum Thema Agenten; die Dokumentation haelt den Lernprozess fest und schreibt die Erfahrungen im Standard fest. Pro Sprint ein Lernjournal-Eintrag.'
+hinweis: '27.11.2026: Bernd lernt alles zum Thema Agenten; die Dokumentation haelt den Lernprozess fest und schreibt die Erfahrungen im Standard fest. Pro Sprint ein Lernjournal-Eintrag. 01.12.2026: Startsignal S1 durch den Product Owner; Bau als R111 im privaten Repository Reling-IT/relingit-agenten. R97 bleibt Planungsklammer.'

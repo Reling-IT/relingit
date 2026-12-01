@@ -1,0 +1,23 @@
+id: R111
+titel: 'Sprint S1: Agentenkern und Navis-Panel mit Fixtures (Datenklasse A, ohne Anbindung) im privaten Repository Reling-IT/relingit-agenten (Draft-PR)'
+art: code-pr
+gate: ja
+abhaengig_von:
+- R101
+status: bereit
+stand: 2026-12-01 06:00
+planer: Claude (Planer-Session)
+ziel: Ein Agentenkern (Auftrag, Werkzeuge, Protokoll) und ein Navis-Panel, das Fragen nur aus festen, erfundenen Fixtures beantwortet, mit Fundstelle und Stichtag, ohne jede Verbindung zu Sysingboard oder Hub. Abnahme ueber Gate G-K1a durch den Product Owner.
+schritte:
+- 'Startsignal S1 durch den Product Owner am 01.12.2026. Vor dem Bau: R101 erledigt (Eingangsbedingung E3).'
+- Repository Reling-IT/relingit-agenten privat anlegen, falls es noch nicht existiert (gh repo create Reling-IT/relingit-agenten --private), nur nach Bestaetigung des Product Owners beim Start. README mit Zweck, Datenklasse A, KI-Hinweis.
+- 'Grundlage: S1-Planung (Claude-Projekt, s1-planung-navis-panel.md; Kopie in Reling-IT/relingit-intern, agenten-integration/, falls vorhanden) mit Anforderungen S1-01 bis S1-11, Architektur und Schnittstellen. Werkzeugkatalog ohne Schreibwerkzeug; jede Antwort mit Fundstelle (Datensatz-Kennung) und Stichtag.'
+- 'Fixtures: erfundene Demodaten der Klasse A mit Stichtag, darunter ein Datensatz mit eingeschleuster Anweisung (Risiko S1-R4: Meldung statt Befolgung).'
+- Sprachmodell nur ueber serverseitige Funktion (Weg A); Konfigurationsflag fuer Klasse A, ohne Flag Abbruch. Schluessel nur als lokale Umgebungsvariable, nie im Browser, in Git oder in Berichten. Ohne Schluessel laeuft ein Testmodus mit festen Antworten.
+- Protokoll ohne Inhalte und ohne Namen (Zeit, Agent, Werkzeug, Ergebnis).
+- Testfragen-Satz mit zwoelf Fragen (S1-Planung Abschnitt 6) mit Lauf; Browserlauf; Bericht. Zweitpruefung durch eine zweite Sitzung vor der Abnahme (S1-10).
+- Draft-PR in Reling-IT/relingit-agenten. Lernjournal-Eintrag S1 als Vorschlag in Reling-IT/relingit-intern, agenten-integration/ (eigener Draft-PR oder im Bericht).
+nachweis: Draft-PR, Testfragen-Lauf, Browserlauf, Suche nach Schluesseln im Repository, Bericht, Pruefvermerk der Zweitpruefung
+grenzen: Nur lesen (READ), kein Schreibwerkzeug, keine Anbindung an Sysingboard, Hub oder Berichte, keine Echtdaten (Gate G-E), keine Zugangsdaten in Dateien, Chat, Berichten oder Git, keine Kosten- oder Vertragsangaben. Keine Aenderung in bmarnau/sysingdashboard oder bmarnau/hub. Kein Merge, kein Tag. Hoechstens 3 offene Agenten-PRs; Start nur durch den Product Owner.
+repo: Reling-IT/relingit-agenten (neu, privat)
+hinweis: 'Entscheidungen Product Owner: G-K0 abgenommen 27.11.2026 (mit Auflagen); S1 mit Fixtures, ohne Abzug; S1 haengt nicht an BSF-FINAL-INTERNAL (30.11.2026); Startsignal und Repository-Name relingit-agenten am 01.12.2026. Abnahme G-K1a laut Acht-Wochen-Plan in Woche 5 (Richtwert).'
