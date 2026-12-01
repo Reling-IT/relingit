@@ -5,7 +5,7 @@ gate: ja
 abhaengig_von:
 - R101
 status: bereit
-stand: 2026-12-01 06:00
+stand: 2026-12-01 10:15
 planer: Claude (Planer-Session)
 ziel: Ein Agentenkern (Auftrag, Werkzeuge, Protokoll) und ein Navis-Panel, das Fragen nur aus festen, erfundenen Fixtures beantwortet, mit Fundstelle und Stichtag, ohne jede Verbindung zu Sysingboard oder Hub. Abnahme ueber Gate G-K1a durch den Product Owner.
 schritte:
@@ -20,4 +20,4 @@ schritte:
 nachweis: Draft-PR, Testfragen-Lauf, Browserlauf, Suche nach Schluesseln im Repository, Bericht, Pruefvermerk der Zweitpruefung
 grenzen: Nur lesen (READ), kein Schreibwerkzeug, keine Anbindung an Sysingboard, Hub oder Berichte, keine Echtdaten (Gate G-E), keine Zugangsdaten in Dateien, Chat, Berichten oder Git, keine Kosten- oder Vertragsangaben. Keine Aenderung in bmarnau/sysingdashboard oder bmarnau/hub. Kein Merge, kein Tag. Hoechstens 3 offene Agenten-PRs; Start nur durch den Product Owner.
 repo: Reling-IT/relingit-agenten (neu, privat)
-hinweis: 'Entscheidungen Product Owner: G-K0 abgenommen 27.11.2026 (mit Auflagen); S1 mit Fixtures, ohne Abzug; S1 haengt nicht an BSF-FINAL-INTERNAL (30.11.2026); Startsignal und Repository-Name relingit-agenten am 01.12.2026. Abnahme G-K1a laut Acht-Wochen-Plan in Woche 5 (Richtwert).'
+hinweis: 'Entscheidungen Product Owner: G-K0 abgenommen 27.11.2026 (mit Auflagen); S1 mit Fixtures, ohne Abzug; S1 haengt nicht an BSF-FINAL-INTERNAL (30.11.2026); Startsignal und Repository-Name relingit-agenten am 01.12.2026. Abnahme G-K1a laut Acht-Wochen-Plan in Woche 5 (Richtwert). Stand 01.12.2026: Repository Reling-IT/relingit-agenten privat angelegt (Bestaetigung Product Owner), noch leer.'

@@ -1,4 +1,4 @@
-stand: 2026-12-01 06:00
+stand: 2026-12-01 10:15
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -719,7 +719,7 @@ auftraege:
   titel: 'Agenten-Demo: Pilot-Maengel AGT-13 und AGT-33 beheben (vor S1)'
   art: code-pr
   gate: ja
-  status: bereit
+  status: erledigt
   abhaengig_von: []
 - id: R102
   titel: 'Lesender Abgleich: Abstimmungsseite, Projektdoku und Git-Stand auf Stimmigkeit und Ordnung pruefen (nur lesen)'
@@ -755,13 +755,13 @@ auftraege:
   titel: 'Naechste Buchfassung nach v1.40: Idee 20, Arbeitsfassungen v1.41 bis v1.43 im privaten Repository (Draft-PR dort); ins oeffentliche Repository erst die freigegebene Veroeffentlichung P1'
   art: code-pr
   gate: ja
-  status: bereit
+  status: in_arbeit
   abhaengig_von: []
 - id: R108
   titel: 'Buchindex aus der Buchquelle: Buchtext fuer die Agenten per Skript erzeugen, Abschnitte mit Ankern, Index mit Stichwoertern (Draft-PR, vor Veroeffentlichung P1)'
   art: code-pr
   gate: ja
-  status: bereit
+  status: erledigt
   abhaengig_von: []
 - id: R109
   titel: 'Zielrahmen: Kriterium fuer das Hauptziel in docs/ZIELE.yaml eintragen (P1 bis P4, Draft-PR)'
@@ -773,7 +773,7 @@ auftraege:
   titel: 'Zielrahmen: Meilensteine P2 bis P4 ohne Termin in docs/ZIELE.yaml (PR #60, Draft, Start Product Owner 01.12.2026)'
   art: code-pr
   gate: ja
-  status: in_arbeit
+  status: erledigt
   abhaengig_von: [R109]
 - id: R111
   titel: 'Sprint S1: Agentenkern und Navis-Panel mit Fixtures im privaten Repository relingit-agenten (Draft-PR)'

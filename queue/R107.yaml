@@ -3,8 +3,8 @@ titel: 'Naechste Buchfassung nach v1.40: Idee 20, Arbeitsfassungen v1.41 bis v1.
 art: code-pr
 gate: ja
 abhaengig_von: []
-status: bereit
-stand: 2026-12-01 05:40
+status: in_arbeit
+stand: 2026-12-01 10:15
 planer: Claude (Planer-Session)
 ziel: 'Neuer Abschnitt in Teil 1 der Buchquelle mit drei Episoden um die Auszubildende (Arbeitstitel: Der Antrag, Zurueckspielen, Die Uebung) und zugehoerige Boxen im Anhang. Die Texte liefert der Product Owner als freigegebene Entwuerfe; Claude Code baut nur ein.'
 schritte:
@@ -18,4 +18,4 @@ nachweis: Draft-PR, Bericht mit Belegen, Sichtungsliste
 grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten. Im oeffentlichen Repository Reling-IT/relingit keine Episodentexte, keine Entwuerfe, keine PDFs der Arbeitsfassungen vor G8. Keine Personennamen ausser Rollen und Figuren des Buches, keine Kosten. Keine eigenen Texte erfinden. Hoechstens 3 offene Agenten-PRs; Start nur durch den Product Owner.
 repo: Reling-IT/relingit-intern (Arbeitsfassungen), Reling-IT/relingit (erst P1 nach G8)
 hinweis: 'Entscheidungen Product Owner 28.11.2026: Idee 20 zuerst; Arbeitsfassung je Episode auf einem Release-Zweig, nicht jede Fassung wird veroeffentlicht; Veroeffentlichungen P1 bis P4. Konzept und Entwuerfe liegen nicht in diesem oeffentlichen Repository. Podcast nur je Veroeffentlichung, nicht je Arbeitsfassung. Stand 28.11.2026: Der Product Owner hat den Wortlaut der drei Episoden als Arbeitsstand freigegeben; Start weiterhin erst nach dem Workshop und nur durch den Product Owner. Stand 30.11.2026: Workshop hat stattgefunden (Entscheidung Product Owner laut TAGESSTART-2026-11-30, Nachtrag); Status bereit. Start weiterhin nur durch den Product Owner. Stand 30.11.2026 (Product Owner): Eine noch nicht veroeffentlichte Fassung ist kein Stopper; v1.42 und v1.43 duerfen auf dem Release-Zweig folgen, auch wenn eine Freigabe oder Fachpruefung noch aussteht. Entscheidung Product Owner 01.12.2026: Arbeitsfassungen privat in Reling-IT/relingit-intern; ins oeffentliche Repository erst die freigegebene
-  P1.'
+  P1. Stand 01.12.2026: v1.41 als Arbeitsfassung in relingit-intern#2 (Entwurf, Head dabcd82, verify_layout gruen, 84 Seiten); offen: Freigabe des Illustrationsentwurfs, Neu in v1.41 und Versionshistorie, Zweitpruefung am Head; danach v1.42.'
