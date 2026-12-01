@@ -32,6 +32,7 @@ Stunden trägt nur der Product Owner ein oder nennt sie auf Nachfrage im Tagesab
 | 27.11.2026 | 2 | keine Angabe |
 | 29.11.2026 | 2 | keine Angabe |
 | 30.11.2026 | 2 | keine Angabe |
+| 01.12.2026 | 2 | keine Angabe |
 
 Summe bisher: 24 (12., 14., 15., 16., 23., 24., 27., 29. und 30.11.2026; für andere Tage keine Angabe). Belege: TAGESBERICHT-2026-11-14.md, TAGESBERICHT-2026-11-15.md, TAGESBERICHT-2026-11-16.md, TAGESBERICHT-2026-11-23.md, TAGESBERICHT-2026-11-24.md, TAGESBERICHT-2026-11-27.md, TAGESBERICHT-2026-11-29.md und TAGESBERICHT-2026-11-30.md (TA-09; 29. und 30.11. Angabe des Product Owners im Chat; 23., 24. und 27.11. Angabe des Product Owners im Chat, 24. und 27.11. am 27.11.2026 genannt); 15.11. vom Product Owner am 16.11.2026 bestätigt (3 am Tag und 4 am Abend).
 
