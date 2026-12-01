@@ -1,19 +1,21 @@
 id: R107
-titel: 'Naechste Buchfassung nach v1.40: Idee 20, Arbeitsfassungen v1.41 bis v1.43 auf einem Release-Zweig (Entwurfs-PR, Veroeffentlichung P1 erst mit G8)'
+titel: 'Naechste Buchfassung nach v1.40: Idee 20, Arbeitsfassungen v1.41 bis v1.43 im privaten Repository (Draft-PR dort); ins oeffentliche Repository erst die freigegebene Veroeffentlichung P1'
 art: code-pr
 gate: ja
 abhaengig_von: []
 status: bereit
-stand: 2026-11-30 07:00
+stand: 2026-12-01 05:40
 planer: Claude (Planer-Session)
 ziel: 'Neuer Abschnitt in Teil 1 der Buchquelle mit drei Episoden um die Auszubildende (Arbeitstitel: Der Antrag, Zurueckspielen, Die Uebung) und zugehoerige Boxen im Anhang. Die Texte liefert der Product Owner als freigegebene Entwuerfe; Claude Code baut nur ein.'
 schritte:
-- Erst nach dem Workshop und erst starten, wenn der Product Owner den Wortlaut der jeweiligen Episode freigegeben und uebergeben hat.
-- 'Ein Release-Zweig von main mit einem Entwurfs-PR. Je Episode eine Arbeitsfassung (v1.41, v1.42, v1.43): einbauen nach docs/NEUE-GESCHICHTE.md und docs/vorlagen/EINBAU-CHECKLISTE.md, Rendering, Links, Version, Personenliste, Inhaltsverzeichnis, Deckblatt-Boxen, Versionshistorie, PDF zur Durchsicht.'
-- main, story/current und die Webseite bleiben unveraendert, bis der Product Owner die Veroeffentlichung P1 freigibt (Tore G1 bis G8 nach docs/FREIGABE.md).
-- 'Personenliste und Text: Zeitsprung (drittes Lehrjahr), Berufsbezeichnung Kauffrau fuer IT-System-Management statt der frueheren Bezeichnung, Rolle Ausbilder; jeweils nach freigegebenem Wortlaut (Entscheidungen Product Owner 28.11.2026).'
-- 'Nach der dritten Episode: Sichtungsliste vorbereiten, ci-check gruen, Freigabepruefung.'
+- 'Start nur durch den Product Owner. Texte: die drei als Arbeitsstand freigegebenen Entwuerfe in Reling-IT/relingit-intern, Ordner ideen/ (IDEE-20-episode-1-der-antrag-entwurf.md, IDEE-20-episode-3-zurueckspielen-entwurf.md, IDEE-20-episode-7-die-uebung-entwurf.md). Nur der Erzaehltext unter der Ueberschrift wird eingebaut, nicht der YAML-Kopf und nicht die Anmerkungen.'
+- In Reling-IT/relingit-intern einen Zweig release/p1 anlegen und einen Ordner buch/ mit einer Kopie von source/fahrt-zum-kunden.html aus Reling-IT/relingit main (Commit im Bericht nennen). Werkzeuge (verify_layout.py, render_story_pdf.py, ci-check) aus dem lokalen Klon des oeffentlichen Repositorys auf diese Kopie anwenden; im oeffentlichen Repository nichts aendern.
+- 'Je Episode eine Arbeitsfassung (v1.41, v1.42, v1.43): einbauen nach docs/NEUE-GESCHICHTE.md und docs/vorlagen/EINBAU-CHECKLISTE.md, Rendering, Links, Version, Personenliste, Inhaltsverzeichnis, Deckblatt-Boxen, Versionshistorie, PDF zur Durchsicht (PDF nur im privaten Repository oder lokal, nicht oeffentlich).'
+- 'Personenliste und Text: Zeitsprung (drittes Lehrjahr), Berufsbezeichnung Kauffrau fuer IT-System-Management, Rolle Ausbilder; jeweils nach freigegebenem Wortlaut (Entscheidungen Product Owner 28.11.2026). Anhang-Boxen nur, wenn der Product Owner sie freigegeben uebergibt; sonst Platzhalter-Kommentar ohne Text.'
+- 'Draft-PR im privaten Repository release/p1 nach main von relingit-intern. Eine noch nicht veroeffentlichte Fassung ist kein Stopper: v1.42 und v1.43 folgen auf demselben Zweig.'
+- 'Nach der dritten Episode: Sichtungsliste vorbereiten, ci-check gruen, Freigabepruefung. Erst nach G8 durch den Product Owner wird die Buchquelle als PR in Reling-IT/relingit uebertragen (eigener Schritt mit Freigabe je Head).'
 nachweis: Draft-PR, Bericht mit Belegen, Sichtungsliste
-grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten, keine Personennamen ausser Rollen und Figuren des Buches, keine Kosten. Keine eigenen Texte erfinden. Hoechstens 3 offene Agenten-PRs; Start nur durch den Product Owner.
-repo: Reling-IT/relingit
-hinweis: 'Entscheidungen Product Owner 28.11.2026: Idee 20 zuerst; Arbeitsfassung je Episode auf einem Release-Zweig, nicht jede Fassung wird veroeffentlicht; Veroeffentlichungen P1 bis P4. Konzept und Entwuerfe liegen nicht in diesem oeffentlichen Repository. Podcast nur je Veroeffentlichung, nicht je Arbeitsfassung. Stand 28.11.2026: Der Product Owner hat den Wortlaut der drei Episoden als Arbeitsstand freigegeben; Start weiterhin erst nach dem Workshop und nur durch den Product Owner. Stand 30.11.2026: Workshop hat stattgefunden (Entscheidung Product Owner laut TAGESSTART-2026-11-30, Nachtrag); Status bereit. Start weiterhin nur durch den Product Owner. Stand 30.11.2026 (Product Owner): Eine noch nicht veroeffentlichte Fassung ist kein Stopper; v1.42 und v1.43 duerfen auf dem Release-Zweig folgen, auch wenn eine Freigabe oder Fachpruefung noch aussteht.'
+grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten. Im oeffentlichen Repository Reling-IT/relingit keine Episodentexte, keine Entwuerfe, keine PDFs der Arbeitsfassungen vor G8. Keine Personennamen ausser Rollen und Figuren des Buches, keine Kosten. Keine eigenen Texte erfinden. Hoechstens 3 offene Agenten-PRs; Start nur durch den Product Owner.
+repo: Reling-IT/relingit-intern (Arbeitsfassungen), Reling-IT/relingit (erst P1 nach G8)
+hinweis: 'Entscheidungen Product Owner 28.11.2026: Idee 20 zuerst; Arbeitsfassung je Episode auf einem Release-Zweig, nicht jede Fassung wird veroeffentlicht; Veroeffentlichungen P1 bis P4. Konzept und Entwuerfe liegen nicht in diesem oeffentlichen Repository. Podcast nur je Veroeffentlichung, nicht je Arbeitsfassung. Stand 28.11.2026: Der Product Owner hat den Wortlaut der drei Episoden als Arbeitsstand freigegeben; Start weiterhin erst nach dem Workshop und nur durch den Product Owner. Stand 30.11.2026: Workshop hat stattgefunden (Entscheidung Product Owner laut TAGESSTART-2026-11-30, Nachtrag); Status bereit. Start weiterhin nur durch den Product Owner. Stand 30.11.2026 (Product Owner): Eine noch nicht veroeffentlichte Fassung ist kein Stopper; v1.42 und v1.43 duerfen auf dem Release-Zweig folgen, auch wenn eine Freigabe oder Fachpruefung noch aussteht. Entscheidung Product Owner 01.12.2026: Arbeitsfassungen privat in Reling-IT/relingit-intern; ins oeffentliche Repository erst die freigegebene
+  P1.'
