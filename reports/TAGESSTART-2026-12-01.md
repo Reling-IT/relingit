@@ -57,3 +57,22 @@ Roadmap:
   Sprints_bis_BSF: unklar
   Sprints_bis_MVP: unklar
 ```
+
+## Nachtrag: Arbeit nach dem Tagesstart (01.12.2026)
+
+Merges durch den Product Owner (`--match-head-commit`), jeweils nach Zweitprüfung durch einen Unteragenten mit eigenem Kontext (Ergebnis als PR-Kommentar):
+
+| PR | Inhalt | Geprüfter Head | Gemergter Head | Merge-Commit |
+| --- | --- | --- | --- | --- |
+| #59 | R109 Kriterium Hauptziel | 949ebd4 | 949ebd4 | ef6b8a0 |
+| #60 | Meilensteine P2 bis P4 (Zustimmung Product Owner im Chat) | 551c0b0 | 551c0b0 | 6e68e5a |
+
+Danach Arbeitsauftrag des Product Owners nach `ops/queue` 06afe7a:
+
+| Auftrag | Stand | PR | Zweitprüfung |
+| --- | --- | --- | --- |
+| R110 Kurznamen P1 bis P4 | Entwurf, CI grün | #61 (neu, weil #60 schon gemergt war), Head 81434a1 | ohne Muss |
+| R101 Agenten-Demo AGT-13, AGT-33 | Entwurf | `relingit-intern#1`, Head 0230ad2 | zwei Runden ohne Muss |
+| R107 Arbeitsfassung v1.41 | Entwurf | `relingit-intern#2`, Head 8b2730c | ohne Muss, fünf Soll (Entscheidungen) |
+
+Offene Agenten-PRs: 3 (Grenze erreicht). R108 und R111 beginnen erst, wenn wieder Platz ist; das Repository für R111 wird nur nach Bestätigung angelegt. Worktrees `p2p4` (gemergt; `r109` entfernt), `r110`, `relingit-intern/r101`, `relingit-intern/p1` sowie der temporäre Prüf-Worktree `p1-pruef` (Entfernen nach R13). Berichte: `R109`, `R110`, `R101`, `R107`. Die Chrome-Erweiterung war nicht verbunden; der Browserlauf für R101 lief in headless Chrome.
