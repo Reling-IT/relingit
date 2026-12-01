@@ -68,6 +68,39 @@ zielrahmen:
           abnahme: Product Owner (G8)
       termin: offen
       fest: ''
+    - name: Zweite Veröffentlichung nach v1.40 (P2)
+      inhalt: offen        # legt der Product Owner fest
+      kriterien:
+        - kriterium: >-
+            Die zweite Veröffentlichung nach v1.40 (P2) ist live, hat die Tore G1
+            bis G8 bestanden beziehungsweise erteilt und ist getaggt.
+          beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
+          abnahme: Product Owner (G8)
+          herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
+      termin: offen
+      fest: ''
+    - name: Dritte Veröffentlichung nach v1.40 (P3)
+      inhalt: offen        # legt der Product Owner fest
+      kriterien:
+        - kriterium: >-
+            Die dritte Veröffentlichung nach v1.40 (P3) ist live, hat die Tore G1
+            bis G8 bestanden beziehungsweise erteilt und ist getaggt.
+          beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
+          abnahme: Product Owner (G8)
+          herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
+      termin: offen
+      fest: ''
+    - name: Vierte Veröffentlichung nach v1.40 (P4)
+      inhalt: offen        # legt der Product Owner fest
+      kriterien:
+        - kriterium: >-
+            Die vierte Veröffentlichung nach v1.40 (P4) ist live, hat die Tore G1
+            bis G8 bestanden beziehungsweise erteilt und ist getaggt.
+          beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
+          abnahme: Product Owner (G8)
+          herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
+      termin: offen
+      fest: ''
   ideen_fuer_die_zukunft: []
   nichtziele: []
   messung:
