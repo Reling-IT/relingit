@@ -31,3 +31,7 @@ Rolle: KI-Sitzung. Start durch den Product Owner am 01.12.2026. Arbeit nur im pr
 ## Vorschläge und Ideen (Claude)
 
 - Hinweise der Zweitprüfung als kleine Nacharbeit: Live-Region für die Meldung (Barrierefreiheit), Zusatz „statt Nachschlagen“ nur bei echtem Wechsel, Anzeige „Gewählt“ mit tatsächlicher Bauweise.
+
+## Nachtrag: Merge (01.12.2026)
+
+Merge durch den Product Owner, versehentlich ohne `--match-head-commit`. Nachgeprüft: Der zweite Elternteil des Merge-Commits 18e6350 ist der geprüfte Head 0230ad2; `agenten-demo/` ist nach dem Merge gleich dem geprüften Stand. Das private Repository hat keine CI. Der Branch `r101-agt13-agt33` besteht auf GitHub weiter (Löschen nur nach Freigabe). Offen bleibt der Lauf als Artifact in Claude.
