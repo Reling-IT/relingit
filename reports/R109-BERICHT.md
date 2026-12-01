@@ -25,3 +25,7 @@ Rolle: KI-Sitzung. Gestartet am 01.12.2026 durch den Product Owner (Chat, Antwor
 ## Vorschlaege und Ideen (Claude)
 
 - Meilensteine P2 bis P4 im Zielrahmen anlegen (ohne Termin), damit das Hauptziel schrittweise messbar ist (Hinweis 2 der Zweitpruefung). Entscheidung Product Owner.
+
+## Nachtrag: Merge (01.12.2026)
+
+Merge durch den Product Owner mit `gh pr merge 59 --merge --match-head-commit 949ebd4…`. Geprüfter Head gleich gemergtem Head 949ebd4, Merge-Commit ef6b8a0. CI auf `main` ef6b8a0 erfolgreich (Lauf 46572783619). Arbeitsklon per Fast-Forward auf ef6b8a0. R109 erledigt; die Warteschlange zieht die Planer-Session nach.
