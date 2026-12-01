@@ -60,6 +60,7 @@ zielrahmen:
           abnahme: Product Owner (redaktionelle Prüfung)
   meilensteine:
     - name: Erste Veröffentlichung nach v1.40 (P1)
+      inhalt: Nora I       # Kurzname (Entscheidung Product Owner 01.12.2026)
       kriterien:
         - kriterium: >-
             Die erste Veröffentlichung nach v1.40 (P1 aus Auftrag R107) ist live,
@@ -69,7 +70,7 @@ zielrahmen:
       termin: offen
       fest: ''
     - name: Zweite Veröffentlichung nach v1.40 (P2)
-      inhalt: offen        # legt der Product Owner fest
+      inhalt: Fehler  # Kurzname (Entscheidung Product Owner 01.12.2026)
       kriterien:
         - kriterium: >-
             Die zweite Veröffentlichung nach v1.40 (P2) ist live, hat die Tore G1
@@ -80,7 +81,7 @@ zielrahmen:
       termin: offen
       fest: ''
     - name: Dritte Veröffentlichung nach v1.40 (P3)
-      inhalt: offen        # legt der Product Owner fest
+      inhalt: 'Nora II, erst nach Gate G-K2'  # Kurzname (Entscheidung Product Owner 01.12.2026)
       kriterien:
         - kriterium: >-
             Die dritte Veröffentlichung nach v1.40 (P3) ist live, hat die Tore G1
@@ -91,7 +92,7 @@ zielrahmen:
       termin: offen
       fest: ''
     - name: Vierte Veröffentlichung nach v1.40 (P4)
-      inhalt: offen        # legt der Product Owner fest
+      inhalt: Abschluss  # Kurzname (Entscheidung Product Owner 01.12.2026)
       kriterien:
         - kriterium: >-
             Die vierte Veröffentlichung nach v1.40 (P4) ist live, hat die Tore G1
