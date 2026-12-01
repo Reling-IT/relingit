@@ -48,3 +48,7 @@ Rolle: KI-Sitzung. Start nach Vorgabe des Product Owners vom 01.12.2026, sobald 
 - Eine kleine CI in `relingit-intern` (nur `unittest` und `prueffragen.py`), damit künftige Änderungen nicht allein auf lokalen Läufen beruhen.
 - Nach jedem Einbau auf `release/p1` (v1.42, v1.43) den Buchtext neu erzeugen und die Testfragen um eine Frage je neuem Kapitel ergänzen.
 - Die Zweitprüfung brauchte sechs Runden, fünf davon für die Namensersetzung. Bei Regeln mit Abbruchprüfung die Randfälle vor der ersten Prüfung selbst durchspielen.
+
+## Nachtrag: Merge (01.12.2026)
+
+Der Product Owner hat `relingit-intern#3` als Squash-Merge mit `--match-head-commit 8e3355a` gemergt. Merge-Commit b1e3f45 auf `main` (Elternteil 18e6350); der Baum ist gleich dem geprüften Head, Python-Cache liegt nicht auf `main`. Offen bleiben der Zweig `r108-buchindex` auf GitHub und der lokale Worktree `C:\dev\wtelingit-intern108` (Entfernen nur nach Freigabe).
