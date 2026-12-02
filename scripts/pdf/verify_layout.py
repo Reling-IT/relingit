@@ -4,7 +4,7 @@
 Abgeleitet von verify_layout.py (Claude-Projekt, Stand 03.09.2026). Logik und Schwellen sind
 unveraendert, nur die Pfade kommen jetzt aus Parametern und die Hilfswerkzeuge werden geprueft.
 
-Geprueft werden sieben Fehlerklassen:
+Geprueft werden acht Fehlerklassen:
   (1) physischer Seitenrand zu klein oder fehlt
   (2) Text sitzt ohne Innenabstand direkt am Kasten- oder Seitenrand
   (3) mitten im Satz umbrochener Absatz beginnt ohne Abstand auf der Folgeseite
@@ -12,8 +12,9 @@ Geprueft werden sieben Fehlerklassen:
   (5) Seite ist fast leer (verschleppter Hintergrund eines ueberlaufenden Abschnitts)
   (6) erwartete h2-Ueberschrift fehlt im PDF oder steht in anderer Reihenfolge
   (7) kap-* Anker ohne verlinkenden href (Waisen-Check) oder href ohne Ziel
+  (8) PDF nicht getaggt (StructTreeRoot, MarkInfo/Marked, Lang im Dokumentkatalog)
 Punkte (1) bis (5) werden pixelgenau auf Seitenbildern (pdftoppm, 100 dpi) geprueft, (6) und (7)
-textbasiert. Exit-Code 0 = sauber, 1 = mindestens eine Verletzung.
+textbasiert, (8) am Dokumentkatalog. Exit-Code 0 = sauber, 1 = mindestens eine Verletzung.
 
 Voraussetzungen: Python mit numpy, pillow, pypdf, playwright; pdftoppm (Poppler) im PATH.
 Aufruf (aus dem Repo-Stamm): python scripts/pdf/verify_layout.py [--source ...] [--pdf ...] [--no-render]
@@ -189,6 +190,22 @@ def check_headings_and_links(pdf_text, violations):
         violations.append(f'TOTER LINK: href="#{h}" verweist auf keine vorhandene id="{h}"')
 
 
+def check_tagged(reader, violations):
+    """(8) Barrierefreiheit: Das PDF muss getaggt sein (Chromium tagged=True, Metadaten per clone_from)."""
+    root = reader.trailer["/Root"].get_object()
+    mark = root.get("/MarkInfo")
+    marked = mark.get_object().get("/Marked") if mark is not None else None
+    lang = root.get("/Lang")
+    lang = str(lang.get_object()) if lang is not None else ""
+    if "/StructTreeRoot" not in root:
+        violations.append("PDF nicht getaggt: StructTreeRoot fehlt im Dokumentkatalog")
+    # Vergleich statt bool(): bool(BooleanObject(False)) ist in pypdf True.
+    if marked is None or marked.get_object() != True:  # noqa: E712
+        violations.append("PDF nicht getaggt: MarkInfo/Marked fehlt oder ist false")
+    if not lang.strip():
+        violations.append("PDF ohne Sprachangabe: Lang fehlt im Dokumentkatalog")
+
+
 def main():
     global HTML, PDF
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -237,6 +254,8 @@ def main():
         pdf_text = "\n".join((p.extract_text() or "") for p in reader.pages)
         check_headings_and_links(pdf_text, violations)
         print("Geprueft: Ueberschriften-Reihenfolge + Kapitel-Verlinkung (Inhalt-Check)")
+        check_tagged(reader, violations)
+        print("Geprueft: Tagging (Strukturbaum, MarkInfo, Sprache)")
 
         if violations:
             print(f"FEHLGESCHLAGEN - {len(violations)} Verletzung(en):")
