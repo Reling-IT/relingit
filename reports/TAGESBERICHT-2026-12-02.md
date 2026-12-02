@@ -171,6 +171,26 @@ Offene PRs aus KI-Sitzungen in relingit: 3 (#63, #64, #65), alle bereit. Damit i
   - Offen für die Abnahme G-K1a: Prüfvermerk AGT-44, G-K0-Protokoll in Git.
 - Aufräumen: Die Worktrees `r112`, `pdftag` und `pilot` sowie die lokalen Branches zu den gemergten PRs sind nur gemeldet. Laut Projektprofil laufen lokale Löschungen über Auftrag R13. Die Remote-Branches bleiben bis zur Einzelfreigabe.
 
+## Nachtrag: Tagesabschluss am Sitzungsende (02.12.2026)
+
+Entscheidungen des Product Owners im Chat:
+
+- **Abnahme G-K1a:** Vorher kommt das G-K0-Protokoll per PR nach `relingit-intern`. Danach gleicht die Sitzung den Kennzeichnungstext ab und bereitet den Prüfvermerk AGT-44 vor. Erst dann folgt die Abnahme.
+- **Aufräumen:** Die Worktrees `r112`, `pdftag` und `pilot` und ihre lokalen Branches entfernt der Product Owner selbst per Befehl. Vorher geprüft: keine ungesicherten oder ignorierten Dateien, alle drei Branches in `origin/main` enthalten.
+- **Planer-Session:** Der Hinweis „nur per PR“ und der Auftrag „Abstimmung mit der Reportfamilie“ (wartet auf `relingit-intern#2`) gehen per freigegebener Nachricht an sie. Der Product Owner fügt sie ein.
+
+Stand nach `git fetch --prune`:
+
+| Repository | Gemergte Remote-Branches | Worktrees zum Entfernen | Klon hinter `origin` oder doppelt | Offene PRs | Entwürfe |
+| --- | --- | --- | --- | --- | --- |
+| `Reling-IT/relingit` | 0 auf GitHub; lokale Verweise `pr/63`, `pr/64` nur gemeldet | 3 (`r112`, `pdftag`, `pilot`, Entfernen beim Product Owner) | nein | 0 | 0 |
+| `Reling-IT/relingit-intern` | 0 | 0 (`p1` gehört zu #2) | nein | 1 (#2, d692063, hinter `main`) | 1 |
+| `Reling-IT/relingit-agenten` | 0 | 0 (`r111` gehört zu #1) | nein | 1 (#1, cb22fb4, CLEAN) | 1 |
+
+Ziel-Stand gegenüber dem ersten Abschnitt unverändert. Das Kriterium G-K1a steht nach dem Merge von #63 auf `main` und ist teilweise erfüllt, es wartet auf die Abnahme. Pilot-Stunden: 2, laut Product Owner (`docs/PILOT.md`, #65).
+
+Arbeitspaket nächste Sitzung: wie im ersten Abschnitt (v1.43 „Die Übung“). Vorher gegebenenfalls das G-K0-Protokoll abgleichen und AGT-44 vorbereiten, sobald der PR vorliegt.
+
 ```yaml
 Reifegrad: v1.40 auf main, CI gruen; v1.41 und v1.42 als Arbeitsfassungen privat; Agentenkern S1 als Entwurf
 Projektstatus: 3 Entwurfs-PRs (63, relingit-intern 2, relingit-agenten 1), alle mit Zweitpruefung
