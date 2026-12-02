@@ -1,0 +1,18 @@
+id: R112
+titel: 'Zielrahmen: Nutzen und Kriterium fuer das Nebenziel Agenten Navis und Lumen in docs/ZIELE.yaml (Abnahme G-K1a, Draft-PR)'
+art: code-pr
+gate: ja
+abhaengig_von: []
+status: bereit
+stand: 2026-12-02 05:45
+planer: Claude (Planer-Session)
+ziel: Das Nebenziel bekommt Nutzen und ein messbares Kriterium (Entscheidung Product Owner 02.12.2026).
+schritte:
+- 'In docs/ZIELE.yaml beim Nebenziel "Agenten Navis und Lumen": nutzen setzen auf "Navis beantwortet Fragen nur lesend, mit Fundstelle und Stichtag." (herkunft: Entscheidung Product Owner 02.12.2026).'
+- 'Das offene Kriterium ersetzen durch: "Sprint S1 (Agentenkern und Navis-Panel mit Fixtures) ist vom Product Owner ueber Gate G-K1a abgenommen." beleg: Testfragen-Lauf, Browserlauf, Zweitpruefung, Abnahmevermerk; abnahme: Product Owner (G-K1a). Hinweis als Kommentar: spaetere Gates (G-K1b, G-K2) kommen als weitere Kriterien dazu.'
+- Kriterium R101 (AGT-13, AGT-33) unveraendert lassen. Kein Kriterium auf erfuellt setzen; status bleibt entwurf; stand auf das Datum der Aenderung.
+- YAML pruefen, CI abwarten, Draft-PR, Bericht reports/R112-BERICHT.md.
+nachweis: Draft-PR, CI-Lauf, Bericht
+grenzen: Nur docs/ZIELE.yaml. Kein Merge, keine Termine, keine Personennamen ausser Rollen, keine Zugangsdaten.
+repo: Reling-IT/relingit
+hinweis: Entscheidung Product Owner 02.12.2026.
