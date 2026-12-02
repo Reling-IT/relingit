@@ -137,6 +137,15 @@ Offen für den Product Owner:
 - Ob die CI in `relingit-intern` einen festen Stand von relingit nutzen soll statt `main`.
 - Branchschutz in beiden privaten Repositories.
 
+## Nachtrag: Entscheidungen des Product Owners zu den Vorschlägen (02.12.2026, Chat)
+
+- `relingit#64`: Merge ist freigegeben, aber laut Projektregel mergt keine KI-Sitzung. Der PR ist bereit (Head f228fa7, CI grün, CLEAN); mergen wird ihn der Product Owner. Danach läuft die CI von `relingit-intern#2` neu.
+- v1.40 wird nicht neu gerendert. Das getaggte PDF kommt mit der Veröffentlichung P1.
+- Die CI in `relingit-intern` lädt die Render-Skripte weiter von relingit `main`.
+- Branchschutz für `main` in `relingit-intern` und `relingit-agenten` ist gesetzt wie in relingit: PR und CI-Prüfung Pflicht (strict, auch für Admins), offene Diskussionen müssen gelöst sein, kein Force-Push, kein Löschen. Mit `gh api` ausgelesen und bestätigt.
+- **Folge für die Planer-Session:** Entscheidungen und Entwürfe in `relingit-intern` werden künftig per Pull Request auf `main` abgelegt, nicht mehr direkt gepusht (Entscheidung des Product Owners). Direkte Pushes auf `main` lehnt GitHub dort jetzt ab.
+- `relingit-intern#2` ist 7 Commits hinter `main` (BEHIND). Vor einem Merge nach G8 muss der Zweig aktualisiert und der neue Head geprüft werden.
+
 ```yaml
 Reifegrad: v1.40 auf main, CI gruen; v1.41 und v1.42 als Arbeitsfassungen privat; Agentenkern S1 als Entwurf
 Projektstatus: 3 Entwurfs-PRs (63, relingit-intern 2, relingit-agenten 1), alle mit Zweitpruefung
