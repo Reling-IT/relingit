@@ -116,9 +116,12 @@ def main():
         browser.close()
 
     reader = PdfReader(str(out))
-    # clone_from statt append: append uebernimmt nur die Seiten und verliert StructTreeRoot,
-    # MarkInfo und Lang aus dem Dokumentkatalog; das PDF waere dann nicht mehr getaggt.
+    # clone_from statt append: append uebernimmt Seiten, Lesezeichen und benannte Ziele, verliert
+    # aber die Katalogschluessel StructTreeRoot, MarkInfo, Lang und ViewerPreferences; das PDF
+    # waere dann nicht mehr getaggt. Der Header (Chromium: %PDF-1.4) wird uebernommen, weil
+    # clone_from sonst 1.3 schreibt und MarkInfo/Lang erst ab 1.4 definiert sind.
     writer = PdfWriter(clone_from=reader)
+    writer.pdf_header = reader.pdf_header
     writer.add_metadata(profil["meta"])
     with open(out, "wb") as f:
         writer.write(f)

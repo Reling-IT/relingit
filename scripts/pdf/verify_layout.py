@@ -192,13 +192,17 @@ def check_headings_and_links(pdf_text, violations):
 
 def check_tagged(reader, violations):
     """(8) Barrierefreiheit: Das PDF muss getaggt sein (Chromium tagged=True, Metadaten per clone_from)."""
-    root = reader.trailer["/Root"]
+    root = reader.trailer["/Root"].get_object()
     mark = root.get("/MarkInfo")
+    marked = mark.get_object().get("/Marked") if mark is not None else None
+    lang = root.get("/Lang")
+    lang = str(lang.get_object()) if lang is not None else ""
     if "/StructTreeRoot" not in root:
         violations.append("PDF nicht getaggt: StructTreeRoot fehlt im Dokumentkatalog")
-    if not (mark and mark.get_object().get("/Marked")):
+    # Vergleich statt bool(): bool(BooleanObject(False)) ist in pypdf True.
+    if marked is None or marked.get_object() != True:  # noqa: E712
         violations.append("PDF nicht getaggt: MarkInfo/Marked fehlt oder ist false")
-    if not root.get("/Lang"):
+    if not lang.strip():
         violations.append("PDF ohne Sprachangabe: Lang fehlt im Dokumentkatalog")
 
 
