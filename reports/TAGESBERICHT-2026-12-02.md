@@ -119,6 +119,24 @@ Siehe den Bericht an den Product Owner im Chat. Gestellt sind sie dort einzeln, 
 - Vorbedingungen: Entscheidung zum Satz der Anhang-Box. Grenze von 3 offenen PRs; v1.43 läuft im bestehenden PR #2.
 - Risiken: Box 3 nennt im Entwurf einzelne Kammern, die Vorgabe „keine Kammer“ verlangt deshalb Kürzungen, die freizugeben sind. Seitenumbrüche verschieben sich.
 
+## Nachtrag: Vorschläge umgesetzt (02.12.2026, Auftrag des Product Owners im Chat)
+
+Der Product Owner hat beauftragt, die Vorschläge aus dem Abschlussbericht umzusetzen. Jede Änderung hat ein Unteragent mit eigenem Kontext geprüft; die Ergebnisse stehen als PR-Kommentare.
+
+| Vorschlag | Umsetzung | Head | CI | Zweitprüfung |
+| --- | --- | --- | --- | --- |
+| PDF getaggt | Ursache: Beim Setzen der Metadaten übernahm pypdf (`append`) die Katalogschlüssel nicht (Strukturbaum, MarkInfo, Lang). Neu: `clone_from` mit PDF-Header 1.4, Prüfpunkt (8) „Tagging“ in `verify_layout.py`, Pfad in `docs/PDF-ERZEUGEN.md` berichtigt. Entwurfs-PR `relingit#64`. | f228fa7 | grün | zwei Runden ohne Muss; Soll behoben |
+| CI in `relingit-agenten` | `node --test`, Testfragen-Lauf und Browserlauf im Testmodus; Rechte nur `contents: read`, Actions auf SHA gepinnt. Im bestehenden PR `relingit-agenten#1`. | 8346832 | grün | zwei Runden ohne Muss; Soll behoben |
+| CI und Einbauwerkzeug in `relingit-intern` | `werkzeuge/rendern.py` (Rendern mit Layoutcheck; unter Linux mit festem Schalter, damit die Seiten wie unter Windows umbrechen), `werkzeuge/episode_einbauen.py` (Einbau und Wortvergleich; der Rückbau von „Zurückspielen“ ist bytegleich), Workflow „Buch rendern“. Im bestehenden PR `relingit-intern#2`; das Buch ist unverändert. | d692063 | grün | zwei Runden ohne Muss; letzter Nachzug (eine Zeile entfernt) noch ohne Prüfung |
+
+Offene PRs aus KI-Sitzungen: `Reling-IT/relingit` 2 (#63, #64), `relingit-intern` 1, `relingit-agenten` 1. Alle sind Entwürfe, gemergt wurde nichts.
+
+Offen für den Product Owner:
+- Merge von #64.
+- Ob v1.40 getaggt neu gerendert wird.
+- Ob die CI in `relingit-intern` einen festen Stand von relingit nutzen soll statt `main`.
+- Branchschutz in beiden privaten Repositories.
+
 ```yaml
 Reifegrad: v1.40 auf main, CI gruen; v1.41 und v1.42 als Arbeitsfassungen privat; Agentenkern S1 als Entwurf
 Projektstatus: 3 Entwurfs-PRs (63, relingit-intern 2, relingit-agenten 1), alle mit Zweitpruefung

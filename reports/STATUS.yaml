@@ -627,7 +627,7 @@ auftraege:
     hinweis: 'Tagesabschluss 30.11.: ci-check auf main 71c51ee Exit 0, CI gruen, keine Aenderung an Webseiten; Ergebnis im TAGESBERICHT-2026-11-30.md'
   - id: R107
     status: in_arbeit
-    hinweis: 'relingit-intern#2 (Entwurf), Head 9dc3af6: v1.41 abgeschlossen (Illustration freigegeben und korrigiert), v1.42 Zurueckspielen und Anhang-Box Notfallhandbuch eingebaut; verify_layout gruen, 88 Seiten; Zweitpruefung am Head ohne Muss und Soll; offen: Beleg eines Satzes der Box (Product Owner), v1.43; kein Merge vor G8 (R107-BERICHT.md)'
+    hinweis: 'relingit-intern#2 (Entwurf), Head d692063 (Buch unveraendert seit 9dc3af6, dazu Werkzeuge und CI gruen): v1.41 abgeschlossen (Illustration freigegeben und korrigiert), v1.42 Zurueckspielen und Anhang-Box Notfallhandbuch eingebaut; verify_layout gruen, 88 Seiten; Zweitpruefung am Head ohne Muss und Soll; offen: Beleg eines Satzes der Box (Product Owner), v1.43; kein Merge vor G8 (R107-BERICHT.md)'
   - id: R109
     status: erledigt
     hinweis: 'PR #59 Head 949ebd4 gemergt durch den Product Owner (01.12., Merge-Commit ef6b8a0), CI auf main gruen (Lauf 46572783619); R109-BERICHT.md'
@@ -645,7 +645,7 @@ auftraege:
     start: 2026-12-02T05:10+01:00
     branch: auftrag-R111-agentenkern
     pr: https://github.com/Reling-IT/relingit-agenten/pull/1
-    hinweis: 'Entwurfs-PR im privaten Repository, Head 00b3076, TypeScript, Testmodus mit Fixtures; node --test 123 von 123, Browserlauf 9 von 9; Zweitpruefung fuenf Runden ohne Muss, ein Soll zur Entscheidung; Abnahme G-K1a durch den Product Owner (R111-BERICHT.md)'
+    hinweis: 'Entwurfs-PR im privaten Repository, Head 8346832 (Kern 00b3076, dazu CI gruen), TypeScript, Testmodus mit Fixtures; node --test 123 von 123, Browserlauf 9 von 9; Zweitpruefung fuenf Runden ohne Muss, ein Soll zur Entscheidung; Abnahme G-K1a durch den Product Owner (R111-BERICHT.md)'
   - id: R112
     status: in_arbeit
     start: 2026-12-02T05:30+01:00
