@@ -1,0 +1,20 @@
+id: R113
+titel: Abstimmung der Buchfassung P1 mit der Reportfamilie (Anhang und Belege, insbesondere BSI-Standard 200-4) nach relingit-intern#2
+art: code-pr
+gate: ja
+abhaengig_von:
+- R107
+status: wartet
+stand: 2026-12-02 10:20
+planer: Claude (Planer-Session)
+ziel: 'Die Arbeitsfassungen v1.41 bis v1.43 (P1) werden mit der Reportfamilie abgestimmt: Aussagen im Anhang ueber Reports und Standards stimmen mit den realen Repositories ueberein, und die Belege der Anhang-Boxen sind an der Primaerquelle geprueft.'
+schritte:
+- 'Voraussetzung: relingit-intern#2 (R107) mit v1.43 liegt vor. Bis dahin wartet der Auftrag.'
+- 'Lesend abgleichen: Aussagen der Anhang-Boxen und des Anhangs ueber Reportfamilie, Hub, Areport und Standards gegen die realen Repositories (nur lesen); Befunde als Tabelle mit Fundstelle.'
+- Beleg fuer den Satz der Box Notfallhandbuch "Nach jeder Uebung und jedem echten Vorfall wird das Handbuch angepasst." aus BSI-Standard 200-4 (Endfassung 2023) mit Kapitel oder Seite; ebenso den Begriff Planbesprechung (Episode Die Uebung). Wortlaut bleibt (Entscheidung Product Owner 02.12.2026).
+- Offene Belegpunkte der Boxen aus ideen/IDEE-20-anhang-boxen-p1-entwurf.md (O1 bis O8) abarbeiten, soweit Primaerquellen erreichbar sind; Kammerseiten erneut abrufen.
+- Ergebnis als Kommentar an relingit-intern#2 und Bericht reports/R113-BERICHT.md; Korrekturen nur als Vorschlag, Einbau nach Freigabe des Product Owners.
+nachweis: Befundtabelle, Quellen mit Abrufdatum, Bericht
+grenzen: Nur lesen in fremden Repositories; Aenderungen nur in relingit-intern per PR. Keine Episodentexte im oeffentlichen Repository. Keine Personennamen ausser Rollen, keine Kosten, keine Zugangsdaten. Kein Merge.
+repo: Reling-IT/relingit-intern (Kommentar, PR), Reportfamilie nur lesend
+hinweis: 'Entscheidung Product Owner 02.12.2026 (Chat mit Claude Code, Tagesbericht 02.12.): Auftrag in relingit anlegen, Verweis auf R107, wartet auf relingit-intern#2, buendelt den Beleg aus BSI 200-4.'
