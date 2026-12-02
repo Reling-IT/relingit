@@ -6,7 +6,7 @@
 # Eine KI-Sitzung setzt kein Kriterium mit Abnahme selbst auf erfuellt, sondern vermerkt "wartet auf Abnahme".
 
 zielrahmen:
-  stand: 2026-12-01
+  stand: 2026-12-02
   status: entwurf
   hauptziel:
     name: Die Geschichte fortsetzen
@@ -45,13 +45,16 @@ zielrahmen:
           abnahme: Product Owner (Freigabebericht)
           herkunft: Vorschlag der KI
     - name: Agenten Navis und Lumen
-      nutzen: offen        # formuliert der Product Owner
+      nutzen: Navis beantwortet Fragen nur lesend, mit Fundstelle und Stichtag.
+      herkunft: Entscheidung Product Owner 02.12.2026
       bekannt: Die Agenten arbeiten nur lesend; der Plan liegt im Claude-Projekt (Aufträge R97, R101, R108).
       kriterien:
         - kriterium: Die Demo erfüllt AGT-13 und AGT-33 des Entwurfs-Standards KI-Agenten in Apps (Auftrag R101).
           beleg: Browserlauf-Vermerk, PR im privaten Repository
-        - kriterium: offen (weitere Schritte S1 bis S7 nach dem Plan; Kriterium legt der Product Owner fest)
-          beleg: offen
+        - kriterium: Sprint S1 (Agentenkern und Navis-Panel mit Fixtures) ist vom Product Owner über Gate G-K1a abgenommen.
+          beleg: Testfragen-Lauf, Browserlauf, Zweitprüfung, Abnahmevermerk
+          abnahme: Product Owner (G-K1a)
+          # Spätere Gates (G-K1b, G-K2) kommen als weitere Kriterien dazu.
     - name: Barrierefreiheit Podcast
       nutzen: Zu jeder Podcast-Folge gibt es eine Textfassung (WCAG 1.2.1).
       kriterien:
