@@ -645,7 +645,7 @@ auftraege:
     start: 2026-12-02T05:10+01:00
     branch: auftrag-R111-agentenkern
     pr: https://github.com/Reling-IT/relingit-agenten/pull/1
-    hinweis: 'Entwurfs-PR im privaten Repository, Head 8346832 (Kern 00b3076, dazu CI gruen), TypeScript, Testmodus mit Fixtures; node --test 123 von 123, Browserlauf 9 von 9; Zweitpruefung fuenf Runden ohne Muss, ein Soll zur Entscheidung; Abnahme G-K1a durch den Product Owner (R111-BERICHT.md)'
+    hinweis: 'Entwurfs-PR im privaten Repository, Head cb22fb4, TypeScript, Testmodus mit Fixtures; node --test 168 von 168, Browserlauf 13 von 13, CI gruen; Kennzeichnungstext freigegeben; Zweitpruefung am Head ohne Muss (zwei Muss in frueheren Runden nachgearbeitet); Abnahme G-K1a durch den Product Owner (R111-BERICHT.md)'
   - id: R112
     status: in_arbeit
     start: 2026-12-02T05:30+01:00

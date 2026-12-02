@@ -159,6 +159,18 @@ Offen für den Product Owner:
 
 Offene PRs aus KI-Sitzungen in relingit: 3 (#63, #64, #65), alle bereit. Damit ist die Grenze erreicht.
 
+## Nachtrag: Merges und R111 nach den Entscheidungen (02.12.2026)
+
+- Der Product Owner hat selbst gemergt (Projektregel): `relingit#63` (7d766b4), `relingit#64` (6e24a8b) und `relingit#65` (c4b697d). Vor dem jeweils nächsten Merge brachte die Sitzung #64 und #65 mit update-branch auf den neuen Stand. Der PR-Diff blieb jeweils bytegleich mit dem geprüften Stand; eine neue Zweitprüfung am neuen Head lief deshalb nicht. CI auf `main` c4b697d grün. In relingit ist kein PR mehr offen.
+- `relingit-intern#2`: Die CI lief nach dem Merge von #64 neu und ist grün, mit dem Tagging-Prüfpunkt (88 Seiten).
+- R111 (`relingit-agenten#1`):
+  - Umgesetzt sind Weg a, die neue Zählregel und der freigegebene Kennzeichnungstext.
+  - Zwei Prüfrunden fanden je ein Muss: falsche Zahlen im Testmodus bei Zählfragen mit Bedingung. Der Zählzweig ist deshalb auf eine geschlossene Liste von Satzformen umgebaut.
+  - Prüfung am Head cb22fb4: kein Muss. Das Soll betraf nur den PR-Text und ist nachgezogen.
+  - `node --test` 168 von 168, CI grün.
+  - Offen für die Abnahme G-K1a: Prüfvermerk AGT-44, G-K0-Protokoll in Git.
+- Aufräumen: Die Worktrees `r112`, `pdftag` und `pilot` sowie die lokalen Branches zu den gemergten PRs sind nur gemeldet. Laut Projektprofil laufen lokale Löschungen über Auftrag R13. Die Remote-Branches bleiben bis zur Einzelfreigabe.
+
 ```yaml
 Reifegrad: v1.40 auf main, CI gruen; v1.41 und v1.42 als Arbeitsfassungen privat; Agentenkern S1 als Entwurf
 Projektstatus: 3 Entwurfs-PRs (63, relingit-intern 2, relingit-agenten 1), alle mit Zweitpruefung
