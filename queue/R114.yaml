@@ -1,0 +1,18 @@
+id: R114
+titel: 'relingit-intern: Pflichtpruefung "Buch rendern und Layout pruefen" auch auf main bereitstellen, damit PRs ohne Buch nicht dauerhaft blockiert sind (Draft-PR)'
+art: code-pr
+gate: ja
+abhaengig_von: []
+status: bereit
+stand: 2026-12-02 10:35
+planer: Claude (Planer-Session)
+ziel: 'Seit dem Branchschutz vom 02.12.2026 verlangt main in Reling-IT/relingit-intern die Pruefung "Buch rendern und Layout pruefen". Der Workflow liegt aber nur auf release/p1 (PR #2), und er rendert buch/, das es nur dort gibt. Folge: Jeder andere PR nach main bekommt keine Pruefung und bleibt blockiert (Beleg: relingit-intern#4, mergeable_state blocked, keine Check-Runs, 02.12.2026).'
+schritte:
+- Workflow .github/workflows/ci.yml aus release/p1 als eigenen PR nach main bringen, mit gleichem Job-Namen "Buch rendern und Layout pruefen".
+- Fehlt buch/fahrt-zum-kunden.html, endet der Job erfolgreich mit dem Hinweis "kein Buch in diesem Stand, Rendern uebersprungen"; ist es vorhanden, laeuft das Rendern wie bisher. werkzeuge/rendern.py nur mitnehmen, wenn der Job es braucht.
+- 'release/p1 (PR #2) danach mit update-branch nachziehen und pruefen, dass der Job dort weiter rendert.'
+- Zweitpruefung durch einen Unteragenten; Bericht reports/R114-BERICHT.md. Branchschutz nicht aendern.
+nachweis: Draft-PR mit gruener Pruefung, danach Pruefung an relingit-intern#4 gruen
+grenzen: 'Branchschutz und Pflichtpruefungen nicht aendern; kein Merge; keine Zugangsdaten; Actions auf SHA gepinnt, Rechte contents: read.'
+repo: Reling-IT/relingit-intern
+hinweis: 'Befund der Planer-Session 02.12.2026 beim Anlegen von relingit-intern#4 (G-K0-Protokoll). Erst nach R114 kann #4 gemergt werden; Merge durch den Product Owner.'
