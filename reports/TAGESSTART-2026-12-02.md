@@ -73,6 +73,6 @@ Roadmap:
 - Der Product Owner hat den Illustrationsentwurf für „Der Antrag“ im Chat freigegeben.
 - R107: Commit 3e56d5c auf `release/p1` in `relingit-intern`. „Neu in v1.41“ und die Versionshistorie sind um die Illustration und die Entscheidungen vom 01.12. ergänzt. Das PDF ist mit Schriften neu gerendert (84 Seiten), `verify_layout.py` ist OK.
 - Zweitprüfung durch einen Unteragenten mit eigenem Kontext am Head 3e56d5c: kein Muss, kein Soll, vier Hinweise. Das Ergebnis steht als Kommentar in `relingit-intern#2`.
-- Offen sind die Entscheidung über das Datum der Arbeitsfassung (Hinweis H3) und die Klärung der Workshop-Bezüge im Fließtext vor G8 (Hinweis H4).
+- Datum der Arbeitsfassung (Hinweis H3): Der Product Owner hat entschieden, dass es beim 01.12.2026 bleibt. Offen ist noch die Klärung der Workshop-Bezüge im Fließtext vor G8 (Hinweis H4).
 - R111 ist noch nicht begonnen, laut Tagesbericht vom 01.12. ist dafür eine eigene Sitzung vorgesehen.
 - Offene Agenten-PRs: 1 (`relingit-intern#2`, Entwurf).
