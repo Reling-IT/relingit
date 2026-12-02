@@ -116,8 +116,9 @@ def main():
         browser.close()
 
     reader = PdfReader(str(out))
-    writer = PdfWriter()
-    writer.append(reader)
+    # clone_from statt append: append uebernimmt nur die Seiten und verliert StructTreeRoot,
+    # MarkInfo und Lang aus dem Dokumentkatalog; das PDF waere dann nicht mehr getaggt.
+    writer = PdfWriter(clone_from=reader)
     writer.add_metadata(profil["meta"])
     with open(out, "wb") as f:
         writer.write(f)
