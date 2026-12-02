@@ -67,7 +67,7 @@ Quelle: `docs/ZIELE.yaml` auf `main` cd123fd (Status `entwurf`). Das Kriterium a
 
 ## Pilot-Stunden (TA-09)
 
-Die Frage nach den Stunden des Tages ist an den Product Owner gestellt. Der Eintrag in `docs/PILOT.md` folgt nur nach seiner Angabe, bis dahin gilt „keine Angabe“.
+Angabe des Product Owners im Chat: 2 Stunden. Eingetragen in `docs/PILOT.md` mit PR `relingit#65`, Summe bisher 28.
 
 ## Termine (TA-11)
 
@@ -145,6 +145,19 @@ Offen für den Product Owner:
 - Branchschutz für `main` in `relingit-intern` und `relingit-agenten` ist gesetzt wie in relingit: PR und CI-Prüfung Pflicht (strict, auch für Admins), offene Diskussionen müssen gelöst sein, kein Force-Push, kein Löschen. Mit `gh api` ausgelesen und bestätigt.
 - **Folge für die Planer-Session:** Entscheidungen und Entwürfe in `relingit-intern` werden künftig per Pull Request auf `main` abgelegt, nicht mehr direkt gepusht (Entscheidung des Product Owners). Direkte Pushes auf `main` lehnt GitHub dort jetzt ab.
 - `relingit-intern#2` ist 7 Commits hinter `main` (BEHIND). Vor einem Merge nach G8 muss der Zweig aktualisiert und der neue Head geprüft werden.
+
+## Nachtrag: Antworten des Product Owners auf die offenen Fragen (02.12.2026, Chat)
+
+1. `relingit#63` (R112): Der Product Owner mergt ihn selbst. Der PR ist bereit (Head 30a95ad, CLEAN).
+2. Box „Notfallhandbuch“, Satz „Nach jeder Übung und jedem echten Vorfall wird das Handbuch angepasst.“: Der Wortlaut bleibt. Den Beleg aus BSI-Standard 200-4 (Endfassung 2023) liefert die Einarbeitung der Abstimmung mit der Reportfamilie.
+3. R111, Soll aus der letzten Prüfrunde: Weg a. Die Fehlalarme durch einen weichen Trennstrich gelten als bekannte Grenze und werden mit einem Test festgehalten.
+4. R111, „Gesamtzahl“ in S1-03 meint eine Bewertung. Verboten sind Score, Rangfolge und Bewertung über Personen oder Kunden. Bloße Zählungen mit Fundstellen sind erlaubt.
+5. Die Abstimmung mit der Reportfamilie wird ein Auftrag in relingit. Die Planer-Session legt ihn in `ops/queue` an, mit Verweis auf R107. Er wartet auf `relingit-intern#2` und bündelt den Beleg aus Nr. 2.
+6. Kennzeichnungstext für das Navis-Panel (S1-05): Der Entwurf der Sitzung ist freigegeben und wird in `relingit-agenten#1` eingebaut. Das G-K0-Abnahmeprotokoll liegt in keinem Repository; das ist gemeldet.
+7. Merge-Regel in `CLAUDE.md`: Sie bleibt. Der Product Owner mergt selbst, die Sitzung bereitet den Merge mit `--match-head-commit` vor.
+8. Pilot-Stunden 02.12.: 2 (PR `relingit#65`).
+
+Offene PRs aus KI-Sitzungen in relingit: 3 (#63, #64, #65), alle bereit. Damit ist die Grenze erreicht.
 
 ```yaml
 Reifegrad: v1.40 auf main, CI gruen; v1.41 und v1.42 als Arbeitsfassungen privat; Agentenkern S1 als Entwurf
