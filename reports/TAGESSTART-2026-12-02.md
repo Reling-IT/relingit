@@ -76,3 +76,7 @@ Roadmap:
 - Datum der Arbeitsfassung (Hinweis H3): Der Product Owner hat entschieden, dass es beim 01.12.2026 bleibt. Offen ist noch die Klärung der Workshop-Bezüge im Fließtext vor G8 (Hinweis H4).
 - R111 ist noch nicht begonnen. Der Product Owner hat am 02.12. entschieden, ihn in einer eigenen Sitzung zu beginnen.
 - Offene Agenten-PRs: 1 (`relingit-intern#2`, Entwurf).
+
+## Nachtrag: autonomer Block (02.12.2026, ab etwa 05:05)
+
+Die Ergebnisse stehen in `TAGESBERICHT-2026-12-02.md` sowie in `R107-BERICHT.md`, `R111-BERICHT.md` und `R112-BERICHT.md`. Die Abstimmung mit der Reportfamilie (Nachricht des Product Owners) wird laut Product Owner erst nach PR #2 eingearbeitet.

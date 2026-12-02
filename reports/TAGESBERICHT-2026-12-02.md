@@ -1,0 +1,140 @@
+---
+titel: 'Tagesabschluss 02.12.2026'
+datum: 2026-12-02
+protokoll: Tagesabschluss
+---
+
+# Tagesabschluss 02.12.2026 (Claude Code)
+
+Rolle: KI-Sitzung. Grundlage: ADG `SITZUNGSROUTINE.md`, Projektprofil, `TAGESSTART-2026-12-02.md` (mit Nachträgen). Ab etwa 05:05 Uhr lief ein autonomer Block von zwei Stunden im Auftrag des Product Owners, mit `ops/queue` b814d2d, später 08d20bb. Jede Zweitprüfung lief über einen Unteragenten mit eigenem Kontext; das Ergebnis steht jeweils als PR-Kommentar. Es gab heute keine Merges.
+
+## Erreicht
+
+- R107 v1.41 ist abgeschlossen. Die Illustration ist freigegeben und korrigiert, „Neu in“ und die Versionshistorie sind nachgezogen. Die Zweitprüfung an 74a39b1 fand kein Muss und kein Soll (`relingit-intern#2`).
+- R107 v1.42 ist abgeschlossen. Kapitel „Zurückspielen“ (wortgleich mit dem Entwurf) und die Anhang-Box „Notfallhandbuch“ sind eingebaut. Head 9dc3af6, 88 Seiten, `verify_layout.py` grün. Die Zweitprüfung am Head fand kein Muss und kein Soll.
+- R111: Das Grundgerüst für Agentenkern und Navis-Panel in TypeScript liegt als Entwurfs-PR `relingit-agenten#1` vor. Testmodus mit Fixtures, nur lesend, Flag mit Abbruch, Protokoll ohne Inhalte. Es gab fünf Prüfrunden, keine mit einem Muss; Head 00b3076, `node --test` 123 von 123.
+- R112: Nutzen und Kriterium G-K1a für das Nebenziel Agenten stehen in `docs/ZIELE.yaml` (#63, Head 30a95ad). CI grün, Zweitprüfung ohne Muss und ohne Soll.
+- R29: `ci-check.ps1` auf `main` cd123fd endet mit Exit 0, die CI auf `main` ist grün (Lauf 46591230795).
+
+## Laufend und offen (TA-01)
+
+| Auftrag | Stand | Nächster Schritt |
+| --- | --- | --- |
+| R107 | v1.41 und v1.42 auf `release/p1`, Head 9dc3af6 | Entscheidung zu einem Satz der Anhang-Box; v1.43 „Die Übung“ mit den Boxen 2 und 3 |
+| R111 | Entwurfs-PR, Head 00b3076, fünf Prüfrunden ohne Muss | Entscheidung zum letzten Soll, zur Bedeutung von „Gesamtzahl“ und zur Abnahme G-K1a |
+| R112 | Entwurfs-PR #63, prüfbereit | Merge durch den Product Owner |
+| Abstimmung mit der Reportfamilie (02.12.) | angekündigt vom Product Owner | erst nach PR #2; Aufnahme in die Warteschlange durch die Planer-Session |
+
+## Offene PRs (TA-03)
+
+| PR | Head | CI | Stand |
+| --- | --- | --- | --- |
+| `relingit#63` (R112) | 30a95ad | grün | Entwurf, Zweitprüfung ohne Muss und ohne Soll |
+| `relingit-intern#2` (v1.41, v1.42) | 9dc3af6 | keine CI im Repository | Entwurf, kein Merge vor G8 der Veröffentlichung P1 |
+| `relingit-agenten#1` (R111) | 00b3076 | keine CI im Repository; `node --test` 123 von 123 | Entwurf, Zweitprüfung ohne Muss, ein Soll zur Entscheidung |
+
+Offene Agenten-PRs: 3, damit ist die Grenze erreicht. Neue Aufträge beginnen erst nach einer Entscheidung des Product Owners.
+
+## Aufräumen (TA-04)
+
+Nach `git fetch --prune`:
+
+| Repository | Gemergte Remote-Branches | Worktrees zum Entfernen | Klon hinter `origin` oder doppelt | Offene PRs | Entwürfe |
+| --- | --- | --- | --- | --- | --- |
+| `Reling-IT/relingit` | 0 | 0 (`r112` gehört zu #63) | nein; Worktree `queue` per Fast-Forward auf 08d20bb | 1 | 1 |
+| `Reling-IT/relingit-intern` | 0 | 0 (`p1` gehört zu #2) | `main` per Fast-Forward auf cb5ea41 | 1 | 1 |
+| `Reling-IT/relingit-agenten` | 0 | 0 (`r111` gehört zu #1) | nein; Klon `C:\dev\relingit-agenten` heute neu angelegt, vorher keiner vorhanden | 1 | 1 |
+
+Die temporären Prüfordner der Unteragenten unter `%TEMP%` sind entfernt.
+
+## Statusquelle (TA-05)
+
+`reports/STATUS.yaml` ist nachgezogen: R107, R111 und R112 stehen auf in Arbeit. Dazu die Berichte `R107-BERICHT.md` (Nachtrag), `R111-BERICHT.md` und `R112-BERICHT.md`.
+
+## Ziel-Stand (TA-10)
+
+Quelle: `docs/ZIELE.yaml` auf `main` cd123fd (Status `entwurf`). Das Kriterium aus R112 ist noch nicht gemergt.
+
+| Ziel | Stand | Beleg | Aufgabe |
+| --- | --- | --- | --- |
+| Hauptziel „Die Geschichte fortsetzen“ | offen | keine Veröffentlichung nach v1.40 | R107 |
+| Meilenstein P1 „Nora I“ | teilweise | v1.41 und v1.42 als Arbeitsfassungen, `relingit-intern#2` Head 9dc3af6; Rest: v1.43, G1 bis G8 | R107 |
+| Verlässliche Freigabe, Kriterium 1 | erfüllt | CI auf `main` cd123fd grün | – |
+| Verlässliche Freigabe, Kriterium 2 | teilweise, wartet auf Abnahme | Rest: Freigabebericht der nächsten Veröffentlichung | R107 |
+| Agenten Navis und Lumen, Kriterium 1 (AGT-13, AGT-33) | teilweise | AGT-33 nur als Seitenlogik belegt | R101-Nachtrag (Vorschlag) |
+| Agenten Navis und Lumen, Kriterium G-K1a (nach Merge von #63) | teilweise, wartet auf Abnahme | `relingit-agenten#1`: Testfragen-Lauf, Browserlauf, Zweitprüfung; Rest: Abnahme durch den Product Owner | R111 |
+| Barrierefreiheit Podcast | offen | keine Transkripte | R42 (wartet auf Voraussetzung) |
+
+## Pilot-Stunden (TA-09)
+
+Die Frage nach den Stunden des Tages ist an den Product Owner gestellt. Der Eintrag in `docs/PILOT.md` folgt nur nach seiner Angabe, bis dahin gilt „keine Angabe“.
+
+## Termine (TA-11)
+
+Nicht berechenbar: Der Zielrahmen führt keine Termine (`termin: offen`), die Warteschlange ebenfalls nicht.
+
+## Entscheidungen des Product Owners (Chat und Warteschlange, 02.12.2026)
+
+- Kein Wochenstart heute, nur der Tagesstart.
+- Die Illustration zu „Der Antrag“ ist freigegeben, mit zwei Korrekturen. Das Datum der Fassung bleibt der 01.12.2026.
+- R111 sollte zuerst in einer eigenen Sitzung laufen. Mit dem Arbeitsauftrag des autonomen Blocks ist er hier begonnen worden.
+- R111 wird in TypeScript gebaut: Kern ohne Framework-Bindung, Tests mit `node --test`.
+- Box 1 „Notfallhandbuch“ ist als Arbeitsstand für v1.42 freigegeben, die Boxen 2 und 3 für v1.43. Im Buch wird keine Kammer genannt.
+- R112: Nutzen und Kriterium G-K1a für das Nebenziel Agenten.
+- Die Abstimmung mit der Reportfamilie wird erst nach PR #2 eingearbeitet.
+
+## Ideen (keine Aufträge)
+
+- Eine kleine CI in `relingit-intern` und `relingit-agenten` (Render und Layoutcheck, `node --test`).
+- Das Einbauskript für die Episoden als Werkzeug ablegen (Wortvergleich, Codebox, Navis-Box), damit v1.43 gleichförmig bleibt.
+- Das PDF ist laut pdfinfo nicht getaggt. Vor einer Veröffentlichung klären, ob das Renderskript tatsächlich taggt.
+- Für die Vorprüfung im Agentenkern statt wachsender Wortlisten einen eigenen Ansatz vor dem ersten echten Transport. Das wäre ein Thema für G-K1b.
+
+## Erfahrungen
+
+- Parallel arbeiten zahlte sich aus: R111 lief bei einem Agenten, R107 und R112 in der Hauptsitzung, die Prüfungen jeweils getrennt.
+- Wortlisten als zweite Schicht erzeugen in jeder Prüfrunde neue Lücken und Fehlalarme. Ab der dritten Runde wurde der Auftrag deshalb bewusst eng gefasst, der Rest steht als bekannte Grenze im PR. Selbst eine enge Korrektur (Normalisierung) erzeugte in der Runde danach noch einen Rückschritt; die Gegenprobe der Prüfung an beiden Heads hat ihn sichtbar gemacht.
+- Wenn Git eine Datei anfasst, stellt es sie wieder auf CRLF um. Skripte, die mit LF arbeiten, müssen die Datei vorher normalisieren.
+
+## Offene Fragen
+
+Siehe den Bericht an den Product Owner im Chat. Gestellt sind sie dort einzeln, jede mit Empfehlung.
+
+## Nächste Aufgaben
+
+1. Entscheidungen zu #63, zum Satz der Anhang-Box und zur Zählfrage in R111.
+2. R107 v1.43 „Die Übung“ mit den Boxen 2 und 3 auf `release/p1`.
+3. R111: Abnahme G-K1a vorbereiten (Kennzeichnungstext aus G-K0, Prüfvermerk AGT-44).
+
+## Arbeitspaket nächste Sitzung (ca. 2 Stunden)
+
+- Ziel: v1.43 „Die Übung“ als Arbeitsfassung einbauen, mit den Anhang-Boxen 2 und 3.
+- Zielbezug: Meilenstein P1 „Nora I“. Nach v1.43 sind alle Episoden für P1 eingebaut.
+- Schritte:
+  1. Erzähltext aus `ideen/IDEE-20-episode-7-die-uebung-entwurf.md` mit demselben Skript und Wortvergleich einbauen.
+  2. Die Boxen 2 und 3 aus `ideen/IDEE-20-anhang-boxen-p1-entwurf.md` übernehmen, ohne namentlich genannte Kammer.
+  3. Den Kasten „Aufbau in zwei Teilen“ ergänzen; der Wortlaut ist vorher freizugeben.
+  4. Mit Schriften rendern, Zweitprüfung.
+- Abnahmekriterium: `relingit-intern#2` mit Zweitprüfung ohne Muss am Head und grünem `verify_layout.py`.
+- Vorbedingungen: Entscheidung zum Satz der Anhang-Box. Grenze von 3 offenen PRs; v1.43 läuft im bestehenden PR #2.
+- Risiken: Box 3 nennt im Entwurf einzelne Kammern, die Vorgabe „keine Kammer“ verlangt deshalb Kürzungen, die freizugeben sind. Seitenumbrüche verschieben sich.
+
+```yaml
+Reifegrad: v1.40 auf main, CI gruen; v1.41 und v1.42 als Arbeitsfassungen privat; Agentenkern S1 als Entwurf
+Projektstatus: 3 Entwurfs-PRs (63, relingit-intern 2, relingit-agenten 1), alle mit Zweitpruefung
+Offene_Fragen:
+  - Merge 63
+  - Beleg eines Satzes der Anhang-Box Notfallhandbuch
+  - Bedeutung Gesamtzahl in S1-03
+Ziel_Stand:
+  Hauptziel: offen
+  Meilenstein_P1: teilweise
+  Verlaessliche_Freigabe: teilweise
+  Agenten_Navis_Lumen: teilweise
+  Barrierefreiheit_Podcast: offen
+Roadmap:
+  Sprints_bis_BSF: unklar
+  Sprints_bis_MVP: unklar
+```
+
+Hygiene: gemergte Remote-Branches 0; offene PRs aus KI-Sitzungen 3, alle Entwurf.
