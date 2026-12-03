@@ -69,3 +69,10 @@ Roadmap:
   Sprints_bis_BSF: unklar
   Sprints_bis_MVP: unklar
 ```
+
+## Nachtrag: Arbeit nach dem Tagesstart (03.12.2026)
+
+- Der Product Owner hat sich für die Reihenfolge R114, dann v1.43 entschieden und den Satz im Kasten „Aufbau in zwei Teilen“ freigegeben (Vorschlag A).
+- R114: Entwurfs-PR `relingit-intern#5`, Head 6e02667, CI grün. Die Zweitprüfung fand kein Muss und kein Soll. Bericht `reports/R114-BERICHT.md`.
+- R107 v1.43 „Die Übung“: `relingit-intern#2`, Head 480460d, CI grün, 94 Seiten. Die Zweitprüfung an f3e22f1 fand ein Soll; es ist behoben. Die Nachprüfung an 480460d fand kein Muss und kein Soll. Nachtrag in `reports/R107-BERICHT.md`.
+- Offene Agenten-PRs: `relingit-intern` 3 (#2, #4, #5), damit ist die Grenze erreicht. `relingit-agenten` 1, `relingit` 0.
