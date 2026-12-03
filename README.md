@@ -19,7 +19,7 @@ Die öffentliche Landingpage wird manuell per FTP bei DomainFactory gehostet. Gi
 - `scripts/pdf`: freiwillige Werkzeuge zum Erzeugen und Prüfen der PDF (siehe [docs/PDF-ERZEUGEN.md](docs/PDF-ERZEUGEN.md))
 - `source`: ursprüngliche Quelldateien, die nicht veröffentlicht werden
 - `supabase`: Datenbank, RLS, Edge Function und Sicherheitsprüfungen
-- `tests`: Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1` und `pruefe-paket.ps1`
+- `tests`: Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1`, `pruefe-paket.ps1` und `pruefe-private-verweise.ps1`
 - Projektstamm: öffentlich aufrufbare Seiten mit `.htaccess`, README, Lizenz, Wartungsskript, `CLAUDE.md` (Hinweise und Sitzungsroutine für KI-Sitzungen) sowie `.gitignore` und `.gitattributes`
 
 Inhalte unter `archive/` werden nicht zu GitHub übertragen und dürfen nicht auf den DomainFactory-Webspace kopiert werden. Die genaue Ablageregel steht in `archive/README.md`.
@@ -61,7 +61,7 @@ Diese Werkzeuge sind freiwillig und keine Voraussetzung für `ci-check.ps1`.
 `publish-release.ps1` braucht dagegen `pdfinfo` und `pdftotext` aus Poppler
 (Einrichtung: [docs/PDF-ERZEUGEN.md](docs/PDF-ERZEUGEN.md), Schritt 4).
 
-Die Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1` und `pruefe-paket.ps1` laufen im Projektordner mit `Invoke-Pester -Path tests` (Zielversion Pester 5, läuft auch mit dem in Windows mitgelieferten Pester 3.4; die PDF-Tests brauchen `pdftotext`). Die CI führt sie bei jedem Lauf mit Pester 5 und `pdftotext` aus poppler-utils aus; ein roter Test macht die CI rot. Sie nutzen nur kleine Fixtures unter `tests/fixtures` in einem temporären Mini-Projekt.
+Die Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1`, `pruefe-paket.ps1` und `pruefe-private-verweise.ps1` laufen im Projektordner mit `Invoke-Pester -Path tests` (Zielversion Pester 5, läuft auch mit dem in Windows mitgelieferten Pester 3.4; die PDF-Tests brauchen `pdftotext`). Die CI führt sie bei jedem Lauf mit Pester 5 und `pdftotext` aus poppler-utils aus; ein roter Test macht die CI rot. Sie nutzen nur kleine Fixtures unter `tests/fixtures` in einem temporären Mini-Projekt.
 
 ### Veröffentlichung über Supabase
 
@@ -116,6 +116,16 @@ Restrisiken stehen in [docs/SICHERHEIT.md](docs/SICHERHEIT.md).
 Die Website ist statisch und kann mit jedem lokalen Webserver ausgeliefert werden. Einstiegspunkt ist `index.html`.
 
 Für die Sichtung vor einer Freigabe startet `./scripts/vorschau.ps1` eine Kopie der öffentlichen Dateien aus dem aktuellen Zweig in einem temporären Ordner außerhalb des Repositorys, mit einem Webserver nur auf `127.0.0.1` und ohne Supabase-Zugriff (Beenden mit Strg+C). Details: [docs/FREIGABE.md](docs/FREIGABE.md#2-lokale-vorschau).
+
+## Öffentliche Ablagen: Verweise auf private Repositories prüfen
+
+Vor jedem Commit auf `ops/reports` oder `ops/queue` die vorgemerkten Änderungen prüfen:
+
+```powershell
+pwsh scripts/pruefe-private-verweise.ps1 -Repo C:\dev\wt\relingit\rep
+```
+
+Das Skript meldet in den neuen Zeilen Verweise mit PR-Nummer oder Pfad auf die privaten Repositories (`relingit-intern`, `relingit-agenten`) und Commit-Kennungen, die es in deren lokalen Klonen findet. Es liest nur. Exit 0 heißt kein Befund, Exit 1 Befund, Exit 2 Fehler oder kein lokaler Klon (mit `-OhneKlone` werden nur die Verweise geprüft). Nicht erkannt wird ein Verweis ohne Repository-Namen, etwa „Entwurfs-PR #1“ im Satz über ein privates Repository. Grundlage ist AGT-44 mit der Entscheidung des Product Owners vom 03.12.2026: Öffentlich steht dazu nur ein Kurzverweis.
 
 ## Lokale Arbeitskopie aktuell halten
 
