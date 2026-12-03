@@ -102,3 +102,9 @@ Nicht berechenbar: Weder der Zielrahmen (`termin: offen`) noch die Warteschlange
 - Abnahmekriterium: Prüfung ohne Muss am Head, CI grün, Entscheidungen eingearbeitet.
 - Vorbedingungen: Merge des Sitzungsberichts in `relingit-intern` durch den Product Owner. Die Nachricht an die Planer-Session ist gesendet.
 - Risiken: Wortlisten erzeugen weiter Grenzfälle. Bewusste Grenzen werden im PR geführt, statt die Listen weiter wachsen zu lassen.
+
+## Nachtrag: Vorschläge umgesetzt (03.12.2026, Auftrag des Product Owners im Chat)
+
+- Prüfskript `scripts/pruefe-private-verweise.ps1` mit Pester-Tests: Es meldet vor einem Commit auf `ops/reports` oder `ops/queue` Verweise auf PRs und Commits der privaten Repositories. Gemergt durch den Product Owner: `relingit#66`, Head dfd6741, Merge 8ff9eca, CI auf `main` grün. Die Zweitprüfung lief über einen Unteragenten mit eigenem Kontext in zwei Runden. Die letzte fand kein Muss, ein Soll bleibt für einen Folge-PR. Dieser Nachtrag ist mit dem Skript geprüft.
+- In `relingit-intern` liegen jetzt der Sitzungsbericht vom 03.12.2026 und die Vorlage für Auftragsnotizen, gemergt durch den Product Owner. Es ist reine Doku und wurde deshalb ohne Zweitprüfung gemergt.
+- Der Product Owner hat die Planer-Session über die Regeln nach AGT-44 informiert: Berichte und Auftragsnotizen liegen privat, öffentlich steht nur ein Kurzverweis.
