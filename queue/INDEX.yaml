@@ -1,4 +1,4 @@
-stand: 2026-12-03 07:25
+stand: 2026-12-03 07:30
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -791,7 +791,7 @@ auftraege:
   titel: 'Abstimmung der Buchfassung P1 mit der Reportfamilie und Belege der Anhang-Boxen (wartet auf relingit-intern#2)'
   art: code-pr
   gate: ja
-  status: wartet
+  status: bereit
   abhaengig_von: [R107]
 - id: R114
   titel: 'relingit-intern: Pflichtpruefung auch auf main bereitstellen (PRs ohne Buch sonst blockiert), Draft-PR'

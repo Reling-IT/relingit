@@ -4,8 +4,8 @@ art: code-pr
 gate: ja
 abhaengig_von:
 - R107
-status: wartet
-stand: 2026-12-02 10:20
+status: bereit
+stand: 2026-12-03 07:30
 planer: Claude (Planer-Session)
 ziel: 'Die Arbeitsfassungen v1.41 bis v1.43 (P1) werden mit der Reportfamilie abgestimmt: Aussagen im Anhang ueber Reports und Standards stimmen mit den realen Repositories ueberein, und die Belege der Anhang-Boxen sind an der Primaerquelle geprueft.'
 schritte:
@@ -17,4 +17,4 @@ schritte:
 nachweis: Befundtabelle, Quellen mit Abrufdatum, Bericht
 grenzen: Nur lesen in fremden Repositories; Aenderungen nur in relingit-intern per PR. Keine Episodentexte im oeffentlichen Repository. Keine Personennamen ausser Rollen, keine Kosten, keine Zugangsdaten. Kein Merge.
 repo: Reling-IT/relingit-intern (Kommentar, PR), Reportfamilie nur lesend
-hinweis: 'Entscheidung Product Owner 02.12.2026 (Chat mit Claude Code, Tagesbericht 02.12.): Auftrag in relingit anlegen, Verweis auf R107, wartet auf relingit-intern#2, buendelt den Beleg aus BSI 200-4.'
+hinweis: 'Entscheidung Product Owner 02.12.2026 (Chat mit Claude Code, Tagesbericht 02.12.): Auftrag in relingit anlegen, Verweis auf R107, wartet auf relingit-intern#2, buendelt den Beleg aus BSI 200-4. Stand 03.12.2026: Voraussetzung erfuellt (Arbeitsfassungen bis v1.43 liegen vor); bereit. Ergebnis und Einzelheiten nur im privaten Repository, oeffentlich nur Kurzverweis (Entscheidung Product Owner 03.12.2026).'
