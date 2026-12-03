@@ -1,4 +1,4 @@
-stand: 2026-12-02T06:00+01:00
+stand: 2026-12-03T08:00+01:00
 repo: Reling-IT/relingit
 quelle_queue: 'origin/ops/queue 71cfb3d (Stand 16.11. 06:10, Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert), vorher e94d7c5, vorher 103c0f6, vorher 25506ea, vorher 75c5d53, vorher 750ce73, 02cbacf (Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert); vorher origin/ops/queue 59aac02; vorher origin/ops/queue ab9e873 (vorher 3a99d68, a071da7, f355790, 0f77f9f) (Planer Claude, Cloud-Sitzung, Co-Authored-By und Claude-Session-Link; Commit nicht signiert)'
 hinweis_queue: 'Commit 08ec617 ("x", Konto claude, Signatur verifiziert) traegt weder Co-Authored-By noch Claude-Session-Link. Inhalt unauffaellig und deckungsgleich mit dem Owner-Auftrag vom 06.11.2026; ausgefuehrt auf ausdrueckliche Anweisung des Owners, als Abweichung gemeldet.'
@@ -627,7 +627,7 @@ auftraege:
     hinweis: 'Tagesabschluss 30.11.: ci-check auf main 71c51ee Exit 0, CI gruen, keine Aenderung an Webseiten; Ergebnis im TAGESBERICHT-2026-11-30.md'
   - id: R107
     status: in_arbeit
-    hinweis: 'relingit-intern#2 (Entwurf), Head d692063 (Buch unveraendert seit 9dc3af6, dazu Werkzeuge und CI gruen): v1.41 abgeschlossen (Illustration freigegeben und korrigiert), v1.42 Zurueckspielen und Anhang-Box Notfallhandbuch eingebaut; verify_layout gruen, 88 Seiten; Zweitpruefung am Head ohne Muss und Soll; offen: Beleg eines Satzes der Box (Product Owner), v1.43; kein Merge vor G8 (R107-BERICHT.md)'
+    hinweis: 'Arbeit im privaten Repository; Stand und offene Punkte in relingit-intern, berichte/2026-12-03-sitzung.md (AGT-44, Entscheidung des Product Owners 03.12.2026)'
   - id: R109
     status: erledigt
     hinweis: 'PR #59 Head 949ebd4 gemergt durch den Product Owner (01.12., Merge-Commit ef6b8a0), CI auf main gruen (Lauf 46572783619); R109-BERICHT.md'
@@ -645,7 +645,10 @@ auftraege:
     start: 2026-12-02T05:10+01:00
     branch: auftrag-R111-agentenkern
     pr: https://github.com/Reling-IT/relingit-agenten/pull/1
-    hinweis: 'Entwurfs-PR im privaten Repository, Head cb22fb4, TypeScript, Testmodus mit Fixtures; node --test 168 von 168, Browserlauf 13 von 13, CI gruen; Kennzeichnungstext freigegeben; Zweitpruefung am Head ohne Muss (zwei Muss in frueheren Runden nachgearbeitet); Abnahme G-K1a durch den Product Owner (R111-BERICHT.md)'
+    hinweis: 'Arbeit im privaten Repository; Stand und offene Punkte in relingit-intern, berichte/2026-12-03-sitzung.md (AGT-44, Entscheidung des Product Owners 03.12.2026)'
+  - id: R114
+    status: erledigt
+    hinweis: 'Pflichtpruefung im privaten Repository auch auf main; durch den Product Owner gemergt am 03.12.2026. Arbeit im privaten Repository; Stand und offene Punkte in relingit-intern, berichte/2026-12-03-sitzung.md (AGT-44, Entscheidung des Product Owners 03.12.2026)'
   - id: R112
     status: in_arbeit
     start: 2026-12-02T05:30+01:00
