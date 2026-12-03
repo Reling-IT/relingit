@@ -76,3 +76,14 @@ Roadmap:
 - R114: Entwurfs-PR `relingit-intern#5`, Head 6e02667, CI grün. Die Zweitprüfung fand kein Muss und kein Soll. Bericht `reports/R114-BERICHT.md`.
 - R107 v1.43 „Die Übung“: `relingit-intern#2`, Head 480460d, CI grün, 94 Seiten. Die Zweitprüfung an f3e22f1 fand ein Soll; es ist behoben. Die Nachprüfung an 480460d fand kein Muss und kein Soll. Nachtrag in `reports/R107-BERICHT.md`.
 - Offene Agenten-PRs: `relingit-intern` 3 (#2, #4, #5), damit ist die Grenze erreicht. `relingit-agenten` 1, `relingit` 0.
+
+## Nachtrag: Merges und Nachzug (03.12.2026)
+
+- Der Product Owner hat selbst gemergt (Projektregel), jeweils mit `--match-head-commit` am geprüften Head:
+  - `relingit-intern#5` (R114), Head 6e02667, Merge fbd3b99.
+  - `relingit-intern#4` (G-K0-Protokoll), Head 487a772, Merge 9aae770.
+- `relingit-intern#4` wurde vor dem Merge per update-branch nachgezogen; die Pflichtprüfung war danach grün. Die Zweitprüfung durch einen Unteragenten mit eigenem Kontext fand kein Muss und zwei Soll; das Ergebnis steht als PR-Kommentar. Entscheidung des Product Owners: Merge jetzt, S1 (G-K0-Wortlaut des Kennzeichnungstexts in Git), S2 (R100 Datum und Einordnung) und H1 (Groß- und Kleinschreibung im Verweis aus `S1-planung`) kommen in den Abgleich-PR vor G-K1a.
+- `relingit-intern#2`: `main` mit signiertem Merge-Commit f7e910a nachgezogen. Den Add/Add-Konflikt in `ci.yml` hat die Sitzung mit der Fassung von `main` aufgelöst. Buch und Werkzeuge sind unverändert. CI grün, 94 Seiten gerendert. Durch den Merge von #4 liegt der Zweig wieder hinter `main`; das wird vor dem Merge nach G8 nachgezogen.
+- Aufräumen auf Auftrag des Product Owners: npm-Cache geleert. Die Worktrees `r112`, `pdftag` und `pilot` samt lokalen Branches sind nach Einzelfreigabe entfernt; vorher war geprüft, dass keine ungesicherten oder ignorierten Dateien da sind und alle Branches in `origin/main` enthalten sind. Docker hat die Sitzung nicht angefasst, weil laut Product Owner eine andere Sitzung dafür zuständig ist.
+- Offene Agenten-PRs: `relingit-intern` 1 (#2), `relingit-agenten` 1 (#1), `relingit` 0.
+- Nächster Schritt R111: Abgleich-PR vor G-K1a (Kennzeichnungstext, Prüfvermerk AGT-44, S1/S2/H1 aus der Prüfung von #4). Dafür wird der G-K0-Wortlaut aus dem S0-Paket gebraucht; er liegt beim Product Owner.
