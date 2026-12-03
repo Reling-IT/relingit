@@ -3,8 +3,8 @@ titel: 'relingit-intern: Pflichtpruefung "Buch rendern und Layout pruefen" auch 
 art: code-pr
 gate: ja
 abhaengig_von: []
-status: bereit
-stand: 2026-12-02 10:35
+status: erledigt
+stand: 2026-12-03 07:25
 planer: Claude (Planer-Session)
 ziel: 'Seit dem Branchschutz vom 02.12.2026 verlangt main in Reling-IT/relingit-intern die Pruefung "Buch rendern und Layout pruefen". Der Workflow liegt aber nur auf release/p1 (PR #2), und er rendert buch/, das es nur dort gibt. Folge: Jeder andere PR nach main bekommt keine Pruefung und bleibt blockiert (Beleg: relingit-intern#4, mergeable_state blocked, keine Check-Runs, 02.12.2026).'
 schritte:
@@ -15,4 +15,4 @@ schritte:
 nachweis: Draft-PR mit gruener Pruefung, danach Pruefung an relingit-intern#4 gruen
 grenzen: 'Branchschutz und Pflichtpruefungen nicht aendern; kein Merge; keine Zugangsdaten; Actions auf SHA gepinnt, Rechte contents: read.'
 repo: Reling-IT/relingit-intern
-hinweis: 'Befund der Planer-Session 02.12.2026 beim Anlegen von relingit-intern#4 (G-K0-Protokoll). Erst nach R114 kann #4 gemergt werden; Merge durch den Product Owner.'
+hinweis: 'Befund der Planer-Session 02.12.2026 beim Anlegen von relingit-intern#4 (G-K0-Protokoll). Erst nach R114 kann #4 gemergt werden; Merge durch den Product Owner. Stand 03.12.2026: erledigt (Pflichtpruefung auf main im privaten Repository, vom Product Owner gemergt). Einzelheiten im privaten Repository.'
