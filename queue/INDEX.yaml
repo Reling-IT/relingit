@@ -1,4 +1,4 @@
-stand: 2026-12-03 07:35
+stand: 2026-12-04 05:05
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -799,4 +799,5 @@ auftraege:
   gate: ja
   status: erledigt
   abhaengig_von: []
+wochenziel_kw50: 'Entscheidung Product Owner 04.12.2026: S1 abgenommen (G-K1a, geplant 07.12.), R113 fertig, Sichtung P1 mit G1 bis G7 begonnen; danach prueft der Planer einen frueheren P1-Termin.'
 hinweis_owner: 'Entscheidung 16.11.2026 (Product Owner): weiter, die Pause bis Jahresende ist verschoben (neuer Termin offen); damit gelten R86 (v1.40) und die Straenge A (Veroeffentlichung v1.39) und B (v1.40), R71/R72 bleiben geplant. Entscheidungen 06.11.2026: q15 Admin-Bereich mit Supabase ist Standardweg fuer neue Buchfassungen (FTP nur fuer Startseite, JavaScript, Impressum, Datenschutz); Reling-IT/relingit ist die endgueltige Adresse; PR #4 vor PR #5 mergen.'
