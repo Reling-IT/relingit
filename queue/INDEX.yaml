@@ -1,4 +1,4 @@
-stand: 2026-12-04 05:05
+stand: 2026-12-04 06:10
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -791,7 +791,7 @@ auftraege:
   titel: 'Abstimmung der Buchfassung P1 mit der Reportfamilie und Belege der Anhang-Boxen (wartet auf relingit-intern#2)'
   art: code-pr
   gate: ja
-  status: bereit
+  status: erledigt
   abhaengig_von: [R107]
 - id: R114
   titel: 'relingit-intern: Pflichtpruefung auch auf main bereitstellen (PRs ohne Buch sonst blockiert), Draft-PR'
@@ -799,5 +799,17 @@ auftraege:
   gate: ja
   status: erledigt
   abhaengig_von: []
+- id: R115
+  titel: 'P1: Korrekturen aus R113 in die Arbeitsfassungen einbauen'
+  art: code-pr
+  gate: ja
+  status: bereit
+  abhaengig_von: [R113]
+- id: R116
+  titel: 'S1: Browserlauf gegen absichtliches Ausblenden haerten (nach G-K1a)'
+  art: code-pr
+  gate: ja
+  status: wartet
+  abhaengig_von: [R111]
 wochenziel_kw50: 'Entscheidung Product Owner 04.12.2026: S1 abgenommen (G-K1a, geplant 07.12.), R113 fertig, Sichtung P1 mit G1 bis G7 begonnen; danach prueft der Planer einen frueheren P1-Termin.'
 hinweis_owner: 'Entscheidung 16.11.2026 (Product Owner): weiter, die Pause bis Jahresende ist verschoben (neuer Termin offen); damit gelten R86 (v1.40) und die Straenge A (Veroeffentlichung v1.39) und B (v1.40), R71/R72 bleiben geplant. Entscheidungen 06.11.2026: q15 Admin-Bereich mit Supabase ist Standardweg fuer neue Buchfassungen (FTP nur fuer Startseite, JavaScript, Impressum, Datenschutz); Reling-IT/relingit ist die endgueltige Adresse; PR #4 vor PR #5 mergen.'

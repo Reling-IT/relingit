@@ -1,0 +1,12 @@
+id: R115
+titel: 'P1: Korrekturen aus R113 in die Arbeitsfassungen einbauen (Entscheidungen Product Owner 04.12.2026)'
+art: code-pr
+gate: ja
+abhaengig_von:
+- R113
+status: bereit
+stand: 2026-12-04 06:10
+planer: Claude (Planer-Session)
+repo: privat
+notiz: Einzelheiten in der Auftragsnotiz auftraege/R115.md im privaten Repository (Regel vom 03.12.2026)
+grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten; oeffentlich nur Kurzverweise.
