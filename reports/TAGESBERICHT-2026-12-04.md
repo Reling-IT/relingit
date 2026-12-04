@@ -97,3 +97,21 @@ Abnahme G-K1a am 07.12.2026: erreichbar. Die vier Schritte des Arbeitspakets vom
 - Abnahmekriterium: Abnahme dokumentiert, die Entscheidungen zu R113 liegen vor oder sind als Fragen gestellt.
 - Vorbedingungen: Merge des Bericht-PRs in `relingit-intern` durch den Product Owner.
 - Risiken: Eine Änderung am Head vor der Abnahme macht Prüfung und Belege ungültig.
+
+## Nachtrag: nach dem Tagesabschluss (04.12.2026)
+
+- Der Bericht-PR in `relingit-intern` ist nachgearbeitet und am letzten Head ohne Muss und Soll geprüft (Unteragent mit eigenem Kontext). Der Product Owner hat ihn mit `--match-head-commit` gemergt; die CI dort ist grün. Damit ist die Vorbedingung des Arbeitspakets erfüllt.
+- PR #67 (Pilot-Stunden) ist vom Product Owner gemergt, Head ab66745, Merge-Commit a5185bb. Die CI auf `main` ist grün (Lauf 47271973153).
+- Die Sitzung hat nicht gemergt; die Merges hat der Product Owner per `!`-Befehl in dieser Sitzung ausgeführt (Projektregel).
+- Aufräumen nach Freigabe des Product Owners:
+  - Worktree `pv` war schon entfernt, nicht durch diese Sitzung.
+  - Worktrees `pilot1204` und `bericht-1204` sind entfernt, ebenso ihre lokalen Branches. Vorher geprüft: keine ungesicherten oder ignorierten Dateien, Stand in `origin/main`.
+  - In `relingit-intern` sind sechs gemergte Remote-Branches ohne offenen PR gelöscht. Der neue Branch `auftrag-notizen-r115-r116` stammt nicht aus dieser Sitzung und ist nicht angefasst.
+- Die lokalen Klone `relingit` (a5185bb) und `relingit-intern` sind per Fast-Forward auf `origin/main` nachgezogen.
+- Für die Planer-Session ist eine Nachricht formuliert (R113-Status, Hinweis zu R111, Folgeauftrag). Abschicken wird sie der Product Owner. An `ops/queue` hat die Sitzung nichts geändert.
+
+| Repository | Gemergte Remote-Branches | Worktrees zum Entfernen | Klon hinter `origin` oder doppelt | Offene PRs | Entwürfe |
+| --- | --- | --- | --- | --- | --- |
+| `Reling-IT/relingit` | 0 | 0 | Klon nein; Worktree `queue` 2 Commits hinter `origin/ops/queue` (nur gemeldet) | 0 | 0 |
+| `relingit-intern` (privat) | 0 | 0 | nein | 1 | 1 |
+| `relingit-agenten` (privat) | 0 | 0 | nein | 1 | 1 |
