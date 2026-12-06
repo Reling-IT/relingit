@@ -4,8 +4,8 @@ art: code-pr
 gate: ja
 abhaengig_von:
 - R101
-status: in_arbeit
-stand: '2026-12-03 07:35'
+status: erledigt
+stand: '2026-12-06 05:45'
 planer: Claude (Planer-Session)
 ziel: Ein Agentenkern (Auftrag, Werkzeuge, Protokoll) und ein Navis-Panel, das Fragen nur aus festen, erfundenen Fixtures beantwortet, mit Fundstelle und Stichtag, ohne jede Verbindung zu Sysingboard oder Hub. Abnahme ueber Gate G-K1a durch den Product Owner.
 schritte:
@@ -24,3 +24,4 @@ hinweis: 'Entscheidungen Product Owner: G-K0 abgenommen 27.11.2026 (mit Auflagen
   R114 und Merge durch den Product Owner). Entscheidung Product Owner 03.12.2026: Abnahme G-K1a vorgezogen auf Woche 2 (07.-13.12.), Voraussetzungen: relingit-intern#4 gemergt, Abgleich Kennzeichnungstext, Pruefvermerk AGT-44. Stand 03.12.2026: Abgleich Kennzeichnungstext und Pruefvermerk AGT-44 vorbereitet; Abnahme G-K1a in Woche 2. Einzelheiten nur im privaten Repository.'
 nachtraege:
 - '03.12.2026: Abnahme G-K1a am Montag, 07.12.2026 (Entscheidung Product Owner); bei offenem Muss am naechsten Tag.'
+- '06.12.2026: Gate G-K1a vom Product Owner abgenommen, mit Auflage R116; Einzelheiten privat.'
