@@ -4,6 +4,9 @@
 # Pfad im Projektprofil: Feld ziel in CLAUDE.md.
 # Der Product Owner formuliert, die KI entwirft. Fehlende Angaben stehen als offen.
 # Eine KI-Sitzung setzt kein Kriterium mit Abnahme selbst auf erfuellt, sondern vermerkt "wartet auf Abnahme".
+# Projekterweiterung zur Vorlage (Entscheidung Product Owner 07.12.2026): Ein Kriterium kann optional
+# "stand" (ein Wert aus messung.stufen) und "nachweis" (wer, wann, Auflagen) tragen. Das Feld
+# zielrahmen.stand bleibt das Datum des Zielrahmens.
 
 zielrahmen:
   stand: 2026-12-07
