@@ -101,3 +101,18 @@ Die Fragen aus dem Bericht wurden einzeln gestellt, jede mit Empfehlung. Der Pro
 | `relingit-agenten` (privat) | 1 | je zu offenem PR |
 
 Die Sitzung hat nicht gemergt.
+
+## Nachtrag: Merges und Aufräumen (07.12.2026)
+
+Gemergt hat der Product Owner per `!`-Befehl in dieser Sitzung (Projektregel). Die KI-Sitzung hat nicht gemergt. Jeder PR hatte am gemergten Head grüne CI und eine Zweitprüfung ohne Muss und Soll; bei #68 ist das zusätzlich durch gleiche Änderungszeilen vor und nach `update-branch` belegt.
+
+| PR | Head | Merge-Commit |
+| --- | --- | --- |
+| `Reling-IT/relingit` #69 (Pilot-Stunden) | de666d3 | 32a2a77 |
+| `Reling-IT/relingit` #68 (Zielrahmen G-K1a) | 68fdd9c (nach `update-branch`, geprüft war 9a49bd4) | b2e8a3b |
+
+In den privaten Repositories sind dazu vier PRs gemergt; Einzelheiten privat.
+
+- Aufräumen nach Freigabe des Product Owners: Fünf Worktrees zu gemergten PRs sind entfernt, ebenso ihre lokalen und Remote-Branches. Vorher wurde je Zweig geprüft: in `main` enthalten, sauber, keine ignorierten Dateien. Ein ignoriertes Laufprotokoll aus Testläufen ist auf Entscheidung des Product Owners verworfen.
+- Offene PRs aus KI-Sitzungen: `Reling-IT/relingit` 0, `relingit-intern` 1 (der Arbeitszweig für P1, bleibt bis G8), `relingit-agenten` 1.
+- Der Arbeitsklon steht auf `main` b2e8a3b.
