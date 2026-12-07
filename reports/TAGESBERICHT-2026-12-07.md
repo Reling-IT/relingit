@@ -116,3 +116,85 @@ In den privaten Repositories sind dazu vier PRs gemergt; Einzelheiten privat.
 - Aufräumen nach Freigabe des Product Owners: Fünf Worktrees zu gemergten PRs sind entfernt, ebenso ihre lokalen und Remote-Branches. Vorher wurde je Zweig geprüft: in `main` enthalten, sauber, keine ignorierten Dateien. Ein ignoriertes Laufprotokoll aus Testläufen ist auf Entscheidung des Product Owners verworfen.
 - Offene PRs aus KI-Sitzungen: `Reling-IT/relingit` 0, `relingit-intern` 1 (der Arbeitszweig für P1, bleibt bis G8), `relingit-agenten` 1.
 - Der Arbeitsklon steht auf `main` b2e8a3b.
+
+## Tagesabschluss, zweiter Teil (07.12.2026)
+
+Ergänzt den Tagesabschluss oben; nichts davon ist überschrieben. Zu privater Arbeit steht hier nur ein Kurzverweis, Einzelheiten stehen im Nachtrag zum privaten Sitzungsbericht.
+
+### Erreicht
+
+- In Reling-IT/relingit sind #68 und #69 gemergt (siehe Nachtrag oben). `main` steht auf b2e8a3b, CI grün (Lauf 47755301205).
+- Private Arbeit: Vier PRs sind gemergt. Der Arbeitszweig P1 ist auf `main` nachgezogen. Alle Entscheidungen des Product Owners vom 07.12. sind eingebaut und geprüft, ohne Muss und Soll. Die Sichtungsliste ist an den neuen Stand angeglichen und ohne Muss und Soll geprüft.
+- Aufräumen nach Freigabe: Die Worktrees und Zweige aller gemergten PRs sind entfernt.
+
+### Laufend und offen (TA-01)
+
+| Auftrag | Stand | Nächster Schritt |
+| --- | --- | --- |
+| R115 | eingebaut und geprüft (privat) | Abschluss mit P1 |
+| R107 | in Arbeit (privat), Sichtungsliste bereit | Sichtung G3 bis G5 und Probelauf lokal (Product Owner) |
+| R116 | erledigt, gemergt | Folgeauftrag durch die Planer-Session |
+
+### Offene PRs (TA-03)
+
+`Reling-IT/relingit`: 0. Privat: `relingit-intern` 3 (Arbeitszweig P1 bis G8, Sichtungsliste, Nachtrag Bericht), `relingit-agenten` 0. In `relingit-intern` ist die Grenze von 3 erreicht.
+
+### Aufräumen (TA-04)
+
+| Repository | Gemergte Remote-Branches | Worktrees zum Entfernen | Klon hinter `origin` oder doppelt | Offene PRs |
+| --- | --- | --- | --- | --- |
+| `Reling-IT/relingit` | 0; lokale Verweise `pr/63`, `pr/64` nur gemeldet | 0 | nein | 0 |
+| `relingit-intern` (privat) | 0 | 0 | nein | 3 |
+| `relingit-agenten` (privat) | 0 | 0 | nein | 0 |
+
+Nur gemeldet, außerhalb des Projekts: `C:\dev\wt-queue` (Worktree eines anderen Repositorys direkt unter `C:\dev`) und `C:\dev
+otfall-5.5` (heute neu gesehen, nicht aus dieser Sitzung).
+
+### Statusquelle (TA-05)
+
+`reports/STATUS.yaml`: R115 eingebaut und geprüft, R116 erledigt.
+
+### Ziel-Stand (TA-10)
+
+Quelle: `docs/ZIELE.yaml` auf `main` b2e8a3b.
+
+| Ziel | Stand | Aufgabe |
+| --- | --- | --- |
+| Hauptziel „Die Geschichte fortsetzen“ | offen | R107 |
+| Meilenstein P1 „Nora I“ | teilweise: Fassung v1.43 fertig und geprüft, Sichtungsliste bereit; offen sind G1 bis G8 und der Upload | R107 |
+| Verlässliche Freigabe, Kriterium 1 | erfüllt (CI auf `main` grün) | – |
+| Verlässliche Freigabe, Kriterium 2 | teilweise, wartet auf Abnahme mit dem Freigabebericht P1 | R107 |
+| Agenten, Kriterium 1 (AGT-13, AGT-33) | teilweise | R101-Nachtrag (Vorschlag) |
+| Agenten, Kriterium G-K1a | erfüllt (abgenommen 06.12.2026 durch den Product Owner; in `docs/ZIELE.yaml` seit #68) | Folgeauftrag zu R116 |
+| Barrierefreiheit Podcast | offen | R42 (wartet auf Voraussetzung) |
+
+### Pilot-Stunden (TA-09)
+
+1 Stunde, Angabe des Product Owners im Chat, eingetragen mit #69.
+
+### Termine (TA-11)
+
+Der Zielrahmen nennt keine Termine (`termin: offen`), deshalb nicht berechenbar.
+
+### Ideen (keine Aufträge)
+
+- Den Seitenabgleich der Sichtungsliste nach jedem Commit auf dem Arbeitszweig automatisch melden, zum Beispiel per pypdf-Seitenvergleich in der CI.
+
+### Nächste Aufgaben
+
+1. Sichtung P1 (G3 bis G5) und Probelauf lokal mit Paket ohne Audio (Product Owner, unterstützt durch die KI).
+2. Nachrichten an die Planer-Session (R106, Folgeauftrag R116, R107-Vermerke, Wochenziel, O9).
+3. Wochenstart KW 50 (auf Aufruf des Product Owners).
+
+### Arbeitspaket nächste Sitzung (ca. 2 Stunden)
+
+- Ziel: P1 bis zum Probelauf bringen.
+- Zielbezug: Meilenstein P1 „Nora I“; Wochenziel KW 50 „Sichtung P1 mit G1 bis G7 begonnen“.
+- Schritte:
+  1. Offene PRs im privaten Repository entscheiden (Sichtungsliste, Nachtrag Bericht).
+  2. Lokale Arbeitskopie von Reling-IT/relingit mit der Fassung v1.43 aufbauen (Buchquelle nach `source/`, PDF, `publish-release.ps1`, Paket mit `build-upload.ps1 -OhneAudio`), ohne Push.
+  3. Probelauf `freigabe-pruefen.ps1 -OhneGh` mit der vorbereiteten Sichtungsliste als `SICHTUNG-v1.43.md`; Befunde von G1 und G6 beheben.
+  4. Sichtung G3 bis G5 durch den Product Owner mit `vorschau.ps1`.
+- Abnahmekriterium: Der Probelauf zeigt G1 und G6 bestanden oder „nicht zutreffend“; die Sichtungsliste ist ausgefüllt oder ihre offenen Punkte sind benannt.
+- Vorbedingungen: Merge der Sichtungsliste (privat) durch den Product Owner; Planer-Session informiert.
+- Risiken: Jede Änderung am Arbeitszweig verschiebt Seiten und Datum; dann die Liste neu abgleichen und das Datum nachziehen. Der Übertragungs-PR macht den Text vor G8 öffentlich lesbar (entschieden am 07.12.).

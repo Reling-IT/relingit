@@ -658,11 +658,12 @@ auftraege:
   - id: R115
     status: in_arbeit
     start: 2026-12-07
-    hinweis: 'Korrekturen eingebaut, Zweitpruefung ohne Muss; ein Punkt wartet auf Entscheidung des Product Owners. Arbeit im privaten Repository; Einzelheiten in relingit-intern, berichte/2026-12-07-sitzung.md (AGT-44)'
+    hinweis: 'Korrekturen und alle Entscheidungen des Product Owners vom 07.12.2026 eingebaut, Zweitpruefung ohne Muss und Soll; Abschluss mit der Veroeffentlichung P1 (R107). Arbeit im privaten Repository; Einzelheiten in relingit-intern, berichte/2026-12-07-sitzung.md (AGT-44)'
   - id: R116
-    status: in_arbeit
+    status: erledigt
     start: 2026-12-07
-    hinweis: 'Entwurf mit gruener CI, wartet auf Entscheidung des Product Owners. Arbeit im privaten Repository; Einzelheiten in relingit-intern, berichte/2026-12-07-sitzung.md (AGT-44)'
+    ende: 2026-12-07
+    hinweis: 'Durch den Product Owner gemergt am 07.12.2026; Folgeauftrag (Pruefung ueber Bildpunkte) wird von der Planer-Session angelegt. Arbeit im privaten Repository; Einzelheiten in relingit-intern, berichte/2026-12-07-sitzung.md (AGT-44)'
   - id: R112
     status: erledigt
     start: 2026-12-02T05:30+01:00
