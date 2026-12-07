@@ -4,9 +4,12 @@
 # Pfad im Projektprofil: Feld ziel in CLAUDE.md.
 # Der Product Owner formuliert, die KI entwirft. Fehlende Angaben stehen als offen.
 # Eine KI-Sitzung setzt kein Kriterium mit Abnahme selbst auf erfuellt, sondern vermerkt "wartet auf Abnahme".
+# Projekterweiterung zur Vorlage (Entscheidung Product Owner 07.12.2026): Ein Kriterium kann optional
+# "stand" (ein Wert aus messung.stufen) und "nachweis" (wer, wann, Auflagen) tragen. Das Feld
+# zielrahmen.stand bleibt das Datum des Zielrahmens.
 
 zielrahmen:
-  stand: 2026-12-02
+  stand: 2026-12-07
   status: entwurf
   hauptziel:
     name: Die Geschichte fortsetzen
@@ -54,6 +57,8 @@ zielrahmen:
         - kriterium: Sprint S1 (Agentenkern und Navis-Panel mit Fixtures) ist vom Product Owner über Gate G-K1a abgenommen.
           beleg: Testfragen-Lauf, Browserlauf, Zweitprüfung, Abnahmevermerk
           abnahme: Product Owner (G-K1a)
+          stand: erfuellt
+          nachweis: 'abgenommen am 06.12.2026 durch den Product Owner; Auflage als Folgeauftrag R116'
           # Spätere Gates (G-K1b, G-K2) kommen als weitere Kriterien dazu.
     - name: Barrierefreiheit Podcast
       nutzen: Zu jeder Podcast-Folge gibt es eine Textfassung (WCAG 1.2.1).
