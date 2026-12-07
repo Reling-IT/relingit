@@ -62,7 +62,7 @@ Wochenziel KW 50 (Entscheidung des Product Owners vom 04.12.): S1 abgenommen (er
 
 ## Pilot-Stunden (TA-09)
 
-Frage an den Product Owner gestellt; Eintrag erst nach seiner Angabe.
+Angabe des Product Owners im Chat: 1 Stunde. Eingetragen mit PR #69 (siehe Nachtrag).
 
 ## Termine (TA-11)
 
@@ -82,3 +82,22 @@ Der Zielrahmen nennt keine Termine (`termin: offen`), deshalb nicht berechenbar.
 1. Entscheidungen des Product Owners zu den Fragen im privaten Bericht.
 2. Sichtung P1 nach G1 bis G7 (Product Owner) mit der vorbereiteten Liste.
 3. Wochenstart KW 50 (auf Aufruf des Product Owners).
+
+## Nachtrag: Entscheidungen des Product Owners (Chat, 07.12.2026)
+
+Die Fragen aus dem Bericht wurden einzeln gestellt, jede mit Empfehlung. Der Product Owner ist allen Empfehlungen gefolgt. Zu privater Arbeit steht hier nur ein Kurzverweis; Einzelheiten stehen im privaten Bericht.
+
+- Pilot-Stunden 07.12.: 1 Stunde. PR #69, Head de666d3, CI grün, Zweitprüfung ohne Muss und Soll.
+- Zielrahmen: Die Felder `stand` und `nachweis` bleiben und sind im Dateikopf erklärt. PR #68, Head 9a49bd4, CI grün, Zweitprüfung Runde 2 ohne Muss.
+- R115: Zwei offene Punkte sind entschieden und eingebaut. Die Zweitprüfung fand kein Muss und kein Soll. Einzelheiten privat.
+- Freigabeweg P1, Version, Podcast und „Neu in“ sind entschieden; die Planer-Session vermerkt das in R107.
+- R106 wird über die Planer-Session angepasst. Zu R116 wird ein Folgeauftrag angelegt (Planer-Session).
+- Zwei Worktrees zu heute gelöschten Branches sind nach Freigabe entfernt. Vorher wurde ein ignorierter Ordner mit Laufprotokollen gesichert.
+
+| Repository | Offene PRs | Worktrees |
+| --- | --- | --- |
+| `Reling-IT/relingit` | 2 (#68, #69) | `queue`, `rep`, `ziele`, `pilot1207` (je zu offenem PR oder geschütztem Branch) |
+| `relingit-intern` (privat) | 3 (Grenze erreicht) | je zu offenem PR |
+| `relingit-agenten` (privat) | 1 | je zu offenem PR |
+
+Die Sitzung hat nicht gemergt.
