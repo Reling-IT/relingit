@@ -198,3 +198,11 @@ Der Zielrahmen nennt keine Termine (`termin: offen`), deshalb nicht berechenbar.
 - Abnahmekriterium: Der Probelauf zeigt G1 und G6 bestanden oder „nicht zutreffend“; die Sichtungsliste ist ausgefüllt oder ihre offenen Punkte sind benannt.
 - Vorbedingungen: Merge der Sichtungsliste (privat) durch den Product Owner; Planer-Session informiert.
 - Risiken: Jede Änderung am Arbeitszweig verschiebt Seiten und Datum; dann die Liste neu abgleichen und das Datum nachziehen. Der Übertragungs-PR macht den Text vor G8 öffentlich lesbar (entschieden am 07.12.).
+
+### Nachtrag zum zweiten Teil
+
+- Der Product Owner hat die Sichtungsliste (privat) gemergt: am geprüften Head, mit `--match-head-commit`. Worktree, lokaler Zweig und Remote-Zweig sind entfernt, vorher geprüft: „in `main` enthalten, sauber“. Das Löschen des Remote-Zweigs hat der Product Owner im Chat freigegeben.
+- Damit ist die Vorbedingung des Arbeitspakets „Merge der Sichtungsliste“ erfüllt.
+- Offene PRs privat: `relingit-intern` 2 (Arbeitszweig P1 bis G8, Nachtrag Bericht).
+- Entscheidung des Product Owners: Die Zweitprüfung des Berichtsnachtrags läuft in der nächsten Sitzung. Sie ist dort Schritt 0 des Arbeitspakets, danach folgt der Merge durch den Product Owner.
+- Offene Fragen: keine.
