@@ -132,3 +132,9 @@ Heute erledigt waren Seitenabgleich und Probelauf. Die Schritte 1, 2 und 5 häng
 - Privat (Kurzverweis nach AGT-44): Der Product Owner hat den Berichtsnachtrag und R117 gemergt, beide geprüft und mit grüner CI. R117 ist damit erledigt (`reports/STATUS.yaml`).
 - Aufräumen nach Freigabe des Product Owners: Die Worktrees der drei gemergten PRs sind entfernt, ebenso ihre lokalen Branches. Zwei Remote-Branches in den privaten Repositories sind gelöscht. Vorher geprüft: sauber, Head in `main` enthalten. Ein ignoriertes Laufprotokoll aus Testläufen ist auf Entscheidung des Product Owners verworfen.
 - Es bleiben die Worktrees `p1-probe` (Sichtung P1), `queue` und `rep`. Die KI-Sitzung hat nicht gemergt.
+
+## Nachtrag: offene Fragen entschieden (08.12.2026)
+
+Der Product Owner hat beide offenen Fragen aus dem Tagesabschluss entschieden, je mit der Empfehlung der KI. Es sind zwei kleine Textpunkte für P1; die Einzelheiten stehen privat (AGT-44).
+
+Folge für das Arbeitspaket: Der neue Schritt 1 ist, die beiden Textpunkte auf dem privaten Arbeitszweig umzusetzen. Danach werden Datum und Versionszeile nachgezogen, die PDF neu erzeugt, die Seitenangaben der Sichtungsliste neu abgeglichen, und es folgt eine Zweitprüfung. Erst danach sichtet der Product Owner G3 bis G5. Offene Fragen: keine.
