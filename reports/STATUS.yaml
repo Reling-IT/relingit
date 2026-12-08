@@ -668,7 +668,7 @@ auftraege:
   - id: R117
     status: in_arbeit
     start: 2026-12-08
-    hinweis: 'Folgeauftrag zu R116 (Pruefung ueber Bildpunkte), Entwurfs-PR relingit-agenten#4 (privat), Head 19dcbaa, CI gruen, Zweitpruefung Runde 3 ohne Muss und Soll, Merge nur nach Freigabe des Product Owners. Einzelheiten privat (AGT-44)'
+    hinweis: 'Folgeauftrag zu R116 (Pruefung ueber Bildpunkte), Entwurfs-PR im privaten Repository, CI gruen, Zweitpruefung ohne Muss und Soll, Merge nur nach Freigabe des Product Owners. Einzelheiten privat (AGT-44)'
   - id: R112
     status: erledigt
     start: 2026-12-02T05:30+01:00

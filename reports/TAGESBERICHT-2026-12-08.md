@@ -56,9 +56,9 @@ Dabei galt: kein Merge ohne Freigabe je Head, kein Tag, kein Upload. Nach AGT-44
 ## Offene PRs (TA-03)
 
 - `Reling-IT/relingit`: [PR #71](https://github.com/Reling-IT/relingit/pull/71), Head 03b539f, wartet auf die Freigabe.
-- Privat (nur Titel und ID nach TP-09):
-  - `relingit-intern`: 3 PRs, die Grenze ist erreicht. Darunter der Arbeitszweig P1 (#2) und der Berichtsnachtrag (#17, Head 6aa6288, geprüft).
-  - `relingit-agenten`: 1 PR, R117 (#4, Head 19dcbaa, geprüft).
+- Privat (nur Kurzverweis nach AGT-44):
+  - `relingit-intern`: 3 PRs, die Grenze ist erreicht. Darunter der Arbeitszweig P1 und der Berichtsnachtrag (geprüft).
+  - `relingit-agenten`: 1 PR, R117 (geprüft).
 
 Die Sitzung hat nicht gemergt.
 
@@ -107,7 +107,7 @@ Heute erledigt waren Seitenabgleich und Probelauf. Die Schritte 1, 2 und 5 häng
 ## Fragen an den Product Owner
 
 1. Freigabe für #71 am Head 03b539f.
-2. Freigabe für die privaten PRs #17 (6aa6288) und #4 (19dcbaa).
+2. Freigabe für die zwei geprüften privaten PRs (Berichtsnachtrag, R117); Heads stehen im privaten Repository.
 3. Entfernen der Worktrees `links` und `p1-probe`.
 4. Pilot-Stunden heute (TA-09): Angabe des Product Owners ausstehend.
 
