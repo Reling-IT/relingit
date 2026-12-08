@@ -7,9 +7,13 @@
 # Projekterweiterung zur Vorlage (Entscheidung Product Owner 07.12.2026): Ein Kriterium kann optional
 # "stand" (ein Wert aus messung.stufen) und "nachweis" (wer, wann, Auflagen) tragen. Das Feld
 # zielrahmen.stand bleibt das Datum des Zielrahmens.
+# Termine der Meilensteine sind Richttermine (Ziele, keine Zusagen), solange fest leer ist.
+# Richttermine P1 bis P4: Entscheidung Product Owner 08.12.2026 (im Chat; vorher Vorschlag der KI).
+# P3 setzt Gate G-K2 voraus; G-K2 hat keinen Termin. Ist G-K2 bis dahin nicht abgenommen,
+# verschieben sich P3 und P4.
 
 zielrahmen:
-  stand: 2026-12-07
+  stand: 2026-12-08
   status: entwurf
   hauptziel:
     name: Die Geschichte fortsetzen
@@ -75,7 +79,7 @@ zielrahmen:
             hat die Tore G1 bis G8 bestanden beziehungsweise erteilt und ist getaggt.
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
-      termin: offen
+      termin: '2026-12-20'  # Richttermin, Entscheidung Product Owner 08.12.2026
       fest: ''
     - name: Zweite Veröffentlichung nach v1.40 (P2)
       inhalt: Fehler  # Kurzname (Entscheidung Product Owner 01.12.2026)
@@ -86,7 +90,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: offen
+      termin: '2027-01-17'  # Richttermin, Entscheidung Product Owner 08.12.2026
       fest: ''
     - name: Dritte Veröffentlichung nach v1.40 (P3)
       inhalt: 'Nora II, erst nach Gate G-K2'  # Kurzname (Entscheidung Product Owner 01.12.2026)
@@ -97,7 +101,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: offen
+      termin: '2027-02-28'  # Richttermin, Entscheidung Product Owner 08.12.2026; setzt Gate G-K2 voraus
       fest: ''
     - name: Vierte Veröffentlichung nach v1.40 (P4)
       inhalt: Abschluss  # Kurzname (Entscheidung Product Owner 01.12.2026)
@@ -108,7 +112,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: offen
+      termin: '2027-04-11'  # Richttermin, Entscheidung Product Owner 08.12.2026
       fest: ''
   ideen_fuer_die_zukunft: []
   nichtziele: []
