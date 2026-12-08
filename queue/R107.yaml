@@ -4,7 +4,7 @@ art: code-pr
 gate: ja
 abhaengig_von: []
 status: in_arbeit
-stand: '2026-12-08 05:10'
+stand: '2026-12-08 07:35'
 planer: Claude (Planer-Session)
 ziel: 'Neuer Abschnitt in Teil 1 der Buchquelle mit drei Episoden um die Auszubildende (Arbeitstitel: Der Antrag, Zurueckspielen, Die Uebung) und zugehoerige Boxen im Anhang. Die Texte liefert der Product Owner als freigegebene Entwuerfe; Claude Code baut nur ein.'
 schritte:
@@ -22,3 +22,4 @@ hinweis: 'Entscheidungen Product Owner 28.11.2026: Idee 20 zuerst; Arbeitsfassun
   Quellenzeile der Box mit Abrufdatum). Boxen 2 und 3 noch nicht freigegeben. Im Buch keine Kammer nennen. Ebenfalls 02.12.2026: Boxen 2 "ISMS in Grundzuegen" und 3 "Projektarbeit in Zahlen" als Arbeitsstand freigegeben, Einbau mit v1.43 (gleiche Datei, Abschnitte Box 2 und Box 3). Stand 02.12.2026: relingit-intern#2 mit v1.41 und v1.42 (Head d692063, CI Buch rendern gruen, 88 Seiten, hinter main). Naechster Schritt v1.43 Die Uebung mit Boxen 2 und 3. Stand 03.12.2026: Arbeitsfassungen v1.41 bis v1.43 vollstaendig (privat); offen: Sichtung und G1 bis G8. Einzelheiten nur im privaten Repository (Entscheidung Product Owner 03.12.2026).'
 nachtraege:
 - 'Entscheidungen Product Owner 07.12.2026: P1 traegt v1.43; G3 bis G5 und Probelauf lokal ohne Push, danach Uebertragungs-PR, voller Lauf, dann G8; Podcast nach dem Upload, G6-Audio nicht zutreffend; "Neu in v1.43" nennt alles seit v1.40.'
+- '08.12.2026: Probelauf lokal bestanden, soweit lokal moeglich; zwei Textpunkte entschieden. Sichtung G3 bis G5 durch den Product Owner am 09.12.2026; Richttermin P1 20.12.2026.'
