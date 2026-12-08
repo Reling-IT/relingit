@@ -1,4 +1,4 @@
-stand: 2026-12-07T12:00+01:00
+stand: 2026-12-08T06:30+01:00
 repo: Reling-IT/relingit
 quelle_queue: 'origin/ops/queue 71cfb3d (Stand 16.11. 06:10, Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert), vorher e94d7c5, vorher 103c0f6, vorher 25506ea, vorher 75c5d53, vorher 750ce73, 02cbacf (Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert); vorher origin/ops/queue 59aac02; vorher origin/ops/queue ab9e873 (vorher 3a99d68, a071da7, f355790, 0f77f9f) (Planer Claude, Cloud-Sitzung, Co-Authored-By und Claude-Session-Link; Commit nicht signiert)'
 hinweis_queue: 'Commit 08ec617 ("x", Konto claude, Signatur verifiziert) traegt weder Co-Authored-By noch Claude-Session-Link. Inhalt unauffaellig und deckungsgleich mit dem Owner-Auftrag vom 06.11.2026; ausgefuehrt auf ausdrueckliche Anweisung des Owners, als Abweichung gemeldet.'
@@ -656,14 +656,19 @@ auftraege:
     status: erledigt
     hinweis: 'Pflichtpruefung im privaten Repository auch auf main; durch den Product Owner gemergt am 03.12.2026. Arbeit im privaten Repository; Stand und offene Punkte in relingit-intern, berichte/2026-12-03-sitzung.md (AGT-44, Entscheidung des Product Owners 03.12.2026)'
   - id: R115
-    status: in_arbeit
+    status: erledigt
     start: 2026-12-07
-    hinweis: 'Korrekturen und alle Entscheidungen des Product Owners vom 07.12.2026 eingebaut, Zweitpruefung ohne Muss und Soll; Abschluss mit der Veroeffentlichung P1 (R107). Arbeit im privaten Repository; Einzelheiten in relingit-intern, berichte/2026-12-07-sitzung.md (AGT-44)'
+    ende: 2026-12-07
+    hinweis: 'Korrekturen und alle Entscheidungen des Product Owners vom 07.12.2026 eingebaut, Zweitpruefung ohne Muss und Soll; erledigt laut ops/queue 8af7a86 (08.12.2026); die Veroeffentlichung folgt mit P1 (R107). Arbeit im privaten Repository; Einzelheiten in relingit-intern, berichte/2026-12-07-sitzung.md (AGT-44)'
   - id: R116
     status: erledigt
     start: 2026-12-07
     ende: 2026-12-07
     hinweis: 'Durch den Product Owner gemergt am 07.12.2026; Folgeauftrag (Pruefung ueber Bildpunkte) wird von der Planer-Session angelegt. Arbeit im privaten Repository; Einzelheiten in relingit-intern, berichte/2026-12-07-sitzung.md (AGT-44)'
+  - id: R117
+    status: in_arbeit
+    start: 2026-12-08
+    hinweis: 'Folgeauftrag zu R116 (Pruefung ueber Bildpunkte), Entwurfs-PR relingit-agenten#4 (privat), Head 19dcbaa, CI gruen, Zweitpruefung Runde 3 ohne Muss und Soll, Merge nur nach Freigabe des Product Owners. Einzelheiten privat (AGT-44)'
   - id: R112
     status: erledigt
     start: 2026-12-02T05:30+01:00
