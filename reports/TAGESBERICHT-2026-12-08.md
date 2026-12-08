@@ -128,4 +128,7 @@ Heute erledigt waren Seitenabgleich und Probelauf. Die Schritte 1, 2 und 5 häng
 - Der Product Owner hat [PR #71 Zielrahmen: Richttermine P1 bis P4](https://github.com/Reling-IT/relingit/pull/71) selbst gemergt: Head 03b539f, Merge-Commit 5fc36c9. Die Richttermine stehen damit auf `main`.
 - Pilot-Stunden 08.12. (TA-09): 2 Stunden, Angabe des Product Owners im Chat. Eingetragen mit [PR #72 Pilot-Steckbrief: Stunden 08.12.2026](https://github.com/Reling-IT/relingit/pull/72), Head 83a80ad. Die Zweitprüfung fand kein Muss.
 - Die Worktrees `links` (zu #70) und `termine` (zu #71) sind nach Freigabe des Product Owners entfernt, ebenso ihre lokalen Branches. Vorher geprüft: sauber, keine ignorierten Dateien, Head in `main` enthalten. Der Worktree `p1-probe` bleibt für die Sichtung.
-- Offen: die zwei privaten Merges (Kurzverweis nach AGT-44).
+- Der Product Owner hat [PR #72 Pilot-Steckbrief: Stunden 08.12.2026](https://github.com/Reling-IT/relingit/pull/72) selbst gemergt: Head 83a80ad, Merge-Commit c973601. In `Reling-IT/relingit` ist jetzt kein PR mehr offen.
+- Privat (Kurzverweis nach AGT-44): Der Product Owner hat den Berichtsnachtrag und R117 gemergt, beide geprüft und mit grüner CI. R117 ist damit erledigt (`reports/STATUS.yaml`).
+- Aufräumen nach Freigabe des Product Owners: Die Worktrees der drei gemergten PRs sind entfernt, ebenso ihre lokalen Branches. Zwei Remote-Branches in den privaten Repositories sind gelöscht. Vorher geprüft: sauber, Head in `main` enthalten. Ein ignoriertes Laufprotokoll aus Testläufen ist auf Entscheidung des Product Owners verworfen.
+- Es bleiben die Worktrees `p1-probe` (Sichtung P1), `queue` und `rep`. Die KI-Sitzung hat nicht gemergt.

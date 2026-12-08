@@ -666,9 +666,10 @@ auftraege:
     ende: 2026-12-07
     hinweis: 'Durch den Product Owner gemergt am 07.12.2026; Folgeauftrag (Pruefung ueber Bildpunkte) wird von der Planer-Session angelegt. Arbeit im privaten Repository; Einzelheiten in relingit-intern, berichte/2026-12-07-sitzung.md (AGT-44)'
   - id: R117
-    status: in_arbeit
+    status: erledigt
     start: 2026-12-08
-    hinweis: 'Folgeauftrag zu R116 (Pruefung ueber Bildpunkte), Entwurfs-PR im privaten Repository, CI gruen, Zweitpruefung ohne Muss und Soll, Merge nur nach Freigabe des Product Owners. Einzelheiten privat (AGT-44)'
+    ende: 2026-12-08
+    hinweis: 'Folgeauftrag zu R116 (Pruefung ueber Bildpunkte), PR im privaten Repository, CI gruen, Zweitpruefung ohne Muss und Soll, durch den Product Owner gemergt am 08.12.2026. Einzelheiten privat (AGT-44)'
   - id: R112
     status: erledigt
     start: 2026-12-02T05:30+01:00
