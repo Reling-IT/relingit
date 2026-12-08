@@ -1,0 +1,13 @@
+id: R117
+titel: 'S1: Pixelpruefung der Kennzeichnung gegen Malschichten (Folgeauftrag zu R116)'
+art: code-pr
+gate: ja
+abhaengig_von:
+- R116
+status: bereit
+stand: 2026-12-08 05:10
+planer: Claude (Planer-Session)
+repo: privat
+notiz: Einzelheiten in der Auftragsnotiz auftraege/R117.md im privaten Repository (Regel vom 03.12.2026)
+grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten; oeffentlich nur Kurzverweise.
+hinweis: Entscheidung Product Owner 07.12.2026 (Folgeauftrag zu R116).

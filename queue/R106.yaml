@@ -1,10 +1,10 @@
 id: R106
-titel: 'Anhang der naechsten Buchfassung: die neun Standards in gleicher Darstellung (Draft-PR)'
+titel: 'Anhang der naechsten Buchfassung: die zehn Standards in gleicher Darstellung (Draft-PR)'
 art: code-pr
 gate: ja
 abhaengig_von: []
 status: geplant
-stand: 2026-11-27 08:25
+stand: '2026-12-08 05:10'
 planer: Claude (Planer-Session)
 ziel: Im Buchanhang alle neun Standards gleich darstellen (Kurzname, Zweck, Bezug zu Navis und Lumen). Der Entwurf KI-Agenten in Apps gehoert erst dazu, wenn Bernd ihn als Standard annimmt.
 schritte:
@@ -15,3 +15,5 @@ nachweis: Draft-PR, Bericht mit Belegen
 grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten, keine Personennamen ausser Rollen, keine Kosten. Hoechstens 3 offene Agenten-PRs; Start nur durch Bernd.
 repo: Reling-IT/relingit
 hinweis: 'Entscheidung Bernd 27.11.2026: Anhang Gleiche Darstellung fuer alle neun, Auftrag ja als geplant. Entscheidung Bernd 27.11.2026: Standard KI-Agenten in Apps bleibt Entwurf, Neuentscheidung nach S3; R106 erst danach.'
+nachtraege:
+- 'Entscheidung Product Owner 07.12.2026: auf zehn Standards umstellen (Standard KI-Agenten in Apps als Entwurf mit Kennzeichnung), Bedingung "erst nach Annahme" entfaellt; Einbau mit Arbeitsfassung v1.49 laut Plan.'

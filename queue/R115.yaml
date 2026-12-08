@@ -4,9 +4,11 @@ art: code-pr
 gate: ja
 abhaengig_von:
 - R113
-status: bereit
-stand: 2026-12-04 06:10
+status: erledigt
+stand: '2026-12-08 05:10'
 planer: Claude (Planer-Session)
 repo: privat
 notiz: Einzelheiten in der Auftragsnotiz auftraege/R115.md im privaten Repository (Regel vom 03.12.2026)
 grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten; oeffentlich nur Kurzverweise.
+nachtraege:
+- '07.12.2026: erledigt (Arbeitsfassung privat, Pruefung ohne Muss); Einzelheiten privat.'

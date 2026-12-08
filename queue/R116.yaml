@@ -4,11 +4,12 @@ art: code-pr
 gate: ja
 abhaengig_von:
 - R111
-status: bereit
-stand: '2026-12-06 05:45'
+status: erledigt
+stand: '2026-12-08 05:10'
 planer: Claude (Planer-Session)
 repo: privat
 notiz: Einzelheiten in der Auftragsnotiz auftraege/R116.md im privaten Repository (Regel vom 03.12.2026)
 grenzen: Kein Merge, kein Tag, kein Upload, keine Zugangsdaten; oeffentlich nur Kurzverweise.
 nachtraege:
 - '06.12.2026: bereit (G-K1a abgenommen).'
+- '07.12.2026: erledigt (gemergt nach Freigabe des Product Owners); Folgeauftrag R117 (Pixelpruefung).'
