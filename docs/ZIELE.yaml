@@ -8,7 +8,11 @@
 # "stand" (ein Wert aus messung.stufen) und "nachweis" (wer, wann, Auflagen) tragen. Das Feld
 # zielrahmen.stand bleibt das Datum des Zielrahmens.
 # Termine der Meilensteine sind Richttermine (Ziele, keine Zusagen), solange fest leer ist.
-# Vorschlag der KI vom 08.12.2026 (Meta-Auftrag 06.12.); der Product Owner entscheidet.
+# Vorschlag der KI vom 08.12.2026 (Auftrag des Product Owners im Chat am 08.12.2026, Meta-Auftrag
+# vom 06.12.); der Product Owner entscheidet. P1 folgt dem Acht-Wochen-Plan (spätestens Woche 7).
+# P2 bis P4: Die Abstände sind eine Annahme der KI aus dem Umfang laut Plan (Anzahl der
+# Arbeitsfassungen), nicht aus gemessenem Fortschritt. P3 setzt Gate G-K2 voraus; G-K2 hat
+# keinen Termin. Ist G-K2 bis dahin nicht abgenommen, verschieben sich P3 und P4.
 
 zielrahmen:
   stand: 2026-12-08
@@ -77,7 +81,7 @@ zielrahmen:
             hat die Tore G1 bis G8 bestanden beziehungsweise erteilt und ist getaggt.
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
-      termin: '2027-01-17'  # Richttermin, Vorschlag der KI 08.12.2026: Ende Woche 7 des Acht-Wochen-Plans (11.-17.01.2027)
+      termin: '2027-01-17'  # Richttermin, Vorschlag der KI 08.12.2026: spätestens Ende Woche 7 des Acht-Wochen-Plans (11.-17.01.2027)
       fest: ''
     - name: Zweite Veröffentlichung nach v1.40 (P2)
       inhalt: Fehler  # Kurzname (Entscheidung Product Owner 01.12.2026)
@@ -99,7 +103,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: '2027-03-28'  # Richttermin, Vorschlag der KI 08.12.2026: P2 plus sechs Wochen für v1.46 bis v1.49; setzt Gate G-K2 voraus
+      termin: '2027-03-28'  # Richttermin, Vorschlag der KI 08.12.2026: P2 plus sechs Wochen für v1.46 bis v1.49; nur wenn G-K2 bis dahin abgenommen ist
       fest: ''
     - name: Vierte Veröffentlichung nach v1.40 (P4)
       inhalt: Abschluss  # Kurzname (Entscheidung Product Owner 01.12.2026)
