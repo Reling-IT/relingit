@@ -10,6 +10,12 @@ Diese Datei ist knapp und verweist auf die vorhandenen Regeln. Sie ersetzt keine
 - Aufträge und gemeinsame Regeln: `queue/INDEX.yaml` auf dem Branch `ops/queue`. Berichte und Status: `reports/` auf dem Branch `ops/reports`.
 - `main` wird nur über einen Pull Request mit grüner CI geändert. Gemergt wird nicht von einer KI-Sitzung.
 
+## Berichte und Meldungen
+
+- Jede Meldung zu einem Thread, einer Sitzung, einem PR oder einem Issue nennt einen anklickbaren Link mit Titel, besonders wenn eine Freigabe oder Entscheidung des Product Owners nötig ist. Beispiel: `[PR #68 Zielrahmen G-K1a](https://github.com/Reling-IT/relingit/pull/68)`.
+- Ist keine URL bekannt: Titel und ID nennen und dazuschreiben, dass der Link fehlt.
+- Das gilt auch für Tagesstart, Tagesabschluss und die Protokolle auf `ops/reports`. Herkunft: Regel des Product Owners für alle Projekte vom 07.12.2026.
+
 ## Tagesstart und Tagesabschluss
 
 Die Sitzungsroutine folgt ADG `SITZUNGSROUTINE.md` (bmarnau-standards/ai-development-governance, Entwurf). Der Tagesstart ist in [docs/TAGESSTART.md](docs/TAGESSTART.md) beschrieben, der Tagesabschluss im claude.ai-Skill `tagesabschluss-reling-it`. Die Protokolle liegen als signierte Commits auf `ops/reports`. Weil dieses Repository öffentlich ist, gilt TP-09: im Protokoll nur Rollen, keine Kosten, Vertrags- oder Entscheidungsinterna und keine Hinweise auf Sicherheitslücken.
