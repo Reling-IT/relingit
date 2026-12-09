@@ -23,3 +23,5 @@ hinweis: 'Entscheidungen Product Owner 28.11.2026: Idee 20 zuerst; Arbeitsfassun
 nachtraege:
 - 'Entscheidungen Product Owner 07.12.2026: P1 traegt v1.43; G3 bis G5 und Probelauf lokal ohne Push, danach Uebertragungs-PR, voller Lauf, dann G8; Podcast nach dem Upload, G6-Audio nicht zutreffend; "Neu in v1.43" nennt alles seit v1.40.'
 - '08.12.2026: Probelauf lokal bestanden, soweit lokal moeglich; zwei Textpunkte entschieden. Sichtung G3 bis G5 durch den Product Owner am 09.12.2026; Richttermin P1 20.12.2026.'
+- 'Entscheidungen Product Owner 08.12.2026 (Textpunkte P1): "Neu in v1.43" nennt zusaetzlich die neue Personenliste und den Wegweiser zum zweiten Erzaehlstrang; die Quellenzeile der Anhang-Box "Notfallhandbuch" nennt zusaetzlich den Abruf vom 07.12.2026. Danach Datum und Versionszeile nachziehen, PDF neu erzeugen, Seitenangaben der Sichtungsliste abgleichen, Zweitpruefung; erst dann Sichtung G3 bis G5.'
+- 'Entscheidung Product Owner 08.12.2026 (Richttermine im Zielrahmen docs/ZIELE.yaml): P1 20.12.2026, P2 17.01.2027, P3 28.02.2027 (setzt Gate G-K2 voraus), P4 11.04.2027.'
