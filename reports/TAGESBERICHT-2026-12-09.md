@@ -80,7 +80,7 @@ Am 08.12. waren es 6 Schritte; heute sind die Korrekturen und G5 erledigt. Die S
 ## Fragen an den Product Owner
 
 1. Ergebnisse der Nachsichtung G3 und der Sichtung G4 (Einzelheiten privat). Annahme ohne Antwort: Der Übertragungs-PR beginnt nicht.
-2. Pilot-Stunden heute (TA-09): Angabe des Product Owners ausstehend; ohne Antwort „keine Angabe“.
+2. Pilot-Stunden heute (TA-09): beantwortet, siehe Nachtrag.
 
 ## Arbeitspaket nächste Sitzung (ca. 2 Stunden)
 
@@ -93,3 +93,7 @@ Am 08.12. waren es 6 Schritte; heute sind die Korrekturen und G5 erledigt. Die S
 - Abnahmekriterium: Der Übertragungs-PR ist offen, die CI ist grün, G1 bis G7 sind bestanden.
 - Vorbedingungen: Sichtung G3 und G4 durch den Product Owner.
 - Risiken: Jede weitere Textänderung kann Seiten verschieben; die letzte Seite ist voll. Der Übertragungs-PR macht den Text vor G8 öffentlich lesbar (entschieden am 07.12.).
+
+## Nachtrag: Pilot-Stunden (09.12.2026)
+
+- Pilot-Stunden 09.12. (TA-09): 2 Stunden, Angabe des Product Owners im Chat. Eingetragen mit [PR #74 Pilot-Steckbrief: Stunden 09.12.2026](https://github.com/Reling-IT/relingit/pull/74); er wartet auf Zweitprüfung und Freigabe.
