@@ -5,9 +5,9 @@
  * Local story files remain available as an offline and failure fallback.
  */
 const fallbackRelease = {
-  version: "1.40",
-  date: "16. November 2026",
-  pageCount: 80,
+  version: "1.43",
+  date: "9. Dezember 2026",
+  pageCount: 94,
 };
 
 let release = fallbackRelease;
