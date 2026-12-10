@@ -52,3 +52,7 @@ sitzungsroutine:
     - Auftrag R29 in ops/queue (Tagesabschluss-Prüfung); lokale Löschungen nur über Auftrag R13
     - repo-aktualisieren.ps1 (Arbeitskopie per Fast-Forward aktualisieren, siehe README.md)
 ```
+
+Entscheidungsrunde (Product Owner, 10.12.2026; Vorschlag ADG TS-09): Offene Fragen sammle ich während des Tagesstarts und arbeite mit der Empfehlung als Annahme weiter. Am Ende zeige ich zuerst eine Übersicht „Offene Fragen“ (Nr., Frage im Klartext, Empfehlung, Annahme), danach jede Frage einzeln als Entscheidung mit Optionen, Empfehlung zuerst; jede Merge-Freigabe ist eine eigene Entscheidung. Letzte Zeile: „Bereit für neue Aufgaben“ (Blockiertes in derselben Zeile).
+
+Tagesabschluss-Ergänzung (Product Owner, 07.12.2026; ADG #85, Übernahme offen): Nach git fetch --prune den Standardzweig des eigenen Arbeitsklons mit git pull --ff-only nachziehen, wenn der Arbeitsbaum sauber ist, sonst nur melden (nie mergen oder rebasen). Gemergte Branches nur lokal löschen. Im Bericht je eine Zeile „Zielbezug der Sitzung“ (welches Ziel, oder „keiner“ mit Grund; „keiner“ ohne Wartung/Sicherheit als Grund steht an erster Stelle und wird als Frage gestellt) und „Technische Schulden“ (neu entstanden mit Ort, oder „keine bekannt“). Bericht höchstens 15 Zeilen vor dem YAML-Block.
