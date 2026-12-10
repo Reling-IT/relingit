@@ -49,7 +49,7 @@ sitzungsroutine:
     - docs/TAGESSTART.md (Runbook Tagesstart)
     - claude.ai-Skill tagesabschluss-reling-it (Tagesabschluss, Teile A bis D)
     - claude/tagesabschluss.md (Langfassung im Claude-Projekt, nicht im Repository)
-    - Auftrag R29 in ops/queue (Tagesabschluss-Prüfung); lokale Löschungen nur über Auftrag R13
+    - Auftrag R29 in ops/queue (Tagesabschluss-Prüfung); lokale Löschungen nur über Auftrag R13 (OneDrive-Ordner) bzw. R118 (Git-Branches)
     - repo-aktualisieren.ps1 (Arbeitskopie per Fast-Forward aktualisieren, siehe README.md)
 ```
 
@@ -59,4 +59,4 @@ Leerlaufmeldung (Product Owner, 10.12.2026; Vorschlag ADG #90, Grundsätze): Nac
 
 Verständliche Fragen (Product Owner, 10.12.2026; Vorschlag ADG #90): Jede Frage an den Nutzer und jede Meldung, die eine Benachrichtigung auslöst, hat die Form „\<Projekt> (\<Rechner>): \<Frage im Klartext mit Verb>? Empfehlung: \<Antwort>“ (Rechner = $env:COMPUTERNAME). Höchstens zwei Zeilen, Einzelheiten (Head-SHA, CI, Fundstellen) erst danach. Keine Kürzel und keine bloßen Nummern: „Änderungsvorschlag“ statt „PR“, „zusammenführen“ statt „mergen“, Nummer nur hinter dem Klartext-Titel, Repository im Klartext. Beispiel statt „Merge #20“: „Reling IT (HUGOSURF2023): Änderungsvorschlag 20 ‚Sichtungsliste erste Veröffentlichung‘ im internen Repository zusammenführen? Empfehlung: ja“. Bei Auswahlfragen steht in der kurzen Überschrift der Projektname, nicht der Gegenstand.
 
-Tagesabschluss-Ergänzung (Product Owner, 07.12.2026; ADG #85, Übernahme offen): Nach git fetch --prune den Standardzweig des eigenen Arbeitsklons mit git pull --ff-only nachziehen, wenn der Arbeitsbaum sauber ist, sonst nur melden (nie mergen oder rebasen). Gemergte Branches nur lokal löschen (über Auftrag R13). Im Bericht je eine Zeile „Zielbezug der Sitzung“ (welches Ziel, oder „keiner“ mit Grund; „keiner“ ohne Wartung/Sicherheit als Grund steht an erster Stelle und wird als Frage gestellt) und „Technische Schulden“ (neu entstanden mit Ort, oder „keine bekannt“). Bericht höchstens 15 Zeilen vor dem YAML-Block.
+Tagesabschluss-Ergänzung (Product Owner, 07.12.2026; ADG #85, Übernahme offen): Nach git fetch --prune den Standardzweig des eigenen Arbeitsklons mit git pull --ff-only nachziehen, wenn der Arbeitsbaum sauber ist, sonst nur melden (nie mergen oder rebasen). Gemergte Branches nur lokal löschen (über Auftrag R118). Im Bericht je eine Zeile „Zielbezug der Sitzung“ (welches Ziel, oder „keiner“ mit Grund; „keiner“ ohne Wartung/Sicherheit als Grund steht an erster Stelle und wird als Frage gestellt) und „Technische Schulden“ (neu entstanden mit Ort, oder „keine bekannt“). Bericht höchstens 15 Zeilen vor dem YAML-Block.
