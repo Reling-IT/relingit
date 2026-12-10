@@ -95,3 +95,9 @@ Schritt 2 hängt am Product Owner. Bis zum 17.12. erreichbar. Keine Planänderun
 - Abnahmekriterium: v1.43 live, Prüfung Exit 0, Tag gesetzt.
 - Vorbedingungen: Upload durch den Product Owner; Freigabe für den Tag.
 - Risiken: Ergeben die Kammerseiten neue Inhalte, wäre eine Textänderung mit neuer Sichtung nötig; die letzte PDF-Seite ist voll.
+
+## Nachtrag: Merges nach dem Tagesabschluss (10.12.2026)
+
+- [PR #79 Löschregel auf Auftrag R118 umstellen](https://github.com/Reling-IT/relingit/pull/79): gemergt durch den Product Owner am geprüften Head `8e54d83`, Merge `bf909d0`.
+- [PR #80 Pilot-Steckbrief: Stunden 10.12.2026](https://github.com/Reling-IT/relingit/pull/80): vom Product Owner nachgezogen und gemergt am Head `495a214` (Merge `cba7b08`). Geprüft war `99ddb50`; `495a214` ist dessen Merge mit `main` (Inhalt von #79), `docs/PILOT.md` byte-gleich. Keine eigene Zweitprüfung an `495a214`, Grund: reines Nachziehen ohne inhaltliche Änderung. CI auf `main` grün.
+- Offene PRs in `Reling-IT/relingit`: keine.
