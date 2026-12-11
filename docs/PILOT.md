@@ -2,7 +2,7 @@
 
 Vorlage nach `REPOSITORY_BASISHYGIENE.md` („Mindestausstattung je Art“) und `SITZUNGSROUTINE.md` (TA-09) aus `bmarnau-standards/ai-development-governance`, Datei `vorlagen/pilot-steckbrief.md`. Ablage im Repository als `docs/PILOT.md`, Pfad im Projektprofil (`steckbrief` in [CLAUDE.md](../CLAUDE.md)). Nur belegte Angaben; Unbekanntes als `unklar`.
 
-Stand: 10.12.2026 (Tagesabschluss, Stunden 10.12.); zuvor 09.12.2026 (Tagesabschluss, Stunden 09.12.); zuvor 08.12.2026 (Tagesabschluss, Stunden 08.12.); zuvor 07.12.2026 (Tagesabschluss, Stunden 07.12.); zuvor 04.12.2026 (Tagesabschluss, Stunden 04.12.); zuvor 02.12.2026 (Tagesabschluss, Stunden 02.12.); zuvor 01.12.2026 (Tagesabschluss, Stunden 01.12.), zuvor 30.11.2026 (Tagesabschluss, Stunden 30.11.; Verweis auf den Zielrahmen `docs/ZIELE.yaml`), zuvor 29.11.2026 (Tagesabschluss, Stunden 29.11.), zuvor 27.11.2026 (Stunden 24. und 27.11.), korrigiert am 24.11.2026 (Auftrag R92), angelegt am 12.11.2026 mit Auftrag R73 (`queue/R73.yaml` auf dem Branch `ops/queue`). Berichte, auf die verwiesen wird, liegen unter `reports/` auf dem Branch `ops/reports`.
+Stand: 11.12.2026 (Tagesabschluss, Stunden 11.12.); zuvor 10.12.2026 (Tagesabschluss, Stunden 10.12.); zuvor 09.12.2026 (Tagesabschluss, Stunden 09.12.); zuvor 08.12.2026 (Tagesabschluss, Stunden 08.12.); zuvor 07.12.2026 (Tagesabschluss, Stunden 07.12.); zuvor 04.12.2026 (Tagesabschluss, Stunden 04.12.); zuvor 02.12.2026 (Tagesabschluss, Stunden 02.12.); zuvor 01.12.2026 (Tagesabschluss, Stunden 01.12.), zuvor 30.11.2026 (Tagesabschluss, Stunden 30.11.; Verweis auf den Zielrahmen `docs/ZIELE.yaml`), zuvor 29.11.2026 (Tagesabschluss, Stunden 29.11.), zuvor 27.11.2026 (Stunden 24. und 27.11.), korrigiert am 24.11.2026 (Auftrag R92), angelegt am 12.11.2026 mit Auftrag R73 (`queue/R73.yaml` auf dem Branch `ops/queue`). Berichte, auf die verwiesen wird, liegen unter `reports/` auf dem Branch `ops/reports`.
 
 ## Kurzprofil
 
@@ -39,8 +39,9 @@ Stunden trägt nur der Product Owner ein oder nennt sie auf Nachfrage im Tagesab
 | 08.12.2026 | 2 | keine Angabe |
 | 09.12.2026 | 2 | keine Angabe |
 | 10.12.2026 | 2 | keine Angabe |
+| 11.12.2026 | 2 | keine Angabe |
 
-Summe bisher: 36 (12., 14., 15., 16., 23., 24., 27., 29., 30.11., 01., 02., 04., 07., 08., 09. und 10.12.2026; für andere Tage keine Angabe). Belege: TAGESBERICHT-2026-11-14.md, TAGESBERICHT-2026-11-15.md, TAGESBERICHT-2026-11-16.md, TAGESBERICHT-2026-11-23.md, TAGESBERICHT-2026-11-24.md, TAGESBERICHT-2026-11-27.md, TAGESBERICHT-2026-11-29.md, TAGESBERICHT-2026-11-30.md, TAGESBERICHT-2026-12-01.md, TAGESBERICHT-2026-12-02.md, TAGESBERICHT-2026-12-04.md, TAGESBERICHT-2026-12-07.md, TAGESBERICHT-2026-12-08.md, TAGESBERICHT-2026-12-09.md und TAGESBERICHT-2026-12-10.md (TA-09; 29., 30.11., 01., 02., 04., 07., 08., 09. und 10.12. Angabe des Product Owners im Chat; 23., 24. und 27.11. Angabe des Product Owners im Chat, 24. und 27.11. am 27.11.2026 genannt); 15.11. vom Product Owner am 16.11.2026 bestätigt (3 am Tag und 4 am Abend).
+Summe bisher: 38 (12., 14., 15., 16., 23., 24., 27., 29., 30.11., 01., 02., 04., 07., 08., 09., 10. und 11.12.2026; für andere Tage keine Angabe). Belege: TAGESBERICHT-2026-11-14.md, TAGESBERICHT-2026-11-15.md, TAGESBERICHT-2026-11-16.md, TAGESBERICHT-2026-11-23.md, TAGESBERICHT-2026-11-24.md, TAGESBERICHT-2026-11-27.md, TAGESBERICHT-2026-11-29.md, TAGESBERICHT-2026-11-30.md, TAGESBERICHT-2026-12-01.md, TAGESBERICHT-2026-12-02.md, TAGESBERICHT-2026-12-04.md, TAGESBERICHT-2026-12-07.md, TAGESBERICHT-2026-12-08.md, TAGESBERICHT-2026-12-09.md, TAGESBERICHT-2026-12-10.md und TAGESBERICHT-2026-12-11.md (TA-09; 29., 30.11., 01., 02., 04., 07., 08., 09., 10. und 11.12. Angabe des Product Owners im Chat; 23., 24. und 27.11. Angabe des Product Owners im Chat, 24. und 27.11. am 27.11.2026 genannt); 15.11. vom Product Owner am 16.11.2026 bestätigt (3 am Tag und 4 am Abend).
 
 ## Nutzen
 
