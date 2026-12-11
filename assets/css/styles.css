@@ -765,6 +765,8 @@ footer nav { text-align: right; }
   bottom: 24px;
   z-index: 20;
   width: min(340px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
   padding: 20px 22px 18px;
   border: 1px solid var(--cyan);
   border-radius: 3px;
@@ -848,9 +850,14 @@ footer nav { text-align: right; }
     bottom: 16px;
     left: 16px;
     width: auto;
+    max-height: calc(100vh - 32px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hinweiskarte { animation: none; }
+}
+
+@media print {
+  .hinweiskarte { display: none; }
 }

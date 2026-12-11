@@ -247,17 +247,30 @@ function zeigeHinweiskarte() {
   if (hinweisGesehen()) return;
 
   const karte = baueHinweiskarte();
+  const fusszeile = document.querySelector("body > footer");
   let gezeigt = false;
   let zeitgeber;
 
+  // Platz am Seitenende, damit die feste Karte keine Fußzeilenlinks verdeckt.
+  function platzSchaffen() {
+    document.body.style.paddingBottom = karte.isConnected
+      ? `${karte.offsetHeight + 32}px`
+      : "";
+  }
+
   function schliessen() {
+    const fokusInKarte = karte.contains(document.activeElement);
     karte.remove();
     document.removeEventListener("keydown", beiTaste);
+    window.removeEventListener("resize", platzSchaffen);
+    platzSchaffen();
     hinweisMerken();
+    // Fokus dort fortsetzen, wo die Karte in der Tab-Reihenfolge stand.
+    if (fokusInKarte) fusszeile?.querySelector("a")?.focus();
   }
 
   function beiTaste(event) {
-    if (event.key === "Escape") schliessen();
+    if (event.key === "Escape" && !event.isComposing) schliessen();
   }
 
   function zeigen() {
@@ -265,8 +278,11 @@ function zeigeHinweiskarte() {
     gezeigt = true;
     window.clearTimeout(zeitgeber);
     window.removeEventListener("scroll", zeigen);
-    document.body.append(karte);
+    if (fusszeile) fusszeile.before(karte);
+    else document.body.append(karte);
+    platzSchaffen();
     document.addEventListener("keydown", beiTaste);
+    window.addEventListener("resize", platzSchaffen, { passive: true });
   }
 
   karte
@@ -276,6 +292,10 @@ function zeigeHinweiskarte() {
   window.addEventListener("scroll", zeigen, { passive: true });
 }
 
-zeigeHinweiskarte();
-
 loadRelease();
+
+try {
+  zeigeHinweiskarte();
+} catch (error) {
+  console.warn("Hinweiskarte konnte nicht angezeigt werden.", error);
+}
