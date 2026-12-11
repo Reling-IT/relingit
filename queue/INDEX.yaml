@@ -824,5 +824,13 @@ auftraege:
   status: geplant
   abhaengig_von: []
   hinweis: 'Entscheidung Product Owner 10.12.2026: eigener Auftrag fuer lokale Git-Branches statt R13 (R13 betrifft den OneDrive-Ordner und ist erledigt). Nur gemergte Branches, nur lokal; vor dem Entfernen von Worktrees auch ignorierte Dateien bewerten. Bezug: CLAUDE.md, Tagesabschluss-Ergaenzung.'
+- id: R119
+  titel: 'Agenten: Betriebsweg klaeren (geschaeftliches Konto, Vertrag zur Auftragsverarbeitung; EA-09, AGT-26) vor G-K2'
+  art: lesen
+  gate: ja
+  status: geplant
+  abhaengig_von: []
+  faellig: '2027-02-14'
+  hinweis: 'Entscheidung Product Owner 11.12.2026: eigener Auftrag, erledigt spaetestens zur Abnahme G-K2 (Richttermin 2027-02-14), damit die Demo vor einer ersten Weitergabe an Dritte (E2, Workshop) bereit ist. Grundlage: Standard KI-Agenten in Apps, Abschnitt 12, Punkt 7. Einzelheiten nur im internen Repository; hier nur Rollen. Keine Vertraege abschliessen, keine Konten anlegen: Ergebnis ist eine Entscheidungsvorlage fuer den Product Owner.'
 wochenziel_kw50: 'Entscheidung Product Owner 04.12.2026: S1 abgenommen (G-K1a, geplant 07.12.), R113 fertig, Sichtung P1 mit G1 bis G7 begonnen; danach prueft der Planer einen frueheren P1-Termin.'
 hinweis_owner: 'Entscheidung 16.11.2026 (Product Owner): weiter, die Pause bis Jahresende ist verschoben (neuer Termin offen); damit gelten R86 (v1.40) und die Straenge A (Veroeffentlichung v1.39) und B (v1.40), R71/R72 bleiben geplant. Entscheidungen 06.11.2026: q15 Admin-Bereich mit Supabase ist Standardweg fuer neue Buchfassungen (FTP nur fuer Startseite, JavaScript, Impressum, Datenschutz); Reling-IT/relingit ist die endgueltige Adresse; PR #4 vor PR #5 mergen.'
