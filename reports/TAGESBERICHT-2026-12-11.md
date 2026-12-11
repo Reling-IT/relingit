@@ -88,3 +88,11 @@ Rechenweg: Am 10.12. waren 4 Schritte offen (Kammerseiten, Upload, Live-Prüfung
 - Abnahmekriterium: v1.43 live, `-NurPruefen` Exit 0, Tag gesetzt.
 - Vorbedingungen: Upload durch den Product Owner; Freigabe für den Tag und für das Entfernen von `p1-probe`.
 - Risiken: Neue Inhalte der Kammerseiten erzwingen Textänderung, neue Sichtung und neues Paket; die letzte PDF-Seite ist voll.
+
+## Nachtrag (11.12.2026, zweiter Aufruf Tagesabschluss)
+
+- [PR #86 Pilot-Steckbrief: Stunden 11.12.2026](https://github.com/Reling-IT/relingit/pull/86): gemergt durch den Product Owner am Head 0d5c5b3 (Squash, Commit ac12132), CI auf `main` grün. Pilot-Stunden 11.12.: 2 (Summe 38).
+- `main` steht jetzt auf ac12132. Gegenüber a74dd7d ändert sich nur `docs/PILOT.md`, das nicht im Upload-Paket liegt; Paket `0F7AE0D1…` und Upload-Checkliste v1.43 bleiben gültig, Tag v1.43 weiter auf a74dd7d.
+- Worktree `pilot` von der Sitzung selbst entfernt (sauber, ohne gesonderte Freigabe); lokaler Branch `pilot-stunden-20261211` bleibt (wegen Squash nicht als gemergt erkannt), Löschen nach R118 mit Freigabe, zusammen mit `p1-probe` nach dem Upload.
+- Offene PRs: 0. `main`, `ops/queue`, `ops/reports` synchron mit `origin`.
+
