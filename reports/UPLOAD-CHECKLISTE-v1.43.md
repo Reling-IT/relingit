@@ -5,7 +5,7 @@ datum: 2026-12-11
 
 # Upload-Checkliste v1.43
 
-Meilenstein P1 „Nora I“, Auftrag R107. Upload geplant am **Donnerstag, 17.12.2026** (Richttermin P1: 20.12.2026). Stand dieser Checkliste: `main` **8e8d9d6** (nach #81, #82, #84 und [PR #83 Hinweiskarte „Neu bei Reling IT“](https://github.com/Reling-IT/relingit/pull/83)). Die erste Fassung vom 11.12.2026 (Commit 9c711d5, Stand cba7b08, Paket `DDCB377B…`) ist damit überholt.
+Meilenstein P1 „Nora I“, Auftrag R107. Upload geplant am **Donnerstag, 17.12.2026** (Richttermin P1: 20.12.2026). Stand dieser Checkliste: `main` **a74dd7d** (nach #81, #82, #84, [PR #83 Hinweiskarte „Neu bei Reling IT“](https://github.com/Reling-IT/relingit/pull/83) und [PR #85 Hinweiskarte: Schließen unter älterem Safari, Fokus nach Mausklick](https://github.com/Reling-IT/relingit/pull/85)). Überholt sind die Fassungen 9c711d5 (Stand cba7b08, Paket `DDCB377B…`) und 927242d (Stand 8e8d9d6, Paket `42A8BE0B…`).
 
 Erstellt von einer KI-Sitzung auf Auftrag des Product Owners im Chat. Upload, Admin-Bereich und Tag macht bzw. gibt der Product Owner frei.
 
@@ -14,12 +14,12 @@ Erstellt von einer KI-Sitzung auf Auftrag des Product Owners im Chat. Upload, Ad
 | Feld | Wert |
 |---|---|
 | Datei | `output/ftp/relingit-upload-v1.43-2026-12-09-ohne-audio.zip` im Arbeitsklon `C:\dev\relingit` (nicht in Git) |
-| SHA-256 | `42A8BE0B7B07F5F5B286711805AABA187AC74BAF9D3D000BBF72BD25CB4B6D73` |
-| Größe | 7045273 Byte, 41 Einträge (40 Nutzdateien + Manifest) |
-| Gebaut aus | `main` 8e8d9d6 (Merge #83); `./scripts/publish-release.ps1 -OhneAudio -VergleichMit v1.40`, Exit 0; Archiv `archive/ftp-packages/20261211-070518-565` (enthält das überholte Paket `DDCB377B…`) |
-| Prüfung | `pruefe-paket.ps1 -ErwartetHash 42A8BE0B… -Vorgaenger <Paket v1.40 C4107586…>`, Exit 0: 40 von 40 Prüfsummen gleich Manifest; gegenüber v1.40 8 Nutzdateien geändert, 32 unverändert, 0 neu, 0 entfallen |
-| Vorher | `scripts/ci-check.ps1` Exit 0; `Invoke-Pester -Path tests` 112 von 112 bestanden (11.12.2026, `main` 8e8d9d6) |
-| Freigabe | Sichtung G3 bis G5 vollständig Ja (privat), G8 im [PR #77 Geschichte v1.43](https://github.com/Reling-IT/relingit/pull/77) durch den Product Owner; Hinweiskarte und Datenschutzsatz in PR #83 (Wortlaut vom Product Owner bestätigt) |
+| SHA-256 | `0F7AE0D1EC4B32156A0932AE20251B2514AB76F4C58D48607FECBEED8FA7C32C` |
+| Größe | 7045293 Byte, 41 Einträge (40 Nutzdateien + Manifest) |
+| Gebaut aus | `main` a74dd7d (Merge #85); `./scripts/publish-release.ps1 -OhneAudio -VergleichMit v1.40`, Exit 0; Archiv `archive/ftp-packages/20261211-075158-618` (enthält das überholte Paket `42A8BE0B…`) |
+| Prüfung | `pruefe-paket.ps1 -ErwartetHash 0F7AE0D1…`, Exit 0: 40 von 40 Prüfsummen gleich Manifest. Gegen Paket v1.40 (`C4107586…`): 8 Nutzdateien geändert, 32 unverändert, 0 neu, 0 entfallen. Gegen das überholte Paket `42A8BE0B…`: nur `assets/js/app.js` geändert |
+| Vorher | `scripts/ci-check.ps1` Exit 0; `Invoke-Pester -Path tests` 113 von 113 bestanden; CI auf `main` grün ([Lauf 48730899757](https://github.com/Reling-IT/relingit/actions/runs/48730899757)) (11.12.2026, `main` a74dd7d) |
+| Freigabe | Sichtung G3 bis G5 vollständig Ja (privat), G8 im [PR #77 Geschichte v1.43](https://github.com/Reling-IT/relingit/pull/77) durch den Product Owner; Hinweiskarte und Datenschutzsatz in PR #83 (Wortlaut vom Product Owner bestätigt), Nacharbeit in PR #85 (vom Product Owner am geprüften Head 6795b6c zusammengeführt) |
 
 Gegenüber v1.40 geändert (8): `datenschutz.html`, `index.html`, `lesen.html`, `anhang.html`, `assets/css/styles.css`, `assets/js/app.js`, `story/current/fahrt-zum-kunden.html`, `story/current/geschichte.pdf`.
 
@@ -38,7 +38,7 @@ Gegenüber v1.40 geändert (8): `datenschutz.html`, `index.html`, `lesen.html`, 
 
 ## Supabase und Speicher
 
-Sollwerte aus `scripts/live-pruefen.ps1 -NurSollwerte`, Stand 8e8d9d6 (unverändert gegenüber cba7b08; #83 ändert die Buchfassung nicht).
+Sollwerte aus `scripts/live-pruefen.ps1 -NurSollwerte`, Stand a74dd7d (unverändert gegenüber cba7b08; #83 und #85 ändern die Buchfassung nicht).
 
 | Feld in `story_release` (id=current) | Sollwert |
 |---|---|
@@ -53,7 +53,7 @@ Sollwerte aus `scripts/live-pruefen.ps1 -NurSollwerte`, Stand 8e8d9d6 (unveränd
 | workshop-handout.pdf | 217169 | `1ed0758b7d9d9fb9ea39201f50d3212b0c068ecc4c86e8aff5f53cc9328a0700` |
 | workshop-handout.html | 7054 (Zeilenenden LF) | `a75c8e4c859ff2bca0106b617c90f267e64bbbfcd47ac2974fec6d1485946a63` |
 
-Live-Stand vor dem Upload (`publish-release.ps1 -NurPruefen`, Abruf 2026-12-11T06:05:47Z, Exit 1 wie erwartet): 6 Abweichungen. `story_release` steht auf 1.40, 16. November 2026, 80 Seiten; `geschichte.pdf` und `fahrt-zum-kunden.html` im Speicher sind alt; `assets/js/app.js` auf dem Webspace ist alt. Handout (beide Dateien) und `index.html` (ohne Rückfallwerte) sind bereits gleich Soll.
+Live-Stand vor dem Upload (`publish-release.ps1 -NurPruefen`, Abruf 2026-12-11T06:52:16Z, Sollstand a74dd7d, Exit 1 wie erwartet): 6 Abweichungen. `story_release` steht auf 1.40, 16. November 2026, 80 Seiten; `geschichte.pdf` und `fahrt-zum-kunden.html` im Speicher sind alt; `assets/js/app.js` auf dem Webspace ist alt. Handout (beide Dateien) und `index.html` (ohne Rückfallwerte) sind bereits gleich Soll.
 
 ## Reihenfolge
 
@@ -62,7 +62,7 @@ Abweichend von der allgemeinen Reihenfolge in der Ausgabe von `live-pruefen.ps1`
 ## Vor dem Upload
 
 - [ ] 1. **Am 15. oder 16.12.2026:** Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“ neu abrufen (nur lesend). Bei Abweichung erst entscheiden (ggf. Textänderung mit neuer Sichtung und neuem Paket), dann hochladen.
-- [ ] 2. Am Upload-Tag: `git fetch`; `main` noch 8e8d9d6? Sonst Paket neu bauen und diese Checkliste nachziehen. Prüfsumme des ZIP mit `42A8BE0B…6D73` vergleichen.
+- [ ] 2. Am Upload-Tag: `git fetch`; `main` noch a74dd7d? Sonst Paket neu bauen und diese Checkliste nachziehen. Prüfsumme des ZIP mit `0F7AE0D1…C32C` vergleichen.
 
 ## Upload am 17.12.2026
 
@@ -70,9 +70,10 @@ Abweichend von der allgemeinen Reihenfolge in der Ausgabe von `live-pruefen.ps1`
 - [ ] 4. Admin-Bereich: Dateien in `story/current` (Buchfassung HTML und PDF; Handout nicht)
 - [ ] 5. FTP: `assets/js/app.js`, `assets/css/styles.css`, `datenschutz.html`, `index.html`, `lesen.html`, `anhang.html` aus dem Paket
 - [ ] 6. `./scripts/publish-release.ps1 -NurPruefen` mit Exit 0, Ausgabe mit Zeitstempel im R09-Bericht
-- [ ] 7. Startseite im privaten Fenster gesichtet (hartes Neuladen: `app.js` wird ohne Versionskennung geladen); Hinweiskarte erscheint, „Jetzt lesen“ führt zu „Der Antrag“; `datenschutz.html` zeigt den neuen Absatz
-- [ ] 8. Danach Tag v1.43 auf den Commit, aus dem das Paket gebaut wurde (8e8d9d6; nur mit Freigabe)
+- [ ] 7. Startseite im privaten Fenster gesichtet (hartes Neuladen: `app.js` wird ohne Versionskennung geladen); Hinweiskarte erscheint, „Jetzt lesen“ führt zu „Der Antrag“; `datenschutz.html` zeigt den neuen Absatz. Wenn möglich auch unter Safari: Karte lässt sich schließen
+- [ ] 8. Danach Tag v1.43 auf den Commit, aus dem das Paket gebaut wurde (a74dd7d; nur mit Freigabe)
 
 ## Offen
 
-- Die vierte Zweitprüfung von PR #83 (Head 9d6406a, ohne Muss) nennt zwei Soll-Befunde in `assets/js/app.js`: Unter Safari vor 15.4 lässt sich die Karte nicht schließen; nach dem Schließen per Maus springt die Tab-Reihenfolge an die Fußzeile. Eine Korrektur wäre ein eigener PR; danach müssten Paket und Checkliste erneut nachgezogen werden. Entscheidung beim Product Owner.
+- Erledigt: Die zwei Soll-Befunde der vierten Zweitprüfung zu PR #83 (Safari vor 15.4, Fokus nach Mausklick) sind mit PR #85 behoben.
+- Folgeauftrag (Vorschlag, nach dem Upload): `scripts/ci-check.ps1` meldet nichts, wenn `link:` im Block der Hinweiskarte fehlt; die Fassung in einfachen Anführungszeichen hat keinen eigenen Test (Zweitprüfung zu PR #85, Soll 1 und 2). Betrifft nur das Prüfskript, nicht das Paket.
