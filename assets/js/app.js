@@ -10,6 +10,25 @@ const fallbackRelease = {
   pageCount: 94,
 };
 
+/* ===== PFLEGESTELLE Hinweiskarte „Neu bei Reling IT“ =====
+ * Einzige Stelle für Inhalt und Fassungskennung der Karte auf der Startseite.
+ * Je Veröffentlichung: fassung auf die neue Version setzen (z. B. "v1.44"),
+ * dann erscheint die Karte auch bei allen wieder, die sie geschlossen haben.
+ * Ablauf: docs/NEUE-GESCHICHTE.md, Abschnitt „Hinweiskarte auf der Startseite“.
+ */
+const neuigkeiten = {
+  fassung: "v1.43",
+  titel: "Neu bei Reling IT",
+  neu: {
+    teil: "Nora I",
+    geschichten: ["Der Antrag", "Zurückspielen", "Die Übung"],
+    link: "lesen.html#kap-der-antrag",
+    linkText: "Jetzt lesen",
+  },
+  demnaechst: { teil: "Fehler", wann: "voraussichtlich Januar 2027" },
+};
+/* ===== Ende PFLEGESTELLE ===== */
+
 let release = fallbackRelease;
 
 function hasSupabaseConfig(config) {
@@ -159,4 +178,132 @@ if (
   heroVideo.play().catch(() => {});
 }
 
+// Hinweiskarte „Neu bei Reling IT“. Einziger Speicherzugriff: nach dem
+// Schließen der Merker HINWEIS_SCHLUESSEL mit der Fassungskennung als Wert.
+const HINWEIS_SCHLUESSEL = "relingit-hinweis-gesehen";
+
+function hinweisGesehen() {
+  try {
+    return window.localStorage.getItem(HINWEIS_SCHLUESSEL) === neuigkeiten.fassung;
+  } catch {
+    return false;
+  }
+}
+
+function hinweisMerken() {
+  try {
+    window.localStorage.setItem(HINWEIS_SCHLUESSEL, neuigkeiten.fassung);
+  } catch {
+    // Ohne Speicher erscheint die Karte beim nächsten Besuch wieder.
+  }
+}
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function anzahlText(anzahl) {
+  if (anzahl === 1) return " mit einer Geschichte";
+  const wort = ["", "", "zwei", "drei", "vier", "fünf", "sechs"][anzahl] ?? String(anzahl);
+  return wort ? ` mit ${wort} Geschichten` : "";
+}
+
+function baueHinweiskarte() {
+  const karte = element("aside", "hinweiskarte");
+  karte.id = "hinweiskarte";
+  karte.setAttribute("aria-labelledby", "hinweiskarte-titel");
+
+  const titel = element("h2", "", neuigkeiten.titel);
+  titel.id = "hinweiskarte-titel";
+
+  const schliessen = element("button", "hinweiskarte-schliessen", "×");
+  schliessen.type = "button";
+  schliessen.setAttribute("aria-label", "Hinweis schließen");
+
+  const neu = element("p");
+  neu.append(
+    element("span", "hinweiskarte-label", "Neu"),
+    ` Teil „${neuigkeiten.neu.teil}“${anzahlText(neuigkeiten.neu.geschichten.length)}:`,
+  );
+  const liste = element("ul");
+  neuigkeiten.neu.geschichten.forEach((name) => {
+    liste.append(element("li", "", name));
+  });
+  const link = element("a", "hinweiskarte-link", neuigkeiten.neu.linkText);
+  link.href = neuigkeiten.neu.link;
+
+  const demnaechst = element("p", "hinweiskarte-demnaechst");
+  demnaechst.append(
+    element("span", "hinweiskarte-label", "Demnächst"),
+    ` Teil „${neuigkeiten.demnaechst.teil}“, ${neuigkeiten.demnaechst.wann}.`,
+  );
+
+  karte.append(titel, schliessen, neu, liste, link, demnaechst);
+  return karte;
+}
+
+function zeigeHinweiskarte() {
+  if (hinweisGesehen()) return;
+
+  const karte = baueHinweiskarte();
+  const fusszeile = document.querySelector("body > footer");
+  let gezeigt = false;
+  let zeitgeber;
+
+  // Platz am Seitenende, damit die feste Karte keine Fußzeilenlinks verdeckt.
+  function platzSchaffen() {
+    document.body.style.paddingBottom = karte.isConnected
+      ? `${karte.offsetHeight + 32}px`
+      : "";
+  }
+
+  function schliessen() {
+    // Lag der Fokus in der Karte, geht er an die Fußzeile weiter (dort stand
+    // die Karte in der Tab-Reihenfolge). Bei Tastaturbedienung wird der Link
+    // sichtbar gemacht; nach einem Mausklick bleibt die Seite, wo sie ist.
+    const fokusInKarte = karte.contains(document.activeElement);
+    const perTastatur = Boolean(karte.querySelector(":focus-visible"));
+    karte.remove();
+    document.removeEventListener("keydown", beiTaste);
+    window.removeEventListener("resize", platzSchaffen);
+    platzSchaffen();
+    hinweisMerken();
+    // Fokus dort fortsetzen, wo die Karte in der Tab-Reihenfolge stand.
+    if (fokusInKarte) {
+      fusszeile?.querySelector("a")?.focus({ preventScroll: !perTastatur });
+    }
+  }
+
+  function beiTaste(event) {
+    if (event.key === "Escape" && !event.isComposing) schliessen();
+  }
+
+  function zeigen() {
+    if (gezeigt) return;
+    gezeigt = true;
+    window.clearTimeout(zeitgeber);
+    window.removeEventListener("scroll", zeigen);
+    if (fusszeile) fusszeile.before(karte);
+    else document.body.append(karte);
+    platzSchaffen();
+    document.addEventListener("keydown", beiTaste);
+    window.addEventListener("resize", platzSchaffen, { passive: true });
+  }
+
+  karte
+    .querySelector(".hinweiskarte-schliessen")
+    .addEventListener("click", schliessen);
+  zeitgeber = window.setTimeout(zeigen, 3000);
+  window.addEventListener("scroll", zeigen, { passive: true });
+}
+
 loadRelease();
+
+try {
+  zeigeHinweiskarte();
+} catch (error) {
+  console.warn("Hinweiskarte konnte nicht angezeigt werden.", error);
+}
