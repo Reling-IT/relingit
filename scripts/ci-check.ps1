@@ -530,6 +530,8 @@ if ($hinweisBlock.Success) {
         $hinweisFassung.Groups['fassung'].Value -ne "v$($appRelease.Groups['version'].Value)") {
         Write-Host "Hinweis: Hinweiskarte in assets/js/app.js hat Fassung $($hinweisFassung.Groups['fassung'].Value), die Version ist $($appRelease.Groups['version'].Value). Inhalt und fassung pflegen (docs/NEUE-GESCHICHTE.md, Hinweiskarte)."
     }
+} elseif ($appText -match '\bneuigkeiten\b') {
+    Write-Host "Hinweis: Block 'const neuigkeiten = { ... };' in assets/js/app.js nicht lesbar; Sprungziel und Fassung der Hinweiskarte ungeprüft."
 }
 
 # Eine schnelle Signaturprüfung erkennt beschädigte oder falsch benannte PDFs.

@@ -261,16 +261,20 @@ function zeigeHinweiskarte() {
   }
 
   function schliessen() {
-    // Nur bei Tastaturbedienung (sichtbarer Fokus) den Fokus weitergeben;
-    // nach einem Mausklick bleibt die Seite, wo sie ist.
-    const fokusInKarte = Boolean(karte.querySelector(":focus-visible"));
+    // Lag der Fokus in der Karte, geht er an die Fußzeile weiter (dort stand
+    // die Karte in der Tab-Reihenfolge). Bei Tastaturbedienung wird der Link
+    // sichtbar gemacht; nach einem Mausklick bleibt die Seite, wo sie ist.
+    const fokusInKarte = karte.contains(document.activeElement);
+    const perTastatur = Boolean(karte.querySelector(":focus-visible"));
     karte.remove();
     document.removeEventListener("keydown", beiTaste);
     window.removeEventListener("resize", platzSchaffen);
     platzSchaffen();
     hinweisMerken();
     // Fokus dort fortsetzen, wo die Karte in der Tab-Reihenfolge stand.
-    if (fokusInKarte) fusszeile?.querySelector("a")?.focus({ preventScroll: true });
+    if (fokusInKarte) {
+      fusszeile?.querySelector("a")?.focus({ preventScroll: !perTastatur });
+    }
   }
 
   function beiTaste(event) {
