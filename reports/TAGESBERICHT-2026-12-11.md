@@ -73,7 +73,7 @@ Rechenweg: Am 10.12. waren 4 Schritte offen (Kammerseiten, Upload, Live-Prüfung
 
 ## Fragen an den Product Owner
 
-1. Pilot-Stunden heute (TA-09)? Wird nicht geschätzt. Annahme ohne Antwort: kein Eintrag.
+1. Pilot-Stunden heute (TA-09): beantwortet, 2 Stunden ([PR #86 Pilot-Steckbrief: Stunden 11.12.2026](https://github.com/Reling-IT/relingit/pull/86)).
 2. Folgeauftrag für die ci-check-Lücken der Hinweiskarte nach dem Upload anlegen? Empfehlung: ja. Annahme ohne Antwort: in der nächsten Sitzung als Vorschlag.
 
 ## Arbeitspaket nächste Sitzung (ca. 2 Stunden)
