@@ -8,7 +8,7 @@ Diese Datei ist knapp und verweist auf die vorhandenen Regeln. Sie ersetzt keine
 - [docs/FREIGABE.md](docs/FREIGABE.md): Freigabetore G1 bis G8. Ohne bestandene Tore kein Merge, kein Tag, kein Upload.
 - [docs/SICHERHEIT.md](docs/SICHERHEIT.md): Supabase, Schlüssel und Restrisiken. Das Repository ist öffentlich: keine Zugangsdaten, keine Secret- oder Service-Role-Keys.
 - Aufträge und gemeinsame Regeln: `queue/INDEX.yaml` auf dem Branch `ops/queue`. Berichte und Status: `reports/` auf dem Branch `ops/reports`.
-- `main` wird nur über einen Pull Request mit grüner CI geändert. Gemergt wird nicht von einer KI-Sitzung.
+- `main` wird nur über einen Pull Request mit grüner CI geändert. Eine KI-Sitzung führt einen Pull Request nur zusammen, wenn der Product Owner ihn im Chat dieser Sitzung für einen genannten Head freigegeben hat, die CI an diesem Head grün ist und der Head sich seit der Freigabe nicht geändert hat; sonst führt der Product Owner selbst zusammen (Entscheidung Product Owner 11.12.2026). Das gilt auch für `ops/queue` und `ops/reports`.
 
 ## Berichte und Meldungen
 
