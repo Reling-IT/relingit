@@ -105,6 +105,18 @@ Wird gleichzeitig per FTP hochgeladen (FTP-Fall unten), ist der Admin-Bereich ei
 
 Schritt 3 meldet Änderungen an `index.html`, `assets/js`, `impressum.html` und `datenschutz.html` als „FTP-Upload nötig: ja“, die übrigen als „Hinweis: weitere öffentliche Dateien geändert“. In beiden Fällen zusätzlich das Paket aus `output/ftp` nach [docs/DOMAINFACTORY-DEPLOYMENT.md](DOMAINFACTORY-DEPLOYMENT.md#ftp-paket-hochladen) hochladen.
 
+### Hinweiskarte auf der Startseite
+
+Die Startseite zeigt eine kleine Karte „Neu bei Reling IT“ (neue Geschichten und was als Nächstes kommt). Inhalt und Fassungskennung stehen an genau einer Stelle: im Block `PFLEGESTELLE` oben in `assets/js/app.js` (Objekt `neuigkeiten`).
+
+Je Veröffentlichung:
+
+- `fassung` auf die neue Version setzen (z. B. `"v1.44"`). Wer die Karte geschlossen hat, sieht sie dann wieder.
+- `neu` (Teil, Geschichten, Sprungziel in `lesen.html`) und `demnaechst` (Teil, ungefährer Zeitpunkt, keine festen Daten) anpassen.
+- Weil sich `assets/js/app.js` ändert, gilt der FTP-Fall.
+
+Gespeichert wird nur nach dem Schließen ein Merker im `localStorage` des Browsers: Schlüssel `relingit-hinweis-gesehen`, Wert die Fassungskennung. Weitere Speicherzugriffe für die Karte sind nicht vorgesehen; jede Erweiterung braucht eine Anpassung der Datenschutzerklärung (Abschnitt 5).
+
 ## 6. Podcast
 
 Nur wenn sich der Erzähltext geändert hat: Die Podcast-Fassung mit Google NotebookLM neu erzeugen. Bei reinen Korrekturen an Metadaten, Versionshistorie oder Layout entfällt dieser Schritt.

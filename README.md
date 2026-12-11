@@ -26,7 +26,7 @@ Inhalte unter `archive/` werden nicht zu GitHub übertragen und dürfen nicht au
 
 ## Neue Version veröffentlichen
 
-Standardweg für eine neue Buchfassung ist der Admin-Bereich `admin.html` mit Supabase. FTP ist nur für Dateien nötig, die nicht über den Admin-Bereich gehen: `index.html`, `assets/js`, `assets/css`, `assets/fonts` (sobald vorhanden), `impressum.html`, `datenschutz.html` und weitere Seiten (vollständige Regel: [FTP-Fall in docs/NEUE-GESCHICHTE.md](docs/NEUE-GESCHICHTE.md#ftp-fall)). Der vollständige Ablauf mit Befehlen und erwarteten Ergebnissen steht in `docs/NEUE-GESCHICHTE.md`.
+Standardweg für eine neue Buchfassung ist der Admin-Bereich `admin.html` mit Supabase. FTP ist nur für Dateien nötig, die nicht über den Admin-Bereich gehen: `index.html`, `assets/js`, `assets/css`, `assets/fonts` (sobald vorhanden), `impressum.html`, `datenschutz.html` und weitere Seiten (vollständige Regel: [FTP-Fall in docs/NEUE-GESCHICHTE.md](docs/NEUE-GESCHICHTE.md#ftp-fall)). Der vollständige Ablauf mit Befehlen und erwarteten Ergebnissen steht in `docs/NEUE-GESCHICHTE.md`. Die Hinweiskarte „Neu bei Reling IT“ auf der Startseite wird je Veröffentlichung im Block `PFLEGESTELLE` in `assets/js/app.js` gepflegt ([Hinweiskarte auf der Startseite](docs/NEUE-GESCHICHTE.md#hinweiskarte-auf-der-startseite)).
 
 Vor jeder Freigabe durchläuft die Version die Tore G1 Code bis G8 Freigabe Bernd. Ohne bestandene bzw. von Bernd erteilte Tore gibt es keinen Merge, keinen Tag und keinen Upload. Prozess, Tore und Nachweise: [docs/FREIGABE.md](docs/FREIGABE.md) (maschinenlesbar: [docs/freigabe.yaml](docs/freigabe.yaml)); Prüfung mit `./scripts/freigabe-pruefen.ps1`.
 

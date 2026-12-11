@@ -10,6 +10,25 @@ const fallbackRelease = {
   pageCount: 94,
 };
 
+/* ===== PFLEGESTELLE Hinweiskarte „Neu bei Reling IT“ =====
+ * Einzige Stelle für Inhalt und Fassungskennung der Karte auf der Startseite.
+ * Je Veröffentlichung: fassung auf die neue Version setzen (z. B. "v1.44"),
+ * dann erscheint die Karte auch bei allen wieder, die sie geschlossen haben.
+ * Ablauf: docs/NEUE-GESCHICHTE.md, Abschnitt „Hinweiskarte auf der Startseite“.
+ */
+const neuigkeiten = {
+  fassung: "v1.43",
+  titel: "Neu bei Reling IT",
+  neu: {
+    teil: "Nora I",
+    geschichten: ["Der Antrag", "Zurückspielen", "Die Übung"],
+    link: "lesen.html#kap-der-antrag",
+    linkText: "Jetzt lesen",
+  },
+  demnaechst: { teil: "Fehler", wann: "voraussichtlich Januar 2027" },
+};
+/* ===== Ende PFLEGESTELLE ===== */
+
 let release = fallbackRelease;
 
 function hasSupabaseConfig(config) {
@@ -158,5 +177,105 @@ if (
 ) {
   heroVideo.play().catch(() => {});
 }
+
+// Hinweiskarte „Neu bei Reling IT“. Einziger Speicherzugriff: nach dem
+// Schließen der Merker HINWEIS_SCHLUESSEL mit der Fassungskennung als Wert.
+const HINWEIS_SCHLUESSEL = "relingit-hinweis-gesehen";
+
+function hinweisGesehen() {
+  try {
+    return window.localStorage.getItem(HINWEIS_SCHLUESSEL) === neuigkeiten.fassung;
+  } catch {
+    return false;
+  }
+}
+
+function hinweisMerken() {
+  try {
+    window.localStorage.setItem(HINWEIS_SCHLUESSEL, neuigkeiten.fassung);
+  } catch {
+    // Ohne Speicher erscheint die Karte beim nächsten Besuch wieder.
+  }
+}
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function anzahlWort(anzahl) {
+  return ["", "einer", "zwei", "drei", "vier", "fünf", "sechs"][anzahl] ?? String(anzahl);
+}
+
+function baueHinweiskarte() {
+  const karte = element("aside", "hinweiskarte");
+  karte.id = "hinweiskarte";
+  karte.setAttribute("aria-labelledby", "hinweiskarte-titel");
+
+  const titel = element("h2", "", neuigkeiten.titel);
+  titel.id = "hinweiskarte-titel";
+
+  const schliessen = element("button", "hinweiskarte-schliessen", "×");
+  schliessen.type = "button";
+  schliessen.setAttribute("aria-label", "Hinweis schließen");
+
+  const neu = element("p");
+  neu.append(
+    element("span", "hinweiskarte-label", "Neu"),
+    ` Teil „${neuigkeiten.neu.teil}“ mit ${anzahlWort(neuigkeiten.neu.geschichten.length)} Geschichten:`,
+  );
+  const liste = element("ul");
+  neuigkeiten.neu.geschichten.forEach((name) => {
+    liste.append(element("li", "", name));
+  });
+  const link = element("a", "hinweiskarte-link", neuigkeiten.neu.linkText);
+  link.href = neuigkeiten.neu.link;
+
+  const demnaechst = element("p", "hinweiskarte-demnaechst");
+  demnaechst.append(
+    element("span", "hinweiskarte-label", "Demnächst"),
+    ` Teil „${neuigkeiten.demnaechst.teil}“, ${neuigkeiten.demnaechst.wann}.`,
+  );
+
+  karte.append(titel, schliessen, neu, liste, link, demnaechst);
+  return karte;
+}
+
+function zeigeHinweiskarte() {
+  if (hinweisGesehen()) return;
+
+  const karte = baueHinweiskarte();
+  let gezeigt = false;
+  let zeitgeber;
+
+  function schliessen() {
+    karte.remove();
+    document.removeEventListener("keydown", beiTaste);
+    hinweisMerken();
+  }
+
+  function beiTaste(event) {
+    if (event.key === "Escape") schliessen();
+  }
+
+  function zeigen() {
+    if (gezeigt) return;
+    gezeigt = true;
+    window.clearTimeout(zeitgeber);
+    window.removeEventListener("scroll", zeigen);
+    document.body.append(karte);
+    document.addEventListener("keydown", beiTaste);
+  }
+
+  karte
+    .querySelector(".hinweiskarte-schliessen")
+    .addEventListener("click", schliessen);
+  zeitgeber = window.setTimeout(zeigen, 3000);
+  window.addEventListener("scroll", zeigen, { passive: true });
+}
+
+zeigeHinweiskarte();
 
 loadRelease();
