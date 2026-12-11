@@ -113,7 +113,8 @@ Je Veröffentlichung:
 
 - `fassung` auf die neue Version setzen (z. B. `"v1.44"`). Wer die Karte geschlossen hat, sieht sie dann wieder.
 - `neu` (Teil, Geschichten, Sprungziel in `lesen.html`) und `demnaechst` (Teil, ungefährer Zeitpunkt, keine festen Daten) anpassen.
-- Weil sich `assets/js/app.js` ändert, gilt der FTP-Fall.
+- Weil sich `assets/js/app.js` ändert, gilt der FTP-Fall. Die Datei erst hochladen, wenn die neue Fassung über den Admin-Bereich veröffentlicht ist; sonst kündigt die Karte Geschichten an, die live noch fehlen.
+- `scripts/ci-check.ps1` prüft das Sprungziel der Karte und meldet einen Hinweis, wenn `fassung` nicht zur Version passt.
 
 Gespeichert wird nur nach dem Schließen ein Merker im `localStorage` des Browsers: Schlüssel `relingit-hinweis-gesehen`, Wert die Fassungskennung. Weitere Speicherzugriffe für die Karte sind nicht vorgesehen; jede Erweiterung braucht eine Anpassung der Datenschutzerklärung (Abschnitt 5).
 

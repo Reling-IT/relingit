@@ -71,4 +71,36 @@ Describe "ci-check.ps1" {
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
         Assert-Fehlschlag $ergebnis "Versionshistorie: 1 von 2 Zeilen ohne lesbare Version"
     }
+
+    Context "Hinweiskarte der Startseite" {
+        BeforeAll {
+            function Set-Hinweiskarte([string]$Projekt, [string]$Fassung, [string]$Link) {
+                $appPfad = Join-Path $Projekt "assets/js/app.js"
+                $block = "const neuigkeiten = {`n  fassung: `"$Fassung`",`n  neu: {`n    link: `"$Link`",`n  },`n};`n"
+                [System.IO.File]::AppendAllText($appPfad, $block, (New-Object System.Text.UTF8Encoding($false)))
+            }
+        }
+
+        It "läuft mit passender Fassung und vorhandenem Sprungziel ohne Hinweis durch" {
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-ok"
+            Set-Hinweiskarte $projekt "v1.02" "lesen.html#kap-eins"
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Erfolg $ergebnis "OK: \d+ HTML-Dateien"
+            if ($ergebnis.Ausgabe -match "Hinweis: Hinweiskarte") { throw "Unerwarteter Hinweis:`n$($ergebnis.Ausgabe)" }
+        }
+
+        It "meldet eine abweichende Fassung nur als Hinweis" {
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-fassung"
+            Set-Hinweiskarte $projekt "v1.01" "lesen.html#kap-eins"
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Erfolg $ergebnis "Hinweis: Hinweiskarte in assets/js/app\.js hat Fassung v1\.01, die Version ist 1\.02"
+        }
+
+        It "meldet ein Sprungziel der Karte ohne Ziel in der Buchfassung" {
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-anker"
+            Set-Hinweiskarte $projekt "v1.02" "lesen.html#kap-gibt-es-nicht"
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Fehlschlag $ergebnis "Sprungmarke der Hinweiskarte in assets/js/app\.js ohne Ziel in story/current/fahrt-zum-kunden\.html: lesen\.html#kap-gibt-es-nicht"
+        }
+    }
 }

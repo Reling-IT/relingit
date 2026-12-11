@@ -205,8 +205,10 @@ function element(tag, className, text) {
   return node;
 }
 
-function anzahlWort(anzahl) {
-  return ["", "einer", "zwei", "drei", "vier", "fünf", "sechs"][anzahl] ?? String(anzahl);
+function anzahlText(anzahl) {
+  if (anzahl === 1) return " mit einer Geschichte";
+  const wort = ["", "", "zwei", "drei", "vier", "fünf", "sechs"][anzahl] ?? String(anzahl);
+  return wort ? ` mit ${wort} Geschichten` : "";
 }
 
 function baueHinweiskarte() {
@@ -224,7 +226,7 @@ function baueHinweiskarte() {
   const neu = element("p");
   neu.append(
     element("span", "hinweiskarte-label", "Neu"),
-    ` Teil „${neuigkeiten.neu.teil}“ mit ${anzahlWort(neuigkeiten.neu.geschichten.length)} Geschichten:`,
+    ` Teil „${neuigkeiten.neu.teil}“${anzahlText(neuigkeiten.neu.geschichten.length)}:`,
   );
   const liste = element("ul");
   neuigkeiten.neu.geschichten.forEach((name) => {
@@ -259,14 +261,16 @@ function zeigeHinweiskarte() {
   }
 
   function schliessen() {
-    const fokusInKarte = karte.contains(document.activeElement);
+    // Nur bei Tastaturbedienung (sichtbarer Fokus) den Fokus weitergeben;
+    // nach einem Mausklick bleibt die Seite, wo sie ist.
+    const fokusInKarte = Boolean(karte.querySelector(":focus-visible"));
     karte.remove();
     document.removeEventListener("keydown", beiTaste);
     window.removeEventListener("resize", platzSchaffen);
     platzSchaffen();
     hinweisMerken();
     // Fokus dort fortsetzen, wo die Karte in der Tab-Reihenfolge stand.
-    if (fokusInKarte) fusszeile?.querySelector("a")?.focus();
+    if (fokusInKarte) fusszeile?.querySelector("a")?.focus({ preventScroll: true });
   }
 
   function beiTaste(event) {

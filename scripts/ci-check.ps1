@@ -513,6 +513,25 @@ foreach ($jump in [regex]::Matches($indexText, 'href\s*=\s*["'']lesen\.html#([^"
     }
 }
 
+# Hinweiskarte der Startseite (Pflegestelle neuigkeiten in assets/js/app.js):
+# Ihr Sprungziel muss in der Buchfassung existieren. Weicht ihre Fassungskennung
+# von der Version ab, nur ein Hinweis: Die Karte wird je Veröffentlichung von Hand
+# gepflegt (Entscheidung Product Owner 11.12.2026).
+$hinweisBlock = [regex]::Match($appText, 'const\s+neuigkeiten\s*=\s*\{[\s\S]*?\n\};')
+if ($hinweisBlock.Success) {
+    foreach ($jump in [regex]::Matches($hinweisBlock.Value, 'link:\s*"lesen\.html#([^"]+)"')) {
+        $jumpTarget = $jump.Groups[1].Value
+        if ($jumpTarget -notin $storyIds) {
+            $failures.Add("Sprungmarke der Hinweiskarte in assets/js/app.js ohne Ziel in story/current/fahrt-zum-kunden.html: lesen.html#$jumpTarget")
+        }
+    }
+    $hinweisFassung = [regex]::Match($hinweisBlock.Value, 'fassung:\s*"(?<fassung>[^"]+)"')
+    if ($hinweisFassung.Success -and $appRelease.Success -and
+        $hinweisFassung.Groups['fassung'].Value -ne "v$($appRelease.Groups['version'].Value)") {
+        Write-Host "Hinweis: Hinweiskarte in assets/js/app.js hat Fassung $($hinweisFassung.Groups['fassung'].Value), die Version ist $($appRelease.Groups['version'].Value). Inhalt und fassung pflegen (docs/NEUE-GESCHICHTE.md, Hinweiskarte)."
+    }
+}
+
 # Eine schnelle Signaturprüfung erkennt beschädigte oder falsch benannte PDFs.
 foreach ($pdfName in @("story/current/geschichte.pdf", "story/current/workshop-handout.pdf", "source/Die-Fahrt-zum-Kunden.pdf")) {
     if (-not (Test-Path -LiteralPath $pdfName)) { continue }
