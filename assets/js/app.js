@@ -260,25 +260,24 @@ function zeigeHinweiskarte() {
       : "";
   }
 
-  function schliessen() {
-    // Lag der Fokus in der Karte, geht er an die Fußzeile weiter (dort stand
-    // die Karte in der Tab-Reihenfolge). Bei Tastaturbedienung wird der Link
-    // sichtbar gemacht; nach einem Mausklick bleibt die Seite, wo sie ist.
-    const fokusInKarte = karte.contains(document.activeElement);
-    const perTastatur = Boolean(karte.querySelector(":focus-visible"));
+  function schliessen(event) {
+    // Bei Bedienung per Tastatur (Enter, Leertaste, Escape) geht der Fokus,
+    // wenn er in der Karte lag, an die Fußzeile weiter: Dort stand die Karte
+    // in der Tab-Reihenfolge. Nach einem Mausklick (detail > 0) bleibt der
+    // Fokus beim Dokument und die Seite, wo sie ist.
+    const perMaus = event?.type === "click" && event.detail > 0;
+    const fokusInKarte = !perMaus && karte.contains(document.activeElement);
     karte.remove();
     document.removeEventListener("keydown", beiTaste);
     window.removeEventListener("resize", platzSchaffen);
     platzSchaffen();
     hinweisMerken();
     // Fokus dort fortsetzen, wo die Karte in der Tab-Reihenfolge stand.
-    if (fokusInKarte) {
-      fusszeile?.querySelector("a")?.focus({ preventScroll: !perTastatur });
-    }
+    if (fokusInKarte) fusszeile?.querySelector("a")?.focus();
   }
 
   function beiTaste(event) {
-    if (event.key === "Escape" && !event.isComposing) schliessen();
+    if (event.key === "Escape" && !event.isComposing) schliessen(event);
   }
 
   function zeigen() {

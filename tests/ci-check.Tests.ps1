@@ -102,5 +102,14 @@ Describe "ci-check.ps1" {
             $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
             Assert-Fehlschlag $ergebnis "Sprungmarke der Hinweiskarte in assets/js/app\.js ohne Ziel in story/current/fahrt-zum-kunden\.html: lesen\.html#kap-gibt-es-nicht"
         }
+
+        It "prüft das Sprungziel der Karte auch in einfachen Anführungszeichen" {
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-einfach"
+            $appPfad = Join-Path $projekt "assets/js/app.js"
+            $block = "const neuigkeiten = {`n  fassung: 'v1.02',`n  neu: {`n    link: 'lesen.html#kap-gibt-es-nicht',`n  },`n};`n"
+            [System.IO.File]::AppendAllText($appPfad, $block, (New-Object System.Text.UTF8Encoding($false)))
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Fehlschlag $ergebnis "Sprungmarke der Hinweiskarte in assets/js/app\.js ohne Ziel"
+        }
     }
 }

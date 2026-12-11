@@ -519,13 +519,13 @@ foreach ($jump in [regex]::Matches($indexText, 'href\s*=\s*["'']lesen\.html#([^"
 # gepflegt (Entscheidung Product Owner 11.12.2026).
 $hinweisBlock = [regex]::Match($appText, 'const\s+neuigkeiten\s*=\s*\{[\s\S]*?\n\};')
 if ($hinweisBlock.Success) {
-    foreach ($jump in [regex]::Matches($hinweisBlock.Value, 'link:\s*"lesen\.html#([^"]+)"')) {
+    foreach ($jump in [regex]::Matches($hinweisBlock.Value, 'link:\s*["'']lesen\.html#([^"'']+)["'']')) {
         $jumpTarget = $jump.Groups[1].Value
         if ($jumpTarget -notin $storyIds) {
             $failures.Add("Sprungmarke der Hinweiskarte in assets/js/app.js ohne Ziel in story/current/fahrt-zum-kunden.html: lesen.html#$jumpTarget")
         }
     }
-    $hinweisFassung = [regex]::Match($hinweisBlock.Value, 'fassung:\s*"(?<fassung>[^"]+)"')
+    $hinweisFassung = [regex]::Match($hinweisBlock.Value, 'fassung:\s*["''](?<fassung>[^"'']+)["'']')
     if ($hinweisFassung.Success -and $appRelease.Success -and
         $hinweisFassung.Groups['fassung'].Value -ne "v$($appRelease.Groups['version'].Value)") {
         Write-Host "Hinweis: Hinweiskarte in assets/js/app.js hat Fassung $($hinweisFassung.Groups['fassung'].Value), die Version ist $($appRelease.Groups['version'].Value). Inhalt und fassung pflegen (docs/NEUE-GESCHICHTE.md, Hinweiskarte)."
