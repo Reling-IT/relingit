@@ -134,7 +134,17 @@ zielrahmen:
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
       termin: '2027-04-11'  # Richttermin, Entscheidung Product Owner 08.12.2026
       fest: ''
-  ideen_fuer_die_zukunft: []
+  ideen_fuer_die_zukunft:
+    # Vormerkung ohne Umsetzung und ohne Termin; kein Ziel und kein Kriterium.
+    - name: Notfall- und ISMS-Handbuch im Buch (2027)
+      inhalt: >-
+        Das Thema Notfall- und ISMS-Handbuch kommt in einer späteren Fassung nach
+        v1.40 ins Buch. Dazu den Planungstext zu Idee 20, Abschnitt 9, nachziehen
+        und in einer späteren Episode oder Anhang-Box die Alarmierungs- und
+        Stabsübung als Bedingung der Freigabe nennen. NIS2 als möglichen Bezug
+        prüfen (indirekt über Kunden in der Lieferkette).
+      umsetzung: frühestens 2027, nicht in P1 bis P4 eingeplant
+      herkunft: 'Hinweis von Meta vom 11.12.2026; Vormerkung bestätigt durch den Product Owner am 12.12.2026'
   nichtziele: []
   messung:
     rhythmus: Tagesabschluss kurz (eine Zeile Ziel-Stand), Meilenstein ausführlich
