@@ -832,5 +832,12 @@ auftraege:
   abhaengig_von: []
   faellig: '2027-02-14'
   hinweis: 'Entscheidung Product Owner 11.12.2026: eigener Auftrag, erledigt spaetestens zur Abnahme G-K2 (Richttermin 2027-02-14), damit die Demo vor einer ersten Weitergabe an Dritte (E2, Workshop) bereit ist. Grundlage: Standard KI-Agenten in Apps, Abschnitt 12, Punkt 7. Einzelheiten nur im internen Repository; hier nur Rollen. Keine Vertraege abschliessen, keine Konten anlegen: Ergebnis ist eine Entscheidungsvorlage fuer den Product Owner.'
+- id: R120
+  titel: 'ci-check: Luecken bei der Pruefung der Hinweiskarte schliessen (Draft-PR, nach dem Upload v1.43)'
+  art: code-pr
+  gate: ja
+  status: geplant
+  abhaengig_von: [R107]
+  hinweis: 'Entscheidung Product Owner 12.12.2026: Folgeauftrag zu den ci-check-Luecken der Hinweiskarte (Zweitpruefung PR #85, Soll 1 und 2); Start nach dem Upload v1.43.'
 wochenziel_kw50: 'Entscheidung Product Owner 04.12.2026: S1 abgenommen (G-K1a, geplant 07.12.), R113 fertig, Sichtung P1 mit G1 bis G7 begonnen; danach prueft der Planer einen frueheren P1-Termin.'
 hinweis_owner: 'Entscheidung 16.11.2026 (Product Owner): weiter, die Pause bis Jahresende ist verschoben (neuer Termin offen); damit gelten R86 (v1.40) und die Straenge A (Veroeffentlichung v1.39) und B (v1.40), R71/R72 bleiben geplant. Entscheidungen 06.11.2026: q15 Admin-Bereich mit Supabase ist Standardweg fuer neue Buchfassungen (FTP nur fuer Startseite, JavaScript, Impressum, Datenschutz); Reling-IT/relingit ist die endgueltige Adresse; PR #4 vor PR #5 mergen.'
