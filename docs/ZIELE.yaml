@@ -14,9 +14,14 @@
 # Freigabe-Fassung (Entscheidung Product Owner 11.12.2026): jedes Kriterium hat einen Beleg oder
 # eine Abnahme und einen Richttermin (termin am Kriterium ist eine Projekterweiterung wie stand und
 # nachweis). Der Zielrahmen gilt mit dem Merge nach Freigabe des Product Owners je Head.
+# Kennungen (Entscheidung Product Owner 13.12.2026; Schema nach ADG-Vorschlag #91 (f), Übernahme
+# in vorlagen/zielrahmen.md offen): Kriterien des Hauptziels K-1, K-2 …, Kriterien des Nebenziels n
+# N<n>-K1 … (n = Reihenfolge unter nebenziele), Meilensteine M-1, M-2 …. Kennungen werden nie neu
+# vergeben; ein gestrichenes Kriterium behält seine Kennung mit Vermerk gestrichen. Wochenziele
+# (wochenziele/JJJJ-KWnn.yaml) nennen die Kennung im Feld zielbezug.kennung.
 
 zielrahmen:
-  stand: 2026-12-11
+  stand: 2026-12-13
   status: vom Product Owner bestaetigt (2026-12-11)
   hauptziel:
     name: Die Geschichte fortsetzen
@@ -31,7 +36,8 @@ zielrahmen:
       - Leserinnen und Leser bekommen neue Episoden, im Browser und als PDF.
       - Rückmeldungen über das Formular ohne Kontaktdaten bleiben möglich.
     kriterien:
-      - kriterium: >-
+      - kennung: K-1
+        kriterium: >-
           Die vier Veröffentlichungen P1 bis P4 sind live, jede hat die Tore G1 bis
           G8 bestanden beziehungsweise erteilt und ist getaggt. Arbeitsfassungen
           (v1.41 usw.) zählen nicht.
@@ -45,11 +51,13 @@ zielrahmen:
         Die Freigabetore sperren zuverlässig. Eine fehlerhafte Fassung kommt nicht
         unbemerkt auf die Website.
       kriterien:
-        - kriterium: Die Pester-Tests laufen in der GitHub-CI und sind auf main grün (Auftrag R80).
+        - kennung: N1-K1
+          kriterium: Die Pester-Tests laufen in der GitHub-CI und sind auf main grün (Auftrag R80).
           beleg: CI-Lauf auf main mit Pester-Schritt
           stand: erfuellt
           nachweis: 'CI-Lauf auf main cba7b08 vom 10.12.2026 grün, Schritt Pester-Tests in .github/workflows/ci.yml; R80 erledigt'
-        - kriterium: >-
+        - kennung: N1-K2
+          kriterium: >-
             Für G2 und G7 auf main und für Nein-, leere und unlesbare Punkte der
             Sichtungsliste gibt es Pester-Tests. Der Freigabebericht der nächsten
             Veröffentlichung enthält keinen Sperrgrund, den der Product Owner als
@@ -63,15 +71,18 @@ zielrahmen:
       herkunft: Entscheidung Product Owner 02.12.2026
       bekannt: Die Agenten arbeiten nur lesend; der Plan liegt im Claude-Projekt (Aufträge R97, R101, R108).
       kriterien:
-        - kriterium: Die Demo erfüllt AGT-13 und AGT-33 des Entwurfs-Standards KI-Agenten in Apps (Auftrag R101).
+        - kennung: N2-K1
+          kriterium: Die Demo erfüllt AGT-13 und AGT-33 des Entwurfs-Standards KI-Agenten in Apps (Auftrag R101).
           beleg: Browserlauf-Vermerk, PR im privaten Repository
           termin: '2026-12-06'  # Vorbedingung von S1, erledigt laut Warteschlange (R101); Abnahme des Belegs offen
-        - kriterium: Sprint S1 (Agentenkern und Navis-Panel mit Fixtures) ist vom Product Owner über Gate G-K1a abgenommen.
+        - kennung: N2-K2
+          kriterium: Sprint S1 (Agentenkern und Navis-Panel mit Fixtures) ist vom Product Owner über Gate G-K1a abgenommen.
           beleg: Testfragen-Lauf, Browserlauf, Zweitprüfung, Abnahmevermerk
           abnahme: Product Owner (G-K1a)
           stand: erfuellt
           nachweis: 'abgenommen am 06.12.2026 durch den Product Owner; Auflage als Folgeauftrag R116'
-        - kriterium: >-
+        - kennung: N2-K3
+          kriterium: >-
             Gate G-K2 ist vom Product Owner abgenommen. Ohne G-K2 erscheint P3 nicht
             (siehe Meilenstein P3).
           beleg: Abnahmevermerk G-K2
@@ -81,16 +92,19 @@ zielrahmen:
     - name: Barrierefreiheit Podcast
       nutzen: Zu jeder Podcast-Folge gibt es eine Textfassung (WCAG 1.2.1).
       kriterien:
-        - kriterium: Für die vier bisher veröffentlichten Folgen liegt je ein redaktionell geprüftes Transkript vor und ist verlinkt (Auftrag R42).
+        - kennung: N3-K1
+          kriterium: Für die vier bisher veröffentlichten Folgen liegt je ein redaktionell geprüftes Transkript vor und ist verlinkt (Auftrag R42).
           beleg: Git-Stand, Verlinkung auf der Website
           abnahme: Product Owner (redaktionelle Prüfung)
           termin: '2027-01-17'  # mit P2; Entscheidung Product Owner 11.12.2026
-        - kriterium: Jede neue Folge ab P1 erscheint mit redaktionell geprüftem und verlinktem Transkript.
+        - kennung: N3-K2
+          kriterium: Jede neue Folge ab P1 erscheint mit redaktionell geprüftem und verlinktem Transkript.
           beleg: Git-Stand, Verlinkung auf der Website, Freigabebericht der Veröffentlichung
           abnahme: Product Owner (redaktionelle Prüfung, mit G8)
           termin: je Veröffentlichung P1 bis P4  # Entscheidung Product Owner 11.12.2026
   meilensteine:
-    - name: Erste Veröffentlichung nach v1.40 (P1)
+    - kennung: M-1
+      name: Erste Veröffentlichung nach v1.40 (P1)
       inhalt: Nora I       # Kurzname (Entscheidung Product Owner 01.12.2026)
       kriterien:
         - kriterium: >-
@@ -101,7 +115,8 @@ zielrahmen:
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
       termin: '2026-12-20'  # Richttermin, Entscheidung Product Owner 08.12.2026
       fest: ''
-    - name: Zweite Veröffentlichung nach v1.40 (P2)
+    - kennung: M-2
+      name: Zweite Veröffentlichung nach v1.40 (P2)
       inhalt: Fehler  # Kurzname (Entscheidung Product Owner 01.12.2026)
       kriterien:
         - kriterium: >-
@@ -112,7 +127,8 @@ zielrahmen:
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
       termin: '2027-01-17'  # Richttermin, Entscheidung Product Owner 08.12.2026
       fest: ''
-    - name: Dritte Veröffentlichung nach v1.40 (P3)
+    - kennung: M-3
+      name: Dritte Veröffentlichung nach v1.40 (P3)
       inhalt: 'Nora II, erst nach Gate G-K2'  # Kurzname (Entscheidung Product Owner 01.12.2026)
       kriterien:
         - kriterium: >-
@@ -123,7 +139,8 @@ zielrahmen:
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
       termin: '2027-02-28'  # Richttermin, Entscheidung Product Owner 08.12.2026; setzt Gate G-K2 voraus
       fest: ''
-    - name: Vierte Veröffentlichung nach v1.40 (P4)
+    - kennung: M-4
+      name: Vierte Veröffentlichung nach v1.40 (P4)
       inhalt: Abschluss  # Kurzname (Entscheidung Product Owner 01.12.2026)
       kriterien:
         - kriterium: >-
