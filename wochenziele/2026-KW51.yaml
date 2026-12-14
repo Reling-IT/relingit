@@ -7,11 +7,11 @@ woche: 2026-KW51                  # 14.12. bis 20.12.2026
 projekt: Die Fahrt zum Kunden (Reling IT)
 status: bestaetigt
 wochenziel: >-
-  Bis Freitag, 18.12.2026, ist die erste Veröffentlichung nach v1.40 (P1 „Nora I“,
+  Bis Mittwoch, 23.12.2026, ist die erste Veröffentlichung nach v1.40 (P1 „Nora I“,
   Fassung v1.43) live, hat die Live-Prüfung bestanden und ist als v1.43 getaggt.
 abnahme: >-
-  Kammerseiten am 15./16.12. neu abgerufen (nur lesend); Upload durch den Product Owner
-  am 17.12.; scripts/live-pruefen.ps1 ohne Befund; Git-Tag v1.43 auf a74dd7d;
+  Kammerseiten am 18.12. neu abgerufen (nur lesend); Upload durch den Product Owner
+  in KW 52; scripts/live-pruefen.ps1 ohne Befund; Git-Tag v1.43 auf a74dd7d;
   Transkript der neuen Podcast-Folge redaktionell geprüft und verlinkt.
 zielbezug:
   kennung: ''                     # Zielrahmen führt noch keine Kennungen (Übergangsregel 1.4)
@@ -27,7 +27,13 @@ grund_keines: ''
 vorgeschlagen_am: 2026-12-13
 bestaetigt_am: 2026-12-13         # Product Owner im Chat (Entscheidung)
 protokoll: ''                     # kein Wochenstart-Protokoll; Vorschlag und Bestätigung im Chat
-aenderungen: []
+aenderungen:
+  - datum: 2026-12-14
+    art: planaenderung              # kein Risiko, kein Verzug
+    alt: P1 live bis Fr 18.12.2026 (Kammerseiten 15./16.12., Upload 17.12.)
+    neu: P1 live bis Mi 23.12.2026 (Kammerseiten 18.12., Upload und Tag in KW 52)
+    grund: Pause von Di 15.12. bis Do 17.12. (Festlegung Product Owner 13.12.2026)
+    entscheidung: Product Owner im Chat, 14.12.2026
 rueckblick:                       # füllt der nächste Wochenstart
   bewertung: ''
   belege: []
