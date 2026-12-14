@@ -8,7 +8,7 @@
 # "stand" (ein Wert aus messung.stufen) und "nachweis" (wer, wann, Auflagen) tragen. Das Feld
 # zielrahmen.stand bleibt das Datum des Zielrahmens.
 # Termine der Meilensteine sind Richttermine (Ziele, keine Zusagen), solange fest leer ist.
-# Richttermine P1 bis P4: Entscheidung Product Owner 08.12.2026 (im Chat; vorher Vorschlag der KI).
+# Richttermine P1 bis P4: Entscheidung Product Owner 08.12.2026 (im Chat; vorher Vorschlag der KI); P1 und P2 geändert am 14.12.2026 (Entscheidung Product Owner im Chat).
 # P3 setzt Gate G-K2 voraus; G-K2 hat keinen Termin. Ist G-K2 bis dahin nicht abgenommen,
 # verschieben sich P3 und P4.
 # Freigabe-Fassung (Entscheidung Product Owner 11.12.2026): jedes Kriterium hat einen Beleg oder
@@ -21,7 +21,7 @@
 # (wochenziele/JJJJ-KWnn.yaml) nennen die Kennung im Feld zielbezug.kennung.
 
 zielrahmen:
-  stand: 2026-12-13
+  stand: 2026-12-14
   status: vom Product Owner bestaetigt (2026-12-11)
   hauptziel:
     name: Die Geschichte fortsetzen
@@ -65,7 +65,7 @@ zielrahmen:
           beleg: Tests unter tests/freigabe-pruefen.Tests.ps1, Freigabebericht der nächsten Veröffentlichung
           abnahme: Product Owner (Freigabebericht)
           herkunft: Vorschlag der KI
-          termin: '2026-12-20'  # mit P1; Entscheidung Product Owner 11.12.2026
+          termin: '2026-12-23'  # mit P1; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2026-12-20 (Entscheidung Product Owner 11.12.2026)
     - name: Agenten Navis und Lumen
       nutzen: Navis beantwortet Fragen nur lesend, mit Fundstelle und Stichtag.
       herkunft: Entscheidung Product Owner 02.12.2026
@@ -96,7 +96,7 @@ zielrahmen:
           kriterium: Für die vier bisher veröffentlichten Folgen liegt je ein redaktionell geprüftes Transkript vor und ist verlinkt (Auftrag R42).
           beleg: Git-Stand, Verlinkung auf der Website
           abnahme: Product Owner (redaktionelle Prüfung)
-          termin: '2027-01-17'  # mit P2; Entscheidung Product Owner 11.12.2026
+          termin: '2027-02-14'  # mit P2; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2027-01-17 (Entscheidung Product Owner 11.12.2026)
         - kennung: N3-K2
           kriterium: Jede neue Folge ab P1 erscheint mit redaktionell geprüftem und verlinktem Transkript.
           beleg: Git-Stand, Verlinkung auf der Website, Freigabebericht der Veröffentlichung
@@ -113,7 +113,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: '2026-12-20'  # Richttermin, Entscheidung Product Owner 08.12.2026
+      termin: '2026-12-23'  # Richttermin, Puffer bis spätestens 2027-01-31; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2026-12-20 (Entscheidung Product Owner 08.12.2026)
       fest: ''
     - kennung: M-2
       name: Zweite Veröffentlichung nach v1.40 (P2)
@@ -125,7 +125,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: '2027-01-17'  # Richttermin, Entscheidung Product Owner 08.12.2026
+      termin: '2027-02-14'  # Richttermin, erst nach P1; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2027-01-17 (Entscheidung Product Owner 08.12.2026)
       fest: ''
     - kennung: M-3
       name: Dritte Veröffentlichung nach v1.40 (P3)
