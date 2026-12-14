@@ -65,7 +65,7 @@ zielrahmen:
           beleg: Tests unter tests/freigabe-pruefen.Tests.ps1, Freigabebericht der nächsten Veröffentlichung
           abnahme: Product Owner (Freigabebericht)
           herkunft: Vorschlag der KI
-          termin: '2026-12-23'  # mit P1; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2026-12-20 (Entscheidung Product Owner 11.12.2026)
+          termin: '2026-12-22'  # mit P1; Entscheidung Product Owner 14.12.2026 (Übergabenotiz am 22.12.; Upload bis 21.12., sonst P1 ab KW 2 2027 als Richtwert); vorher 2026-12-23 (Entscheidung Product Owner 14.12.2026, Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2026-12-20 (Entscheidung Product Owner 11.12.2026)
     - name: Agenten Navis und Lumen
       nutzen: Navis beantwortet Fragen nur lesend, mit Fundstelle und Stichtag.
       herkunft: Entscheidung Product Owner 02.12.2026
@@ -113,7 +113,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: '2026-12-23'  # Richttermin, Puffer bis spätestens 2027-01-31; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2026-12-20 (Entscheidung Product Owner 08.12.2026)
+      termin: '2026-12-22'  # Richttermin, Puffer bis spätestens 2027-01-31; Entscheidung Product Owner 14.12.2026 (Übergabenotiz am 22.12.; Upload bis 21.12., sonst P1 ab KW 2 2027 als Richtwert); vorher 2026-12-23 (Entscheidung Product Owner 14.12.2026, Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2026-12-20 (Entscheidung Product Owner 08.12.2026)
       fest: ''
     - kennung: M-2
       name: Zweite Veröffentlichung nach v1.40 (P2)
