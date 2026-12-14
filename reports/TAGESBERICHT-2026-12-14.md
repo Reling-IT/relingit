@@ -91,6 +91,8 @@ Ersetzt das Paket vom 12.12.2026 (Planänderung wegen der Pause vom 15. bis 17.1
 - Vorbedingungen: keine Arbeit am Projekt vom 15. bis 17.12. (Pause); Freigabe je Branch für R118.
 - Risiken: Neue Inhalte der Kammerseiten erzwingen Textänderung, neue Sichtung und neues Paket; die letzte PDF-Seite ist voll.
 
+Nachtrag 14.12.2026, 09:05 (zwei neue Aufträge der Planungssitzung, „terminkonflikt“ und „feiertage“): Entscheidung des Product Owners im Chat: P1 live am Di 22.12.2026 (Upload Mo 21.12.), Übergabenotiz am 22.12.; klappt der Upload bis 21.12. nicht, geht P1 ab KW 2 2027 als Richtwert (Puffer bis 31.01.2027). Änderungsvorschläge: [PR #97 Termine: P1 live auf 22.12.2026](https://github.com/Reling-IT/relingit/pull/97), [PR #98 Warteschlange: R107 Nachtrag P1 22.12.2026](https://github.com/Reling-IT/relingit/pull/98). LeadOS: nichts zuzuliefern. Ergänzung zum Arbeitspaket ab Fr 18.12.: Übergabenotiz `docs/uebergabe-2026-12.md` bis 22.12.; Vorrat für etwa 5 Arbeitstage ohne Termin und ohne nötige Freigaben (Prüfungen, Doku, Aufräumen, Tests) als `docs/vorrat-feiertage.yaml` (Titel, Zielbezug mit Kennung, Schätzung in Sitzungen, Abbruchkriterium), fertig bis 23.12.; zwischen 24.12. und 03.01. keine neue Terminplanung; im Tagesabschluss festhalten, was aus dem Vorrat erledigt ist (Standortbestimmung am 03.01.2027).
+
 ```yaml
 tagesabschluss_bericht:
   projekt: Reling IT (Reling-IT/relingit)
