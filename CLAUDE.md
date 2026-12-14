@@ -62,3 +62,30 @@ Verständliche Fragen (Product Owner, 10.12.2026; Vorschlag ADG #90): Jede Frage
 Tagesabschluss-Ergänzung (Product Owner, 07.12.2026; ADG #85, Übernahme offen): Nach git fetch --prune den Standardzweig des eigenen Arbeitsklons mit git pull --ff-only nachziehen, wenn der Arbeitsbaum sauber ist, sonst nur melden (nie mergen oder rebasen). Gemergte Branches nur lokal löschen (über Auftrag R118). Im Bericht je eine Zeile „Zielbezug der Sitzung“ (welches Ziel, oder „keiner“ mit Grund; „keiner“ ohne Wartung/Sicherheit als Grund steht an erster Stelle und wird als Frage gestellt) und „Technische Schulden“ (neu entstanden mit Ort, oder „keine bekannt“). Bericht höchstens 15 Zeilen vor dem YAML-Block.
 
 Wochenziel (Product Owner, 13.12.2026; Vorgriff auf ADG #91, Übernahme offen): Es gibt immer ein Wochenziel. Je ISO-Kalenderwoche liegt genau eine Datei `wochenziele/JJJJ-KWnn.yaml` (Format `adg-wochenziel/v1`, Beispiel `wochenziele/2026-KW51.yaml`) auf `main` oder im Kopfzweig eines offenen Pull Requests. Der Zielbezug nennt einen Meilenstein oder ein Kriterium aus `docs/ZIELE.yaml`. Fehlt die Datei der Folgewoche, schlägt der Tagesabschluss am letzten Arbeitstag der Woche sie mit Status `vorgeschlagen` vor, spätestens der Tagesstart am Montag. Der Tagesstart nennt als ersten Punkt „Wochenziel JJJJ-KWnn: <Ziel> (<Status>)“ oder „Wochenziel JJJJ-KWnn fehlt“ und stellt dann genau eine Frage „Wochenziel JJJJ-KWnn festlegen“ mit Empfehlung. Den Status `bestaetigt` oder `bewusst_keines` (mit Grund) setzt nur die Antwort des Product Owners. Den Rückblick (`rueckblick`) füllt der Wochenstart der Folgewoche.
+
+Tagesabschluss-Bericht TA-12 (Product Owner, 13.12.2026, F-030; Vorschlag ADG #85, Abschnitt 5, Übernahme in `SITZUNGSROUTINE.md` offen): Jeder Tagesabschluss legt am Ende des Protokolls `reports/TAGESBERICHT-JJJJ-MM-TT.md` auf `ops/reports` (Profil `protokoll`) zusätzlich einen YAML-Block `tagesabschluss_bericht` ab, damit die Planungssitzung und die projektübergreifende Übersicht ihn aus Git lesen. Pflichtfelder: `datum`, `auftrag` (Quelle des Auftrags: Arbeitspaket mit Pfad und Commit, sonst Datum und Ort des Auftrags im Chat, sonst `ohne Auftrag`), `soll_ist` (je Block oder Auftragspunkt: `block`, `stand` = erfuellt, teilweise, offen, verschoben oder entfallen, `beleg`, bei teilweise und offen `rest`), `ungeplant`, `zielcheck_eingehalten` (ja oder nein mit Grund), `offene_fragen`; weitere Felder nach ADG #85 dürfen folgen. Ein Block ohne Beleg gilt nicht als erfüllt. Der Block enthält nur, was TP-09 erlaubt (Rollen, keine Kosten, keine Verweise auf private Repositories mit Nummer oder Commit), und muss als YAML lesbar sein. Bei mehreren Tagesabschlüssen am Tag gilt der letzte. Bis der claude.ai-Skill `tagesabschluss-reling-it` den Block selbst nennt, gilt diese Regel zusätzlich zum Skill.
+
+## Rückmeldung an Meta: erledigte Meta-Aufträge
+
+Herkunft: Auftrag der übergeordneten Planungssitzung (Meta) vom 13.12.2026, vom Product Owner freigegeben (F-031). Baustein unverändert übernommen.
+
+Wenn du einen Auftrag aus `C:\Users\bmarn\Dropbox\tools\claude\surface\meta-auftraege\` bearbeitet hast (erledigt, teilweise,
+blockiert, abgelehnt oder mit Rückfrage), schreibe zusätzlich zur Verschiebung nach `erledigt\` einen Eintrag an Meta:
+
+- Datei: `C:\Users\bmarn\Dropbox\tools\claude\surface\rueckmeldungen\<RECHNER>_<projekt>.yaml`
+  (RECHNER = `$env:COMPUTERNAME`, projekt = Ordnername des Hauptklons; Datei anlegen, falls sie fehlt;
+  Muster: `LIESMICH-muster.yaml.txt` im selben Ordner).
+- Nur einen neuen Eintrag anhängen, bestehende nie ändern oder löschen:
+  ```yaml
+  - datum: "JJJJ-MM-TT"
+    key: <key>                # wie im Dateinamen des Auftrags
+    thema: <zusatz>           # z. B. ta12, termine, rueckmeldung
+    status: erledigt          # erledigt | teilweise | blockiert | abgelehnt | rueckfrage
+    kurztext: "Ein Satz Klartext: was ist passiert"
+    belege:                   # PR-Link, Commit-SHA, Datei; [] wenn keine
+      - pr: "https://github.com/…/pull/NN"
+    auftrag: "meta-auftrag-<key>-JJJJ-MM-TT-<zusatz>.md"
+  ```
+- Kein Geheimnis, keine personenbezogenen Daten, keine Kürzel ohne Erklärung.
+- Die Zeile `META-Rückmeldung <key> <Datum> <Thema>: <Status> – <Kurztext>` im Chat ist optional; die Datei ist maßgeblich.
+- Meta liest die Datei im Tagesbericht (10:00), schreibt den Reiter „Lage“ fort und markiert den Auftrag als erledigt.
