@@ -1,0 +1,37 @@
+name: Warteschlange CI
+
+# Prueflauf fuer ops/queue (nur lesen): YAML lesbar, IDs eindeutig, Index und
+# Auftragsdateien stimmig. Entscheidung Product Owner 14.12.2026 im Chat.
+on:
+  push:
+    branches: [ops/queue]
+  pull_request:
+    branches: [ops/queue]
+# Kein workflow_dispatch: Ein manueller Start geht nur fuer Workflows auf main.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: queue-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    name: Warteschlange prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Python bereitstellen
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: PyYAML bereitstellen (nur Wheel, Prüfsumme)
+        run: "python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r .github/scripts/requirements-queue.txt"
+
+      - name: Warteschlange prüfen
+        run: python .github/scripts/pruefe-queue.py .
