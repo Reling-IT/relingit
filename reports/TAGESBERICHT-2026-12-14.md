@@ -37,6 +37,8 @@ Technische Schulden: neu erkannt der unzuverlässige Test `tests/pruefe-private-
 
 Nachtrag 14.12.2026, 08:35: [PR #94](https://github.com/Reling-IT/relingit/pull/94) hat der Product Owner selbst zusammengeführt (25fe012), [PR #95](https://github.com/Reling-IT/relingit/pull/95) habe ich nach Freigabe zusammengeführt (Squash 9e32f21). Neu und nach Freigabe am Head 7630e62 zusammengeführt: [PR #96 ops/queue: Prüflauf als CI (Warteschlange prüfen)](https://github.com/Reling-IT/relingit/pull/96) (c5eb5b7), Entscheidung des Product Owners im Chat; Zweitprüfung in zwei Runden ohne Muss und Soll; der erste Lauf auf `ops/queue` ist grün. Damit ist die Idee „Prüflauf für ops/queue“ umgesetzt. Offen und nur vom Product Owner zu setzen: „Warteschlange prüfen“ als Pflichtprüfung im Branchschutz von `ops/queue`. Offene PRs: 0.
 
+Nachtrag 14.12.2026, 08:50: Branchschutz für `ops/queue` nach Entscheidung des Product Owners im Chat gesetzt, gleich wie bei `main`: Pflichtprüfung „Warteschlange prüfen“ mit aktuellem Stand (strict), Änderungen nur über einen PR, gilt auch für Admins, kein Force-Push, kein Löschen. Direkte Pushes auf `ops/queue` sind damit nicht mehr möglich. `ops/reports` bleibt unverändert (Weg `direkt`).
+
 ## Aufräumen (TA-04)
 
 | Repository | Gemergte Remote-Branches | Worktrees zum Entfernen | Klon hinter `origin` oder doppelt | Offene PRs |
