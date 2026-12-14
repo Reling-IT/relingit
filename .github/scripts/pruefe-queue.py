@@ -2,7 +2,8 @@
 """Prueflauf fuer die Warteschlange auf ops/queue (nur lesen).
 
 Fehler (Exit 1):
-- eine YAML-Datei unter queue/ ist nicht lesbar
+- eine YAML-Datei unter queue/ ist nicht lesbar oder hat einen Schluessel doppelt
+- unter queue/ liegt eine Datei, die nicht INDEX.yaml oder R<Zahl>.yaml heisst
 - queue/INDEX.yaml hat keine Liste "auftraege" oder keine Liste "statuswerte"
 - ein Eintrag im Index ohne Pflichtfeld (id, titel, art, gate, status, abhaengig_von)
 - id nicht in der Form R<Zahl> oder doppelt
@@ -14,6 +15,9 @@ Fehler (Exit 1):
 Nur Hinweis (Exit 0): titel oder status weichen zwischen Datei und Index ab
 (der Index fuehrt den Status), Index-Eintrag ohne Auftragsdatei.
 
+Nicht geprueft: Zyklen und Selbstbezug in abhaengig_von, gleiche Nummern mit und
+ohne fuehrende Null (R4 neben R04), Felder bei Index-Eintraegen ohne Datei.
+
 Aufruf: python3 .github/scripts/pruefe-queue.py [Repo-Wurzel]
 """
 import glob
@@ -24,16 +28,44 @@ import sys
 import yaml
 
 PFLICHT = ("id", "titel", "art", "gate", "status", "abhaengig_von")
+ERLAUBT_SONST = {"README.md"}
+
+
+class EindeutigerLoader(yaml.SafeLoader):
+    """SafeLoader, der doppelte Schluessel ablehnt."""
+
+
+def _zuordnung(loader, knoten, deep=False):
+    schluessel = set()
+    for k, _ in knoten.value:
+        wert = loader.construct_object(k, deep=deep)
+        if wert in schluessel:
+            raise yaml.constructor.ConstructorError(
+                None, None, f"Schluessel {wert!r} doppelt", k.start_mark)
+        schluessel.add(wert)
+    return loader.construct_mapping(knoten, deep=deep)
+
+
+EindeutigerLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _zuordnung)
 
 
 def main(wurzel):
     fehler, hinweise = [], []
     daten = {}
-    for pfad in sorted(glob.glob(os.path.join(wurzel, "queue", "*.yaml"))):
+    vorhanden = set()
+    for pfad in sorted(glob.glob(os.path.join(wurzel, "queue", "*"))):
         name = os.path.relpath(pfad, wurzel).replace(os.sep, "/")
+        basis = os.path.basename(pfad)
+        if basis in ERLAUBT_SONST:
+            continue
+        if not os.path.isfile(pfad) or not (basis == "INDEX.yaml" or re.fullmatch(r"R\d+\.yaml", basis)):
+            fehler.append(f"{name}: unerwartete Datei (erlaubt: INDEX.yaml, R<Zahl>.yaml, README.md)")
+            continue
+        vorhanden.add(name)
         try:
             with open(pfad, encoding="utf-8") as f:
-                daten[name] = yaml.safe_load(f)
+                daten[name] = yaml.load(f, Loader=EindeutigerLoader)  # noqa: S506 (SafeLoader)
         except Exception as e:  # noqa: BLE001
             fehler.append(f"{name}: YAML nicht lesbar ({e.__class__.__name__}: {e})")
     index = daten.get("queue/INDEX.yaml")
@@ -52,6 +84,9 @@ def main(wurzel):
             fehler.append(f"INDEX Eintrag {nr}: keine Zuordnung")
             continue
         i = e.get("id", f"Eintrag {nr}")
+        if not isinstance(i, str):
+            fehler.append(f"INDEX Eintrag {nr}: id ist kein Text")
+            continue
         for k in PFLICHT:
             if k not in e:
                 fehler.append(f"INDEX {i}: Feld {k} fehlt")
@@ -70,7 +105,9 @@ def main(wurzel):
             fehler.append(f"INDEX {i}: abhaengig_von ist keine Liste")
             continue
         for r in abh:
-            if r not in nach_id:
+            if not isinstance(r, str):
+                fehler.append(f"INDEX {i}: abhaengig_von enthaelt keinen Text ({r!r})")
+            elif r not in nach_id:
                 fehler.append(f"INDEX {i}: abhaengig_von nennt unbekannten Auftrag {r}")
 
     for name, d in daten.items():
@@ -94,7 +131,7 @@ def main(wurzel):
             if k in d and d[k] != nach_id[fid].get(k):
                 hinweise.append(f"{name}: {k} weicht vom Index ab (Index gilt)")
     for i in nach_id:
-        if f"queue/{i}.yaml" not in daten:
+        if f"queue/{i}.yaml" not in vorhanden:
             hinweise.append(f"INDEX {i}: keine Auftragsdatei")
     return ausgabe(fehler, hinweise, len(nach_id), len(daten))
 
