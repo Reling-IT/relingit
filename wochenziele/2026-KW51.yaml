@@ -7,17 +7,21 @@ woche: 2026-KW51                  # 14.12. bis 20.12.2026
 projekt: Die Fahrt zum Kunden (Reling IT)
 status: bestaetigt
 wochenziel: >-
-  Bis Mittwoch, 23.12.2026, ist die erste Veröffentlichung nach v1.40 (P1 „Nora I“,
-  Fassung v1.43) live, hat die Live-Prüfung bestanden und ist als v1.43 getaggt.
+  Bis Freitag, 18.12.2026, ist die erste Veröffentlichung nach v1.40 (P1 „Nora I“,
+  Fassung v1.43) upload-bereit: Kammerseiten neu abgerufen und Paket gegen main
+  bestätigt oder neu gebaut.
 abnahme: >-
-  Kammerseiten am 18.12. neu abgerufen (nur lesend); Upload durch den Product Owner
-  in KW 52; scripts/live-pruefen.ps1 ohne Befund; Git-Tag v1.43 auf a74dd7d;
-  Transkript der neuen Podcast-Folge redaktionell geprüft und verlinkt.
+  Kammerseiten am 18.12. neu abgerufen (nur lesend), Abweichungen gemeldet; Paket
+  v1.43 gegen main geprüft (Änderungen seit a74dd7d nur außerhalb des Pakets),
+  sonst neu gebaut und Upload-Checkliste nachgezogen. Upload, Live-Prüfung, Tag
+  v1.43 und Transkript der neuen Folge sind Wochenziel KW 52 (P1 live bis 23.12.).
+  Die Ankündigung „Fehler, voraussichtlich Januar 2027“ auf der Website bleibt im
+  Paket v1.43 und wird mit P2 angepasst (Entscheidung Product Owner 14.12.2026).
 zielbezug:
-  kennung: ''                     # Zielrahmen führt noch keine Kennungen (Übergangsregel 1.4)
+  kennung: M-1                    # seit 13.12.2026 im Zielrahmen (PR #91)
   text: Erste Veröffentlichung nach v1.40 (P1)
   fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[0].name
-  commit: cff9f2f
+  commit: 690ad1a
 bewusst_nicht:
   - R120 vor bestätigtem Upload v1.43
   - R119 (Betriebsweg der Agenten vor G-K2)
@@ -31,8 +35,8 @@ aenderungen:
   - datum: 2026-12-14
     art: planaenderung              # kein Risiko, kein Verzug
     alt: P1 live bis Fr 18.12.2026 (Kammerseiten 15./16.12., Upload 17.12.)
-    neu: P1 live bis Mi 23.12.2026 (Kammerseiten 18.12., Upload und Tag in KW 52)
-    grund: Pause von Di 15.12. bis Do 17.12. (Festlegung Product Owner 13.12.2026)
+    neu: P1 bis Fr 18.12.2026 upload-bereit (Kammerseiten 18.12.); Upload, Live-Prüfung und Tag als Wochenziel KW 52, P1 live bis Mi 23.12.2026
+    grund: Pause von Di 15.12. bis Do 17.12. (Festlegung Product Owner 13.12.2026) und kein Termindruck im Januar; Wochenziel bleibt bis Wochenende prüfbar
     entscheidung: Product Owner im Chat, 14.12.2026
 rueckblick:                       # füllt der nächste Wochenstart
   bewertung: ''

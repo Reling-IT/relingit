@@ -8,7 +8,7 @@
 # "stand" (ein Wert aus messung.stufen) und "nachweis" (wer, wann, Auflagen) tragen. Das Feld
 # zielrahmen.stand bleibt das Datum des Zielrahmens.
 # Termine der Meilensteine sind Richttermine (Ziele, keine Zusagen), solange fest leer ist.
-# Richttermine P1 bis P4: Entscheidung Product Owner 08.12.2026 (im Chat; vorher Vorschlag der KI).
+# Richttermine P1 bis P4: Entscheidung Product Owner 08.12.2026 (im Chat; vorher Vorschlag der KI); P1 und P2 geändert am 14.12.2026 (Entscheidung Product Owner im Chat).
 # P3 setzt Gate G-K2 voraus; G-K2 hat keinen Termin. Ist G-K2 bis dahin nicht abgenommen,
 # verschieben sich P3 und P4.
 # Freigabe-Fassung (Entscheidung Product Owner 11.12.2026): jedes Kriterium hat einen Beleg oder
