@@ -31,7 +31,7 @@ jobs:
           python-version: '3.13'
 
       - name: PyYAML bereitstellen (nur Wheel, Prüfsumme)
-        run: python -m pip install --disable-pip-version-check --only-binary :all: --require-hashes -r .github/scripts/requirements-queue.txt
+        run: "python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r .github/scripts/requirements-queue.txt"
 
       - name: Warteschlange prüfen
         run: python .github/scripts/pruefe-queue.py .
