@@ -1,0 +1,16 @@
+id: R121
+titel: 'Pester-Test zu pruefe-private-verweise.ps1 stabil machen (zufaellige Commit-Kennung ohne Buchstaben a bis f)'
+art: code-pr
+gate: nein
+abhaengig_von: [R107]
+status: geplant
+stand: '2026-12-14'
+planer: Claude (Claude Code, Tagesabschluss)
+ziel: 'Der Test "meldet Commits aus dem privaten Klon, kurz, lang und in Grossbuchstaben" in tests/pruefe-private-verweise.Tests.ps1 legt einen Test-Commit mit zufaelliger Kennung an. scripts/pruefe-private-verweise.ps1 ueberspringt Kennungen ohne Buchstaben a bis f (Schutz vor Zahlen). Bestehen die ersten 7 Zeichen nur aus Ziffern, scheitert der Test (etwa 3,7 Prozent). Erster Fall: CI-Lauf 49214541033 zu PR #92 am 14.12.2026.'
+schritte:
+- 'Test so aendern, dass die verwendete Kennung sicher einen Buchstaben a bis f enthaelt (zum Beispiel leere Commits anlegen, bis das Praefix passt), ohne das Skript zu aendern.'
+- 'Pester lokal mehrfach gruen, ci-check.ps1 Exit 0; Draft-PR, Zweitpruefung als PR-Kommentar.'
+nachweis: Draft-PR mit Testlauf, Zweitpruefung als PR-Kommentar
+grenzen: Kein Merge ohne Freigabe des Product Owners je Head, nichts an Workflows, Deployment oder Supabase. Start nach dem Upload v1.43. Hoechstens 3 offene Agenten-PRs.
+repo: Reling-IT/relingit
+hinweis: 'Technische Schuld aus dem Tagesabschluss 14.12.2026. Bezug: Nebenziel Verlaessliche Freigabe (docs/ZIELE.yaml).'
