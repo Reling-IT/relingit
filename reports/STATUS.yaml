@@ -627,7 +627,7 @@ auftraege:
     hinweis: 'Tagesabschluss 30.11.: ci-check auf main 71c51ee Exit 0, CI gruen, keine Aenderung an Webseiten; Ergebnis im TAGESBERICHT-2026-11-30.md'
   - id: R107
     status: in_arbeit
-    hinweis: 'Stand 14.12.2026: Planaenderung (PR #93): Kammerseiten 18.12., Upload, Live-Pruefung und Tag in KW 52, Richttermin P1 23.12.2026 (Puffer bis 31.01.2027); Paket und Checkliste auf a74dd7d weiter gueltig. Stand 11.12.2026: Upload-Paket v1.43 aus main a74dd7d gebaut (SHA-256 0F7AE0D1, pruefe-paket Exit 0), Checkliste reports/UPLOAD-CHECKLISTE-v1.43.md (1981a0f); Hinweiskarte der Startseite mit #83 und #85 gemergt, FTP-Upload noetig. Offen: Kammerseiten am 15./16.12. neu abrufen, Upload durch den Product Owner am 17.12., Live-Pruefung, Tag v1.43 auf a74dd7d'
+    hinweis: 'Stand 14.12.2026: Planaenderung (PR #93): Kammerseiten 18.12., Upload, Live-Pruefung und Tag in KW 52, Richttermin P1 22.12.2026 (Upload 21.12.; sonst ab KW 2 2027 als Richtwert, Puffer bis 31.01.2027; Entscheidung Product Owner 14.12.2026); Paket und Checkliste auf a74dd7d weiter gueltig. Stand 11.12.2026: Upload-Paket v1.43 aus main a74dd7d gebaut (SHA-256 0F7AE0D1, pruefe-paket Exit 0), Checkliste reports/UPLOAD-CHECKLISTE-v1.43.md (1981a0f); Hinweiskarte der Startseite mit #83 und #85 gemergt, FTP-Upload noetig. Offen: Kammerseiten am 15./16.12. neu abrufen, Upload durch den Product Owner am 17.12., Live-Pruefung, Tag v1.43 auf a74dd7d'
   - id: R118
     status: in_arbeit
     hinweis: 'Stand 11.12.2026: nach Freigabe je Branch durch den Product Owner lokal geloescht 7 Branches und 6 Worktrees, Remote-Branch loeschregel-r13 geloescht; offen: Worktree p1-probe (Freigabe: nach dem Upload)'
