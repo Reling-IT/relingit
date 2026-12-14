@@ -14,7 +14,7 @@ abnahme: >-
   Kammerseiten am 18.12. neu abgerufen (nur lesend), Abweichungen gemeldet; Paket
   v1.43 gegen main geprüft (Änderungen seit a74dd7d nur außerhalb des Pakets),
   sonst neu gebaut und Upload-Checkliste nachgezogen. Upload, Live-Prüfung, Tag
-  v1.43 und Transkript der neuen Folge sind Wochenziel KW 52 (P1 live bis 23.12.).
+  v1.43 und Transkript der neuen Folge sind Wochenziel KW 52 (P1 live bis 22.12.).
   Die Ankündigung „Fehler, voraussichtlich Januar 2027“ auf der Website bleibt im
   Paket v1.43 und wird mit P2 angepasst (Entscheidung Product Owner 14.12.2026).
 zielbezug:
@@ -37,6 +37,12 @@ aenderungen:
     alt: P1 live bis Fr 18.12.2026 (Kammerseiten 15./16.12., Upload 17.12.)
     neu: P1 bis Fr 18.12.2026 upload-bereit (Kammerseiten 18.12.); Upload, Live-Prüfung und Tag als Wochenziel KW 52, P1 live bis Mi 23.12.2026
     grund: Pause von Di 15.12. bis Do 17.12. (Festlegung Product Owner 13.12.2026) und kein Termindruck im Januar; Wochenziel bleibt bis Wochenende prüfbar
+    entscheidung: Product Owner im Chat, 14.12.2026
+  - datum: 2026-12-14
+    art: planaenderung
+    alt: P1 live bis Mi 23.12.2026
+    neu: P1 live bis Di 22.12.2026 (Upload Mo 21.12., Live-Prüfung und Tag 22.12.); Übergabenotiz am 22.12.; klappt der Upload bis 21.12. nicht, P1 ab KW 2 2027 als Richtwert (Puffer bis 31.01.2027)
+    grund: P1 live und Übergabenotiz fielen auf den 23.12. (Auftrag der Planungssitzung vom 14.12.2026); Reserve vor den Feiertagen
     entscheidung: Product Owner im Chat, 14.12.2026
 rueckblick:                       # füllt der nächste Wochenstart
   bewertung: ''
