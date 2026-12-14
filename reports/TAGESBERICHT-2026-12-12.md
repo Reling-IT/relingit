@@ -73,7 +73,7 @@ Rechenweg: Offen sind dieselben 4 Schritte wie am 11.12. (Kammerseiten, Upload, 
 
 ## Fragen an den Product Owner
 
-1. Pilot-Stunden heute (TA-09): offen. Annahme ohne Antwort: kein Eintrag, Nachtrag nach Antwort.
+1. Pilot-Stunden heute (TA-09): beantwortet nach dem Tagesabschluss, 2 Stunden ([PR #89 Pilot-Steckbrief: Stunden 12.12.2026](https://github.com/Reling-IT/relingit/pull/89); Nachtrag 14.12.2026).
 
 ## Arbeitspaket nächste Sitzung (ca. 2 Stunden)
 

@@ -5,7 +5,7 @@ datum: 2026-12-11
 
 # Upload-Checkliste v1.43
 
-Meilenstein P1 „Nora I“, Auftrag R107. Upload geplant am **Donnerstag, 17.12.2026** (Richttermin P1: 20.12.2026). Stand dieser Checkliste: `main` **a74dd7d** (nach #81, #82, #84, [PR #83 Hinweiskarte „Neu bei Reling IT“](https://github.com/Reling-IT/relingit/pull/83) und [PR #85 Hinweiskarte: Schließen unter älterem Safari, Fokus nach Mausklick](https://github.com/Reling-IT/relingit/pull/85)). Überholt sind die Fassungen 9c711d5 (Stand cba7b08, Paket `DDCB377B…`) und 927242d (Stand 8e8d9d6, Paket `42A8BE0B…`).
+Meilenstein P1 „Nora I“, Auftrag R107. Upload geplant am **Donnerstag, 17.12.2026** (Richttermin P1: 20.12.2026). **Nachtrag 14.12.2026:** Planänderung wegen der Pause vom 15. bis 17.12. ([PR #93](https://github.com/Reling-IT/relingit/pull/93)): Kammerseiten am 18.12., Upload in KW 52, Richttermin P1 23.12.2026 (Puffer bis 31.01.2027). Die Daten unten gelten entsprechend. Stand dieser Checkliste: `main` **a74dd7d** (nach #81, #82, #84, [PR #83 Hinweiskarte „Neu bei Reling IT“](https://github.com/Reling-IT/relingit/pull/83) und [PR #85 Hinweiskarte: Schließen unter älterem Safari, Fokus nach Mausklick](https://github.com/Reling-IT/relingit/pull/85)). Überholt sind die Fassungen 9c711d5 (Stand cba7b08, Paket `DDCB377B…`) und 927242d (Stand 8e8d9d6, Paket `42A8BE0B…`).
 
 Erstellt von einer KI-Sitzung auf Auftrag des Product Owners im Chat. Upload, Admin-Bereich und Tag macht bzw. gibt der Product Owner frei.
 
@@ -64,7 +64,7 @@ Abweichend von der allgemeinen Reihenfolge in der Ausgabe von `live-pruefen.ps1`
 - [ ] 1. **Am 15. oder 16.12.2026:** Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“ neu abrufen (nur lesend). Bei Abweichung erst entscheiden (ggf. Textänderung mit neuer Sichtung und neuem Paket), dann hochladen.
 - [ ] 2. Am Upload-Tag: `git fetch`; `main` noch a74dd7d? Sonst Paket neu bauen und diese Checkliste nachziehen. Prüfsumme des ZIP mit `0F7AE0D1…C32C` vergleichen.
 
-## Upload am 17.12.2026
+## Upload (geplant 17.12.2026, neu KW 52)
 
 - [ ] 3. Admin-Bereich: Eintrag `story_release` (Version, Datum, Seitenzahl wie oben)
 - [ ] 4. Admin-Bereich: Dateien in `story/current` (Buchfassung HTML und PDF; Handout nicht)
