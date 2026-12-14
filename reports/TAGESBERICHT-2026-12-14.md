@@ -35,6 +35,8 @@ Technische Schulden: neu erkannt der unzuverlässige Test `tests/pruefe-private-
 | [PR #94 Warteschlange: R107 Nachtrag Termine 14.12., R121 Pester-Test stabil (geplant)](https://github.com/Reling-IT/relingit/pull/94) | c15a49c | keine (ops/queue ohne CI) | ohne Muss und Soll | zusammenführen durch den Product Owner |
 | [PR #95 Pilot-Steckbrief: Stunden 14.12.2026](https://github.com/Reling-IT/relingit/pull/95) | 4a904db | siehe PR | siehe PR | zusammenführen |
 
+Nachtrag 14.12.2026, 08:35: [PR #94](https://github.com/Reling-IT/relingit/pull/94) hat der Product Owner selbst zusammengeführt (25fe012), [PR #95](https://github.com/Reling-IT/relingit/pull/95) habe ich nach Freigabe zusammengeführt (Squash 9e32f21). Neu und nach Freigabe am Head 7630e62 zusammengeführt: [PR #96 ops/queue: Prüflauf als CI (Warteschlange prüfen)](https://github.com/Reling-IT/relingit/pull/96) (c5eb5b7), Entscheidung des Product Owners im Chat; Zweitprüfung in zwei Runden ohne Muss und Soll; der erste Lauf auf `ops/queue` ist grün. Damit ist die Idee „Prüflauf für ops/queue“ umgesetzt. Offen und nur vom Product Owner zu setzen: „Warteschlange prüfen“ als Pflichtprüfung im Branchschutz von `ops/queue`. Offene PRs: 0.
+
 ## Aufräumen (TA-04)
 
 | Repository | Gemergte Remote-Branches | Worktrees zum Entfernen | Klon hinter `origin` oder doppelt | Offene PRs |
