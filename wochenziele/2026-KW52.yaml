@@ -1,0 +1,43 @@
+# Wochenziel einer ISO-Kalenderwoche. Eine Datei je Woche.
+# Format nach ADG-Vorschlag "Wochenziel verbindlich" (ai-development-governance #91, Entwurf,
+# Abschnitt 1.3); bis zur Übernahme gilt die Projektregel in CLAUDE.md, Abschnitt "Wochenziel".
+# Öffentliches Repository: nur Rollen (TP-09).
+# Vorschlag der KI (Planungsprüfung 15.12.2026, Pause des Product Owners); Bestätigung offen.
+schema: adg-wochenziel/v1
+woche: 2026-KW52                  # 21.12. bis 27.12.2026 (24. bis 26.12. Feiertage)
+projekt: Die Fahrt zum Kunden (Reling IT)
+status: vorgeschlagen
+wochenziel: >-
+  Bis Dienstag, 22.12.2026, ist P1 „Nora I“ (Fassung v1.43) live: Upload am Mo 21.12.,
+  Live-Prüfung und Tag v1.43 am 22.12., Übergabenotiz docs/uebergabe-2026-12.md am 22.12.
+  zusammengeführt.
+abnahme: >-
+  Upload v1.43 nach docs/vorlagen/UPLOAD-CHECKLISTE.md erfolgt (Mo 21.12.); Live-Prüfung
+  nur lesend bestanden (Startseite, Lesefassung, PDF, Podcast, Hinweiskarte); Tag v1.43
+  gesetzt; Übergabenotiz (erledigt, geparkt, erster Schritt am 04.01.2027) auf main;
+  docs/vorrat-feiertage.yaml bis 23.12. auf main. Transkript der neuen Folge (N3-K2)
+  liegt vor oder ist mit Termin in der Übergabenotiz geparkt. Klappt der Upload bis
+  21.12. nicht, gilt P1 ab KW 2 2027 als Richtwert (Puffer bis 31.01.2027) und das
+  Wochenziel wird mit art planaenderung angepasst.
+zielbezug:
+  kennung: M-1
+  text: Erste Veröffentlichung nach v1.40 (P1)
+  fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[0].name
+  commit: c82d8ed               # main am 15.12.2026 (Termin 22.12. seit PR #97)
+bewusst_nicht:
+  - Neue Terminplanung zwischen 24.12.2026 und 03.01.2027 (Entscheidung Product Owner 14.12.2026)
+  - R120 und R121 vor bestätigtem Upload v1.43
+  - R119 (Betriebsweg der Agenten vor G-K2)
+  - Arbeit an S2 vor P1
+  - Veröffentlichung P2 (Richttermin 14.02.2027)
+grund_keines: ''
+vorgeschlagen_am: 2026-12-15
+bestaetigt_am: ''
+protokoll: ''
+aenderungen: []
+rueckblick:                       # füllt der nächste Wochenstart
+  bewertung: ''
+  belege: []
+  beitrag_zum_ziel: ''
+  bewertet_am: ''
+  bewertet_im: ''

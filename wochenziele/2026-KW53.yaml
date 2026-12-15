@@ -1,0 +1,35 @@
+# Wochenziel einer ISO-Kalenderwoche. Eine Datei je Woche.
+# Format nach ADG-Vorschlag "Wochenziel verbindlich" (ai-development-governance #91, Entwurf,
+# Abschnitt 1.3); bis zur Übernahme gilt die Projektregel in CLAUDE.md, Abschnitt "Wochenziel".
+# Öffentliches Repository: nur Rollen (TP-09).
+# Vorschlag der KI (Planungsprüfung 15.12.2026). 2026 hat 53 ISO-Wochen; ohne diese Datei
+# meldet der Tagesstart „Wochenziel 2026-KW53 fehlt“.
+schema: adg-wochenziel/v1
+woche: 2026-KW53                  # 28.12.2026 bis 03.01.2027
+projekt: Die Fahrt zum Kunden (Reling IT)
+status: vorgeschlagen             # Empfehlung: bewusst_keines (setzt nur der Product Owner)
+wochenziel: >-
+  Kein Lieferziel (Feiertage). Freiwillig nur Punkte aus docs/vorrat-feiertage.yaml;
+  Standortbestimmung am So 03.01.2027 für den Wiedereinstieg am Mo 04.01.2027.
+abnahme: >-
+  Standortbestimmung am 03.01.2027 liegt vor (erledigte Vorratspunkte, Stand P1);
+  sonst nichts.
+zielbezug:
+  kennung: M-1
+  text: Erste Veröffentlichung nach v1.40 (P1); Rückfall ab KW 2 2027, falls der Upload bis 21.12. ausfällt
+  fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[0].name
+  commit: c82d8ed
+bewusst_nicht:
+  - Neue Terminplanung bis 03.01.2027 (Entscheidung Product Owner 14.12.2026)
+  - Veröffentlichungen, Uploads, Merges ohne Freigabe
+grund_keines: 'Vorschlag: Feiertagswoche, keine Terminplanung zwischen 24.12.2026 und 03.01.2027 (Entscheidung Product Owner 14.12.2026)'
+vorgeschlagen_am: 2026-12-15
+bestaetigt_am: ''
+protokoll: ''
+aenderungen: []
+rueckblick:
+  bewertung: ''
+  belege: []
+  beitrag_zum_ziel: ''
+  bewertet_am: ''
+  bewertet_im: ''
