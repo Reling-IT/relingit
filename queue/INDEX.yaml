@@ -1,4 +1,4 @@
-stand: 2026-12-17 05:45
+stand: 2026-12-17 06:50
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -846,6 +846,22 @@ auftraege:
   status: geplant
   abhaengig_von: [R107]
   hinweis: 'Befund Zweitpruefung PR #92 (14.12.2026): tests/pruefe-private-verweise.Tests.ps1 scheitert in etwa 3,7 Prozent der Laeufe, weil das Skript Kennungen ohne Buchstaben a bis f ueberspringt. Start nach dem Upload v1.43.'
+- id: R122
+  titel: 'P1: Rueckfallpaket v1.40 vor dem Upload und erweiterte Live-Pruefung aller acht Upload-Dateien danach'
+  art: lesen
+  gate: ja
+  status: bereit
+  abhaengig_von: []
+  faellig: '2026-12-20'
+  hinweis: 'Auswahl Product Owner 17.12.2026 (Empfehlungen E2/E3). Phase A bis 20.12., Phase B direkt nach dem Upload am 21.12. auf Zuruf.'
+- id: R123
+  titel: 'P1: Freigabenachweis fuer das Paket 92667C01 (Stand f7baa7f, mit Dezember-Trailer) vervollstaendigen'
+  art: lesen
+  gate: ja
+  status: bereit
+  abhaengig_von: []
+  faellig: '2026-12-18'
+  hinweis: 'Auswahl Product Owner 17.12.2026 (Empfehlung E4). Ergaenzt den Probelauf-Auftrag; G8 setzt nur der Product Owner.'
 wochenziel_kw50: 'Entscheidung Product Owner 04.12.2026: S1 abgenommen (G-K1a, geplant 07.12.), R113 fertig, Sichtung P1 mit G1 bis G7 begonnen; danach prueft der Planer einen frueheren P1-Termin.'
 hinweis_owner: 'Entscheidung 16.11.2026 (Product Owner): weiter, die Pause bis Jahresende ist verschoben (neuer Termin offen); damit gelten R86 (v1.40) und die Straenge A (Veroeffentlichung v1.39) und B (v1.40), R71/R72 bleiben geplant. Entscheidungen 06.11.2026: q15 Admin-Bereich mit Supabase ist Standardweg fuer neue Buchfassungen (FTP nur fuer Startseite, JavaScript, Impressum, Datenschutz); Reling-IT/relingit ist die endgueltige Adresse; PR #4 vor PR #5 mergen.'
 nachtraege:
@@ -861,3 +877,5 @@ nachtraege:
   text: 'R53 steht weiter auf in_arbeit; der Rest (Papierkorb) liegt beim Product Owner. Status unveraendert.'
 - datum: '2026-12-17'
   text: 'R91: Entscheidungen a bis d des Product Owners im Chat (Export am 23.12.2026, Rueckfall 18.12.; Dashboard-CSV durch den Product Owner; verschluesseltes Archiv ausserhalb aller Repositorys; Loeschung bis 10.01.2027). Status wartet_auf_entscheidung -> geplant.'
+- datum: '2026-12-17'
+  text: 'R122 und R123 neu (Auswahl Product Owner im Chat, 17.12.2026, Empfehlungen E2 bis E4 fuer eine sichere v1.43): Rueckfallpaket und erweiterte Live-Pruefung (R122), Freigabenachweis fuer das Paket 92667C01 (R123). Beide bereit.'

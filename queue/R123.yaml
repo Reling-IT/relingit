@@ -1,0 +1,22 @@
+id: R123
+titel: 'P1: Freigabenachweis fuer das Paket 92667C01 (Stand f7baa7f, mit Dezember-Trailer) vervollstaendigen'
+art: lesen
+gate: ja
+abhaengig_von: []
+status: bereit
+stand: '2026-12-17'
+planer: Claude (Planer-Session, Empfehlung E4 vom 17.12.2026)
+faellig: '2026-12-18'
+ziel: 'Fuer genau das Paket, das am 21.12.2026 hochgeladen wird, muessen die Tore G1 bis G8 nach docs/FREIGABE.md belegt sein. G8 aus PR #77 liegt vor dem Dezember-Trailer (PR #100); die Startseite mit Abschnitt #trailer muss in 390, 768 und 1280 px gesichtet sein.'
+schritte:
+- 'Ergaenzt den bereits erteilten Probelauf-Auftrag (Vorschau, Trockenlauf ohne FTP); dort schon Belegtes nicht wiederholen, sondern verweisen.'
+- 'Worktree auf f7baa7f ausserhalb des Arbeitsklons anlegen; git status im Arbeitsklon melden.'
+- './scripts/freigabe-pruefen.ps1 -Projekt <worktree> -AusgabeOrdner <ausserhalb> -Paket output\ftp\relingit-upload-v1.43-2026-12-09-f7baa7f-ohne-audio.zip'
+- 'Ergebnis G1, G2, G6, G7 je Tor mit Beleg melden; G7 auf main als nicht zutreffend mit Verweis auf PR #100.'
+- 'Sichtungsliste um drei Punkte ergaenzen (Tor G4): Startseite, Abschnitt #trailer in 390, 768 und 1280 px; Poster sichtbar, Abspielen erst nach Klick, kein Ueberlauf. Ja/Nein traegt nur der Product Owner ein.'
+- 'Erneut auswerten. Ist G8 offen (nicht gesperrt), dem Product Owner einen Textvorschlag fuer den PR-Kommentar geben: Freigabe G8 v1.43, Paket 92667C01...E9D9 (f7baa7f): ja. Den Kommentar setzt nur der Product Owner.'
+- 'Kurzbericht per PR auf ops/reports; reports/FREIGABE-v1.43.md und reports/SICHTUNG-v1.43.md bleiben lokal.'
+nachweis: 'Kurzbericht auf ops/reports mit Tabelle Tor, Ergebnis, Beleg; G8-Kommentar des Product Owners'
+grenzen: 'Kein Upload, kein Tag, kein Merge, keine Aenderung am Paketinhalt (sonst Neubau und neue Checkliste). G3, G4, G5 und G8 setzt nur der Product Owner. Oeffentlich nur Rollen (TP-09).'
+repo: Reling-IT/relingit
+hinweis: 'Auswahl des Product Owners im Chat am 17.12.2026 (Empfehlung E4). Bezug: docs/FREIGABE.md, Upload-Checkliste v1.43 auf ops/reports.'
