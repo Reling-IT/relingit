@@ -67,8 +67,8 @@ Abweichend von der allgemeinen Reihenfolge (FTP zuerst) gilt für diese Veröffe
 
 ## Vor dem Upload
 
-- [ ] 1. **Am 18.12.2026:** Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“ neu abrufen (nur lesend). Bei Abweichung erst entscheiden (ggf. Textänderung mit neuer Sichtung und neuem Paket), dann hochladen.
-- [ ] 2. Am Upload-Tag: `git fetch`; `main` noch f7baa7f? Sonst Paket neu bauen und diese Checkliste nachziehen. Prüfsumme des ZIP mit `92667C01…E9D9` vergleichen.
+- [x] 1. Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“ am **17.12.2026** neu abgerufen (nur lesend; vorgezogen vom 18.12., Entscheidung Product Owner): alle Fakten unverändert. Einzige Abweichung: die Seite der IHK Hannover nennt jetzt „Stand 11.12.2026“ (Buch: 16.09.2026, Abruf 07.12.). Entscheidung Product Owner 17.12.2026: P1 bleibt wie gebaut, Angabe wird mit P2 nachgezogen (vorgemerkt in der Übergabenotiz).
+- [ ] 2. Am Upload-Tag: `git fetch`; Prüfsumme des ZIP mit `92667C01…E9D9` vergleichen. Steht `main` nicht mehr auf f7baa7f, mit `git diff --stat f7baa7f origin/main` und `pruefe-paket.ps1` prüfen, ob eine Paketdatei (Liste `$publicFiles` in `scripts/build-upload.ps1`) geändert ist; nur dann Paket neu bauen und diese Checkliste nachziehen (Entscheidung Product Owner 17.12.2026). Stand 17.12.: `main` f920dfd, seit f7baa7f nur `wochenziele/` geändert, Paket gültig.
 
 ## Upload (geplant Mo 21.12.2026)
 
