@@ -1,5 +1,5 @@
 # Vorrat für die Feiertage (24.12.2026 bis 03.01.2027), Gerüst.
-# Stand: 17.12.2026 (Entwurf der KI, Draft-PR); fertigstellen bis 23.12.2026 (Paket 18.12.).
+# Stand: 17.12.2026 (Entwurf der KI, Draft-PR); fertigstellen bis 23.12.2026 (Arbeitspaket 18.12.).
 # Kleine, unabhängige Aufgaben ohne Termindruck. Keine neue Terminplanung in dieser Zeit
 # (Entscheidung Product Owner 14.12.2026). Jede Aufgabe läuft nur, wenn ihr Auftrag in
 # queue/INDEX.yaml (ops/queue) auf status bereit steht.
@@ -32,3 +32,5 @@ vorrat:
     voraussetzung: P1 live
 offen:
   - Einträge und Schätzungen bestätigen (Product Owner)
+  - Einheit der Schätzung bestätigen (Stunden oder Sitzungen; Feld heißt vorerst schaetzung_stunden)
+  - Umfang ergänzen (bisher 4 Stunden für etwa 5 Arbeitstage)
