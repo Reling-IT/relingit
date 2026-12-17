@@ -1,4 +1,4 @@
-stand: 2026-12-08 07:35
+stand: 2026-12-17 05:45
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -848,3 +848,14 @@ auftraege:
   hinweis: 'Befund Zweitpruefung PR #92 (14.12.2026): tests/pruefe-private-verweise.Tests.ps1 scheitert in etwa 3,7 Prozent der Laeufe, weil das Skript Kennungen ohne Buchstaben a bis f ueberspringt. Start nach dem Upload v1.43.'
 wochenziel_kw50: 'Entscheidung Product Owner 04.12.2026: S1 abgenommen (G-K1a, geplant 07.12.), R113 fertig, Sichtung P1 mit G1 bis G7 begonnen; danach prueft der Planer einen frueheren P1-Termin.'
 hinweis_owner: 'Entscheidung 16.11.2026 (Product Owner): weiter, die Pause bis Jahresende ist verschoben (neuer Termin offen); damit gelten R86 (v1.40) und die Straenge A (Veroeffentlichung v1.39) und B (v1.40), R71/R72 bleiben geplant. Entscheidungen 06.11.2026: q15 Admin-Bereich mit Supabase ist Standardweg fuer neue Buchfassungen (FTP nur fuer Startseite, JavaScript, Impressum, Datenschutz); Reling-IT/relingit ist die endgueltige Adresse; PR #4 vor PR #5 mergen.'
+nachtraege:
+- datum: '2026-12-17'
+  text: 'Kopf nachgezogen (Planer). Der Schluessel wochenziel_kw50 ist Altbestand und bleibt stehen; seit KW 51 liegen die Wochenziele als Dateien wochenziele/JJJJ-KWnn.yaml im Repository (KW 51 auf main bestaetigt, KW 52 und KW 53 im offenen PR #99).'
+- datum: '2026-12-16'
+  text: 'Entscheidung Product Owner 16.12.2026: Acht-Wochen-Ziel (bis 24.01.2027) gekuerzt auf P1 live und Sprint S1 abgenommen; P2 (Richttermin 14.02.2027, docs/ZIELE.yaml M-2) ist Ziel des naechsten Acht-Wochen-Plans.'
+- datum: '2026-12-16'
+  text: 'Entscheidung Product Owner 16.12.2026: Pause am 17.12. aufgehoben, zwei Stunden Arbeit (Kammerseiten, Paketpruefung, Wochenziele, Uebergabenotiz); 18.12. fuer R91, Vorrat Feiertage und Puffer.'
+- datum: '2026-12-17'
+  text: 'R107: PR #100 (Dezember-Trailer der Startseite) am 17.12. nach Freigabe des Product Owners zusammengefuehrt, main f7baa7f. Das Paket v1.43 wird deshalb aus diesem Stand neu gebaut; der Tag v1.43 kommt auf diesen Stand. Upload Mo 21.12., live Di 22.12.2026 (unveraendert).'
+- datum: '2026-12-17'
+  text: 'R53 steht weiter auf in_arbeit; der Rest (Papierkorb) liegt beim Product Owner. Status unveraendert.'
