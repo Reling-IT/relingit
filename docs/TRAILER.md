@@ -60,3 +60,38 @@ Die Ausgabe landet in `output/` (nicht versioniert). Nach der Sichtung das Video
   - Behebung in `scripts/trailer/trailer.py`: Die Morgensonne steht jetzt links hinter der Kamera, rund 25 Grad hoch (`rot=(65°, 0, -30°)`, Winkel 4 Grad), die Schatten fallen kurz und von der Kamera weg. Der Weg besteht aus zwei flachen Flächen in eigenem Material (`#60768a`) von der Strasse bis zur Tür, ohne Schattenwurf. Navis und Lumen werfen keinen Schatten mehr (vorher ein dunkler Fleck am Boden neben dem Auto).
 - „Shadow buffer full“: Auch das korrigierte Video meldet die Zeile einmal, ganz am Ende des Laufs über alle 480 Bilder (nach „FERTIG“). Einzelbilder und Teilläufe (Bilder 1–160, 160–320, 320–480) melden sie nicht. Die Bilder 100, 230, 400 und 470 aus dem fertigen Video weichen von den einzeln gerenderten Kontrollbildern im Mittel um rund 1 von 255 je Farbkanal ab (Kompression); fehlende Schatten sind nicht zu sehen. Die Ursache der Meldung ist unklar; die Schattenfehler im ersten Standbild hingen nicht an ihr (siehe oben).
 - Farben und Ablauf stehen als Konstanten im Skript (Abschnitte „Materialien“ und „Bewegung“).
+
+# Dezember-Trailer mit Player
+
+Seit dem 16.12.2026 steht unter „Eine Fahrt. Viele Entscheidungen.“ ein eigener Abschnitt `#trailer` mit einem zweiten Film. Er ergänzt den stummen Hero-Loop oben und ersetzt ihn nicht (Entscheidung Product Owner 16.12.2026). Er geht mit der Fassung Ende Dezember (P1) live, nicht vorher.
+
+## Dateien
+
+| Zweck | Pfad | Hinweis |
+|---|---|---|
+| Video | `assets/video/reling-it-dezember-2026-trailer.mp4` | 1080 × 1080, 24 Bilder/s, 72 Sekunden, H.264 (High) mit AAC-Stereo 128 kbit/s, nur Musik, `faststart`, 7 111 477 Byte (rund 7,1 MB) |
+| Standbild | `assets/img/trailer-dezember-2026-poster.jpg` | Bild bei 1,5 Sekunden (Titeltafel), JPEG, 84 884 Byte |
+| Original | nicht im Repository | Vom Product Owner geliefert, 16 082 743 Byte, liegt in der Projektablage des Claude-Projekts |
+
+Die Webfassung ist aus dem Original neu kodiert, damit sie wie der Hero-Loop im Repository bleiben kann (die MP3 des Podcasts liegen wegen ihrer Größe bewusst außerhalb, siehe [PODCAST.md](PODCAST.md)):
+
+```bash
+ffmpeg -i Reling-IT-Dezember-2026-Mit-Einstieg.mp4 -c:v libx264 -preset slow -crf 24 -pix_fmt yuv420p \
+  -profile:v high -c:a aac -b:a 128k -movflags +faststart reling-it-dezember-2026-trailer.mp4
+ffmpeg -ss 1.5 -i reling-it-dezember-2026-trailer.mp4 -frames:v 1 -q:v 3 trailer-dezember-2026-poster.jpg
+```
+
+SSIM gegenüber dem Original 0,993; die Texttafeln sind im Standbildvergleich gleich scharf.
+
+## Einbindung
+
+- `index.html`: `<video controls playsinline preload="none" poster=…>` im Abschnitt `.trailer`. Kein Autoplay, kein `muted`-Start, keine Schleife: Der Film lädt erst, wenn der Besucher auf Start drückt; vorher lädt nur das Standbild (rund 85 kB). Das Video liegt auf dem eigenen Webspace, es gibt keinen Fremddienst und keine Cookies, die Datenschutzerklärung braucht keine Änderung.
+- Barrierefreiheit: Der Ton ist nur Musik. Alle Texttafeln stehen zum Nachlesen in `<details class="trailer-text">` neben dem Player (abgeschrieben aus Standbildern im Abstand von 2 Sekunden). Untertitel sind deshalb nicht nötig.
+- Navigation: Link „Trailer“ in der Hauptnavigation.
+- `assets/css/styles.css`: Regeln `.trailer`, `.trailer-copy`, `.trailer-text`, `.trailer-player`; unter 800 px eine Spalte.
+- `assets/js/app.js`: keine Änderung; der Autostart gilt nur für `.hero-video`.
+- `scripts/build-upload.ps1` und `tests/TestHelfer.ps1`: Video und Standbild stehen in `$publicFiles` bzw. in der Platzhalterliste.
+
+## Hochladen
+
+Mit dem FTP-Paket der Fassung P1: `assets/video/reling-it-dezember-2026-trailer.mp4`, `assets/img/trailer-dezember-2026-poster.jpg`, `index.html`, `assets/css/styles.css`. Zurück: `index.html` und `styles.css` aus dem Vorgängerpaket; Video und Standbild dürfen stehen bleiben.

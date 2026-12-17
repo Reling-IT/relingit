@@ -311,6 +311,66 @@ h2 {
   vertical-align: -0.3em;
 }
 
+/* ---------- Dezember-Trailer mit Player (docs/TRAILER.md) ---------- */
+.trailer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+  gap: 72px;
+  align-items: center;
+  margin: 0 28px;
+  padding: 92px 0;
+  border-top: 1px solid var(--line);
+}
+
+.trailer-copy {
+  color: var(--muted);
+  font-size: 1.12rem;
+}
+
+.trailer-copy h2 { color: var(--ink); }
+
+.trailer-text {
+  margin-top: 24px;
+  font-size: 0.98rem;
+}
+
+.trailer-text summary {
+  color: var(--ink);
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+
+.trailer-text ol {
+  margin: 14px 0 0;
+  padding-left: 1.4em;
+}
+
+.trailer-text li + li { margin-top: 6px; }
+
+.trailer-player {
+  width: min(100%, 560px);
+  margin: 0;
+  justify-self: center;
+}
+
+.trailer-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid #397087;
+  border-radius: 14px;
+  background: #071b2b;
+  box-shadow: 0 22px 60px #061a2455;
+}
+
+.trailer-player figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font: 0.82rem ui-monospace, monospace;
+  text-align: center;
+}
+
 /* ---------- Podcast feature ---------- */
 .podcast {
   display: grid;
@@ -718,6 +778,7 @@ footer nav { text-align: right; }
   /* Quadratisch wie der Trailer (1080 × 1080), damit er auf dem Handy nicht beschnitten wird. */
   .hero-art { height: auto; aspect-ratio: 1; }
   .story,
+  .trailer,
   .podcast,
   .podcast-faq,
   .companion,
@@ -734,7 +795,8 @@ footer nav { text-align: right; }
 }
 
 @media (max-width: 520px) {
-  .podcast { padding-top: 64px; }
+  .podcast,
+  .trailer { padding-top: 64px; }
   /* Im kleinen quadratischen Hero die Signale höher setzen, sonst überdecken sie das Auto. */
   .signal { top: 40%; }
   .audio-card { padding: 18px; }
