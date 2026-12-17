@@ -118,3 +118,12 @@ Roadmap:
   Sprints_bis_MVP: nicht berechenbar (kein Sprintplan für MVP im Repository)
   naechste: [Fr 18.12. R122 und R123, Mo 21.12. Upload, Di 22.12. live, Tag v1.43 und Übergabenotiz, Mi 23.12. R91 Export, 04.01.2027 Wiedereinstieg, 14.02.2027 P2]
 ```
+
+## Nachtrag Planer (Tagesabschluss im Chat, 17.12.2026, 07:50)
+
+- `reports/STATUS.yaml` von 14.12. auf 17.12. nachgezogen (R91 geplant, R107 Stand Paket 92667C01, R118 erledigt, R122 und R123 bereit, R29).
+- Paket v1.43 weiter gültig: Vergleich f7baa7f…d9a7002 auf GitHub zeigt nur `CLAUDE.md`, `supabase/setup.sql`, `supabase/tests/security-checks.sql`, `wochenziele/2026-KW51..53.yaml`.
+- Supabase: Rechteänderung zu `submit_reader_feedback` durch den Product Owner selbst ausgeführt und lesend nachgeprüft; Testeintrag auf der Live-Seite erfolgreich und wieder gelöscht (Angabe Product Owner im Chat).
+- Offene Drafts #103 und #109 stehen hinter `main` (`mergeable_state: behind`, CI am alten Head grün). Vor einer Freigabe: update-branch, neuer Head, neue Freigabe; #109 erst nach dem Tag v1.43.
+- Remote-Zweige: in diesem Repository keine gemergten Restzweige. Im privaten Repository ein gemergter Sicherungszweig als Löschkandidat (Freigabe je Zweig offen, Einzelheiten privat).
+- Offen aus den Empfehlungen zur sicheren v1.43: E6 bis E9 beim Product Owner (Einzelheiten nicht öffentlich).
