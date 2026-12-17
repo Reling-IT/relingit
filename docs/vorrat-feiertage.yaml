@@ -11,7 +11,7 @@ status: entwurf                 # entwurf | bestaetigt (setzt nur der Product Ow
 felder:                         # Pflichtfelder je Eintrag
   - titel
   - zielbezug.kennung           # aus docs/ZIELE.yaml
-  - schaetzung_stunden
+  - schaetzung_stunden          # Einheit Stunden statt Sitzungen (Entscheidung Product Owner 17.12.2026)
   - abbruchkriterium
   - voraussetzung
 vorrat:
@@ -32,5 +32,4 @@ vorrat:
     voraussetzung: P1 live
 offen:
   - Einträge und Schätzungen bestätigen (Product Owner)
-  - Einheit der Schätzung bestätigen (Stunden oder Sitzungen; Feld heißt vorerst schaetzung_stunden)
   - Umfang ergänzen (bisher 4 Stunden für etwa 5 Arbeitstage)
