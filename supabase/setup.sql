@@ -103,6 +103,9 @@ begin
 end;
 $$;
 revoke all on function public.submit_reader_feedback(text, text, text, text) from public;
+-- Supabase vergibt EXECUTE für neue Funktionen direkt an anon und authenticated;
+-- "from public" entfernt diese Rechte nicht. Aufruf nur über die Edge Function (service_role).
+revoke execute on function public.submit_reader_feedback(text, text, text, text) from anon, authenticated;
 grant execute on function public.submit_reader_feedback(text, text, text, text) to service_role;
 
 -- Absichtlich keine Tabellen-Policy für anonyme oder angemeldete Besucher.

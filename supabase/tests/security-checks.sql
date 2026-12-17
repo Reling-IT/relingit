@@ -17,6 +17,10 @@ begin
      or has_table_privilege('anon', 'public.feedback_rate_limits', 'insert') then
     raise exception 'anon has access to feedback rate-limit data';
   end if;
+  if has_function_privilege('anon', 'public.submit_reader_feedback(text, text, text, text)', 'execute')
+     or has_function_privilege('authenticated', 'public.submit_reader_feedback(text, text, text, text)', 'execute') then
+    raise exception 'submit_reader_feedback is callable without the edge function';
+  end if;
   if not exists (
     select 1 from cron.job where jobname = 'purge-feedback-rate-limits'
   ) then
