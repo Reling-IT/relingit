@@ -1,0 +1,52 @@
+name: Live-Prüfung täglich
+
+# Nur lesend: vergleicht den Live-Stand (Supabase story_release, Speicher story/current,
+# index.html und assets/js/app.js auf dem Webspace) mit dem zuletzt getaggten Stand v*.
+# Sollwerte kommen aus dem Tag, nicht aus main, damit laufende Arbeit auf main
+# (neue Fassung vor dem Upload) keinen Fehlalarm auslöst.
+# Ein roter Lauf erzeugt die übliche GitHub-Benachrichtigung an den Product Owner.
+# Keine Secrets: live-pruefen.ps1 liest mit dem öffentlichen Schlüssel wie die Live-Seite.
+on:
+  schedule:
+    - cron: "15 6 * * *" # täglich 06:15 UTC (07:15 Uhr MEZ)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-pruefung
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: Live-Stand gegen letzten Tag prüfen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+
+      - name: Letzten Versions-Tag bereitstellen
+        id: tag
+        shell: pwsh
+        run: |
+          $tag = git tag --list 'v*' --sort=-v:refname | Select-Object -First 1
+          if (-not $tag) { throw "Kein Tag v* gefunden." }
+          git worktree add --detach "$env:RUNNER_TEMP/stand" $tag | Out-Null
+          "Sollstand: $tag ($(git rev-parse --short "$tag^{commit}"))"
+          "pfad=$env:RUNNER_TEMP/stand" >> $env:GITHUB_OUTPUT
+
+      # pdfinfo liefert die Seitenzahl als Sollwert für story_release.page_count.
+      - name: Poppler bereitstellen
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends poppler-utils
+
+      # Exit 0: alles gleich. Exit 1: Abweichung. Exit 2: Live-Stand nicht abrufbar.
+      # Beide Fehlerfälle machen den Lauf rot.
+      - name: Live-Stand prüfen
+        shell: pwsh
+        run: ./scripts/live-pruefen.ps1 -Projekt "${{ steps.tag.outputs.pfad }}"
