@@ -658,7 +658,7 @@ auftraege:
   titel: 'Export reader_feedback vor einer Pause (Entwurf, wartet auf Pause-Entscheidung nach dem Workshop)'
   art: lesen
   gate: ja
-  status: wartet_auf_entscheidung
+  status: geplant
   abhaengig_von: []
 - id: R92
   titel: 'Autonomes 2-Stunden-Paket 24.11.: PR #45 korrigieren, R87 Teil 2 (#43) zweitpruefen, R78/R68 planen, R29; Block B lesende Vorarbeit'
@@ -859,3 +859,5 @@ nachtraege:
   text: 'R107: PR #100 (Dezember-Trailer der Startseite) am 17.12. nach Freigabe des Product Owners zusammengefuehrt, main f7baa7f. Das Paket v1.43 wird deshalb aus diesem Stand neu gebaut; der Tag v1.43 kommt auf diesen Stand. Upload Mo 21.12., live Di 22.12.2026 (unveraendert).'
 - datum: '2026-12-17'
   text: 'R53 steht weiter auf in_arbeit; der Rest (Papierkorb) liegt beim Product Owner. Status unveraendert.'
+- datum: '2026-12-17'
+  text: 'R91: Entscheidungen a bis d des Product Owners im Chat (Export am 23.12.2026, Rueckfall 18.12.; Dashboard-CSV durch den Product Owner; verschluesseltes Archiv ausserhalb aller Repositorys; Loeschung bis 10.01.2027). Status wartet_auf_entscheidung -> geplant.'
