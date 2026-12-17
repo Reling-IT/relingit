@@ -44,6 +44,12 @@ aenderungen:
     neu: P1 live bis Di 22.12.2026 (Upload Mo 21.12., Live-Prüfung und Tag 22.12.); Übergabenotiz am 22.12.; klappt der Upload bis 21.12. nicht, P1 ab KW 2 2027 als Richtwert (Puffer bis 31.01.2027)
     grund: P1 live und Übergabenotiz fielen auf den 23.12. (Auftrag der Planungssitzung vom 14.12.2026); Reserve vor den Feiertagen
     entscheidung: Product Owner im Chat, 14.12.2026
+  - datum: 2026-12-16
+    art: planaenderung              # kein Risiko, kein Verzug
+    alt: Pause von Di 15.12. bis Do 17.12.2026; Kammerseiten am Fr 18.12.
+    neu: Do 17.12.2026 Arbeitstag (zwei Stunden); Kammerseiten, Paketprüfung, Bestätigung Wochenziel KW 52 und Übergabenotiz auf den 17.12. vorgezogen; 18.12. für R91, Vorrat Feiertage und Puffer
+    grund: Pause am 17.12. aufgehoben; mehr Reserve vor dem Upload am 21.12.
+    entscheidung: Product Owner im Chat, 16.12.2026
 rueckblick:                       # füllt der nächste Wochenstart
   bewertung: ''
   belege: []
