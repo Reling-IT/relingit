@@ -1,4 +1,4 @@
-stand: 2026-12-17 06:50
+stand: 2026-12-17 07:50
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -821,7 +821,7 @@ auftraege:
   titel: 'Lokale Git-Branches und Worktrees aufraeumen (zweistufig: erst Liste, Loeschen nur nach Freigabe je Branch)'
   art: lokal-loeschen
   gate: ja
-  status: geplant
+  status: erledigt
   abhaengig_von: []
   hinweis: 'Entscheidung Product Owner 10.12.2026: eigener Auftrag fuer lokale Git-Branches statt R13 (R13 betrifft den OneDrive-Ordner und ist erledigt). Nur gemergte Branches, nur lokal; vor dem Entfernen von Worktrees auch ignorierte Dateien bewerten. Bezug: CLAUDE.md, Tagesabschluss-Ergaenzung.'
 - id: R119
@@ -879,3 +879,5 @@ nachtraege:
   text: 'R91: Entscheidungen a bis d des Product Owners im Chat (Export am 23.12.2026, Rueckfall 18.12.; Dashboard-CSV durch den Product Owner; verschluesseltes Archiv ausserhalb aller Repositorys; Loeschung bis 10.01.2027). Status wartet_auf_entscheidung -> geplant.'
 - datum: '2026-12-17'
   text: 'R122 und R123 neu (Auswahl Product Owner im Chat, 17.12.2026, Empfehlungen E2 bis E4 fuer eine sichere v1.43): Rueckfallpaket und erweiterte Live-Pruefung (R122), Freigabenachweis fuer das Paket 92667C01 (R123). Beide bereit.'
+- datum: '2026-12-17'
+  text: 'Tagesabschluss 17.12. (Planer): R118 erledigt (Rest lokal entfernt nach Freigabe im Chat, Beleg reports/TAGESBERICHT-2026-12-17.md). Paket v1.43 92667C01 weiter gueltig: main d9a7002 aendert gegenueber f7baa7f nur CLAUDE.md, supabase/ und wochenziele/, keine Paketdatei. Arbeitspaket Fr 18.12.2026 (2 Stunden) fuehrend in reports/TAGESBERICHT-2026-12-17.md, Abschnitt Arbeitspaket: R122 Phase A, R123, Zweitpruefung Draft #103 am aktuellen Head, Paket gegen main; Puffer. R91 ist entschieden (geplant, Export 23.12.) und braucht am 18.12. keine Vorlage mehr. R29 bleibt bereit (wiederkehrend).'
