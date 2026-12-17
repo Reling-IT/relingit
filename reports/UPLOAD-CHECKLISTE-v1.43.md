@@ -67,8 +67,8 @@ Abweichend von der allgemeinen Reihenfolge (FTP zuerst) gilt für diese Veröffe
 
 ## Vor dem Upload
 
-- [ ] 1. **Am 18.12.2026:** Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“ neu abrufen (nur lesend). Bei Abweichung erst entscheiden (ggf. Textänderung mit neuer Sichtung und neuem Paket), dann hochladen.
-- [ ] 2. Am Upload-Tag: `git fetch`; `main` noch f7baa7f? Sonst Paket neu bauen und diese Checkliste nachziehen. Prüfsumme des ZIP mit `92667C01…E9D9` vergleichen.
+- [x] 1. Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“ neu abgerufen (nur lesend): **am 17.12.2026 durch den Product Owner abgerufen und bestätigt, kein Änderungsbedarf für P1** (Hinweis des Product Owners im Chat, 17.12.2026). Der Abruf am 18.12. entfällt. Der Stand der IHK Hannover wird mit P2 nachgezogen (siehe „Offen“).
+- [ ] 2. Am Upload-Tag: `git fetch`; Änderungen auf `main` seit f7baa7f nur außerhalb des Pakets? Sonst Paket neu bauen und diese Checkliste nachziehen. Prüfsumme des ZIP mit `92667C01…E9D9` vergleichen. Stand 17.12.2026: `main` 34f4090, seit f7baa7f nur `wochenziele/` geändert (nicht im Paket).
 
 ## Upload (geplant Mo 21.12.2026)
 
@@ -80,5 +80,7 @@ Abweichend von der allgemeinen Reihenfolge (FTP zuerst) gilt für diese Veröffe
 - [ ] 8. Danach Tag v1.43 auf den Commit, aus dem das Paket gebaut wurde (f7baa7f; nur mit Freigabe)
 
 ## Offen
+
+- Mit P2: Stand der IHK Hannover in der Anhang-Box „Projektarbeit in Zahlen“ nachziehen (Festlegung Product Owner 17.12.2026; für P1 kein Änderungsbedarf).
 
 - Folgeauftrag (Vorschlag, nach dem Upload): `scripts/ci-check.ps1` meldet nichts, wenn `link:` im Block der Hinweiskarte fehlt; die Fassung in einfachen Anführungszeichen hat keinen eigenen Test (Zweitprüfung zu PR #85, Soll 1 und 2). Betrifft nur das Prüfskript, nicht das Paket.
