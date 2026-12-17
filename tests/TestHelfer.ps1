@@ -34,7 +34,9 @@ $script:Platzhalter = @(
     # Bildmarken der Startseite (seit R11 in $publicFiles von build-upload.ps1).
     "assets/img/avatare/navis.svg", "assets/img/avatare/lumen.svg",
     # Trailer im Hero mit Standbild (in $publicFiles von build-upload.ps1).
-    "assets/img/trailer-poster.jpg", "assets/video/fahrt-zum-kunden-trailer.mp4"
+    "assets/img/trailer-poster.jpg", "assets/video/fahrt-zum-kunden-trailer.mp4",
+    # Dezember-Trailer mit Player und Standbild (docs/TRAILER.md).
+    "assets/img/trailer-dezember-2026-poster.jpg", "assets/video/reling-it-dezember-2026-trailer.mp4"
 )
 
 function Get-PwshPfad {
