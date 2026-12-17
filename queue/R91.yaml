@@ -10,8 +10,17 @@ schritte:
 - 'Nachweis: Datum, Zeilenzahl, Pruefsumme; nur diese Angaben im Bericht, keine Inhalte.'
 nachweis: Bericht mit Datum, Zeilenzahl, SHA-256
 grenzen: Kein Export ins Repository, keine Inhalte im Bericht, kein Schreiben in Supabase, keine Zugangsdaten.
-status: wartet_auf_entscheidung
-stand: 2026-11-23 17:10
+status: geplant
+termin: '2026-12-23'
+stand: 2026-12-17
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 hinweis: 'Entscheidung Bernd 23.11.: als geplanter Auftrag, haengt an der Pause-Entscheidung nach dem Workshop (Ende November). Datenbank-Backups (Pro, taeglich, 7 Tage) ersetzen den Export nicht.'
+entscheidungen:
+  datum: '2026-12-17'
+  quelle: Product Owner im Chat
+  a_export_vor_pause: 'ja, am 23.12.2026 (nach P1 live am 22.12.); Rueckfall 18.12.2026'
+  b_weg: 'CSV-Export im Supabase-Dashboard (Table Editor) durch den Product Owner; Admin-Bereich nicht moeglich (admin.js ohne Feedback-Funktion, setup.sql entzieht anon und authenticated alle Rechte an reader_feedback)'
+  c_ablage: 'verschluesseltes Archiv (AES-256) auf einem lokalen Laufwerk ausserhalb aller Repositorys; Passwort getrennt; Ort nennt nur der Product Owner, nicht im Bericht'
+  d_aufbewahrung: 'Loeschung bis 10.01.2027 nach der Standortbestimmung am 03.01.2027; vorher pruefen, dass das Datenbank-Backup wieder laeuft'
+naechster_schritt: 'Nach dem Export durch den Product Owner: Zeilenzahl ohne Kopfzeile und SHA-256 per PowerShell (Get-FileHash), Inhalte nicht oeffnen; Kurzbericht auf ops/reports per PR (nur Rollen), Status hier nachziehen.'
