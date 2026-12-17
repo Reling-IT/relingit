@@ -36,6 +36,7 @@ Klappt der Upload bis 21.12. nicht: P1 ab KW 2 2027 als Richtwert (Puffer bis 31
 | R119 Betriebsweg der Agenten | vor G-K2, nicht vor P1 | nach P1 |
 | R120, R121 (CI-Prüfung Hinweiskarte, Pester-Test) | erst nach bestätigtem Upload v1.43 | Vorrat Feiertage oder KW 2 |
 | R118 Rest (lokale Branches und Worktrees) | Löschen nur nach Freigabe je Branch | Tagesabschluss |
+| Quellenangabe IHK Hannover in Box „Projektarbeit in Zahlen“: Seite nennt seit dem Abruf 17.12. „Stand 11.12.2026“ (Buch: 16.09.2026), Inhalt unverändert | P1 bleibt wie gebaut (Entscheidung Product Owner 17.12.2026) | mit P2: Stand und Abrufdatum nachziehen |
 | Arbeit an S2, Veröffentlichung P2 | P1 zuerst; P2 ist Ziel des nächsten Acht-Wochen-Plans | Planung nach P1 |
 
 ## 4. Erster Schritt am Montag, 04.01.2027
