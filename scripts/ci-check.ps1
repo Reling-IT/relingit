@@ -463,6 +463,52 @@ foreach ($podcastFile in $podcastExternalFiles) {
         }
     }
 }
+# Jede in index.html eingebundene MP3 muss in SHA256SUMS.txt stehen. So bleibt
+# keine Folge einer früheren Reihe verlinkt, nachdem sie ersetzt wurde.
+$podcastListedNames = @($podcastAudioFiles | ForEach-Object { Split-Path -Leaf $_ })
+foreach ($audioRef in @([regex]::Matches($landingText, 'assets/audio/(?<name>[^"''\s<>]+\.mp3)') | ForEach-Object { $_.Groups['name'].Value } | Sort-Object -Unique)) {
+    if ($audioRef -notin $podcastListedNames) {
+        $failures.Add("index.html verweist auf eine MP3, die nicht zur aktuellen Reihe gehört: assets/audio/$audioRef")
+    }
+}
+
+# Podcast-Abschnitt (#podcast): eine Karte je Folge, mit Dauer und mit der
+# Größe in Dezimal-MB aus SHA256SUMS.txt; die Bildunterschrift nennt die Anzahl.
+if ($landingText -match 'id="podcast"') {
+    $podcastCards = @([regex]::Matches($landingText, '(?s)<article class="audio-card">(?<inhalt>.*?)</article>'))
+    if ($podcastCards.Count -ne $podcastListedNames.Count) {
+        $failures.Add("Podcast-Abschnitt hat $($podcastCards.Count) Karte(n), SHA256SUMS.txt nennt $($podcastListedNames.Count) MP3")
+    }
+    $deDe = [System.Globalization.CultureInfo]::GetCultureInfo('de-DE')
+    foreach ($card in $podcastCards) {
+        $cardText = $card.Groups['inhalt'].Value
+        $cardFile = [regex]::Match($cardText, 'src="assets/audio/(?<name>[^"]+\.mp3)"').Groups['name'].Value
+        if (-not $cardFile) { $failures.Add("Podcast-Karte ohne MP3-Quelle in index.html"); continue }
+        if ($cardText -notmatch "href=""assets/audio/$([regex]::Escape($cardFile))"" download") {
+            $failures.Add("Podcast-Karte ${cardFile}: Download-Link fehlt oder zeigt auf eine andere Datei")
+        }
+        if ($cardText -notmatch '<span>\d{1,2} Minuten \d{2} Sekunden</span>') {
+            $failures.Add("Podcast-Karte ${cardFile}: Dauer im Format '<m> Minuten <ss> Sekunden' fehlt")
+        }
+        if ($podcastSizes.ContainsKey($cardFile)) {
+            $sollMb = ([math]::Round($podcastSizes[$cardFile] / 1e6, 1, [System.MidpointRounding]::AwayFromZero)).ToString('0.0', $deDe)
+            if ($cardText -notmatch "MP3 · $([regex]::Escape($sollMb)) MB") {
+                $failures.Add("Podcast-Karte ${cardFile}: Größe muss 'MP3 · $sollMb MB' lauten (aus ${podcastSumsFile})")
+            }
+        }
+    }
+    $folgenMatch = [regex]::Match($landingText, 'Podcast-Reihe · (?<anzahl>\d+) Folgen')
+    if ($folgenMatch.Success -and [int]$folgenMatch.Groups['anzahl'].Value -ne $podcastListedNames.Count) {
+        $failures.Add("Bildunterschrift nennt $($folgenMatch.Groups['anzahl'].Value) Folgen, SHA256SUMS.txt $($podcastListedNames.Count)")
+    }
+}
+
+# Begriffe aus der NotebookLM-Vorlage, die auf der Seite falsch wären
+# (Werkzeug heißt Google NotebookLM, die Geschichte nennt sich Kurzgeschichten).
+foreach ($falsch in @('Gemini Notebook', 'Digitalgeschichte')) {
+    if ($landingText -match [regex]::Escape($falsch)) { $failures.Add("index.html enthält den Begriff '$falsch'") }
+}
+
 # Platzhalter wie {{DAUER_1}} oder {{MB_1}} (Einbau neuer Folgen vor Lieferung
 # der MP3) dürfen nicht veröffentlicht werden.
 foreach ($platzhalter in [regex]::Matches($landingText, '\{\{[A-Z0-9_]+\}\}')) {

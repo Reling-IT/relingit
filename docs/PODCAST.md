@@ -86,6 +86,12 @@ genannten Einbindungspfade kopieren.
   `SHA256SUMS.txt` mit Prüfsumme und Größe für genau die MP3 der Reihe, die
   Einbindung aller MP3 und des Covers in `index.html` und die sichtbare
   Quellenangabe „Google NotebookLM“ und „KI-generiert“.
+- `scripts/ci-check.ps1`, Abschnitt `#podcast` (seit v1.43): je MP3 aus
+  `SHA256SUMS.txt` genau eine Karte mit Dauer („<m> Minuten <ss> Sekunden“),
+  Download-Link auf dieselbe Datei und Größe in Dezimal-MB passend zur Byte-Zahl;
+  die Bildunterschrift nennt die richtige Folgenzahl; keine MP3 außerhalb der
+  Liste (alte Reihe), keine Platzhalter `{{…}}`, nicht die Begriffe
+  „Gemini Notebook“ und „Digitalgeschichte“. Tests: `tests/build-upload.Tests.ps1`.
 - `scripts/build-upload.ps1` (und damit `publish-release.ps1`): bricht ab,
   bevor ein Paketordner angelegt wird, wenn eine MP3 fehlt oder ihre SHA-256
   nicht zu `SHA256SUMS.txt` passt. Ein FTP-Paket ohne Podcast kann so nicht
