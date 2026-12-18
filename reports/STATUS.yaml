@@ -687,12 +687,12 @@ auftraege:
     hinweis: 'PR #63 gemergt am 02.12.2026 (Merge-Commit 7d766b4, laut GitHub); Status am 04.12.2026 nachgezogen (R112-BERICHT.md)'
   - id: R122
     status: bereit
-    hinweis: 'Phase A erledigt 18.12.2026 (reports/RUECKFALL-v1.40.md, PR #115, 3cd405c): 10 Live-Dateien gleich Tag v1.40, live-pruefen Exit 0. Phase B nach dem Upload am 21.12. auf Zuruf des Product Owners.'
+    hinweis: 'Phase A erledigt 18.12.2026 (reports/RUECKFALL-v1.40.md, PR #115, 3cd405c): 10 Live-Dateien gleich Tag v1.40, live-pruefen Exit 0. Phase B nach dem Upload auf Zuruf des Product Owners, gegen das Manifest des neuen Pakets (Planaenderung 18.12.: Podcastfolgen in v1.43, PR #117 und #118).'
   - id: R123
     status: erledigt
     ende: 2026-12-18
     bericht: reports/R123-BERICHT.md
-    hinweis: 'PR #115 (3cd405c); Sichtungsliste v1.43 29/29 Ja (auf Anweisung des Product Owners durch die KI eingetragen); G8 durch den Product Owner am 18.12.2026 per Kommentar in PR #100 (benannte Abweichung von docs/FREIGABE.md, Entscheidung im Chat)'
+    hinweis: 'PR #115 (3cd405c); Sichtungsliste v1.43 29/29 Ja (auf Anweisung des Product Owners durch die KI eingetragen); G8 durch den Product Owner am 18.12.2026 per Kommentar in PR #100 (benannte Abweichung von docs/FREIGABE.md, Entscheidung im Chat). Durch die Planaenderung vom 18.12. (PR #117, #118) ist das Paket 92667C01 ueberholt; fuer das neue Paket sind Sichtung, Freigabenachweis und G8 neu noetig.'
   - id: R29
     status: erledigt
     ende: 2026-12-18

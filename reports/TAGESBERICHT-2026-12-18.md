@@ -35,13 +35,26 @@ Technische Schulden, neu erkannt:
 - **Paket gegen `main`:** Seit f7baa7f hat `main` c4c22fa keine Datei des Pakets geändert (`git diff --name-only`).
 - **R29:** `ci-check.ps1` auf `main` c4c22fa endete mit Exit 0, die CI ist grün ([Lauf 49995852766](https://github.com/Reling-IT/relingit/actions/runs/49995852766)).
 
+## Nachtrag: Planänderung am 18.12.2026 (Entscheidung des Product Owners)
+
+Nach dem Zusammenführen von #116 hat der Product Owner in einer anderen Sitzung entschieden, die drei Podcastfolgen noch in v1.43 aufzunehmen. Belege:
+- [PR #117 Wochenziel KW 52: Planänderung 18.12.](https://github.com/Reling-IT/relingit/pull/117), `aenderungen` in `wochenziele/2026-KW52.yaml`;
+- [PR #118 Podcast: drei Folgen zu v1.43 einbauen](https://github.com/Reling-IT/relingit/pull/118), `main` b4f8668.
+
+Folgen daraus:
+- **Paket:** `92667C01…` (f7baa7f) gilt nicht mehr. `main` b4f8668 ändert gegenüber f7baa7f unter anderem `index.html` und `assets/css/styles.css`. Das Paket wird neu gebaut, mit Audio.
+- **Freigabe:** G8 vom 18.12. (PR #100) und die Sichtungsliste gelten nur für `92667C01…`. Für das neue Paket braucht es neue Sichtung, neuen Freigabenachweis und neues G8.
+- **Rückfall:** R122 Phase A bleibt gültig, denn der Rückfall auf v1.40 hängt nicht am neuen Paket.
+- **Termin:** Der Upload am Mo 21.12. entfällt. Hochgeladen wird, sobald Folgen, Neubau und Sichtung fertig sind, frühestens am Di 22.12.2026, sonst in KW 2 2027 (11. bis 17.01.2027), mit Puffer bis 31.01.2027.
+- **Warteschlange:** Das Arbeitspaket vom 21.12. in ops/queue (#116, Nachtrag vom 18.12.) ist überholt. Die Korrektur folgt als eigener PR auf ops/queue, sobald dieser PR zusammengeführt ist (Grenze von 3 offenen PRs).
+
 ## Laufend und offen (TA-01)
 
 | Auftrag | Stand | Nächster Schritt |
 | --- | --- | --- |
-| R107 | Paket `92667C01…` freigegeben (G8 am 18.12.) | Mo 21.12. Upload, Di 22.12. Live-Prüfung und Tag v1.43 auf f7baa7f |
-| R122 | Phase A erledigt | Phase B nach dem Upload (21.12., auf Zuruf) |
-| R123 | erledigt | – |
+| R107 | Podcastfolgen auf `main` (b4f8668); Paket `92667C01…` überholt | Paket neu bauen (mit Audio), prüfen, neue Sichtung, Freigabenachweis und G8; Upload frühestens Di 22.12., sonst KW 2 2027 |
+| R122 | Phase A erledigt (gilt weiter) | Phase B nach dem Upload, auf Zuruf; dann gegen das neue Manifest |
+| R123 | erledigt für `92667C01…` | für das neue Paket wiederholen (neuer Auftrag oder Nachtrag, Planer) |
 | R91 | geplant | Mi 23.12. Export durch den Product Owner |
 | R53 | in Arbeit (unverändert) | – |
 
@@ -58,34 +71,34 @@ Technische Schulden, neu erkannt:
 
 ## Termine (TS-08)
 
-P1 live am Di 22.12.2026 (Richttermin): laut Plan erreichbar. Paket, Freigabe G8 und Rückfall liegen vor. Offen sind der Upload (Mo 21.12.), die Live-Prüfung, R122 Phase B und der Tag (Di 22.12.). Der Rückfall bleibt unverändert: ab KW 2 2027, Puffer bis 31.01.2027.
+P1 live: Laut Planänderung vom 18.12. (#117) hochladen, sobald Folgen, Neubau und Sichtung fertig sind, frühestens Di 22.12.2026; sonst KW 2 2027, Puffer bis 31.01.2027. Ob der 22.12. erreichbar ist, lässt sich nicht berechnen: Dauer von Neubau, Sichtung und Freigabe ist im Plan nicht festgelegt.
 
-## Arbeitspaket nächste Sitzung (Mo 21.12.2026, ca. 2 Stunden)
+## Arbeitspaket nächste Sitzung (ca. 2 Stunden)
 
-Führend in `ops/queue` (`queue/INDEX.yaml`, `nachtraege`, 18.12.). Es ersetzt das Paket vom 17.12.
+Ersetzt das Paket vom 17.12. und den Nachtrag „Arbeitspaket Mo 21.12.“ vom 18.12. in ops/queue. Führend wird es erst mit dem Korrektur-PR auf ops/queue; bis dahin ist dies ein Vorschlag.
 
-- Ziel: P1 v1.43 live und geprüft.
-- Zielbezug: M-1, Wochenziel 2026-KW52.
+- Ziel: Paket v1.43 mit Podcastfolgen gebaut, geprüft und zur Sichtung bereit.
+- Zielbezug: M-1, Wochenziel 2026-KW52 (Planänderung vom 18.12.).
 - Blöcke:
-  1. (15 min) Vor dem Upload Punkt 2 der Checkliste: `git fetch`, Paket gegen `main` prüfen, Prüfsumme vergleichen.
-  2. (30 min) Upload durch den Product Owner begleiten. Reihenfolge: Admin-Bereich vor FTP.
-  3. (30 min) `publish-release.ps1 -NurPruefen` mit Exit 0, danach R122 Phase B: 8 von 8 Dateien gegen `UPLOAD-MANIFEST.txt`, Tabelle in den R09-Bericht.
-  4. (30 min) Upload-Checkliste und STATUS nachziehen, Tag v1.43 nur vorbereiten (Freigabe am 22.12.).
-  5. (15 min, wenn Zeit bleibt) In #103 die Zeilen zu R122 und R123 ausfüllen.
-- Abnahmekriterium: `-NurPruefen` Exit 0, Phase B 8 von 8 OK mit Zeitstempel, Checkliste Punkte 2 bis 7 abgehakt.
-- Vorbedingungen: G8 liegt vor (PR #100), das Paket ist unverändert, die lokale Sichtungsliste bleibt bis nach dem Upload stehen.
-- Risiken: Abweichung nach FTP. Dann folgt der Rückfall nach `reports/RUECKFALL-v1.40.md`, über den der Product Owner entscheidet. Außerdem der Browser-Cache (hart neu laden).
+  1. (30 min) `git fetch`; Paket aus `main` b4f8668 oder dem dann aktuellen Stand mit `build-upload.ps1` bauen, mit Audio aus der Projektablage (`docs/PODCAST.md`); `pruefe-paket.ps1` mit Exit 0.
+  2. (30 min) Upload-Checkliste v1.43 auf das neue Paket umstellen (Sollwerte, Dateiliste FTP, Prüfsumme), per PR auf ops/reports.
+  3. (30 min) Sichtung vorbereiten: lokale Vorschau aus dem Paket, neue Sichtungsliste mit den Podcastpunkten; Ja oder Nein trägt der Product Owner ein.
+  4. (30 min) Freigabenachweis für das neue Paket (`freigabe-pruefen.ps1`), Textvorschlag für G8.
+- Abnahmekriterium: neues Paket mit Prüfsumme und `pruefe-paket` Exit 0, Checkliste per PR, Sichtung bereit, Bericht zum Freigabenachweis.
+- Vorbedingungen: Die MP3-Dateien liegen in der Projektablage (Prüfsummen laut `assets/audio/SHA256SUMS.txt`). Korrektur der Warteschlange zusammengeführt.
+- Risiken: Prüfsummen der MP3 weichen ab; Neubau ändert weitere Dateien; Termin 22.12. nicht haltbar (dann KW 2 2027, ohne Druck).
 
 ## Offene Fragen
 
 - Stunden des Product Owners für den 18.12.2026 (TA-09): Die Frage ist gestellt. Die Antwort kommt als Nachtrag in `docs/PILOT.md`.
 - Lokalen Zweig `ops/rueckfall-v1.40` und Worktree `rueckfall` entfernen (R118)? Empfehlung: ja. Annahme bis zur Antwort: bleiben stehen.
+- Hilfs-Worktree `f7baa7f` (Stand des alten Pakets) noch bis 22.12. behalten? Empfehlung: ja, bis das neue Paket freigegeben ist. Annahme: bleibt.
 
 ```yaml
 tagesabschluss_bericht:
   projekt: Reling IT (Reling-IT/relingit)
   datum: 2026-12-18
-  stand: 2026-12-18T06:30+01:00
+  stand: 2026-12-18T08:20+01:00
   auftrag: 'Chat des Product Owners, 18.12.2026: Tagesstart nur lesend, danach Arbeitspaket aus reports/TAGESBERICHT-2026-12-17.md (Commit b0578a1) ausführen, Tagesabschluss'
   soll_ist:
     - block: R122 Rückfallpaket v1.40 (Paket 17.12., Block 1)
@@ -104,27 +117,29 @@ tagesabschluss_bericht:
     - 'Sichtungsliste v1.43 auf Anweisung des Product Owners durch die KI ausgefüllt (29/29 Ja), Trailer W19 bis W21 durch die KI geprüft'
     - 'Entscheidung zu G8 (Kommentar in PR #100) und G8 durch den Product Owner'
     - 'Beschreibung von PR #103 nach TP-09 bereinigt (Freigabe im Chat)'
+    - 'Planänderung des Product Owners (PR #117, #118): Podcastfolgen in v1.43, Paket 92667C01 überholt, Upload 21.12. entfällt'
   zielcheck_eingehalten: ja
   offene_fragen:
     - 'Stunden des Product Owners für den 18.12.2026'
     - 'Lokalen Zweig ops/rueckfall-v1.40 und Worktree rueckfall entfernen (Empfehlung ja; Annahme: bleiben)'
-  zielbezug: 'M-1 P1 Nora I (Wochenziel 2026-KW52): Paket v1.43 freigegeben (G8), Rückfall v1.40 gesichert'
+  zielbezug: 'M-1 P1 Nora I (Wochenziel 2026-KW52): Rückfall v1.40 gesichert; Paket 92667C01 freigegeben, durch die Planänderung vom 18.12. überholt'
   technische_schulden: 'neu erkannt: freigabe-pruefen.ps1 öffnet G8 für Pakete aus älteren Commits auf main nie (Regel Lauf auf main nur bei HEAD gleich origin/main); live-pruefen.ps1 fehlt am Tag v1.40; pruefe-private-verweise.ps1 -Zeilen nicht per pwsh -File nutzbar'
   wartet_auf_po:
-    - 'Upload Mo 21.12.'
+    - 'neue Sichtung und G8 für das neue Paket v1.43'
     - 'Stunden 18.12.'
-  arbeitspaket: 'ops/queue, queue/INDEX.yaml, nachtraege 18.12. (Kopie hier, Abschnitt Arbeitspaket)'
+  arbeitspaket: 'Vorschlag hier, Abschnitt Arbeitspaket; Korrektur in ops/queue folgt (Nachtrag 21.12. überholt)'
   protokoll: reports/TAGESBERICHT-2026-12-18.md auf ops/reports
 ```
 
 ```yaml
-Reifegrad: Pilot, P1 freigegeben (G8), Upload vorbereitet
-Projektstatus: grün; Paket v1.43 92667C01 freigegeben, Rückfall v1.40 gesichert; Upload Mo 21.12., live Di 22.12.2026
+Reifegrad: Pilot, P1 v1.43 mit Podcastfolgen im Neubau
+Projektstatus: grün; Planänderung 18.12. (Podcastfolgen in v1.43), Paket wird neu gebaut, Rückfall v1.40 gesichert; Upload frühestens Di 22.12.2026, sonst KW 2 2027
 Offene_Fragen:
   - Stunden 18.12. (Annahme bis zur Antwort: keine Angabe im Steckbrief)
   - Lokalen Zweig und Worktree rueckfall entfernen (Annahme: bleiben)
+  - Worktree f7baa7f bis zur neuen Freigabe behalten (Annahme: ja)
 Roadmap:
   Sprints_bis_BSF: nicht berechenbar (kein Sprintplan für BSF im Repository)
   Sprints_bis_MVP: nicht berechenbar (kein Sprintplan für MVP im Repository)
-  naechste: [Mo 21.12. Upload und R122 Phase B, Di 22.12. live, Tag v1.43, 'PR 103 und 109', Mi 23.12. R91 Export, 04.01.2027 Wiedereinstieg, 14.02.2027 P2]
+  naechste: [Neubau Paket v1.43 mit Audio, Checkliste, Sichtung, Freigabenachweis und G8, Upload frühestens Di 22.12. sonst KW 2 2027, Mi 23.12. R91 Export, 04.01.2027 Wiedereinstieg, 14.02.2027 P2]
 ```
