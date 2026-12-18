@@ -402,9 +402,9 @@ foreach ($file in $publicMarkupFiles) {
 # build-upload.ps1. Die Ausnahme in der Verweisprüfung unten gilt nur für genau
 # die fehlenden MP3 und nur in index.html.
 $podcastAudioFiles = @(
-    "assets/audio/v1-43-01-ki-als-beifahrerin.mp3",
-    "assets/audio/v1-43-02-wenn-daten-altern.mp3",
-    "assets/audio/v1-43-03-noras-abschlussprojekt.mp3"
+    "assets/audio/v1-43-01-ki-praxis-statt-hype.mp3",
+    "assets/audio/v1-43-02-vergessener-klick.mp3",
+    "assets/audio/v1-43-03-gruene-haken.mp3"
 )
 $podcastCoverFile = "assets/img/reling-it-podcast-cover.png"
 $podcastExternalFiles = @($podcastAudioFiles) + $podcastCoverFile

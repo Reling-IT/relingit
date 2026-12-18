@@ -54,9 +54,9 @@ $publicFiles = @(
     "assets/fonts/IBMPlexMono-Medium.woff2",
     "assets/fonts/Fraunces-OFL.txt", "assets/fonts/WorkSans-OFL.txt",
     "assets/fonts/IBMPlexMono-OFL.txt", "assets/fonts/HERKUNFT.txt",
-    "assets/audio/v1-43-01-ki-als-beifahrerin.mp3",
-    "assets/audio/v1-43-02-wenn-daten-altern.mp3",
-    "assets/audio/v1-43-03-noras-abschlussprojekt.mp3",
+    "assets/audio/v1-43-01-ki-praxis-statt-hype.mp3",
+    "assets/audio/v1-43-02-vergessener-klick.mp3",
+    "assets/audio/v1-43-03-gruene-haken.mp3",
     "assets/img/favicon.png", "assets/img/reling-it-logo.svg",
     "assets/img/reling-it-podcast-cover.png",
     # Trailer im Hero der Startseite mit Standbild (docs/TRAILER.md).

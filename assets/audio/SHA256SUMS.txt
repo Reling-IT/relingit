@@ -1,10 +1,9 @@
 # SHA-256-Prüfsummen und Größen der drei Podcast-MP3 zu v1.43 (Dateien nicht im Repository, siehe docs/PODCAST.md).
 # Prüfen im Ordner assets/audio: sha256sum -c SHA256SUMS.txt
 # scripts/build-upload.ps1 prüft die Prüfsummen vor dem Paketbau, scripts/pruefe-podcast-live.ps1 die Größen live.
-# PLATZHALTER: Werte werden nach Lieferung der MP3 eingetragen; vorher kein Paketbau und kein Zusammenführen.
-# groesse 0 v1-43-01-ki-als-beifahrerin.mp3
-# groesse 0 v1-43-02-wenn-daten-altern.mp3
-# groesse 0 v1-43-03-noras-abschlussprojekt.mp3
-0000000000000000000000000000000000000000000000000000000000000000  v1-43-01-ki-als-beifahrerin.mp3
-0000000000000000000000000000000000000000000000000000000000000000  v1-43-02-wenn-daten-altern.mp3
-0000000000000000000000000000000000000000000000000000000000000000  v1-43-03-noras-abschlussprojekt.mp3
+# groesse 17418861 v1-43-01-ki-praxis-statt-hype.mp3
+# groesse 13499240 v1-43-02-vergessener-klick.mp3
+# groesse 13788050 v1-43-03-gruene-haken.mp3
+6586bbf342ebabe5277e05eb129577ade934616c57bc5d525deb19318c2ae112  v1-43-01-ki-praxis-statt-hype.mp3
+9b487d9678fc18fa849fe2ac2524a81cb4054fce03154a58a8347af14c0167d8  v1-43-02-vergessener-klick.mp3
+1035cdf49a0292e8228cb9fc7f8383df852751064e98d06c3cd44eb85aedba9a  v1-43-03-gruene-haken.mp3

@@ -4,9 +4,9 @@
 <body>
 <p><span data-page-count>1</span> Seiten</p>
 <img src="assets/img/reling-it-podcast-cover.png" alt="Podcast-Cover">
-<audio><source src="assets/audio/v1-43-01-ki-als-beifahrerin.mp3" type="audio/mpeg"></audio>
-<audio><source src="assets/audio/v1-43-02-wenn-daten-altern.mp3" type="audio/mpeg"></audio>
-<audio><source src="assets/audio/v1-43-03-noras-abschlussprojekt.mp3" type="audio/mpeg"></audio>
+<audio><source src="assets/audio/v1-43-01-ki-praxis-statt-hype.mp3" type="audio/mpeg"></audio>
+<audio><source src="assets/audio/v1-43-02-vergessener-klick.mp3" type="audio/mpeg"></audio>
+<audio><source src="assets/audio/v1-43-03-gruene-haken.mp3" type="audio/mpeg"></audio>
 <p>Mit Google NotebookLM erstellt, KI-generiert.</p>
 </body>
 </html>

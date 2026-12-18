@@ -11,7 +11,7 @@ Describe "build-upload.ps1" {
     It "bricht ohne -OhneAudio ab, wenn die MP3 fehlen" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-fehlt"
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1"
-        Assert-Fehlschlag $ergebnis "Paket abgebrochen, Dateien fehlen: assets/audio/v1-43-01-ki-als-beifahrerin\.mp3"
+        Assert-Fehlschlag $ergebnis "Paket abgebrochen, Dateien fehlen: assets/audio/v1-43-01-ki-praxis-statt-hype\.mp3"
         if (Test-Path -LiteralPath (Join-Path $projekt "output/ftp")) { throw "Trotz Abbruch wurde output/ftp angelegt." }
     }
 
@@ -47,12 +47,12 @@ Describe "build-upload.ps1" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-summe"
         New-PodcastMp3 -Projekt $projekt -PruefsummenAnpassen
         # Inhalt gleich lang ändern: Größe stimmt weiter, Prüfsumme nicht.
-        $pfad = Join-Path $projekt "assets/audio/v1-43-03-noras-abschlussprojekt.mp3"
+        $pfad = Join-Path $projekt "assets/audio/v1-43-03-gruene-haken.mp3"
         $bytes = [System.IO.File]::ReadAllBytes($pfad)
         $bytes[$bytes.Length - 2] = [byte](($bytes[$bytes.Length - 2] + 1) % 256)
         [System.IO.File]::WriteAllBytes($pfad, $bytes)
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1"
-        Assert-Fehlschlag $ergebnis "Podcast-Dateien passen nicht zu assets/audio/SHA256SUMS\.txt: assets/audio/v1-43-03-noras-abschlussprojekt\.mp3 \(Prüfsumme weicht ab\)"
+        Assert-Fehlschlag $ergebnis "Podcast-Dateien passen nicht zu assets/audio/SHA256SUMS\.txt: assets/audio/v1-43-03-gruene-haken\.mp3 \(Prüfsumme weicht ab\)"
         if (Test-Path -LiteralPath (Join-Path $projekt "output/ftp")) { throw "Trotz Abbruch wurde output/ftp angelegt." }
     }
 
@@ -76,10 +76,10 @@ Describe "ci-check.ps1 (Podcast-Prüfsummen)" {
     It "meldet eine fehlende Größenangabe in assets/audio/SHA256SUMS.txt" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-groesse"
         $summen = Join-Path $projekt "assets/audio/SHA256SUMS.txt"
-        $zeilen = @(Get-Content -LiteralPath $summen -Encoding utf8 | Where-Object { $_ -notmatch 'groesse \d+ v1-43-03-noras-abschlussprojekt\.mp3' })
+        $zeilen = @(Get-Content -LiteralPath $summen -Encoding utf8 | Where-Object { $_ -notmatch 'groesse \d+ v1-43-03-gruene-haken\.mp3' })
         Write-Utf8Datei $summen ($zeilen -join "`n")
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
-        Assert-Fehlschlag $ergebnis "Größe \(# groesse <Byte> <Datei>\) fehlt für v1-43-03-noras-abschlussprojekt\.mp3"
+        Assert-Fehlschlag $ergebnis "Größe \(# groesse <Byte> <Datei>\) fehlt für v1-43-03-gruene-haken\.mp3"
     }
 
     It "meldet ein fehlendes Podcast-Cover" {
