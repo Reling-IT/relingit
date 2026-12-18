@@ -1,4 +1,4 @@
-stand: 2026-12-17T07:50+01:00
+stand: 2026-12-18T06:30+01:00
 repo: Reling-IT/relingit
 quelle_queue: 'origin/ops/queue 71cfb3d (Stand 16.11. 06:10, Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert), vorher e94d7c5, vorher 103c0f6, vorher 25506ea, vorher 75c5d53, vorher 750ce73, 02cbacf (Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert); vorher origin/ops/queue 59aac02; vorher origin/ops/queue ab9e873 (vorher 3a99d68, a071da7, f355790, 0f77f9f) (Planer Claude, Cloud-Sitzung, Co-Authored-By und Claude-Session-Link; Commit nicht signiert)'
 hinweis_queue: 'Commit 08ec617 ("x", Konto claude, Signatur verifiziert) traegt weder Co-Authored-By noch Claude-Session-Link. Inhalt unauffaellig und deckungsgleich mit dem Owner-Auftrag vom 06.11.2026; ausgefuehrt auf ausdrueckliche Anweisung des Owners, als Abweichung gemeldet.'
@@ -687,14 +687,16 @@ auftraege:
     hinweis: 'PR #63 gemergt am 02.12.2026 (Merge-Commit 7d766b4, laut GitHub); Status am 04.12.2026 nachgezogen (R112-BERICHT.md)'
   - id: R122
     status: bereit
-    hinweis: 'neu 17.12.2026 (Auswahl Product Owner); Phase A bis 20.12., Phase B nach dem Upload am 21.12.'
+    hinweis: 'Phase A erledigt 18.12.2026 (reports/RUECKFALL-v1.40.md, PR #115, 3cd405c): 10 Live-Dateien gleich Tag v1.40, live-pruefen Exit 0. Phase B nach dem Upload auf Zuruf des Product Owners, gegen das Manifest des neuen Pakets (Planaenderung 18.12.: Podcastfolgen in v1.43, PR #117 und #118).'
   - id: R123
-    status: bereit
-    hinweis: 'neu 17.12.2026 (Auswahl Product Owner); faellig 18.12.'
+    status: erledigt
+    ende: 2026-12-18
+    bericht: reports/R123-BERICHT.md
+    hinweis: 'PR #115 (3cd405c); Sichtungsliste v1.43 29/29 Ja (auf Anweisung des Product Owners durch die KI eingetragen); G8 durch den Product Owner am 18.12.2026 per Kommentar in PR #100 (benannte Abweichung von docs/FREIGABE.md, Entscheidung im Chat). Durch die Planaenderung vom 18.12. (PR #117, #118) ist das Paket 92667C01 ueberholt; fuer das neue Paket sind Sichtung, Freigabenachweis und G8 neu noetig.'
   - id: R29
     status: erledigt
-    ende: 2026-12-17
-    hinweis: 'Tagesabschluss 17.12.: ci-check auf main d9a7002 Exit 0, CI auf main gruen (Lauf 49989422308); Ergebnis im TAGESBERICHT-2026-12-17.md'
+    ende: 2026-12-18
+    hinweis: 'Tagesabschluss 18.12.: ci-check auf main c4c22fa Exit 0, CI auf main gruen (Lauf 49995852766); Ergebnis im TAGESBERICHT-2026-12-18.md'
 leerlauf:
   - zeit: 2026-11-10T07:16+01:00
     hinweis: 'Tagesabschluss 10.11.: R29-Pruefung (R29-20261110-BERICHT.md, ein Muss-Befund C1 zur Merge-Reihenfolge 26/27), Tagesbericht TA-01 bis TA-07; 0 Auftraege bereit; Ablage-Worktrees entfernt.'
