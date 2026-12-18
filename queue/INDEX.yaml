@@ -1,4 +1,4 @@
-stand: 2026-12-17 07:50
+stand: 2026-12-18 06:30
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -858,7 +858,7 @@ auftraege:
   titel: 'P1: Freigabenachweis fuer das Paket 92667C01 (Stand f7baa7f, mit Dezember-Trailer) vervollstaendigen'
   art: lesen
   gate: ja
-  status: bereit
+  status: erledigt
   abhaengig_von: []
   faellig: '2026-12-18'
   hinweis: 'Auswahl Product Owner 17.12.2026 (Empfehlung E4). Ergaenzt den Probelauf-Auftrag; G8 setzt nur der Product Owner.'
@@ -881,3 +881,15 @@ nachtraege:
   text: 'R122 und R123 neu (Auswahl Product Owner im Chat, 17.12.2026, Empfehlungen E2 bis E4 fuer eine sichere v1.43): Rueckfallpaket und erweiterte Live-Pruefung (R122), Freigabenachweis fuer das Paket 92667C01 (R123). Beide bereit.'
 - datum: '2026-12-17'
   text: 'Tagesabschluss 17.12. (Planer): R118 erledigt (Rest lokal entfernt nach Freigabe im Chat, Beleg reports/TAGESBERICHT-2026-12-17.md). Paket v1.43 92667C01 weiter gueltig: main d9a7002 aendert gegenueber f7baa7f nur CLAUDE.md, supabase/ und wochenziele/, keine Paketdatei. Arbeitspaket Fr 18.12.2026 (2 Stunden) fuehrend in reports/TAGESBERICHT-2026-12-17.md, Abschnitt Arbeitspaket: R122 Phase A, R123, Zweitpruefung Draft #103 am aktuellen Head, Paket gegen main; Puffer. R91 ist entschieden (geplant, Export 23.12.) und braucht am 18.12. keine Vorlage mehr. R29 bleibt bereit (wiederkehrend).'
+- datum: '2026-12-18'
+  text: 'R122 Phase A erledigt (Tagesabschluss 18.12., KI-Sitzung): Live-Stand v1.40 gesichert (10 Dateien, lokal ausserhalb aller Repositorys), alle gleich Tag v1.40, live-pruefen.ps1 Exit 0; Bericht reports/RUECKFALL-v1.40.md (ops/reports, PR #115, Merge 3cd405c). Status bleibt bereit fuer Phase B (21./22.12. nach dem Upload, auf Zuruf des Product Owners).'
+- datum: '2026-12-18'
+  text: 'R123 erledigt: Bericht reports/R123-BERICHT.md (PR #115, Merge 3cd405c). G1 und G6 bestanden, G2 und G7 auf main nicht zutreffend (Auslegung), Sichtungsliste v1.43 29 von 29 Ja. Entscheidung Product Owner 18.12.2026 im Chat: G8 per Kommentar in PR #100 als benannte Abweichung von docs/FREIGABE.md (G8 auf main per Skript immer gesperrt). G8 erteilt durch den Product Owner am 18.12.2026 05:12 UTC (PR #100, Kommentar 7830998519).'
+- datum: '2026-12-18'
+  text: 'Abweichung von docs/FREIGABE.md (Rollen): Die Ja-Werte der Sichtungsliste v1.43 hat die KI-Sitzung auf ausdrueckliche Anweisung des Product Owners im Chat (18.12.2026) eingetragen, je Zeile mit Bemerkung; Grundlage Sichtungen des Product Owners vom 09.12. und 17.12. sowie Zweitpruefung des Trailers (W19 bis W21) durch die KI am 18.12.'
+- datum: '2026-12-18'
+  text: 'Zusagen im Chat 18.12.2026 (vom Product Owner angenommen): Upload-Checkliste v1.43 Punkt 2 (git fetch, Paket gegen main, Pruefsumme 92667C01) uebernimmt die KI-Sitzung am 21.12. vor dem Upload; die lokale Sichtungsliste bleibt unveraendert bis nach dem Upload. Hilfs-Worktrees tag-v140 und f7baa7f bleiben bis 22.12. (Entscheidung Product Owner).'
+- datum: '2026-12-18'
+  text: 'Arbeitspaket Mo 21.12.2026 (ca. 2 Stunden, ersetzt das Paket vom 17.12. in reports/TAGESBERICHT-2026-12-17.md), fuehrend hier, Kopie in reports/TAGESBERICHT-2026-12-18.md. Ziel: P1 v1.43 live und geprueft. Zielbezug: M-1, Wochenziel 2026-KW52. Bloecke: (1, 15 min) vor dem Upload Checkliste Punkt 2 (git fetch, Paket gegen main, Pruefsumme); (2, 30 min) Upload durch den Product Owner begleiten, Reihenfolge Admin-Bereich vor FTP; (3, 30 min) publish-release.ps1 -NurPruefen Exit 0 und R122 Phase B 8/8 gegen UPLOAD-MANIFEST.txt, Tabelle in den R09-Bericht; (4, 30 min) Upload-Checkliste und STATUS nachziehen, Tag v1.43 nur vorbereiten (Freigabe 22.12.); (5, 15 min) Wenn Zeit bleibt: #103 Uebergabenotiz Zeilen R122/R123 fuellen. Abnahme: -NurPruefen Exit 0, Phase B 8/8 OK mit Zeitstempel, Checkliste Punkte 2 bis 7 abgehakt. Vorbedingungen: G8 liegt vor (PR #100); Paket unveraendert. Risiken: Abweichung nach FTP (dann Rueckfall nach reports/RUECKFALL-v1.40.md, Entscheidung Product Owner); Cache (hartes Neuladen).'
+- datum: '2026-12-18'
+  text: 'R29 bleibt bereit (wiederkehrend). Tagesabschluss 18.12.: ci-check auf main c4c22fa Exit 0, CI auf main gruen (Lauf 49995852766).'
