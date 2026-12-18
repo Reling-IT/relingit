@@ -3,6 +3,8 @@
 # Kleine, unabhängige Aufgaben ohne Termindruck. Keine neue Terminplanung in dieser Zeit
 # (Entscheidung Product Owner 14.12.2026). Jede Aufgabe läuft nur, wenn ihr Auftrag in
 # queue/INDEX.yaml (ops/queue) auf status bereit steht.
+# Stand 18.12.: R120 und R121 hängen an R107 (in Arbeit); für das Transkript (N3-K2) gibt es
+# noch keinen Auftrag, er wird vor dem Start in der Warteschlange angelegt.
 # Öffentliches Repository: nur Rollen (TP-09).
 schema: reling-vorrat/v1
 zeitraum: {von: 2026-12-24, bis: 2027-01-03}
