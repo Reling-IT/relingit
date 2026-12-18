@@ -13,12 +13,12 @@ Rolle: KI-Sitzung, Auftrag des Product Owners im Chat vom 18.12.2026 (Arbeitspak
 - Abruf am 18.12.2026, 03:24:58Z: Alle zehn Dateien des Live-Stands sind gesichert.
 - Die Sicherung liegt lokal außerhalb aller Repositorys in `C:\dev\relingit-rueckfall\v1.40-live-2026-12-18\` und enthält `SHA256SUMS.txt`.
 - Alle zehn Dateien stimmen, LF-normalisiert, mit Tag v1.40 (84ae342) überein. Es gibt keine Abweichung.
-- `scripts/live-pruefen.ps1 -Projekt <Worktree Tag v1.40>` endete mit Exit 0 („Live-Stand entspricht dem Sollstand“). Das Skript stammt aus `main` c4c22fa, weil es am Tag v1.40 noch nicht existierte.
-- `story_release` (id=current): version `1.40`, display_date `16. November 2026`, page_count `80`.
+- `scripts/live-pruefen.ps1 -Projekt <Worktree Tag v1.40>` (Abruf 03:25:08Z) endete mit Exit 0 („Live-Stand entspricht dem Sollstand“). Das Skript stammt aus `main` c4c22fa, weil es am Tag v1.40 noch nicht existierte. Der Auftrag nennt `-NurSollwerte`. Ich habe zusätzlich den vollen Abgleich laufen lassen, der den Live-Stand gegen die Sollwerte prüft und deshalb der stärkere Beleg ist. Auch `-NurSollwerte` endete mit Exit 0.
+- `story_release` (id=current, Abruf 03:25:08Z): version `1.40`, display_date `16. November 2026`, page_count `80`.
 
 ## Dateien und Prüfsummen (SHA-256)
 
-Bei den Textdateien ist zusätzlich der Hash nach LF-Normalisierung angegeben, berechnet wie in `live-pruefen.ps1`. Bei den PDF-Dateien gilt nur der Hash über die Bytes.
+Bei den Textdateien ist zusätzlich der Hash nach LF-Normalisierung angegeben, berechnet wie in `live-pruefen.ps1`. Bei den PDF-Dateien gilt nur der Hash über die Bytes. Die Hashes stehen groß geschrieben, `live-pruefen.ps1` gibt sie klein aus. Inhaltlich sind sie gleich.
 
 | Datei | Größe (Byte) | SHA-256 Bytes | SHA-256 LF-normalisiert |
 | --- | ---: | --- | --- |
