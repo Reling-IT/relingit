@@ -34,7 +34,17 @@ grund_keines: ''
 vorgeschlagen_am: 2026-12-15
 bestaetigt_am: 2026-12-17         # Product Owner im Chat (Entscheidung)
 protokoll: ''
-aenderungen: []
+aenderungen:
+  - datum: 2026-12-18
+    art: planaenderung              # kein Risiko, kein Verzug durch Fehler
+    alt: P1 live bis Di 22.12.2026 (Upload Mo 21.12., Paket 92667C01 aus f7baa7f)
+    neu: >-
+      Die drei Podcastfolgen kommen noch in das Paket v1.43; danach Neubau, Prüfung und
+      neue Sichtung durch den Product Owner. Upload, sobald Folgen, Neubau und Sichtung
+      fertig sind, frühestens Di 22.12.2026; sonst P1 in KW 2 2027 (11. bis 17.01.2027),
+      Puffer bis 31.01.2027 (Rückfallregel vom 14.12.2026). Upload Mo 21.12. entfällt.
+    grund: Die Fassung ist mit den Folgen stimmiger; mit dem Upload ist Zeit (Product Owner)
+    entscheidung: Product Owner im Chat, 18.12.2026 (zwei Entscheidungen)
 rueckblick:                       # füllt der nächste Wochenstart
   bewertung: ''
   belege: []
