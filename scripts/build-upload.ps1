@@ -1,6 +1,6 @@
 param(
     [string]$Suffix = "",
-    # Baut ein Paket ohne die vier Podcast-MP3 (z. B. für Textkorrekturen).
+    # Baut ein Paket ohne die drei Podcast-MP3 (z. B. für Textkorrekturen).
     # Die MP3 werden dann weder verlangt noch in ZIP und Manifest aufgenommen;
     # beim Upload bleiben die Live-MP3 unverändert. Der Paketname erhält den
     # Zusatz "-ohne-audio".
@@ -54,10 +54,9 @@ $publicFiles = @(
     "assets/fonts/IBMPlexMono-Medium.woff2",
     "assets/fonts/Fraunces-OFL.txt", "assets/fonts/WorkSans-OFL.txt",
     "assets/fonts/IBMPlexMono-OFL.txt", "assets/fonts/HERKUNFT.txt",
-    "assets/audio/ki-als-beifahrer-im-it-systemhaus.mp3",
-    "assets/audio/vom-logbuch-zum-ki-ticketsystem.mp3",
-    "assets/audio/warum-ki-nicht-lenken-darf.mp3",
-    "assets/audio/roman-als-ki-blaupause.mp3",
+    "assets/audio/v1-43-01-ki-als-beifahrerin.mp3",
+    "assets/audio/v1-43-02-wenn-daten-altern.mp3",
+    "assets/audio/v1-43-03-noras-abschlussprojekt.mp3",
     "assets/img/favicon.png", "assets/img/reling-it-logo.svg",
     "assets/img/reling-it-podcast-cover.png",
     # Trailer im Hero der Startseite mit Standbild (docs/TRAILER.md).

@@ -11,7 +11,7 @@ Describe "build-upload.ps1" {
     It "bricht ohne -OhneAudio ab, wenn die MP3 fehlen" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-fehlt"
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1"
-        Assert-Fehlschlag $ergebnis "Paket abgebrochen, Dateien fehlen: assets/audio/ki-als-beifahrer-im-it-systemhaus\.mp3"
+        Assert-Fehlschlag $ergebnis "Paket abgebrochen, Dateien fehlen: assets/audio/v1-43-01-ki-als-beifahrerin\.mp3"
         if (Test-Path -LiteralPath (Join-Path $projekt "output/ftp")) { throw "Trotz Abbruch wurde output/ftp angelegt." }
     }
 
@@ -47,12 +47,12 @@ Describe "build-upload.ps1" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-summe"
         New-PodcastMp3 -Projekt $projekt -PruefsummenAnpassen
         # Inhalt gleich lang ändern: Größe stimmt weiter, Prüfsumme nicht.
-        $pfad = Join-Path $projekt "assets/audio/roman-als-ki-blaupause.mp3"
+        $pfad = Join-Path $projekt "assets/audio/v1-43-03-noras-abschlussprojekt.mp3"
         $bytes = [System.IO.File]::ReadAllBytes($pfad)
         $bytes[$bytes.Length - 2] = [byte](($bytes[$bytes.Length - 2] + 1) % 256)
         [System.IO.File]::WriteAllBytes($pfad, $bytes)
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1"
-        Assert-Fehlschlag $ergebnis "Podcast-Dateien passen nicht zu assets/audio/SHA256SUMS\.txt: assets/audio/roman-als-ki-blaupause\.mp3 \(Prüfsumme weicht ab\)"
+        Assert-Fehlschlag $ergebnis "Podcast-Dateien passen nicht zu assets/audio/SHA256SUMS\.txt: assets/audio/v1-43-03-noras-abschlussprojekt\.mp3 \(Prüfsumme weicht ab\)"
         if (Test-Path -LiteralPath (Join-Path $projekt "output/ftp")) { throw "Trotz Abbruch wurde output/ftp angelegt." }
     }
 
@@ -60,10 +60,10 @@ Describe "build-upload.ps1" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-voll"
         New-PodcastMp3 -Projekt $projekt -PruefsummenAnpassen
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1"
-        Assert-Erfolg $ergebnis "OK: 4 Podcast-MP3 entsprechen assets/audio/SHA256SUMS\.txt\."
+        Assert-Erfolg $ergebnis "OK: 3 Podcast-MP3 entsprechen assets/audio/SHA256SUMS\.txt\."
         $zip = @(Get-ChildItem -LiteralPath (Join-Path $projekt "output/ftp") -Filter "*.zip")
         $mp3 = @(Get-ZipEintraege $zip[0].FullName | Where-Object { $_ -like "assets/audio/*.mp3" })
-        if ($mp3.Count -ne 4) { throw "Erwartet: 4 MP3 im ZIP, gefunden: $($mp3.Count)." }
+        if ($mp3.Count -ne 3) { throw "Erwartet: 3 MP3 im ZIP, gefunden: $($mp3.Count)." }
     }
 }
 
@@ -76,10 +76,10 @@ Describe "ci-check.ps1 (Podcast-Prüfsummen)" {
     It "meldet eine fehlende Größenangabe in assets/audio/SHA256SUMS.txt" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-groesse"
         $summen = Join-Path $projekt "assets/audio/SHA256SUMS.txt"
-        $zeilen = @(Get-Content -LiteralPath $summen -Encoding utf8 | Where-Object { $_ -notmatch 'groesse \d+ warum-ki-nicht-lenken-darf\.mp3' })
+        $zeilen = @(Get-Content -LiteralPath $summen -Encoding utf8 | Where-Object { $_ -notmatch 'groesse \d+ v1-43-03-noras-abschlussprojekt\.mp3' })
         Write-Utf8Datei $summen ($zeilen -join "`n")
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
-        Assert-Fehlschlag $ergebnis "Größe \(# groesse <Byte> <Datei>\) fehlt für warum-ki-nicht-lenken-darf\.mp3"
+        Assert-Fehlschlag $ergebnis "Größe \(# groesse <Byte> <Datei>\) fehlt für v1-43-03-noras-abschlussprojekt\.mp3"
     }
 
     It "meldet ein fehlendes Podcast-Cover" {

@@ -393,7 +393,7 @@ foreach ($file in $publicMarkupFiles) {
     }
 }
 
-# Podcast: Die vier MP3 liegen bewusst nicht im Repository (Größe, siehe
+# Podcast: Die drei MP3 liegen bewusst nicht im Repository (Größe, siehe
 # docs/PODCAST.md und .gitignore). Sie werden nur lokal vor dem Paketbau
 # abgelegt. Fehlen sie, ist das hier kein Fehler, weil GitHub Actions sie nie
 # besitzt; build-upload.ps1 bricht in diesem Fall ab (außer mit -OhneAudio).
@@ -402,10 +402,9 @@ foreach ($file in $publicMarkupFiles) {
 # build-upload.ps1. Die Ausnahme in der Verweisprüfung unten gilt nur für genau
 # die fehlenden MP3 und nur in index.html.
 $podcastAudioFiles = @(
-    "assets/audio/ki-als-beifahrer-im-it-systemhaus.mp3",
-    "assets/audio/vom-logbuch-zum-ki-ticketsystem.mp3",
-    "assets/audio/warum-ki-nicht-lenken-darf.mp3",
-    "assets/audio/roman-als-ki-blaupause.mp3"
+    "assets/audio/v1-43-01-ki-als-beifahrerin.mp3",
+    "assets/audio/v1-43-02-wenn-daten-altern.mp3",
+    "assets/audio/v1-43-03-noras-abschlussprojekt.mp3"
 )
 $podcastCoverFile = "assets/img/reling-it-podcast-cover.png"
 $podcastExternalFiles = @($podcastAudioFiles) + $podcastCoverFile
@@ -415,7 +414,7 @@ if (-not (Test-Path -LiteralPath $podcastCoverFile -PathType Leaf)) {
     $podcastMissing += $podcastCoverFile
 }
 
-# assets/audio/SHA256SUMS.txt ist versioniert und muss genau die vier MP3 mit
+# assets/audio/SHA256SUMS.txt ist versioniert und muss genau die drei MP3 mit
 # Prüfsumme und Größe in Byte nennen (Format siehe Datei). Diese Prüfung läuft
 # auch in CI ohne MP3.
 $podcastSumsFile = "assets/audio/SHA256SUMS.txt"
@@ -463,6 +462,11 @@ foreach ($podcastFile in $podcastExternalFiles) {
             $failures.Add("Podcast-Größe weicht von ${podcastSumsFile} ab: $podcastFile hat $podcastLength Byte, erwartet $($podcastSizes[$podcastName])")
         }
     }
+}
+# Platzhalter wie {{DAUER_1}} oder {{MB_1}} (Einbau neuer Folgen vor Lieferung
+# der MP3) dürfen nicht veröffentlicht werden.
+foreach ($platzhalter in [regex]::Matches($landingText, '\{\{[A-Z0-9_]+\}\}')) {
+    $failures.Add("Platzhalter in index.html noch nicht ersetzt: $($platzhalter.Value)")
 }
 # Die sichtbare Quellenangabe bleibt Pflicht, auch ohne Audiodateien.
 if ($landingText -notmatch 'Google NotebookLM' -or $landingText -notmatch 'KI-generiert') {
