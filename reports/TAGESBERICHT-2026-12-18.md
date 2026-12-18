@@ -46,7 +46,7 @@ Folgen daraus:
 - **Freigabe:** G8 vom 18.12. (PR #100) und die Sichtungsliste gelten nur für `92667C01…`. Für das neue Paket braucht es neue Sichtung, neuen Freigabenachweis und neues G8.
 - **Rückfall:** R122 Phase A bleibt gültig, denn der Rückfall auf v1.40 hängt nicht am neuen Paket.
 - **Termin:** Der Upload am Mo 21.12. entfällt. Hochgeladen wird, sobald Folgen, Neubau und Sichtung fertig sind, frühestens am Di 22.12.2026, sonst in KW 2 2027 (11. bis 17.01.2027), mit Puffer bis 31.01.2027.
-- **Warteschlange:** Das Arbeitspaket vom 21.12. in ops/queue (#116, Nachtrag vom 18.12.) ist überholt. Die Korrektur folgt als eigener PR auf ops/queue, sobald dieser PR zusammengeführt ist (Grenze von 3 offenen PRs).
+- **Warteschlange:** Die Planung hat #116 vor dem Zusammenführen um die Planänderung ergänzt (Commit c45e4f7). Der Product Owner hat #116 an diesem Head zusammengeführt (Merge 13b9d39). Damit sind meine Nachträge vom 18.12. zum Arbeitspaket Mo 21.12. und zur Zusage „Checkliste Punkt 2 vor dem Upload“ ausdrücklich überholt.
 
 ## Laufend und offen (TA-01)
 
@@ -73,20 +73,20 @@ Folgen daraus:
 
 P1 live: Laut Planänderung vom 18.12. (#117) hochladen, sobald Folgen, Neubau und Sichtung fertig sind, frühestens Di 22.12.2026; sonst KW 2 2027, Puffer bis 31.01.2027. Ob der 22.12. erreichbar ist, lässt sich nicht berechnen: Dauer von Neubau, Sichtung und Freigabe ist im Plan nicht festgelegt.
 
-## Arbeitspaket nächste Sitzung (ca. 2 Stunden)
+## Arbeitspaket nächste Sitzung (Mo 21.12.2026, ca. 2 Stunden)
 
-Ersetzt das Paket vom 17.12. und den Nachtrag „Arbeitspaket Mo 21.12.“ vom 18.12. in ops/queue. Führend wird es erst mit dem Korrektur-PR auf ops/queue; bis dahin ist dies ein Vorschlag.
+Führend ist der Nachtrag „Planaenderung 18.12.2026“ in ops/queue (`queue/INDEX.yaml`, `nachtraege`, Merge 13b9d39), verfasst von der Planung. Hier steht nur eine Kurzfassung. Das Paket ersetzt das vom 17.12. und meinen Nachtrag „Arbeitspaket Mo 21.12.“ vom 18.12.
 
-- Ziel: Paket v1.43 mit Podcastfolgen gebaut, geprüft und zur Sichtung bereit.
+- Ziel: Paket v1.43 mit drei Folgen gebaut, geprüft und gesichtet; der Upload-Termin steht fest.
 - Zielbezug: M-1, Wochenziel 2026-KW52 (Planänderung vom 18.12.).
-- Blöcke:
-  1. (30 min) `git fetch`; Paket aus `main` b4f8668 oder dem dann aktuellen Stand mit `build-upload.ps1` bauen, mit Audio aus der Projektablage (`docs/PODCAST.md`); `pruefe-paket.ps1` mit Exit 0.
-  2. (30 min) Upload-Checkliste v1.43 auf das neue Paket umstellen (Sollwerte, Dateiliste FTP, Prüfsumme), per PR auf ops/reports.
-  3. (30 min) Sichtung vorbereiten: lokale Vorschau aus dem Paket, neue Sichtungsliste mit den Podcastpunkten; Ja oder Nein trägt der Product Owner ein.
-  4. (30 min) Freigabenachweis für das neue Paket (`freigabe-pruefen.ps1`), Textvorschlag für G8.
-- Abnahmekriterium: neues Paket mit Prüfsumme und `pruefe-paket` Exit 0, Checkliste per PR, Sichtung bereit, Bericht zum Freigabenachweis.
-- Vorbedingungen: Die MP3-Dateien liegen in der Projektablage (Prüfsummen laut `assets/audio/SHA256SUMS.txt`). Korrektur der Warteschlange zusammengeführt.
-- Risiken: Prüfsummen der MP3 weichen ab; Neubau ändert weitere Dateien; Termin 22.12. nicht haltbar (dann KW 2 2027, ohne Druck).
+- Blöcke laut Warteschlange:
+  1. Tagesstart und Freigabe von #118.
+  2. Merge von #118. Hinweis: Den Merge hat der Product Owner am 18.12. um 08:05 schon gemacht (b4f8668); offen ist nur noch die Prüfung von `main`.
+  3. Paket neu bauen und prüfen (`build-upload.ps1`, `pruefe-paket.ps1`, `freigabe-pruefen.ps1`, MP3 gegen `SHA256SUMS.txt`).
+  4. Sichtung inklusive Anhören, neue Sichtungsliste, G8 neu, Checkliste umstellen.
+  5. Upload-Termin festlegen.
+  6. Tagesabschluss.
+- Abnahme, Vorbedingungen und Risiken: wie im Nachtrag in ops/queue. Der Rückfall bleibt `reports/RUECKFALL-v1.40.md`. R122 Phase B und R29 bleiben bereit.
 
 ## Offene Fragen
 
@@ -127,7 +127,7 @@ tagesabschluss_bericht:
   wartet_auf_po:
     - 'neue Sichtung und G8 für das neue Paket v1.43'
     - 'Stunden 18.12.'
-  arbeitspaket: 'Vorschlag hier, Abschnitt Arbeitspaket; Korrektur in ops/queue folgt (Nachtrag 21.12. überholt)'
+  arbeitspaket: 'ops/queue, queue/INDEX.yaml, Nachtrag Planaenderung 18.12. (Merge 13b9d39); Kurzfassung hier'
   protokoll: reports/TAGESBERICHT-2026-12-18.md auf ops/reports
 ```
 
