@@ -102,10 +102,10 @@ function New-MiniProjekt {
     return $Ziel
 }
 
-# Die vier MP3-Namen aus scripts/ci-check.ps1 und scripts/build-upload.ps1.
+# Die drei MP3-Namen aus scripts/ci-check.ps1 und scripts/build-upload.ps1.
 $script:PodcastMp3 = @(
-    "ki-als-beifahrer-im-it-systemhaus.mp3", "vom-logbuch-zum-ki-ticketsystem.mp3",
-    "warum-ki-nicht-lenken-darf.mp3", "roman-als-ki-blaupause.mp3"
+    "v1-43-01-ki-praxis-statt-hype.mp3", "v1-43-02-vergessener-klick.mp3",
+    "v1-43-03-gruene-haken.mp3"
 )
 
 # Legt kleine Ersatz-MP3 (ID3-Kennung) im Mini-Projekt an. Mit

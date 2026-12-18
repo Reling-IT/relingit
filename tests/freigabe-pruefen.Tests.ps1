@@ -433,7 +433,7 @@ Write-Output "unerwarteter Aufruf: $($args -join ' ')"; exit 1
         [void](New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07" -MitMp3)
         [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
         $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
-        if ($bericht -notmatch '\| G6 \| Podcast-MP3 gegen SHA256SUMS\.txt \| offen \| Paket relingit-upload-v1\.02-2026-11-07\.zip mit Audio; 0 von 4 passend; nicht vorhanden in ') { throw "MP3 ohne lokale Dateien nicht als offen gemeldet:`n$bericht" }
+        if ($bericht -notmatch '\| G6 \| Podcast-MP3 gegen SHA256SUMS\.txt \| offen \| Paket relingit-upload-v1\.02-2026-11-07\.zip mit Audio; 0 von 3 passend; nicht vorhanden in ') { throw "MP3 ohne lokale Dateien nicht als offen gemeldet:`n$bericht" }
         if ($bericht -notmatch '(?m)^\| G8 \| Freigabe durch Bernd \| gesperrt \|[^
 ]*G6 offen') { throw "G8 nicht wegen G6 gesperrt:`n$bericht" }
 
@@ -441,7 +441,7 @@ Write-Output "unerwarteter Aufruf: $($args -join ' ')"; exit 1
         New-PodcastMp3 -Projekt $projekt -PruefsummenAnpassen
         [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
         $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
-        if ($bericht -notmatch '\| G6 \| Podcast-MP3 gegen SHA256SUMS\.txt \| bestanden \| Paket relingit-upload-v1\.02-2026-11-07\.zip mit Audio; 4 von 4 passend \|') { throw "Passende MP3 nicht als bestanden gemeldet:`n$bericht" }
+        if ($bericht -notmatch '\| G6 \| Podcast-MP3 gegen SHA256SUMS\.txt \| bestanden \| Paket relingit-upload-v1\.02-2026-11-07\.zip mit Audio; 3 von 3 passend \|') { throw "Passende MP3 nicht als bestanden gemeldet:`n$bericht" }
     }
 
     It "meldet ein als ohne Audio gekennzeichnetes Paket mit MP3 als nicht bestanden" {
@@ -450,7 +450,7 @@ Write-Output "unerwarteter Aufruf: $($args -join ' ')"; exit 1
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh")
         Assert-Fehlschlag $ergebnis "automatische Prüfung\(en\) nicht bestanden"
         $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
-        if ($bericht -notmatch '\| G6 \| Podcast-MP3 gegen SHA256SUMS\.txt \| nicht bestanden \| Paket relingit-upload-v1\.02-2026-11-07-ohne-audio\.zip ist als ohne Audio gekennzeichnet, enthält aber 4 MP3') { throw "Widerspruch nicht gemeldet:`n$bericht" }
+        if ($bericht -notmatch '\| G6 \| Podcast-MP3 gegen SHA256SUMS\.txt \| nicht bestanden \| Paket relingit-upload-v1\.02-2026-11-07-ohne-audio\.zip ist als ohne Audio gekennzeichnet, enthält aber 3 MP3') { throw "Widerspruch nicht gemeldet:`n$bericht" }
     }
 }
 
@@ -464,7 +464,7 @@ Describe "vorschau.ps1" {
         Copy-Item -LiteralPath (Join-Path $script:RepoRoot "scripts/vorschau.ps1") -Destination (Join-Path $projekt "scripts/vorschau.ps1")
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "vorschau.ps1" -Argumente @("-NurBauen")
         Assert-Erfolg $ergebnis "Vorschau gebaut: .*Supabase in der Kopie abgeschaltet"
-        Assert-Enthaelt $ergebnis "Hinweis: 4 Datei\(en\) nicht vorhanden, übersprungen: assets/audio/ki-als-beifahrer"
+        Assert-Enthaelt $ergebnis "Hinweis: 3 Datei\(en\) nicht vorhanden, übersprungen: assets/audio/v1-43-01-ki-praxis-statt-hype"
         $ziel = ($ergebnis.Ausgabe -split "`n" | Select-Object -Last 1).Trim()
         try {
             if (-not (Test-Path -LiteralPath (Join-Path $ziel "index.html"))) { throw "index.html fehlt in der Vorschau: $ziel" }

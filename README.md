@@ -88,7 +88,7 @@ enthaltene Nutzdatei bytegenau mit ihrer aktuellen Quelle verglichen. Ein
 bereits vorhandenes Paket wird nicht überschrieben;
 für eine weitere Ausgabe kann beispielsweise `-Suffix r2` verwendet werden.
 Für Textkorrekturen ohne neue Podcast-Folgen baut `./scripts/build-upload.ps1 -OhneAudio`
-ein Paket ohne die rund 74 MB MP3 (Name endet auf `-ohne-audio`, Live-MP3 beim
+ein Paket ohne die Podcast-MP3 (Name endet auf `-ohne-audio`, Live-MP3 beim
 Upload nicht löschen). Ohne den Schalter müssen die MP3 lokal vorliegen und zu
 `assets/audio/SHA256SUMS.txt` passen. Die Live-MP3 lassen sich ohne Download mit
 `./scripts/pruefe-podcast-live.ps1` prüfen (HTTP HEAD, siehe `docs/PODCAST.md`).

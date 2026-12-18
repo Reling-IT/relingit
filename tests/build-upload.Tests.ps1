@@ -11,7 +11,7 @@ Describe "build-upload.ps1" {
     It "bricht ohne -OhneAudio ab, wenn die MP3 fehlen" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-fehlt"
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1"
-        Assert-Fehlschlag $ergebnis "Paket abgebrochen, Dateien fehlen: assets/audio/ki-als-beifahrer-im-it-systemhaus\.mp3"
+        Assert-Fehlschlag $ergebnis "Paket abgebrochen, Dateien fehlen: assets/audio/v1-43-01-ki-praxis-statt-hype\.mp3"
         if (Test-Path -LiteralPath (Join-Path $projekt "output/ftp")) { throw "Trotz Abbruch wurde output/ftp angelegt." }
     }
 
@@ -47,12 +47,12 @@ Describe "build-upload.ps1" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-summe"
         New-PodcastMp3 -Projekt $projekt -PruefsummenAnpassen
         # Inhalt gleich lang ändern: Größe stimmt weiter, Prüfsumme nicht.
-        $pfad = Join-Path $projekt "assets/audio/roman-als-ki-blaupause.mp3"
+        $pfad = Join-Path $projekt "assets/audio/v1-43-03-gruene-haken.mp3"
         $bytes = [System.IO.File]::ReadAllBytes($pfad)
         $bytes[$bytes.Length - 2] = [byte](($bytes[$bytes.Length - 2] + 1) % 256)
         [System.IO.File]::WriteAllBytes($pfad, $bytes)
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1"
-        Assert-Fehlschlag $ergebnis "Podcast-Dateien passen nicht zu assets/audio/SHA256SUMS\.txt: assets/audio/roman-als-ki-blaupause\.mp3 \(Prüfsumme weicht ab\)"
+        Assert-Fehlschlag $ergebnis "Podcast-Dateien passen nicht zu assets/audio/SHA256SUMS\.txt: assets/audio/v1-43-03-gruene-haken\.mp3 \(Prüfsumme weicht ab\)"
         if (Test-Path -LiteralPath (Join-Path $projekt "output/ftp")) { throw "Trotz Abbruch wurde output/ftp angelegt." }
     }
 
@@ -60,10 +60,10 @@ Describe "build-upload.ps1" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-voll"
         New-PodcastMp3 -Projekt $projekt -PruefsummenAnpassen
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1"
-        Assert-Erfolg $ergebnis "OK: 4 Podcast-MP3 entsprechen assets/audio/SHA256SUMS\.txt\."
+        Assert-Erfolg $ergebnis "OK: 3 Podcast-MP3 entsprechen assets/audio/SHA256SUMS\.txt\."
         $zip = @(Get-ChildItem -LiteralPath (Join-Path $projekt "output/ftp") -Filter "*.zip")
         $mp3 = @(Get-ZipEintraege $zip[0].FullName | Where-Object { $_ -like "assets/audio/*.mp3" })
-        if ($mp3.Count -ne 4) { throw "Erwartet: 4 MP3 im ZIP, gefunden: $($mp3.Count)." }
+        if ($mp3.Count -ne 3) { throw "Erwartet: 3 MP3 im ZIP, gefunden: $($mp3.Count)." }
     }
 }
 
@@ -76,10 +76,10 @@ Describe "ci-check.ps1 (Podcast-Prüfsummen)" {
     It "meldet eine fehlende Größenangabe in assets/audio/SHA256SUMS.txt" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-groesse"
         $summen = Join-Path $projekt "assets/audio/SHA256SUMS.txt"
-        $zeilen = @(Get-Content -LiteralPath $summen -Encoding utf8 | Where-Object { $_ -notmatch 'groesse \d+ warum-ki-nicht-lenken-darf\.mp3' })
+        $zeilen = @(Get-Content -LiteralPath $summen -Encoding utf8 | Where-Object { $_ -notmatch 'groesse \d+ v1-43-03-gruene-haken\.mp3' })
         Write-Utf8Datei $summen ($zeilen -join "`n")
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
-        Assert-Fehlschlag $ergebnis "Größe \(# groesse <Byte> <Datei>\) fehlt für warum-ki-nicht-lenken-darf\.mp3"
+        Assert-Fehlschlag $ergebnis "Größe \(# groesse <Byte> <Datei>\) fehlt für v1-43-03-gruene-haken\.mp3"
     }
 
     It "meldet ein fehlendes Podcast-Cover" {
@@ -87,5 +87,95 @@ Describe "ci-check.ps1 (Podcast-Prüfsummen)" {
         Remove-Item -LiteralPath (Join-Path $projekt "assets/img/reling-it-podcast-cover.png")
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
         Assert-Fehlschlag $ergebnis "Podcast-Cover fehlt im Repository: assets/img/reling-it-podcast-cover\.png"
+    }
+}
+
+Describe "ci-check.ps1 (Podcast-Abschnitt der Startseite)" {
+    BeforeAll {
+        . (Join-Path $PSScriptRoot "TestHelfer.ps1")
+        $script:Basis = Join-Path $TestDrive "ci-abschnitt"
+
+        # Baut aus assets/audio/SHA256SUMS.txt des Mini-Projekts einen
+        # Abschnitt #podcast wie in index.html (eine Karte je MP3) und hängt
+        # ihn vor </body> ein. -Aendern bekommt den fertigen HTML-Text.
+        function Add-PodcastAbschnitt {
+            param([Parameter(Mandatory)][string]$Projekt, [scriptblock]$Aendern)
+            $deDe = [System.Globalization.CultureInfo]::GetCultureInfo('de-DE')
+            $karten = foreach ($zeile in (Get-Content -LiteralPath (Join-Path $Projekt "assets/audio/SHA256SUMS.txt") -Encoding utf8)) {
+                $treffer = [regex]::Match($zeile, '^#\s*groesse\s+(?<bytes>\d+)\s+(?<name>\S+)\s*$')
+                if (-not $treffer.Success) { continue }
+                $name = $treffer.Groups['name'].Value
+                $mb = ([math]::Round([long]$treffer.Groups['bytes'].Value / 1e6, 1, [System.MidpointRounding]::AwayFromZero)).ToString('0.0', $deDe)
+                "<article class=`"audio-card`"><div><strong>Titel</strong><span>12 Minuten 05 Sekunden</span></div><audio controls><source src=`"assets/audio/$name`" type=`"audio/mpeg`"></audio><div class=`"audio-links`"><a class=`"text-link`" href=`"assets/audio/$name`" download>Folge herunterladen</a><span>MP3 · $mb MB</span></div></article>"
+            }
+            $html = "<section class=`"podcast`" id=`"podcast`"><figcaption>Podcast-Reihe · $(@($karten).Count) Folgen</figcaption>$($karten -join "`n")</section>"
+            if ($Aendern) { $html = & $Aendern $html }
+            $indexPfad = Join-Path $Projekt "index.html"
+            $text = [System.IO.File]::ReadAllText($indexPfad).Replace("</body>", "$html`n</body>")
+            [System.IO.File]::WriteAllText($indexPfad, $text, (New-Object System.Text.UTF8Encoding($false)))
+        }
+    }
+
+    It "läuft mit einem passenden Abschnitt ohne Befund durch (Gegenprobe)" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-ok"
+        Add-PodcastAbschnitt -Projekt $projekt
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Erfolg $ergebnis "OK: \d+ HTML-Dateien"
+    }
+
+    It "meldet eine verlinkte MP3 einer früheren Reihe" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-alt"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) $h + '<a href="assets/audio/roman-als-ki-blaupause.mp3">alt</a>' }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "verweist auf eine MP3, die nicht zur aktuellen Reihe gehört: assets/audio/roman-als-ki-blaupause\.mp3"
+    }
+
+    It "meldet eine fehlende Karte" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-karte"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) ([regex]'(?s)<article class="audio-card">.*?</article>').Replace($h, '', 1) }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "Podcast-Abschnitt hat 2 Karte\(n\), SHA256SUMS\.txt nennt 3 MP3"
+    }
+
+    It "meldet eine Größe, die nicht zu SHA256SUMS.txt passt" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-mb"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) ([regex]'MP3 · [\d,]+ MB').Replace($h, 'MP3 · 99,9 MB', 1) }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "Podcast-Karte v1-43-01-ki-praxis-statt-hype\.mp3: Größe muss 'MP3 · [\d,]+ MB' lauten"
+    }
+
+    It "meldet eine fehlende Dauer" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-dauer"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) ([regex]'12 Minuten 05 Sekunden').Replace($h, 'bald', 1) }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "Podcast-Karte v1-43-01-ki-praxis-statt-hype\.mp3: Dauer im Format"
+    }
+
+    It "meldet einen Download-Link auf eine andere Datei" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-download"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) ([regex]'href="assets/audio/v1-43-01-ki-praxis-statt-hype\.mp3" download').Replace($h, 'href="assets/audio/v1-43-02-vergessener-klick.mp3" download', 1) }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "Podcast-Karte v1-43-01-ki-praxis-statt-hype\.mp3: Download-Link fehlt"
+    }
+
+    It "meldet eine falsche Folgenzahl in der Bildunterschrift" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-folgen"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) $h.Replace('Podcast-Reihe · 3 Folgen', 'Podcast-Reihe · 4 Folgen') }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "Bildunterschrift nennt 4 Folgen, SHA256SUMS\.txt 3"
+    }
+
+    It "meldet den Begriff 'Gemini Notebook' aus der NotebookLM-Vorlage" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-gemini"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) $h + '<p>Audio-Synthese via Gemini Notebook</p>' }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "index\.html enthält den Begriff 'Gemini Notebook'"
+    }
+
+    It "meldet einen nicht ersetzten Platzhalter" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-platzhalter"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) $h.Replace('12 Minuten 05 Sekunden', '{{DAUER_1}}') }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "Platzhalter in index\.html noch nicht ersetzt: \{\{DAUER_1\}\}"
     }
 }

@@ -468,6 +468,13 @@ h2 {
   font: 800 0.75rem ui-monospace, monospace !important;
 }
 
+.episode-summary {
+  max-width: 66ch;
+  margin: -6px 0 16px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 .audio-card audio {
   display: block;
   width: 100%;

@@ -7,7 +7,7 @@ param(
     [int]$TimeoutSekunden = 30
 )
 
-# Prüft die vier Live-MP3 ohne Download: je Datei eine HTTP-HEAD-Anfrage,
+# Prüft die Live-MP3 ohne Download: je Datei eine HTTP-HEAD-Anfrage,
 # Content-Length wird mit der Größe aus assets/audio/SHA256SUMS.txt verglichen.
 # Nur lesend: kein FTP, keine Zugangsdaten, kein Download des Inhalts.
 # Ergebnis: Exit-Code 0, wenn alle Größen stimmen, sonst Abbruch mit Fehler.

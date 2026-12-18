@@ -23,7 +23,7 @@ Folgende Dateien und Ordner in das Zielverzeichnis der Domain kopieren:
 
 Nicht auf den Webspace gehören `.git`, `.github`, `archive`, `docs`, `ideen`, `output`, `scripts`, `source`, `supabase`, `tests`, `tmp`, `README.md`, `LICENSE`, `.gitignore`, `.gitattributes` und `repo-aktualisieren.ps1`. Am sichersten ist es, nur den Inhalt des FTP-Pakets zu übertragen (siehe [FTP-Paket hochladen](#ftp-paket-hochladen)).
 
-Die vier Podcast-MP3 unter `assets/audio` liegen nicht im Repository (das Cover ist seit R36 versioniert). Vor dem Paketbau aus der lokalen Ablage kopieren, sonst bricht `scripts/build-upload.ps1` ab; alternativ für Textkorrekturen mit `-OhneAudio` bauen und die Live-MP3 beim Upload stehen lassen (siehe `docs/PODCAST.md`).
+Die Podcast-MP3 unter `assets/audio` liegen nicht im Repository (das Cover ist seit R36 versioniert). Vor dem Paketbau aus der lokalen Ablage kopieren, sonst bricht `scripts/build-upload.ps1` ab; alternativ für Textkorrekturen mit `-OhneAudio` bauen und die Live-MP3 beim Upload stehen lassen (siehe `docs/PODCAST.md`).
 
 ## Vor dem FTP-Upload
 

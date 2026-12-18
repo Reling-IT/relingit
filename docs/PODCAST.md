@@ -1,30 +1,46 @@
 # Podcast „Die Geschichte zum Hören“
 
-Die Landingpage (`index.html`, Abschnitt `#podcast`) bindet vier KI-generierte
-Audio-Zusammenfassungen und ein Cover-Bild ein. Die Dateien werden vom
-DomainFactory-Webspace ausgeliefert (siehe `datenschutz.html`, Abschnitt 4).
+Die Landingpage (`index.html`, Abschnitt `#podcast`) bindet drei KI-generierte
+Audio-Zusammenfassungen zum Stand v1.43 und ein Cover-Bild ein. Die Dateien
+werden vom DomainFactory-Webspace ausgeliefert (siehe `datenschutz.html`,
+Abschnitt 4).
 
 ## Dateien
 
-Die vier MP3 sind zusammen 74 222 992 Byte (rund 74,2 MB bzw. 70,8 MiB) groß
-und werden deshalb nicht versioniert; `.gitignore` schließt `assets/audio/*.mp3`
-aus. Versioniert sind seit R36:
+Die MP3 werden wegen ihrer Größe nicht versioniert; `.gitignore` schließt
+`assets/audio/*.mp3` aus. Versioniert sind seit R36:
 
-- `assets/audio/SHA256SUMS.txt`: Prüfsummen und Größen in Byte der vier MP3
+- `assets/audio/SHA256SUMS.txt`: Prüfsummen und Größen in Byte der MP3
   (Format von `sha256sum`, Größen als Kommentarzeilen `# groesse <Byte> <Datei>`),
 - `assets/img/reling-it-podcast-cover.png`: das Cover (Freigabe Bernd, 07.11.2026).
 
+### Reihe v1.43 (seit Dezember 2026)
+
+Entscheidung des Product Owners vom 18.12.2026: Die drei neuen Folgen ersetzen
+die vier Folgen von Oktober 2026; die alten bleiben im Release
+`podcast-2026-10` erhalten (siehe [Sicherung](#sicherung-github-release)).
+
 | Folge | Datei (Einbindungspfad) | Größe | SHA-256 |
 |---|---|---|---|
-| 01 KI als Beifahrer im IT-Systemhaus (11:44) | `assets/audio/ki-als-beifahrer-im-it-systemhaus.mp3` | 11 262 465 B (10,7 MiB) | `4098a1416ca256dbc518c7786b0909b1bc63be9ab63ebdbfbe8150d2029accff` |
-| 02 Vom manuellen Logbuch zum KI-gestützten Ticketsystem (19:23) | `assets/audio/vom-logbuch-zum-ki-ticketsystem.mp3` | 18 608 515 B (17,7 MiB) | `9e4e409963d969474096da0f236b2c6094b15284a45da43277dff62895df2bad` |
-| 03 Warum KI im Systemhaus nicht lenken darf (23:10) | `assets/audio/warum-ki-nicht-lenken-darf.mp3` | 22 233 475 B (21,2 MiB) | `63091782bf2d8c62020fc69a2746887cdb7fbb136b1c4006be23f2f793ade844` |
-| 04 Ein Roman als Blaupause für verantwortungsvolle KI (23:02) | `assets/audio/roman-als-ki-blaupause.mp3` | 22 118 537 B (21,1 MiB) | `816100ff810bcbcef4dd965f0ceb1bcecd1f8de12064f7c02d25968a6b2d9f30` |
+| 01 Echte KI-Praxis statt Hollywood-Hype (18:08) | `assets/audio/v1-43-01-ki-praxis-statt-hype.mp3` | 17 418 861 B (16,6 MiB) | `6586bbf342ebabe5277e05eb129577ade934616c57bc5d525deb19318c2ae112` |
+| 02 Ein vergessener Klick zerstört den KI-Kontext (14:03) | `assets/audio/v1-43-02-vergessener-klick.mp3` | 13 499 240 B (12,9 MiB) | `9b487d9678fc18fa849fe2ac2524a81cb4054fce03154a58a8347af14c0167d8` |
+| 03 Die gefährliche Illusion grüner IT-Haken (14:21) | `assets/audio/v1-43-03-gruene-haken.mp3` | 13 788 050 B (13,1 MiB) | `1035cdf49a0292e8228cb9fc7f8383df852751064e98d06c3cd44eb85aedba9a` |
 | Cover | `assets/img/reling-it-podcast-cover.png` | 1 005 947 B | `6068294ea84e215e20d265d949b32d01f024cd4d9a7cbfee832b9d4be28d9edd` |
 
-Quelle der Werte: Bericht R23 vom 07.11.2026 (Messung im OneDrive-Ordner),
-gegengeprüft in R36 am 08.11.2026. Die Seite nennt seit R36 Dezimal-MB
-(11,3 / 18,6 / 22,2 / 22,1 MB), vorher standen dort die MiB-Werte mit „MB“.
+Quelle: NotebookLM-Export als M4A (AAC, 44,1 kHz, mono, rund 98 kbit/s) vom 18.12.2026, mit ffmpeg (libmp3lame) nach MP3 mit 128 kbit/s mono umgewandelt, Metadaten entfernt; Dauer per ffprobe, abgerundet. Die Ablage im Claude-Projekt ergänzt beim Speichern ein C2PA-Herkunftsmanifest (ID3-Rahmen GEOB, rund 5,8 KB); Größe und Prüfsumme gelten für diese Ablagefassung. Die MP3 sind nicht reproduzierbar neu erzeugbar: für den Paketbau genau diese Dateien verwenden (Ablage im Claude-Projekt, später Release `podcast-2026-12`). Die Seite nennt Dezimal-MB. Beim Upload der Reihe v1.43 die vier alten MP3
+auf dem Server löschen (siehe Upload-Checkliste); danach
+`pruefe-podcast-live.ps1` ausführen.
+
+### Frühere Reihe (Oktober 2026, Archiv)
+
+| Folge | Datei | Größe | SHA-256 |
+|---|---|---|---|
+| 01 KI als Beifahrer im IT-Systemhaus (11:44) | `ki-als-beifahrer-im-it-systemhaus.mp3` | 11 262 465 B | `4098a1416ca256dbc518c7786b0909b1bc63be9ab63ebdbfbe8150d2029accff` |
+| 02 Vom manuellen Logbuch zum KI-gestützten Ticketsystem (19:23) | `vom-logbuch-zum-ki-ticketsystem.mp3` | 18 608 515 B | `9e4e409963d969474096da0f236b2c6094b15284a45da43277dff62895df2bad` |
+| 03 Warum KI im Systemhaus nicht lenken darf (23:10) | `warum-ki-nicht-lenken-darf.mp3` | 22 233 475 B | `63091782bf2d8c62020fc69a2746887cdb7fbb136b1c4006be23f2f793ade844` |
+| 04 Ein Roman als Blaupause für verantwortungsvolle KI (23:02) | `roman-als-ki-blaupause.mp3` | 22 118 537 B | `816100ff810bcbcef4dd965f0ceb1bcecd1f8de12064f7c02d25968a6b2d9f30` |
+
+Quelle der Werte: Bericht R23 vom 07.11.2026, gegengeprüft in R36 am 08.11.2026.
 
 Prüfen lokal (Git Bash bzw. PowerShell):
 
@@ -57,7 +73,7 @@ Größen aus `SHA256SUMS.txt`; nur lesend, kein FTP):
   [Sicherung](#sicherung-github-release)
 - Live: `https://berndmarnau.de/relingit/assets/audio/<datei>.mp3`
 
-Für einen Paketbau mit Audio aus einem anderen Klon die vier MP3 an die oben
+Für einen Paketbau mit Audio aus einem anderen Klon die MP3 an die oben
 genannten Einbindungspfade kopieren.
 
 ## Verhalten der Skripte
@@ -67,9 +83,15 @@ genannten Einbindungspfade kopieren.
   nur genau diese vier Pfade in `index.html` und nur dann, wenn sie fehlen.
   Sind die MP3 vorhanden, prüft sie MP3-Kennung und Größe gegen
   `SHA256SUMS.txt`. Immer Pflicht: das Cover (PNG-Kennung), eine
-  `SHA256SUMS.txt` mit Prüfsumme und Größe für genau die vier MP3, die
-  Einbindung aller fünf Dateien in `index.html` und die sichtbare
+  `SHA256SUMS.txt` mit Prüfsumme und Größe für genau die MP3 der Reihe, die
+  Einbindung aller MP3 und des Covers in `index.html` und die sichtbare
   Quellenangabe „Google NotebookLM“ und „KI-generiert“.
+- `scripts/ci-check.ps1`, Abschnitt `#podcast` (seit v1.43): je MP3 aus
+  `SHA256SUMS.txt` genau eine Karte mit Dauer („<m> Minuten <ss> Sekunden“),
+  Download-Link auf dieselbe Datei und Größe in Dezimal-MB passend zur Byte-Zahl;
+  die Bildunterschrift nennt die richtige Folgenzahl; keine MP3 außerhalb der
+  Liste (alte Reihe), keine Platzhalter `{{…}}`, nicht die Begriffe
+  „Gemini Notebook“ und „Digitalgeschichte“. Tests: `tests/build-upload.Tests.ps1`.
 - `scripts/build-upload.ps1` (und damit `publish-release.ps1`): bricht ab,
   bevor ein Paketordner angelegt wird, wenn eine MP3 fehlt oder ihre SHA-256
   nicht zu `SHA256SUMS.txt` passt. Ein FTP-Paket ohne Podcast kann so nicht
@@ -106,7 +128,7 @@ Unabhängige Kopie außerhalb von OneDrive:
 
 - Release: [`podcast-2026-10`](https://github.com/Reling-IT/relingit/releases/tag/podcast-2026-10),
   angelegt am 08.11.2026, Tag auf Commit `1281bbe` (main), kein Prerelease.
-- Assets: die vier MP3 und das Cover, Dateinamen wie in der Tabelle oben.
+- Assets: die vier MP3 der früheren Reihe und das Cover, Dateinamen wie in der Archivtabelle oben.
 - Prüfsummenabgleich am 08.11.2026: Quelle im OneDrive, die Asset-Angaben bei
   GitHub (`digest`) und ein frischer Download per `gh release download` stimmen
   in Größe und SHA-256 für alle fünf Dateien mit der Tabelle oben überein.
@@ -120,4 +142,5 @@ Get-FileHash -Algorithm SHA256 podcast/*
 
 Die Dateien danach an die Einbindungspfade (`assets/audio/`, `assets/img/`)
 kopieren. Neue Folge: neues Release (z. B. `podcast-JJJJ-MM`) mit eigener
-Freigabe, das alte Release bleibt als Stand erhalten.
+Freigabe, das alte Release bleibt als Stand erhalten. Für die Reihe v1.43 ist
+`podcast-2026-12` vorgesehen (anlegen erst nach Freigabe).
