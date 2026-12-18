@@ -1,4 +1,4 @@
-stand: 2026-12-17 07:50
+stand: 2026-12-18 07:45
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -858,7 +858,7 @@ auftraege:
   titel: 'P1: Freigabenachweis fuer das Paket 92667C01 (Stand f7baa7f, mit Dezember-Trailer) vervollstaendigen'
   art: lesen
   gate: ja
-  status: bereit
+  status: erledigt
   abhaengig_von: []
   faellig: '2026-12-18'
   hinweis: 'Auswahl Product Owner 17.12.2026 (Empfehlung E4). Ergaenzt den Probelauf-Auftrag; G8 setzt nur der Product Owner.'
@@ -881,3 +881,17 @@ nachtraege:
   text: 'R122 und R123 neu (Auswahl Product Owner im Chat, 17.12.2026, Empfehlungen E2 bis E4 fuer eine sichere v1.43): Rueckfallpaket und erweiterte Live-Pruefung (R122), Freigabenachweis fuer das Paket 92667C01 (R123). Beide bereit.'
 - datum: '2026-12-17'
   text: 'Tagesabschluss 17.12. (Planer): R118 erledigt (Rest lokal entfernt nach Freigabe im Chat, Beleg reports/TAGESBERICHT-2026-12-17.md). Paket v1.43 92667C01 weiter gueltig: main d9a7002 aendert gegenueber f7baa7f nur CLAUDE.md, supabase/ und wochenziele/, keine Paketdatei. Arbeitspaket Fr 18.12.2026 (2 Stunden) fuehrend in reports/TAGESBERICHT-2026-12-17.md, Abschnitt Arbeitspaket: R122 Phase A, R123, Zweitpruefung Draft #103 am aktuellen Head, Paket gegen main; Puffer. R91 ist entschieden (geplant, Export 23.12.) und braucht am 18.12. keine Vorlage mehr. R29 bleibt bereit (wiederkehrend).'
+- datum: '2026-12-18'
+  text: 'R122 Phase A erledigt (Tagesabschluss 18.12., KI-Sitzung): Live-Stand v1.40 gesichert (10 Dateien, lokal ausserhalb aller Repositorys), alle gleich Tag v1.40, live-pruefen.ps1 Exit 0; Bericht reports/RUECKFALL-v1.40.md (ops/reports, PR #115, Merge 3cd405c). Status bleibt bereit fuer Phase B (21./22.12. nach dem Upload, auf Zuruf des Product Owners).'
+- datum: '2026-12-18'
+  text: 'R123 erledigt: Bericht reports/R123-BERICHT.md (PR #115, Merge 3cd405c). G1 und G6 bestanden, G2 und G7 auf main nicht zutreffend (Auslegung), Sichtungsliste v1.43 29 von 29 Ja. Entscheidung Product Owner 18.12.2026 im Chat: G8 per Kommentar in PR #100 als benannte Abweichung von docs/FREIGABE.md (G8 auf main per Skript immer gesperrt). G8 erteilt durch den Product Owner am 18.12.2026 05:12 UTC (PR #100, Kommentar 7830998519).'
+- datum: '2026-12-18'
+  text: 'Abweichung von docs/FREIGABE.md (Rollen): Die Ja-Werte der Sichtungsliste v1.43 hat die KI-Sitzung auf ausdrueckliche Anweisung des Product Owners im Chat (18.12.2026) eingetragen, je Zeile mit Bemerkung; Grundlage Sichtungen des Product Owners vom 09.12. und 17.12. sowie Zweitpruefung des Trailers (W19 bis W21) durch die KI am 18.12.'
+- datum: '2026-12-18'
+  text: 'Zusagen im Chat 18.12.2026 (vom Product Owner angenommen): Upload-Checkliste v1.43 Punkt 2 (git fetch, Paket gegen main, Pruefsumme 92667C01) uebernimmt die KI-Sitzung am 21.12. vor dem Upload; die lokale Sichtungsliste bleibt unveraendert bis nach dem Upload. Hilfs-Worktrees tag-v140 und f7baa7f bleiben bis 22.12. (Entscheidung Product Owner).'
+- datum: '2026-12-18'
+  text: 'Arbeitspaket Mo 21.12.2026 (ca. 2 Stunden, ersetzt das Paket vom 17.12. in reports/TAGESBERICHT-2026-12-17.md), fuehrend hier, Kopie in reports/TAGESBERICHT-2026-12-18.md. Ziel: P1 v1.43 live und geprueft. Zielbezug: M-1, Wochenziel 2026-KW52. Bloecke: (1, 15 min) vor dem Upload Checkliste Punkt 2 (git fetch, Paket gegen main, Pruefsumme); (2, 30 min) Upload durch den Product Owner begleiten, Reihenfolge Admin-Bereich vor FTP; (3, 30 min) publish-release.ps1 -NurPruefen Exit 0 und R122 Phase B 8/8 gegen UPLOAD-MANIFEST.txt, Tabelle in den R09-Bericht; (4, 30 min) Upload-Checkliste und STATUS nachziehen, Tag v1.43 nur vorbereiten (Freigabe 22.12.); (5, 15 min) Wenn Zeit bleibt: #103 Uebergabenotiz Zeilen R122/R123 fuellen. Abnahme: -NurPruefen Exit 0, Phase B 8/8 OK mit Zeitstempel, Checkliste Punkte 2 bis 7 abgehakt. Vorbedingungen: G8 liegt vor (PR #100); Paket unveraendert. Risiken: Abweichung nach FTP (dann Rueckfall nach reports/RUECKFALL-v1.40.md, Entscheidung Product Owner); Cache (hartes Neuladen).'
+- datum: '2026-12-18'
+  text: 'R29 bleibt bereit (wiederkehrend). Tagesabschluss 18.12.: ci-check auf main c4c22fa Exit 0, CI auf main gruen (Lauf 49995852766).'
+- datum: '2026-12-18'
+  text: 'Planaenderung 18.12.2026 06:55 UTC (Entscheidung Product Owner im Chat): Die drei neuen Podcastfolgen kommen noch in das Paket v1.43 und ersetzen die vier alten. Damit sind ueberholt: Upload Mo 21.12. und live Di 22.12., das Arbeitspaket Mo 21.12. im Nachtrag oben und die Zusage zu Checkliste Punkt 2 am 21.12. vor dem Upload. Das Paket 92667C01 wird ersetzt (Neubau aus main nach Merge von PR #118). Neuer Upload-Termin: nach Lieferung, fruehestens 22.12., sonst KW 2 2027 (Puffer 31.01.2027); Festlegung am 21.12. Arbeitspaket Mo 21.12.2026 (ca. 2 Stunden, ersetzt das Paket im Nachtrag oben), fuehrend hier. Ziel: Paket v1.43 mit drei Folgen gebaut, geprueft und gesichtet; Upload-Termin fest. Zielbezug: M-1, Wochenziel 2026-KW52. Bloecke: (1, 10 min) Tagesstart, git fetch, Freigabe PR #118 je Head (CI gruen); (2, 15 min) Merge #118 nach Freigabe, main pruefen, ci-check Exit 0; (3, 40 min) Paket lokal neu bauen aus dem neuen main (build-upload.ps1, Auftrag als kopierbarer Text an die lokale Sitzung), Pruefsumme, pruefe-paket.ps1 und freigabe-pruefen.ps1, MP3 gegen SHA256SUMS.txt (Ablagefassung); (4, 35 min) Sichtung durch den Product Owner inklusive Anhoeren der drei Folgen, Sichtungsliste und G4/G8 neu, Upload-Checkliste auf das neue Paket; (5, 10 min) Upload-Termin festlegen, Wochenziel KW 52 aenderungen nachziehen; (6, 10 min) Tagesabschluss. Abnahme: main mit drei Folgen und CI gruen, neues Paket mit belegter Pruefsumme, Sichtung ohne offenen Punkt, Termin im Chat bestaetigt. Vorbedingungen: Freigabe #118 je Head; MP3 in der Ablagefassung (Groesse und SHA-256 gleich SHA256SUMS.txt). Risiken: Podcast-Release podcast-2026-12 nur mit Freigabe; Hoeren deckt inhaltliche Fehler auf (dann Folge neu bei NotebookLM, Termin rutscht auf KW 2); Rueckfall bleibt reports/RUECKFALL-v1.40.md. R122 Phase B und R29 bleiben bereit.'

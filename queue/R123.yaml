@@ -3,7 +3,7 @@ titel: 'P1: Freigabenachweis fuer das Paket 92667C01 (Stand f7baa7f, mit Dezembe
 art: lesen
 gate: ja
 abhaengig_von: []
-status: bereit
+status: erledigt
 stand: '2026-12-17'
 planer: Claude (Planer-Session, Empfehlung E4 vom 17.12.2026)
 faellig: '2026-12-18'
