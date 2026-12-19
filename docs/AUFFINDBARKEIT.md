@@ -1,0 +1,46 @@
+# Auffindbarkeit: Buch für Suchmaschinen und KI lesbar
+
+Stand 19.12.2026. Entscheidung des Product Owners (19.12.2026): Das Buch soll bei Suchmaschinen auffindbar und für KI-Abrufer lesbar sein. Ziel: Leserinnen und Leser finden das Buch, und aus anderen Projekten lässt sich auf einzelne Geschichten verweisen.
+
+## Warum es das braucht
+
+`lesen.html` und `anhang.html` laden den Buchtext per JavaScript von Supabase in ein abgeschottetes iframe. Wer eine Seite ohne JavaScript abruft (KI-Assistenten, viele Suchmaschinen), sieht dort nur „Geschichte wird geladen …“. Die Leseansicht bleibt für Menschen unverändert; daneben gibt es statische Seiten.
+
+## Was erzeugt wird
+
+`scripts/web/build_static_pages.py` (nur Python-Standardbibliothek) erzeugt aus `story/current/fahrt-zum-kunden.html`:
+
+| Datei | Zweck |
+|---|---|
+| `buch.html` | ganze Geschichte als einfache HTML-Seite, Bilder als eigene Dateien |
+| `geschichten/index.html` | Übersicht mit Kurztext je Geschichte |
+| `geschichten/<kennung>.html` | eine Seite je Geschichte, Kasten oder Anhang (stabile Adresse) |
+| `assets/css/buch.css` | Gestaltung der Buchfassung für diese Seiten |
+| `assets/img/buch/*` | Bilder aus der Buchfassung, Name = Prüfsumme |
+| `sitemap.xml` | Liste aller Adressen für Suchmaschinen |
+| `geschichten/kennungen.txt` | vergebene Kennungen, nicht auf den Webspace |
+
+Jede Seite trägt Titel, Beschreibung (`meta description`), kanonische Adresse, Open-Graph-Angaben und strukturierte Daten (schema.org `Book` und `Chapter`). Skripte enthalten die Seiten nicht; die strukturierten Daten sind ein nicht ausführbarer `application/ld+json`-Block.
+
+## Stabile Adressen
+
+Die Kennung ist die Kapitel-ID der Buchquelle ohne `kap-` (Beispiel: `kap-veraltete-daten` → `geschichten/veraltete-daten.html`). Einmal vergebene Kennungen stehen in `geschichten/kennungen.txt`. Fehlt eine davon in einer neuen Buchfassung, bricht der Generator ab („Kennung entfallen“); dann die Kapitel-ID in der Buchquelle wiederherstellen. Kapitel umbenennen heißt also: Titel ändern, ID behalten.
+
+Zum Verweisen aus anderen Projekten immer die Einzelseite nehmen, zum Beispiel `https://berndmarnau.de/relingit/geschichten/veraltete-daten.html`. `lesen.html#kap-…` funktioniert nur für Menschen mit JavaScript.
+
+## Kurztexte (Teaser)
+
+`geschichten/teaser.json` enthält je Kennung einen Kurztext. Er steht in der Suchmaschinen-Beschreibung, in der Übersicht und über der Geschichte. Er soll zum Lesen einladen und nichts vorwegnehmen. Fehlt ein Eintrag, nimmt der Generator den ersten Absatz. Nach einer Änderung neu erzeugen.
+
+## Ablauf
+
+- Neu erzeugen: `python scripts/web/build_static_pages.py` (unter Windows auch `py -3 …`).
+- `scripts/publish-release.ps1` erzeugt die Seiten nach dem Kopieren der neuen Buchfassung automatisch und meldet sie als „FTP-Upload nötig“: Die statischen Seiten kommen nur per FTP auf den Webspace und veralten sonst gegenüber der Fassung in Supabase.
+- `scripts/ci-check.ps1` prüft mit `--pruefen`, dass alle Dateien zur Buchfassung passen; `tests/statische-seiten.Tests.ps1` prüft Kennungen, Beschreibungen und Sitemap.
+- `scripts/build-upload.ps1` nimmt die Seiten ins FTP-Paket auf (ohne `kennungen.txt` und `teaser.json`).
+
+## Einmalig durch den Owner
+
+1. In der `robots.txt` im Stamm der Domain (`https://berndmarnau.de/robots.txt`, nicht in diesem Repository) prüfen, dass `/relingit/` nicht gesperrt ist, und die Zeile `Sitemap: https://berndmarnau.de/relingit/sitemap.xml` ergänzen.
+2. In der Google Search Console die Domain bestätigen, `sitemap.xml` einreichen und `buch.html` per URL-Prüfung zur Indexierung anmelden.
+3. Nach dem Upload prüfen: `curl -s https://berndmarnau.de/relingit/buch.html | grep -c "Kaffeeecke"` liefert mindestens 1.

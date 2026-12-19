@@ -72,6 +72,23 @@ $publicFiles = @(
     "story/current/workshop-handout.html", "story/current/workshop-handout.pdf"
 )
 
+# Statische Seiten für Suchmaschinen und Verweise (docs/AUFFINDBARKEIT.md):
+# buch.html, sitemap.xml, die Gestaltung und alle erzeugten Dateien unter
+# geschichten/ und assets/img/buch/. Ob sie zur Buchfassung passen, hat
+# ci-check.ps1 oben bereits geprüft. kennungen.txt und teaser.json sind
+# Arbeitsdateien und gehören nicht auf den Webspace.
+if (Test-Path -LiteralPath (Join-Path $projectRoot "buch.html") -PathType Leaf) {
+    $publicFiles += @("buch.html", "sitemap.xml", "assets/css/buch.css")
+    foreach ($staticDirectory in @("geschichten", "assets/img/buch")) {
+        $staticPath = Join-Path $projectRoot $staticDirectory
+        if (-not (Test-Path -LiteralPath $staticPath -PathType Container)) { continue }
+        $publicFiles += @(Get-ChildItem -LiteralPath $staticPath -File |
+            Where-Object { $_.Name -notin @("kennungen.txt", "teaser.json") } |
+            Sort-Object Name |
+            ForEach-Object { "$staticDirectory/$($_.Name)" })
+    }
+}
+
 # Die MP3 liegen nicht im Repository (docs/PODCAST.md). Mit -OhneAudio werden sie
 # aus der Paketliste genommen; alle weiteren Prüfungen gelten dann für die
 # verkleinerte Liste.

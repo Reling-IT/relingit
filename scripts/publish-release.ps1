@@ -27,6 +27,20 @@ if ($NurPruefen) {
 # -> Werte und Dateien für den Admin-Bereich ausgeben (Standardweg, q15).
 $ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $PSScriptRoot
+
+# Findet ein lauffähiges Python 3 (python3, python oder py -3). Gibt Befehl und
+# Vorab-Argumente zurück oder $null. Der Windows-Store-Platzhalter "python"
+# fällt dabei heraus, weil er --version nicht erfolgreich beantwortet.
+function Get-Python3Aufruf {
+    foreach ($kandidat in @(@("python3"), @("python"), @("py", "-3"))) {
+        $befehl = Get-Command $kandidat[0] -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $befehl) { continue }
+        $vorab = @($kandidat | Select-Object -Skip 1)
+        $ausgabe = & $befehl.Source @vorab --version 2>&1
+        if ($LASTEXITCODE -eq 0 -and "$ausgabe" -match 'Python 3\.') { return @{ Befehl = $befehl.Source; Vorab = $vorab } }
+    }
+    return $null
+}
 Set-Location -LiteralPath $projectRoot
 
 $sourceHtml = "source/fahrt-zum-kunden.html"
@@ -137,6 +151,17 @@ $displayDate = $releaseDate.ToString('d. MMMM yyyy', $culture)
 # Erst nach allen Eingangsprüfungen werden die öffentlichen Dateien ersetzt.
 Copy-Item -LiteralPath $sourceHtml -Destination $storyHtml -Force
 Copy-Item -LiteralPath $sourcePdf -Destination $storyPdf -Force
+
+# Statische Seiten für Suchmaschinen und Verweise (buch.html, geschichten/,
+# sitemap.xml) aus der neuen Buchfassung erzeugen. Bricht ab, wenn eine
+# veröffentlichte Kennung entfallen würde (docs/AUFFINDBARKEIT.md).
+$staticPagesScript = "scripts/web/build_static_pages.py"
+if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
+    $python = Get-Python3Aufruf
+    if (-not $python) { throw "Python 3 fehlt: $staticPagesScript kann die statischen Seiten nicht erzeugen." }
+    & $python.Befehl @($python.Vorab) -I $staticPagesScript --root $projectRoot
+    if ($LASTEXITCODE -ne 0) { throw "Statische Seiten konnten nicht erzeugt werden (Exit $LASTEXITCODE)." }
+}
 
 $appPath = "assets/js/app.js"
 $app = Get-Content -Raw -LiteralPath $appPath
@@ -330,7 +355,9 @@ if (-not $gitCommand -or -not $baselineLabel) {
     }
 
     # FTP-relevant laut Entscheidung q15.
-    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html")
+    # Seit 19.12.2026 auch die statischen Seiten: Sie kommen nur per FTP auf den
+    # Webspace und veralten sonst gegenüber der Fassung in Supabase.
+    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html", "buch.html", "geschichten", "sitemap.xml", "assets/img/buch", "assets/css/buch.css")
     # Weitere öffentliche Dateien, die ebenfalls nur per FTP auf den Webspace kommen.
     $otherPublicPaths = @(".htaccess", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "assets/css", "assets/img", "assets/video")
 

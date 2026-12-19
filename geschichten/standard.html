@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functional is not Done: der Prüf-Standard hinter jeder Freigabe | Die Fahrt zum Kunden</title>
+<meta name="description" content="„Functional is not Done“: Eine Änderung ist erst fertig, wenn sie nachvollziehbar, geprüft und dokumentiert ist. Der Prüfstandard hinter jeder Freigabe.">
+<meta name="author" content="Bernd Marnau">
+<link rel="canonical" href="https://berndmarnau.de/relingit/geschichten/standard.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Functional is not Done: der Prüf-Standard hinter jeder Freigabe | Die Fahrt zum Kunden">
+<meta property="og:description" content="„Functional is not Done“: Eine Änderung ist erst fertig, wenn sie nachvollziehbar, geprüft und dokumentiert ist. Der Prüfstandard hinter jeder Freigabe.">
+<meta property="og:url" content="https://berndmarnau.de/relingit/geschichten/standard.html">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/css/buch.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Chapter",
+ "name": "Functional is not Done: der Prüf-Standard hinter jeder Freigabe",
+ "url": "https://berndmarnau.de/relingit/geschichten/standard.html",
+ "description": "„Functional is not Done“: Eine Änderung ist erst fertig, wenn sie nachvollziehbar, geprüft und dokumentiert ist. Der Prüfstandard hinter jeder Freigabe.",
+ "inLanguage": "de",
+ "author": {
+  "@type": "Person",
+  "name": "Bernd Marnau"
+ },
+ "datePublished": "2026-12-09",
+ "position": 33,
+ "isPartOf": {
+  "@type": "Book",
+  "name": "Die Fahrt zum Kunden",
+  "url": "https://berndmarnau.de/relingit/buch.html",
+  "author": {
+   "@type": "Person",
+   "name": "Bernd Marnau"
+  },
+  "inLanguage": "de",
+  "bookEdition": "Version 1.43",
+  "genre": "Kurzgeschichten",
+  "isAccessibleForFree": true
+ }
+}
+</script>
+</head>
+<body>
+<nav class="statisch-nav" aria-label="Navigation"><a href="index.html">Alle Geschichten</a><a href="../buch.html#kap-standard">An dieser Stelle im ganzen Buch</a><a href="../index.html">Startseite Reling IT</a></nav>
+<div class="wrap">
+<p class="statisch-kopf">Die Fahrt zum Kunden · Anhang · Version 1.43 vom 09.12.2026 · Bernd Marnau · frei erfunden</p>
+<p class="statisch-teaser">„Functional is not Done“: Eine Änderung ist erst fertig, wenn sie nachvollziehbar, geprüft und dokumentiert ist. Der Prüfstandard hinter jeder Freigabe.</p>
+<div class="box-shell"><section class="appendix">
+    <span class="eyebrow">Anhang</span>
+    <h2 id="kap-standard">Functional is not Done: der Prüf-Standard hinter jeder Freigabe</h2>
+    <p>Im Systemhaus gilt für die eigene KI-gestützte Entwicklung ein eigener TDF-Standard, der &bdquo;AI-Assisted Engineering Acceptance Standard&ldquo;. Sein Leitsatz passt so genau auf diese Geschichte, dass er hier zitiert werden soll: <b>Functional is not Done.</b> Eine Änderung ist nicht fertig, nur weil sie kompiliert, startet oder auf den ersten Blick löst, was verlangt war &ndash; sie ist erst fertig, wenn sie nachvollziehbar, geprüft, im nötigen Maß sicher, dokumentiert, reproduzierbar und ausdrücklich von einem Menschen freigegeben ist.</p>
+    <p>Genau dieses Prinzip lebt die Geschichte längst, nur nicht in Code, sondern in Arbeitspaketen. Ein Vorschlag von Navis ist nie schon deshalb erledigt, weil er plausibel klingt &ndash; er bleibt Entwurf, bis Mira ihn ausdrücklich bestätigt: &bdquo;So anlegen.&ldquo; Erst dieser eine gesprochene Satz macht aus einem Entwurf einen echten Auftrag im Sysingboard, nicht die Qualität des Vorschlags selbst.</p>
+    <p>Beim genauen Hinsehen zeigt sich allerdings eine Lücke: Der Standard ist, wie der Name sagt, für <i>Engineering-Artefakte</i> geschrieben &ndash; Code, Konfiguration, Migrationen, Infrastruktur. Was Navis vorschlägt, ist keines davon. Für operative KI-Agenten im Kundengeschäft gibt es das Prinzip bereits gelebt; es ist in einem eigenen Muster für operative KI-Ausgaben beschrieben, bisher als Entwurf.</p>
+    <p style="margin-top:16px;">Für die Engineering-Artefakte selbst &ndash; den Code der Apps hinter Navis und Lumen, Sysingboard und Report-Familie &ndash; ist &bdquo;Functional is not Done&ldquo; keine Absichtserklärung, sondern läuft bei jeder Änderung automatisch mit:</p>
+    <div class="box-shell"><div class="defbox">
+      <div class="defbox-head">Was die CI-Pipeline prüft &ndash; und was sie für Navis prüfen soll, bevor etwas als Vorschlag beim Kunden landen kann</div>
+      <div class="defitem">
+        <span class="term">npm-Skripte &amp; CI</span>
+        <p>Jeder Commit am Code der Apps hinter Navis und Lumen (Sysingboard, Report-Familie) stößt automatisch eine feste Kette von npm-Skripten an (Continuous Integration). Bricht eine Prüfung rot ab, gilt die Änderung nicht als fertig.</p>
+      </div>
+      <div class="defitem">
+        <span class="term">Unit-Tests</span>
+        <p>Prüfen einzelne Bausteine isoliert &ndash; etwa, ob die Ticket-Einordnung ein Wort wie &bdquo;Ausfall&ldquo; auch dann korrekt als dringend erkennt, wenn dabei Umlaute fehlen. Genau der Fehler, an dem Noras eigener Bot in &bdquo;Der Umweg&ldquo; gescheitert ist.</p>
+      </div>
+      <div class="defitem">
+        <span class="term">Integrationstests</span>
+        <p>Prüfen das Zusammenspiel mit echten Schnittstellen. Für Navis ist das Ziel schon festgelegt: Der Test soll prüfen, dass Navis wirklich nur aus Sysingboard liest und nur Entwürfe vorlegt, die ein Mensch bestätigt.</p>
+      </div>
+      <div class="defitem">
+        <span class="term">Kontrakt-Tests</span>
+        <p>Prüfen, ob ein Arbeitspaket-Vorschlag exakt dem vereinbarten Format entspricht, bevor Mira ihn überhaupt zu Gesicht bekommt &ndash; eine falsch benannte Spalte soll beim Testlauf auffallen, nicht erst beim Kunden.</p>
+      </div>
+      <div class="defitem-note">Keiner dieser Tests ersetzt Miras &bdquo;So anlegen.&ldquo; &ndash; sie sichern nur, dass das, was sie am Ende bestätigt, auch wirklich das ist, was Navis zu tun behauptet.</div>
+    </div></div>
+    <div class="box-shell"><div class="drafttasks">
+      <div class="drafttasks-head">Damals offene Fragen zum Standard &middot; aus dieser Analyse</div>
+      <div class="draftitem"><span class="n">1</span><span>Wie wird das Prinzip auf operative Agenten-Outputs außerhalb von Code übertragen &ndash; z. B. auf einen Sysingboard-Eintrag wie bei Navis?</span></div>
+      <div class="draftitem"><span class="n">2</span><span>Wer darf bei einer sicherheitsrelevanten Änderung freigeben, wenn dieselbe Person das KI-Tool bedient hat &ndash; braucht es eine Vier-Augen-Regel für kleine Teams?</span></div>
+      <div class="draftitem"><span class="n">3</span><span>Welcher Fast-Path führt zurück zu einem bekannten Zustand, wenn eine bereits akzeptierte Änderung später doch ein Problem verursacht?</span></div>
+      <div class="draftitem"><span class="n">4</span><span>Welcher Prompt, welche Modellversion und welcher Kontext führten zu einer generierten Änderung &ndash; und wird das für Reproduzierbarkeit mitversioniert?</span></div>
+      <div class="draftitem"><span class="n">5</span><span>Wie wird geprüft, dass KI-generierter Code kein fremdes Copyright oder fremde Lizenzbedingungen verletzt?</span></div>
+      <div class="draftitem"><span class="n">6</span><span>Welche Metrik oder Retro zeigt, ob der Standard in der Praxis wirkt &ndash; und nicht nur auf dem Papier vollständig aussieht?</span></div>
+    </div></div>
+    <p style="margin-top:16px;">Keine dieser sechs Fragen widerlegt den Standard &ndash; im Gegenteil, sie zeigen, wie ernst er das eigene Prinzip nimmt: Auch ein Standard, der Reproduzierbarkeit und Nachvollziehbarkeit einfordert, muss sich diesen Maßstab irgendwann selbst gefallen lassen. Heute behandelt der Standard alle sechs (Fassung 1.2.2, Entwurf).</p>
+    <p>Neben diesem Prüf-Standard gibt es zehn Standards, nach denen die KI-Seite des Systemhauses gebaut wird. Wofür jeder steht und wo er schon angewendet wird, auch in den beiden Bibliotheken (TDF-Bibliothek und HI-Bibliothek), zeigt die Anhang-Box <a class="inref" href="sieben-standards.html">Die zehn Standards</a>.</p>
+  </section></div>
+</div>
+<nav class="statisch-nav" aria-label="Weiterlesen"><a href="avkk-quelle.html" rel="prev">← Woher AVKK kommt: das ZAVKK-Modell</a><a href="sieben-standards.html" rel="next">Die zehn Standards hinter Navis und Lumen →</a></nav>
+</body>
+</html>
