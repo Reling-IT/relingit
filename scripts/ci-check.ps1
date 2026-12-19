@@ -4,6 +4,8 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
 $failures = [System.Collections.Generic.List[string]]::new()
 
+. (Join-Path $PSScriptRoot "gemeinsam.ps1")
+
 # Diese Dateien bilden die minimale veröffentlichungsfähige Website.
 $requiredFiles = @(
     ".htaccess", "index.html", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "impressum.html", "datenschutz.html",
@@ -519,6 +521,26 @@ if ($landingText -notmatch 'Google NotebookLM' -or $landingText -notmatch 'KI-ge
     $failures.Add("Podcast enthält keine sichtbare Google-NotebookLM- und KI-Quellenangabe")
 }
 
+# Statische, maschinenlesbare Seiten (buch.html, geschichten/, sitemap.xml;
+# Befund 19.12.2026, docs/AUFFINDBARKEIT.md): Sie müssen zur Buchfassung in
+# story/current passen, und keine veröffentlichte Kennung darf entfallen.
+# Ohne Generator (Mini-Projekte der Tests) wird die Prüfung übersprungen;
+# tests/statische-seiten.Tests.ps1 verlangt ihn im echten Projekt.
+$staticPagesScript = "scripts/web/build_static_pages.py"
+if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
+    $python = Get-Python3Aufruf
+    if (-not $python) {
+        $failures.Add("Python 3 fehlt: $staticPagesScript kann buch.html und geschichten/ nicht prüfen")
+    } else {
+        $staticOutput = & $python.Befehl @($python.Vorab) -I $staticPagesScript --pruefen --root $projectRoot 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            $failures.Add("Statische Seiten: $(($staticOutput | ForEach-Object { "$_" }) -join ' | ')")
+        } else {
+            Write-Host "$staticOutput"
+        }
+    }
+}
+
 # Prüft lokale Verweise und doppelte IDs in sämtlichen HTML-Dateien des Repos.
 # Lokal erzeugte, git-ignorierte Ordner (FTP-Paket unter output/, archive/, tmp/)
 # zählen nicht mit: Ihre Kopien würden doppelt gezählt und relative Verweise
@@ -543,7 +565,8 @@ foreach ($htmlFile in $htmlFiles) {
         $cleanReference = ($reference -split '[?#]')[0]
         if ([string]::IsNullOrWhiteSpace($cleanReference)) { continue }
         # Nur die bekannten, bewusst nicht versionierten Podcast-Dateien (siehe oben).
-        if ($relativeHtmlPath -eq "index.html" -and $cleanReference -in $podcastMissing) { continue }
+        # ueber.html (statische Seiten, docs/AUFFINDBARKEIT.md) verlinkt dieselben Folgen.
+        if ($relativeHtmlPath -in @("index.html", "ueber.html") -and $cleanReference -in $podcastMissing) { continue }
         $resolved = Join-Path -Path $htmlFile.DirectoryName -ChildPath $cleanReference
         if (-not (Test-Path -LiteralPath $resolved)) {
             $failures.Add("Fehlender lokaler Verweis in ${relativeHtmlPath}: $reference")

@@ -65,7 +65,7 @@ function New-MiniProjekt {
     if (Test-Path -LiteralPath $Ziel) { Remove-Item -LiteralPath $Ziel -Recurse -Force }
     New-Item -ItemType Directory -Path (Join-Path $Ziel "scripts") -Force | Out-Null
 
-    foreach ($skript in @("ci-check.ps1", "publish-release.ps1", "build-upload.ps1")) {
+    foreach ($skript in @("ci-check.ps1", "publish-release.ps1", "build-upload.ps1", "gemeinsam.ps1")) {
         Copy-Item -LiteralPath (Join-Path $script:RepoRoot "scripts/$skript") -Destination (Join-Path $Ziel "scripts/$skript")
     }
 

@@ -1,0 +1,8 @@
+# Vorlage für https://berndmarnau.de/robots.txt (Stamm der Domain, NICHT im Ordner relingit).
+# Nicht Teil des FTP-Pakets; einmalig von Hand in den Stamm des Webspace laden (docs/AUFFINDBARKEIT.md).
+# Stand 19.12.2026: Live gibt es keine robots.txt (404), damit ist alles erlaubt; diese Datei ändert
+# daran nichts und ergänzt nur den Verweis auf die Sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://berndmarnau.de/relingit/sitemap.xml

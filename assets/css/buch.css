@@ -1,0 +1,640 @@
+/* Erzeugt von scripts/web/build_static_pages.py aus der Buchfassung. Nicht von Hand ändern. */
+
+  /* SCHRIFTEN LOKAL (R27): Die drei Familien werden aus assets/fonts/ geladen, damit
+     Bildschirm und PDF ueberall dieselben Schriften nutzen und die Seitenzahl nicht
+     mehr von zufaellig installierten Ersatzschriften abhaengt. Keine externen Server.
+     Zwei relative Pfade je Schnitt, der Browser nimmt den ersten, der laedt:
+       ../assets/fonts/     -> von source/ aus (PDF-Rendering) und in lesen.html
+                               (srcdoc, Basis-URL ist lesen.html im Web-Stamm)
+       ../../assets/fonts/  -> von story/current/ aus (lokal und auf der Website)
+     Lizenz: SIL Open Font License 1.1, Herkunft und SHA-256 in assets/fonts/HERKUNFT.txt.
+     font-display:block, damit beim Drucken nicht mit einer Ersatzschrift umbrochen wird. */
+  @font-face{font-family:"Fraunces"; font-style:normal; font-weight:100 900; font-display:block;
+    src:url("../fonts/Fraunces-Variable.woff2") format("woff2"), url("../fonts/Fraunces-Variable.woff2") format("woff2");}
+  @font-face{font-family:"Work Sans"; font-style:normal; font-weight:400; font-display:block;
+    src:url("../fonts/WorkSans-Regular.woff2") format("woff2"), url("../fonts/WorkSans-Regular.woff2") format("woff2");}
+  @font-face{font-family:"Work Sans"; font-style:italic; font-weight:400; font-display:block;
+    src:url("../fonts/WorkSans-Italic.woff2") format("woff2"), url("../fonts/WorkSans-Italic.woff2") format("woff2");}
+  @font-face{font-family:"Work Sans"; font-style:normal; font-weight:700; font-display:block;
+    src:url("../fonts/WorkSans-Bold.woff2") format("woff2"), url("../fonts/WorkSans-Bold.woff2") format("woff2");}
+  @font-face{font-family:"IBM Plex Mono"; font-style:normal; font-weight:400; font-display:block;
+    src:url("../fonts/IBMPlexMono-Regular.woff2") format("woff2"), url("../fonts/IBMPlexMono-Regular.woff2") format("woff2");}
+  @font-face{font-family:"IBM Plex Mono"; font-style:italic; font-weight:400; font-display:block;
+    src:url("../fonts/IBMPlexMono-Italic.woff2") format("woff2"), url("../fonts/IBMPlexMono-Italic.woff2") format("woff2");}
+  @font-face{font-family:"IBM Plex Mono"; font-style:normal; font-weight:500; font-display:block;
+    src:url("../fonts/IBMPlexMono-Medium.woff2") format("woff2"), url("../fonts/IBMPlexMono-Medium.woff2") format("woff2");}
+
+
+  /* KONTRAST (R41, Befund R31): --ink-soft, --ink-faint, --accent und --surface-2 erfuellen
+     WCAG AA (mind. 4,5:1) auf --bg, --surface und --surface-2. --surface-2 liegt deshalb
+     zwischen --bg und --surface statt heller als --surface. */
+  :root{
+    --bg:#123b4e;
+    --surface:#1b4f66;
+    --surface-2:#15455a;
+    --ink:#eef2fb;
+    --ink-soft:#c3cbdc;
+    --ink-faint:#b0bacd;
+    --line:#265066;
+    --road:#2c5c73;
+    --navis:#4fd1c5;
+    --navis-soft:#12292a;
+    --lumen:#e8b34c;
+    --lumen-soft:#2c2311;
+    --accent:#a5b6ff;
+    --accent-soft:#1a2140;
+    --ok:#7bc493;
+    --ok-soft:#16241c;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Work Sans","Segoe UI",Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:700px; margin:0 auto; padding:56px 24px 100px;}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-soft);
+    display:inline-block;
+    padding:3px 9px;
+    border-radius:3px;
+  }
+  h1{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:700;
+    font-size:clamp(32px,6vw,46px);
+    line-height:1.08;
+    margin:16px 0 10px;
+    text-wrap:balance;
+    color:var(--ink);
+  }
+  .subtitle{
+    font-size:16px;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0 0 12px;
+  }
+  .disclaimer{
+    font-size:13px;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin:0 0 48px;
+    padding:10px 14px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+  }
+  .disclaimer b{color:var(--ink);}
+
+  .road{
+    position:relative;
+    padding-left:26px;
+    border-left:2px dashed var(--road);
+  }
+
+  .scene{
+    position:relative;
+    margin-bottom:52px;
+  }
+  .scene::before{
+    content:"";
+    position:absolute;
+    left:-33px;
+    top:6px;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 0 4px var(--bg), 0 0 0 5px var(--road);
+  }
+
+  .scene-fig{
+    width:100%;
+    margin:0 0 18px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .scene-fig svg{display:block; width:100%; height:auto;}
+  .scene-fig figcaption{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+    padding:8px 14px 10px;
+    border-top:1px solid var(--line);
+  }
+
+  .scene h2{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0 0 10px;
+    color:var(--ink);
+  }
+  .scene p{margin:0 0 12px; font-size:15px; color:var(--ink);}
+  .scene p:last-child{margin-bottom:0;}
+
+  .voice{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin:14px 0;
+    padding:11px 14px;
+    border-radius:8px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:13px;
+    line-height:1.55;
+  }
+  .voice.navis{background:var(--navis-soft); border:1px solid color-mix(in srgb, var(--navis) 35%, transparent);}
+  .voice.lumen{background:var(--lumen-soft); border:1px solid color-mix(in srgb, var(--lumen) 35%, transparent);}
+  .voice .who{
+    flex:none;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-weight:500;
+    letter-spacing:.04em;
+  }
+  .voice.navis .who{color:var(--navis);}
+  .voice.lumen .who{color:var(--lumen);}
+  .voice .say{color:var(--ink-soft);}
+  .avatar{width:20px; height:20px; flex:none;}
+
+  .table-people{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    gap:14px;
+    row-gap:18px;
+    margin:16px 0 6px;
+  }
+  .person{
+    flex:1 1 140px;
+    min-width:0;
+    text-align:center;
+  }
+  .person .badge{
+    width:40px; height:40px;
+    border-radius:50%;
+    margin:0 auto 6px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .person .badge.navis{border-color:var(--navis); color:var(--navis);}
+  .person .badge.lumen{border-color:var(--lumen); color:var(--lumen);}
+  .person .badge.has-img{padding:0; overflow:hidden; background:none;}
+  .person .badge.has-img img{width:100%; height:100%; display:block; border-radius:50%;}
+  .person .name{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+  .person .role{
+    font-size:10.5px;
+    color:var(--ink-faint);
+  }
+  .person .tenure{
+    font-size:9.5px;
+    color:var(--ink-faint);
+    margin-top:2px;
+  }
+
+  .drafttasks{
+    margin:16px 0;
+    padding:14px 16px;
+    border:1px dashed var(--accent);
+    border-radius:8px;
+    background:var(--accent-soft);
+  }
+  .drafttasks.approved{
+    border:1px solid var(--ok);
+    background:var(--ok-soft);
+  }
+  .drafttasks-head{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:10px;
+  }
+  .drafttasks.approved .drafttasks-head{color:var(--ok);}
+  .draftitem{
+    font-size:14px;
+    color:var(--ink-soft);
+    padding:5px 0;
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+  }
+  .draftitem .n{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;
+    color:var(--accent);
+    flex:none;
+    width:16px;
+  }
+  .drafttasks.approved .draftitem .n{color:var(--ok);}
+  .drafttasks.approved .draftitem{color:var(--ink);}
+
+  .codebox{
+    margin:16px 0;
+    padding:14px 16px;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  .codebox-head{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:10px;
+  }
+  .codebox pre{
+    margin:0;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    white-space:pre-wrap;
+    word-break:break-word;
+  }
+  .codebox .k{color:var(--navis);}
+  .codebox .s{color:var(--ok);}
+  .codebox .c{color:var(--ink-faint); font-style:italic;}
+  .codebox.schmal pre{font-size:10.5px;}
+  .codebox.schmal .codebox-head{font-size:10px;}
+  #kap-notfallhandbuch p{margin-bottom:7px;}
+  #kap-isms p{margin-bottom:6px; line-height:1.5;}
+  #kap-notfallhandbuch p.fn, #kap-isms p.fn{font-size:11px; line-height:1.45;}
+  #kap-sieben-standards .defitem{padding-bottom:2px; margin-bottom:3px;}
+  #kap-sieben-standards .defitem p{line-height:1.5;}
+  .scene-time{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint); letter-spacing:.02em;}
+
+  .defbox{margin:16px 0; padding:2px 0;}
+  .defbox-head{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:12px;
+  }
+  .defitem{
+    padding:2px 0 10px 14px;
+    border-left:2px solid var(--accent);
+    margin-bottom:10px;
+    break-inside:avoid;
+  }
+  .defitem:last-child{margin-bottom:0;}
+  .defitem .term{
+    display:block;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12.5px;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  .defitem .term i{color:var(--ink-faint); font-style:normal; font-weight:400;}
+  .defitem p{margin:0; font-size:13.5px; color:var(--ink-soft);}
+  .defitem-note{
+    margin-top:2px;
+    font-size:13px;
+    font-style:italic;
+    color:var(--ink-faint);
+  }
+  a.inref{color:var(--accent); text-decoration:underline;}
+  .fnref{font-size:9.5px; line-height:0; vertical-align:super; margin-left:2px;}
+  .fn, aside.real p.fn, .appendix p.fn{margin:10px 0 0; max-width:none; font-size:12px; color:var(--ink-faint);}
+  /* K5 (09.12.2026): Quellenzeile der Anhang-Boxen in der Textfarbe der Kapitel. */
+  .appendix p.fn{color:var(--ink);}
+
+  aside.real{
+    margin-top:60px;
+    padding:24px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+  }
+  aside.real .eyebrow{margin-bottom:12px;}
+  aside.real h2{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:20px;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  aside.real p{font-size:14px; color:var(--ink-soft); margin:0 0 16px; max-width:58ch;}
+  aside.real p.narrative{font-style:italic; color:var(--ink); max-width:60ch;}
+  aside.real .scene-fig{background:var(--surface-2);}
+  aside.real .scene-fig figcaption a{color:var(--accent); text-decoration:underline;}
+
+  .appendix{
+    margin-top:40px;
+    padding:24px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+  }
+  .appendix .eyebrow{margin-bottom:12px;}
+  .appendix h2{
+    font-family:"Fraunces",Georgia,serif;
+    font-size:20px;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .appendix p{font-size:14px; color:var(--ink); margin:0 0 16px; max-width:60ch;}
+  .appendix img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:6px;
+    border:1px solid var(--line);
+  }
+  .appendix figcaption{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    letter-spacing:.03em;
+    color:var(--ink-faint);
+    margin-top:10px;
+  }
+
+
+  .intro{
+    margin:0 0 44px;
+    padding:16px 18px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    border-radius:6px;
+  }
+  .intro p{margin:0; font-size:14.5px; color:var(--ink-soft);}
+  .intro b{color:var(--ink);}
+
+  footer{
+    margin-top:56px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--ink-faint);
+  }
+
+  @media (max-width:520px){
+    .road{padding-left:20px;}
+    .scene::before{left:-27px;}
+  }
+
+  @media print{
+    body{background:var(--bg) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .part-divider{break-before:page; margin-top:0;}
+    .intro{break-inside:avoid;}
+    .scene-fig, .voice, .drafttasks, .table-people{break-inside:avoid;}
+    /* DREI VERSCHIEDENE RAENDER-MECHANISMEN, DREI VERSCHIEDENE LOESUNGEN (alle noetig):
+       (1) Abstand PHYSISCHE SEITENKANTE -> Seiteninhalt: geloest im Renderer-Skript
+           (page.pdf margin.top/bottom, 22mm) - das ist ein PDF-Parameter, kein
+           CSS-Margin, und bleibt daher auch bei Seitenumbruechen unangetastet.
+       (2) Abstand INNERHALB eines Elements, zwischen seinem Rahmen/Hintergrund und dem
+           eigentlichen Text (z.B. bei einer Box, die zufaellig eine neue Seite beginnt):
+           margin-top wird von Chromium beim Drucken an Seitenumbruechen VERWORFEN,
+           unabhaengig vom Wert (getestet, auch margin-top:150px!important wirkungslos).
+           padding-top dagegen wird NICHT verworfen (gehoert zur Box selbst, nicht zum
+           Aussenabstand) - deshalb hier ausschliesslich padding-top verwenden, nie
+           margin-top, fuer jeden Sicherheitsabstand der an einem Seitenumbruch ueberleben
+           muss. WICHTIG: jede neue Box-/Callout-Klasse mit eigenem Rahmen/Hintergrund
+           braucht hier ihren eigenen padding-top-Eintrag.
+       (3) Sonderfall FRAGMENTIERTER Absatz (ein <p> wird MITTEN IM SATZ durch einen
+           Seitenumbruch geteilt, z.B. Seite 11/12: "...sondern einfach" | "ein Vater."):
+           padding-top aus (2) wird per CSS-Fragmentierungs-Default (box-decoration-break:
+           slice) NUR auf das ERSTE Fragment der Box angewendet, nicht auf die
+           Fortsetzung nach dem Umbruch - die Fortsetzung beginnt daher weiterhin ohne
+           jeden Abstand am oberen Rand. Fix: box-decoration-break:clone erzwingt, dass
+           padding-top (und Rahmen/Hintergrund) auf JEDES Seiten-Fragment einzeln
+           angewendet wird, nicht nur auf das erste. Gilt fuer p/h2 ausdruecklich, weil
+           genau diese (im Gegensatz zu den Callout-Boxen) KEIN break-inside:avoid haben
+           und daher jederzeit mitten im Fliesstext umbrechen koennen.
+       (4) Sonderfall RAHMEN EINER BOX BERUEHRT DEN OBEREN ODER UNTEREN SEITENRAND (die
+           Box selbst ist NICHT umbrochen, sie beginnt oder endet nur zufaellig eine
+           Seite): padding-top/-bottom aus (2) sitzt IMMER innerhalb des Rahmens
+           (CSS-Boxmodell: Rahmen umschliesst Padding) und kann daher niemals Abstand
+           VOR bzw. NACH dem Rahmen erzeugen - nur ein eigenes, aeusseres Element ohne
+           Rahmen kann das, weil dessen padding-top/-bottom wiederum die
+           fragmentierungssichere Eigenschaft aus (2) nutzt. Deshalb ist AUSNAHMSLOS
+           JEDE Box mit eigenem Rahmen/Hintergrund zusaetzlich in ein neutrales
+           <div class="box-shell"> gehuellt (siehe Markup) - aktuell: .voice, .drafttasks,
+           .disclaimer, .scene-fig, .intro, aside.real, .appendix, footer. Nur dieser
+           Huelle wird hier ein kleines print-only padding-top UND padding-bottom
+           gegeben (symmetrisch, gilt fuer oben wie unten gleichermassen), komplett
+           unabhaengig vom padding-top der Box selbst aus (2). INVARIANTE: .box-shell
+           hat IMMER auch break-inside:avoid, d.h. eine gehuellte Box wird NIE auf eine
+           Folgeseite fortgesetzt - deshalb gilt die Luftzone unten ausnahmslos fuer
+           jede Box, nie nur bedingt (waere eine Box tatsaechlich fortgesetzt, duerfte
+           sie am unteren Rand anliegen; das kommt hier konstruktiv nicht vor). WICHTIG
+           fuer kuenftige neue Box-Klassen: IMMER in <div class="box-shell"> huellen,
+           sonst greift dieser Fix nicht - verify_layout.py prueft das automatisiert. */
+    p, h2{padding-top:14px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+    .voice, .drafttasks, .disclaimer, .intro, .table-people{padding-top:26px !important; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+    .scene-fig{padding-top:20px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+    .box-shell{padding-top:12px; padding-bottom:12px; break-inside:avoid; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+    /* .box-shell-flow: wie .box-shell (gleicher Rand-Schutz oben/unten), aber OHNE
+       break-inside:avoid. Ausnahme fuer einzelne Abschnitte, die laenger als eine
+       Seite sind UND direkt im Anschluss an eine andere Box beginnen (wenig
+       Restplatz): .box-shell wuerde den gesamten, zu grossen Block auf die
+       naechste Seite verschieben und dabei eine fast leere Seite hinterlassen.
+       .box-shell-flow laesst den Block stattdessen den Restplatz ausfuellen und
+       normal umbrechen, wie es bereits mehrseitige aside.real-Abschnitte tun,
+       die direkt am Seitenanfang beginnen. */
+    .box-shell-flow{padding-top:12px; padding-bottom:12px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+    .scene h2, aside.real h2, .appendix h2{break-after:avoid;}
+    .scene p, aside.real p{orphans:3; widows:3;}
+    .cover{
+      break-after:page;
+      padding-top:0;
+      padding-bottom:0;
+    }
+    /* Print-only Verkleinerung des Deckblatt-Inhalts: seit dem Logo (v1.??, +~72px)
+       reicht die Hoehe von .cover knapp nicht mehr fuer eine einzelne Druckseite -
+       Folge war eine fast leere Seite 2 (nur der render-stamp verrutscht dorthin) und
+       das Mini-Inhaltsverzeichnis erschien dadurch erst auf Seite 3 statt Seite 2.
+       Betrifft NUR den Druck/PDF-Export (Bildschirmansicht bleibt unveraendert, da
+       auf dem Bildschirm ohnehin frei gescrollt wird und "Seite 2" dort nicht existiert). */
+    .cover-logo{width:44px !important; height:44px !important; margin:0 auto 10px !important;}
+    .cover .eyebrow{margin-bottom:14px !important;}
+    .cover .subtitle{margin:0 auto 22px !important;}
+    .cover-fig{max-width:440px !important; margin:0 auto 18px !important;}
+    .appendix{break-inside:avoid;}
+    .wrap{max-width:none; padding:0 24px;}
+  }
+
+  .cover{
+    margin:-1px -1px 48px;
+    padding:14vh 6vw 48px;
+    background:var(--bg);
+    text-align:center;
+  }
+  .cover .eyebrow{margin-bottom:22px;}
+  .cover-logo{width:56px; height:56px; margin:0 auto 16px;}
+  .cover-logo svg{display:block; width:100%; height:100%;}
+  .cover h1{
+    font-size:clamp(38px,7vw,58px);
+    margin:0 0 14px;
+  }
+  .cover .subtitle{
+    margin:0 auto 40px;
+    text-align:center;
+  }
+  .cover-fig{max-width:560px; margin:0 auto 40px;}
+  .cover-fig svg{display:block; width:100%; height:auto;}
+  .cover-meta{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11.5px;
+    letter-spacing:.03em;
+    color:var(--ink-faint);
+    padding-top:22px;
+    border-top:1px solid var(--line);
+    max-width:480px;
+    margin:0 auto;
+  }
+  .cover-meta span b{color:var(--ink-soft); font-weight:500;}
+
+  .cover-toc{
+    max-width:560px;
+    margin:28px auto 24px;
+    padding-top:22px;
+    border-top:1px solid var(--line);
+  }
+  .cover-toc-title{
+    text-align:center;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  .cover-toc-group{
+    margin-bottom:10px;
+    text-align:center;
+    font-size:12.5px;
+    line-height:1.8;
+  }
+  .cover-toc-group:last-child{margin-bottom:0;}
+  .part-divider{
+    margin:70px 0 30px;
+    text-align:center;
+  }
+  .part-divider span{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:8px 0;
+    display:inline-block;
+  }
+  /* K5 (09.12.2026): alle Links in der hellen Akzentfarbe mit Unterstreichung,
+     Kontrast mindestens 4,5:1 auf --bg (6,1:1) und --surface (4,55:1). */
+  a{color:var(--accent); text-decoration:underline; text-underline-offset:2px;}
+  .cover-toc-label{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10px;
+    letter-spacing:.04em;
+    color:var(--ink-faint);
+    margin-right:6px;
+  }
+  .cover-toc a{
+    color:var(--accent);
+    text-decoration:underline;
+  }
+  .cover-toc .sep{color:var(--ink-faint); margin:0 2px;}
+  .cover-toc-sub{font-style:italic; color:var(--ink-soft); margin-right:2px;}
+
+  .cover-whatsnew{
+    max-width:480px;
+    margin:18px auto 0;
+    text-align:center;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+  .cover-whatsnew a{
+    color:var(--accent);
+    text-decoration:underline;
+  }
+  .cover-whatsnew .tag{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--ok);
+    background:var(--ok-soft);
+    display:inline-block;
+    padding:2px 7px;
+    border-radius:3px;
+    margin-right:6px;
+  }
+
+  .vtable{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    margin-top:4px;
+  }
+  .vtable th, .vtable td{
+    text-align:left;
+    padding:8px 10px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  .vtable th{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    font-weight:500;
+  }
+  .vtable td:first-child, .vtable th:first-child{
+    font-family:"IBM Plex Mono",monospace;
+    color:var(--accent);
+    white-space:nowrap;
+  }
+  .vtable td:nth-child(2), .vtable th:nth-child(2){
+    white-space:nowrap;
+    color:var(--ink-faint);
+  }
+  .vtable td:last-child{color:var(--ink-soft);}
+  .vtable tr:last-child td{border-bottom:none;}
+  .vtable tbody tr:last-child{break-inside:avoid;}
+
+
+  .statisch-nav{max-width:860px;margin:0 auto;padding:14px 24px;font:15px/1.5 "Work Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+  .statisch-nav a{color:inherit}
+  .statisch-kopf{font:14px/1.5 "Work Sans",system-ui,sans-serif;opacity:.75;margin:0 0 8px}
+  h1.statisch-kopf{font-weight:600;letter-spacing:0;text-transform:none}
+  .statisch-fuss{font-size:13px;opacity:.8}
+  .statisch-teaser{font-size:1.08em;font-style:italic;margin:0 0 24px}
+  .statisch-liste{list-style:none;padding:0}
+  .statisch-liste li{margin:0 0 18px}
+  .statisch-liste a{font-weight:600}
+  @media print{.statisch-nav{display:none}}

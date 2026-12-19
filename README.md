@@ -2,6 +2,15 @@
 
 Landingpage, Online-Lesefassung und Workshop-Handout zur fortlaufenden Kurzgeschichte von Bernd Marnau.
 
+**Worum es geht:** Frei erfundene Kurzgeschichten über Reling IT, ein fiktives kleines IT-Systemhaus, in dem zwei KI-Assistenten (Navis und Lumen) mitarbeiten, aber nie entscheiden. Geschrieben als Begleitmaterial für Workshops zu KI im Arbeitsalltag; ein zweiter Teil zeigt die reale Technik dahinter.
+
+**Zum Lesen und Verweisen** (Website [berndmarnau.de/relingit](https://berndmarnau.de/relingit/), dieselben Dateien hier im Repository):
+
+- [`ueber.html`](ueber.html): Über das Buch, mit Einordnung, Figuren, Aufbau, Film und Podcast
+- [`buch.html`](buch.html): die ganze Geschichte als einfache Seite
+- [`geschichten/`](geschichten/index.html): jede Geschichte einzeln unter fester Adresse `geschichten/<kennung>.html`
+- [`llms.txt`](llms.txt): Einstieg für KI-Assistenten und andere Projekte
+
 Die öffentliche Landingpage wird manuell per FTP bei DomainFactory gehostet. GitHub dient als Quellcode-Repository und CI-Plattform, führt aber kein Deployment aus. Supabase übernimmt Leserfeedback, Versionsmetadaten sowie die jeweils aktuelle HTML- und PDF-Fassung.
 
 ## Projektstruktur
@@ -13,6 +22,7 @@ Die öffentliche Landingpage wird manuell per FTP bei DomainFactory gehostet. Gi
 - `assets/js`: öffentliche Logik, PDF-Ansicht, Administration und Supabase-Konfiguration
 - `archive`: ausschließlich lokales Archiv für nicht mehr aktive Dateien
 - `story/current`: aktuell veröffentlichte lokale Rückfallfassung; entspricht dem Supabase-Pfad `story/current`
+- `buch.html`, `geschichten/`, `sitemap.xml`: statische, für Suchmaschinen und KI lesbare Fassung mit einer stabilen Adresse je Geschichte, erzeugt von `scripts/web/build_static_pages.py` (siehe [docs/AUFFINDBARKEIT.md](docs/AUFFINDBARKEIT.md))
 - `docs`: redaktionelle, Supabase- und FTP-Anleitungen; Repo-Struktur und Release-Ablauf als Diagramme in [docs/ABLAUF.md](docs/ABLAUF.md); Tagesstart für KI-Sitzungen in [docs/TAGESSTART.md](docs/TAGESSTART.md); Vorlage für Rückmeldungen aus dem Workshop in [docs/WORKSHOP-FEEDBACK.md](docs/WORKSHOP-FEEDBACK.md)
 - `docs/vorlagen`: Kapitel-Vorlage und Einbau-Checkliste für neue Geschichten
 - `scripts`: lokale und CI-Prüfungen, Freigabeprüfung (`freigabe-pruefen.ps1`) und lokale Vorschau (`vorschau.ps1`), siehe [docs/FREIGABE.md](docs/FREIGABE.md); Aufräumprüfung für Worktrees und Branches (`aufraeumen-pruefen.ps1`, nur lesend, siehe [docs/ABLAUF.md](docs/ABLAUF.md#aufräumen-prüfen-worktrees-und-branches-scriptsaufraeumen-pruefenps1))
@@ -93,7 +103,7 @@ Upload nicht löschen). Ohne den Schalter müssen die MP3 lokal vorliegen und zu
 `assets/audio/SHA256SUMS.txt` passen. Die Live-MP3 lassen sich ohne Download mit
 `./scripts/pruefe-podcast-live.ps1` prüfen (HTTP HEAD, siehe `docs/PODCAST.md`).
 
-Supabase ersetzt die Dateien unter stabilen Adressen und aktualisiert die Versionsangaben. Das Handout liegt dauerhaft unter `workshop-handout.html` und `workshop-handout.pdf`. Für eine neue Fortsetzung ist deshalb kein DomainFactory-Upload nötig. Per FTP zu DomainFactory gehen nur geänderte Dateien, die nicht über den Admin-Bereich laufen (siehe [Neue Version veröffentlichen](#neue-version-veröffentlichen)).
+Supabase ersetzt die Dateien unter stabilen Adressen und aktualisiert die Versionsangaben. Das Handout liegt dauerhaft unter `workshop-handout.html` und `workshop-handout.pdf`. Seit den statischen Seiten (`buch.html`, `ueber.html`, `geschichten/`, `llms.txt`, `sitemap.xml`, siehe [docs/AUFFINDBARKEIT.md](docs/AUFFINDBARKEIT.md)) braucht jede neue Buchfassung zusätzlich einen DomainFactory-Upload, sonst zeigen diese Seiten den alten Stand. Per FTP zu DomainFactory gehen nur geänderte Dateien, die nicht über den Admin-Bereich laufen (siehe [Neue Version veröffentlichen](#neue-version-veröffentlichen)).
 
 ## Rückmeldungen mit Supabase
 

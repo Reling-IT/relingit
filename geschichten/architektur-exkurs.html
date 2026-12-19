@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architektur-Exkurs: Wo Navis und Lumen wirklich anknüpfen | Die Fahrt zum Kunden</title>
+<meta name="description" content="Bevor eine KI mit echten Systemen spricht, muss eine einfache Frage geklärt sein: Wer darf was lesen, wer darf was schreiben, und wer bestätigt es?">
+<meta name="author" content="Bernd Marnau">
+<link rel="canonical" href="https://berndmarnau.de/relingit/geschichten/architektur-exkurs.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Architektur-Exkurs: Wo Navis und Lumen wirklich anknüpfen | Die Fahrt zum Kunden">
+<meta property="og:description" content="Bevor eine KI mit echten Systemen spricht, muss eine einfache Frage geklärt sein: Wer darf was lesen, wer darf was schreiben, und wer bestätigt es?">
+<meta property="og:url" content="https://berndmarnau.de/relingit/geschichten/architektur-exkurs.html">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/css/buch.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Chapter",
+ "name": "Architektur-Exkurs: Wo Navis und Lumen wirklich anknüpfen",
+ "url": "https://berndmarnau.de/relingit/geschichten/architektur-exkurs.html",
+ "description": "Bevor eine KI mit echten Systemen spricht, muss eine einfache Frage geklärt sein: Wer darf was lesen, wer darf was schreiben, und wer bestätigt es?",
+ "inLanguage": "de",
+ "author": {
+  "@type": "Person",
+  "name": "Bernd Marnau"
+ },
+ "datePublished": "2026-12-09",
+ "position": 24,
+ "isPartOf": {
+  "@type": "Book",
+  "name": "Die Fahrt zum Kunden",
+  "url": "https://berndmarnau.de/relingit/buch.html",
+  "author": {
+   "@type": "Person",
+   "name": "Bernd Marnau"
+  },
+  "inLanguage": "de",
+  "bookEdition": "Version 1.43",
+  "genre": "Kurzgeschichten",
+  "isAccessibleForFree": true
+ }
+}
+</script>
+</head>
+<body>
+<nav class="statisch-nav" aria-label="Navigation"><a href="index.html">Alle Geschichten</a><a href="../buch.html#kap-architektur-exkurs">An dieser Stelle im ganzen Buch</a><a href="../index.html">Startseite Reling IT</a></nav>
+<main class="wrap">
+<h1 class="statisch-kopf">Die Fahrt zum Kunden · Realer Bezug</h1>
+<p class="statisch-kopf">Version 1.43 vom 09.12.2026 · Bernd Marnau · frei erfunden</p>
+<p class="statisch-teaser">Bevor eine KI mit echten Systemen spricht, muss eine einfache Frage geklärt sein: Wer darf was lesen, wer darf was schreiben, und wer bestätigt es?</p>
+<div class="box-shell"><aside class="real">
+    <span class="eyebrow">Realer Bezug</span>
+    <h2 id="kap-architektur-exkurs">Architektur-Exkurs: Wo Navis und Lumen wirklich anknüpfen</h2>
+    <p>Bevor Navis und Lumen wirklich mit Sysingboard und der Report-Familie sprechen können, klärt sich eine einfache, aber grundlegende Frage: Wer darf was lesen, wer darf was schreiben &ndash; und wer bestätigt es? Diese Reihenfolge lässt sich nicht überspringen, egal wie klug der Agent im Hintergrund ist.</p>
+    <div class="box-shell"><figure class="scene-fig">
+      <svg viewBox="0 0 640 320" role="img" aria-label="Fünf Ebenen von unten nach oben: Sysingboard und Report-Familie haben die Daten; darüber eine dokumentierte und getestete Schnittstelle zum Lesen und Schreiben; darüber ein Freigabe-Mechanismus, der einen Schreibvorgang erst zum Entwurf macht, bis ein Mensch bestätigt; darüber ein Vermittler, der zwischen dem Agenten und den Schnittstellen übersetzt und den Anbieter austauschbar hält; ganz oben Navis und Lumen, die ausschließlich über diesen Vermittler gehen">
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <rect x="90" y="10" width="460" height="42" rx="8" fill="none" stroke="#4fd1c5" stroke-opacity="0.7"/>
+        <text x="320" y="27" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">Sysingboard &middot; Report-Familie</text>
+        <text x="320" y="41" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">haben die Daten</text>
+
+        <line x1="320" y1="52" x2="320" y2="72" stroke="currentColor" stroke-opacity="0.7" marker-end="url(#arrow2)"/>
+
+        <rect x="90" y="74" width="460" height="42" rx="8" fill="none" stroke="#4fd1c5" stroke-opacity="0.7"/>
+        <text x="320" y="91" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">Dokumentierte, getestete Schnittstelle</text>
+        <text x="320" y="105" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">lesen und schreiben, geprüft</text>
+
+        <line x1="320" y1="116" x2="320" y2="136" stroke="#e8b34c" marker-end="url(#arrow2)"/>
+
+        <rect x="90" y="138" width="460" height="42" rx="8" fill="#2c2311" stroke="#e8b34c"/>
+        <text x="320" y="155" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e8b34c">Freigabe-Mechanismus</text>
+        <text x="320" y="169" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.7">Entwurf, bis ein Mensch bestätigt</text>
+
+        <line x1="320" y1="180" x2="320" y2="200" stroke="#8098ff" marker-end="url(#arrow2)"/>
+
+        <rect x="90" y="202" width="460" height="42" rx="8" fill="none" stroke="#8098ff" stroke-opacity="0.8"/>
+        <text x="320" y="219" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8098ff">Vermittler</text>
+        <text x="320" y="233" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.65">übersetzt, Anbieter austauschbar</text>
+
+        <line x1="320" y1="244" x2="320" y2="264" stroke="#8098ff" marker-end="url(#arrow2)"/>
+
+        <rect x="90" y="266" width="460" height="42" rx="8" fill="#1a2140" stroke="#8098ff"/>
+        <text x="320" y="283" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#8098ff">Navis &amp; Lumen</text>
+        <text x="320" y="297" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="currentColor" fill-opacity="0.7">nutzen ausschließlich den Vermittler</text>
+      </svg>
+      <figcaption>Fünf Ebenen, von den Daten bis zum Agenten &ndash; jede Ebene baut geprüft auf der vorigen auf, keine überspringt eine andere.</figcaption>
+    </figure></div>
+    <p>Die beiden Systeme starten dabei nicht gleich. Sysingboard bringt bereits eine Benutzerverwaltung mit &ndash; Navis und Lumen bekämen dort im Grunde nur eine neue, eng begrenzte Rolle in einem bestehenden System. Die Report-Familie läuft dagegen bewusst nur im lokalen Netz, ohne eigene Benutzerverwaltung &ndash; aus guten Gründen, die mit dem Einsammeln der Reportdaten selbst zu tun haben. Für sie ist die Anbindung eine eigene Baustelle, die eigene Sorgfalt braucht.</p>
+    <p>Dazu kommt eine Standortfrage: Wo läuft das Sprachmodell, das hinter Navis und Lumen denkt? Läuft es in der Cloud, ist das datenschutzrechtlich eine Auftragsverarbeitung &ndash; mit Vertrag und Nachweis, wo verarbeitet wird. Sysingboard liegt ohnehin schon in der Cloud, ein Cloud-Modell mit nachweislichem EU-Betrieb passt dort organisch dazu. Für die Report-Familie gilt eher das Gegenteil: Kundendaten sollen das Haus nicht verlassen &ndash; also bräuchte es entweder ein Modell vor Ort oder nur eine schmale, bereits verdichtete Zusammenfassung, die nach außen geht.</p>
+    <p>Heute kommen dafür mehrere große Anbieter infrage, darunter Microsoft Azure OpenAI und Anthropic &ndash; beide lassen sich so betreiben, dass die Verarbeitung nachweislich in Europa bleibt. Wichtiger als die Wahl selbst: Navis und Lumen sind nie fest an einen bestimmten Anbieter gebunden, sondern laufen immer über den Vermittler aus der Skizze oben &ndash; der Anbieter dahinter bleibt austauschbar.</p>
+    <p style="margin-top:16px;">Damit diese fünf Ebenen nicht nur in einer Skizze existieren, sondern nachvollziehbar bleiben, hält das Systemhaus zwei Arten von Dokumenten fest &ndash; knapp, versioniert, neben dem Code, nicht als schwere Prozess-Vorgabe:</p>
+    <div class="box-shell"><div class="defbox">
+      <div class="defbox-head">Rahmen und Dokumenttyp, die in dieser Geschichte immer wieder auftauchen</div>
+      <div class="defitem">
+        <span class="term">TDF <i>&ndash; Technical Documentation Framework</i></span>
+        <p>Der übergeordnete Rahmen: wie Dokumentation überhaupt entsteht, aussieht und geprüft wird &ndash; einheitliche Struktur, wiederverwendbare Vorlagen, Qualitäts-Gates, Quellenpflicht, dieselbe Methodik über Markdown, Word, PDF oder Wiki hinweg. TDF legt fest, <i>wie</i> dokumentiert wird &ndash; nicht, was im Einzelfall drinsteht.</p>
+      </div>
+      <div class="defitem">
+        <span class="term">ADR <i>&ndash; Architecture Decision Record</i> <span style="color:var(--ink-soft)">(früher ADF)</span><a class="inref fnref" href="#fn-adr" id="fnref-adr" aria-label="Fußnote 1">1</a></span>
+        <p>Ein konkreter Dokumenttyp innerhalb von TDF: hält eine einzelne, architektonisch bedeutsame Entscheidung fest &ndash; mit Kontext, verworfenen Alternativen und Konsequenzen. Anders als ein gewöhnlicher TDF-Eintrag wird ein ADR nach Verabschiedung nicht mehr verändert, sondern bei Bedarf durch einen neuen, verweisenden Eintrag abgelöst. Ein ADR beantwortet &bdquo;Warum wurde so entschieden, und was haben wir stattdessen verworfen?&ldquo;</p>
+      </div>
+      <div class="defitem-note">Beide leben im selben Repository wie der Code: kurze, strukturierte YAML- oder Markdown-Dateien, die mit jeder Änderung mitversioniert werden &ndash; im Grunde Kilians Notizheft aus &bdquo;Der Umweg&ldquo;, nur mit einem festen Format und für mehr als eine Person lesbar. Enno nutzt denselben TDF-Rahmen für einen ganz anderen Zweck: nicht für Architekturbeschreibungen, sondern für Schulungsunterlagen &ndash; Struktur, Vorlagen und Qualitätsprüfung übernimmt er nahezu unverändert aus seiner eigenen Trainingsbibliothek, nur die Inhalte sind andere. Derselbe Rahmen, zweimal angewendet.</div>
+      <p class="fn" id="fn-adr"><sup>1</sup> Hier ist ADR der Dokumenttyp Architecture Decision Record. Davon zu unterscheiden ist der Standard ADG (AI Development Governance): ADR ist dessen früherer Kurzname und gilt als Alias noch bis 30.06.2027. <a class="inref" href="#fnref-adr" aria-label="Zurück zum Text">&uarr;</a></p>
+    </div></div>
+    <p style="margin-top:16px;">Damit stellt sich die Frage, die Nora in &bdquo;Der Umweg&ldquo; an Kilian gerichtet hat &ndash; &bdquo;Ihr schreibt doch auch sowas auf, oder? Bevor ihr baut?&ldquo; &ndash; auch für Navis und Lumen selbst. Die kurze Antwort: ja, nur eben nicht in einer einzelnen YAML-Datei wie Noras Ticket-Bot, sondern verteilt auf vier Bausteine.</p>
+    <div class="box-shell"><div class="defbox">
+      <div class="defbox-head">Woraus ein Agent wie Navis oder Lumen tatsächlich besteht</div>
+      <div class="defitem">
+        <span class="term">Trainiertes Wissen</span>
+        <p>Das, was das Sprachmodell selbst mitbringt: allgemeines Sprachverständnis und breites Weltwissen bis zu einem Stichtag &ndash; nichts davon ist firmenspezifisch. Ohne die folgenden drei Bausteine wüsste das Modell nichts von Reling IT, Baumann oder dem Sysingboard.</p>
+      </div>
+      <div class="defitem">
+        <span class="term">Werkzeuge <i>&ndash; Tools</i></span>
+        <p>Fest definierte Funktionen, die der Agent zur Laufzeit aufrufen darf &ndash; etwa &bdquo;Sysingboard lesen&ldquo;, &bdquo;Hub abfragen&ldquo; oder &bdquo;Arbeitspaket-Entwurf anlegen&ldquo;. Das eigentliche Können kommt von hier, nicht aus dem Training.</p>
+      </div>
+      <div class="defitem">
+        <span class="term">Skills</span>
+        <p>Vorgefertigte, dokumentierte Vorgehensweisen für wiederkehrende Aufgaben &ndash; zum Beispiel, wie ein Situation Brief aufgebaut wird oder wie eine Rückfrage formuliert wird, wenn sich zwei Vertragseinträge widersprechen. Im Grunde Kilians Notizheft oder Noras eckige Klammern aus &bdquo;Der Umweg&ldquo;, nur fest hinterlegt statt im Kopf einer einzelnen Person.</p>
+      </div>
+      <div class="defitem">
+        <span class="term">MCP <i>&ndash; Model Context Protocol</i></span>
+        <p>Das technische Verbindungsstück, über das ein Agent Werkzeuge wie Sysingboard oder den Hub überhaupt erreicht, ohne dass für jede neue Anbindung eigener Individualcode entsteht &ndash; derselbe Vermittler-Gedanke wie in der Skizze weiter oben, nur auf der Ebene der einzelnen Werkzeuge statt der ganzen Architektur.</p>
+      </div>
+      <div class="defitem-note">Anders als Noras persönliche YAML-Datei stehen diese vier Bausteine nicht im Kopf oder im Ausbildungsnachweis einer einzelnen Person, sondern versioniert im selben Repository wie TDF und ADR &ndash; nachlesbar für jeden, der nach ihr kommt.</div>
+    </div></div>
+    <div class="box-shell"><div class="drafttasks">
+      <div class="drafttasks-head">Offene Fragen &middot; noch zu klären</div>
+      <div class="draftitem"><span class="n">1</span><span>Wie erreicht die KI-Zentrale technisch die lokal laufende Report-Familie?</span></div>
+      <div class="draftitem"><span class="n">2</span><span>Wie wird ein Entwurf technisch gespeichert und vom Menschen bestätigt?</span></div>
+      <div class="draftitem"><span class="n">3</span><span>Welche eng begrenzte Rolle bekommt der Agent im Sysingboard-Rechtemodell?</span></div>
+      <div class="draftitem"><span class="n">4</span><span>Wie wird protokolliert, was der Agent gelesen und vorgeschlagen hat?</span></div>
+      <div class="draftitem"><span class="n">5</span><span>Wie wird verhindert, dass manipulierte Kundendaten den Agenten in die Irre führen?</span></div>
+      <div class="draftitem"><span class="n">6</span><span>Wie sieht ein Probebetrieb vor dem echten Einsatz aus?</span></div>
+      <div class="draftitem"><span class="n">7</span><span>Wer trägt im Systemhaus die Betriebsverantwortung und die Kosten?</span></div>
+    </div></div>
+    <p style="margin-top:16px;">Zwei Themen brauchen dafür ein eigenes Kapitel, bevor sich diese Fragen beantworten lassen. Erstens: <em>Was passiert, wenn Mira mit Navis und Lumen kommuniziert?</em> &ndash; der Weg vom Knopf am Lenkrad bis zur gesprochenen Antwort. Zweitens: <em>Woher kommen die Infos und wo gehen sie hin?</em> &ndash; wie der Zugriff auf Sysingboard und Report-Familie im Alltag tatsächlich aussehen könnte.</p>
+  </aside></div>
+</main>
+<nav class="statisch-nav" aria-label="Weiterlesen"><a href="so-ist-es-gedacht.html" rel="prev">← So ist es tatsächlich gedacht</a><a href="kommunikation.html" rel="next">Was passiert, wenn Mira mit Navis und Lumen kommuniziert? →</a></nav>
+<p class="statisch-nav statisch-einordnung">Frei erfundene Kurzgeschichten von Bernd Marnau über Reling IT, ein fiktives kleines IT-Systemhaus, in dem zwei KI-Assistenten mitarbeiten, aber nie entscheiden. Geschrieben als Begleitmaterial für Workshops zu KI im Arbeitsalltag; ein zweiter Teil zeigt die reale Technik dahinter. <a href="../ueber.html">Über das Buch</a></p>
+<footer class="statisch-nav statisch-fuss"><span>Mit KI-gestützter Unterstützung (Claude, Anthropic) geschrieben; verantwortlich: Bernd Marnau.</span><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></footer>
+</body>
+</html>
