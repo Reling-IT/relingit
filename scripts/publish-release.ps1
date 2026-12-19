@@ -28,19 +28,7 @@ if ($NurPruefen) {
 $ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $PSScriptRoot
 
-# Findet ein lauffähiges Python 3 (python3, python oder py -3). Gibt Befehl und
-# Vorab-Argumente zurück oder $null. Der Windows-Store-Platzhalter "python"
-# fällt dabei heraus, weil er --version nicht erfolgreich beantwortet.
-function Get-Python3Aufruf {
-    foreach ($kandidat in @(@("python3"), @("python"), @("py", "-3"))) {
-        $befehl = Get-Command $kandidat[0] -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-        if (-not $befehl) { continue }
-        $vorab = @($kandidat | Select-Object -Skip 1)
-        $ausgabe = & $befehl.Source @vorab --version 2>&1
-        if ($LASTEXITCODE -eq 0 -and "$ausgabe" -match 'Python 3\.') { return @{ Befehl = $befehl.Source; Vorab = $vorab } }
-    }
-    return $null
-}
+. (Join-Path $PSScriptRoot "gemeinsam.ps1")
 Set-Location -LiteralPath $projectRoot
 
 $sourceHtml = "source/fahrt-zum-kunden.html"
@@ -148,6 +136,17 @@ $culture = [System.Globalization.CultureInfo]::GetCultureInfo('de-DE')
 $releaseDate = [datetime]::ParseExact($dateMatch.Groups['date'].Value, 'dd.MM.yyyy', $culture)
 $displayDate = $releaseDate.ToString('d. MMMM yyyy', $culture)
 
+# Statische Seiten (docs/AUFFINDBARKEIT.md): Python und Kennungen VOR dem
+# Überschreiben von story/current prüfen, damit ein Abbruch nichts halb ersetzt.
+$staticPagesScript = "scripts/web/build_static_pages.py"
+$python = $null
+if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
+    $python = Get-Python3Aufruf
+    if (-not $python) { throw "Python 3 fehlt: $staticPagesScript kann die statischen Seiten nicht erzeugen. story/current bleibt unverändert." }
+    & $python.Befehl @($python.Vorab) -I $staticPagesScript --root $projectRoot --quelle $sourceHtml --nur-kennungen
+    if ($LASTEXITCODE -ne 0) { throw "Neue Buchfassung passt nicht zu den veröffentlichten Kennungen (Exit $LASTEXITCODE). story/current bleibt unverändert." }
+}
+
 # Erst nach allen Eingangsprüfungen werden die öffentlichen Dateien ersetzt.
 Copy-Item -LiteralPath $sourceHtml -Destination $storyHtml -Force
 Copy-Item -LiteralPath $sourcePdf -Destination $storyPdf -Force
@@ -155,10 +154,7 @@ Copy-Item -LiteralPath $sourcePdf -Destination $storyPdf -Force
 # Statische Seiten für Suchmaschinen und Verweise (buch.html, geschichten/,
 # sitemap.xml) aus der neuen Buchfassung erzeugen. Bricht ab, wenn eine
 # veröffentlichte Kennung entfallen würde (docs/AUFFINDBARKEIT.md).
-$staticPagesScript = "scripts/web/build_static_pages.py"
-if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
-    $python = Get-Python3Aufruf
-    if (-not $python) { throw "Python 3 fehlt: $staticPagesScript kann die statischen Seiten nicht erzeugen." }
+if ($python) {
     & $python.Befehl @($python.Vorab) -I $staticPagesScript --root $projectRoot
     if ($LASTEXITCODE -ne 0) { throw "Statische Seiten konnten nicht erzeugt werden (Exit $LASTEXITCODE)." }
 }

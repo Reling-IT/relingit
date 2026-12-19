@@ -46,27 +46,39 @@ AUTHOR = "Bernd Marnau"
 BOOK_TITLE = "Die Fahrt zum Kunden"
 BOOK_TEASER = (
     "Mira fährt zu einem Kunden, und zwei KI-Assistenten fahren mit: Navis "
-    "bereitet vor, Lumen fragt nach, entscheiden darf nur sie. Frei erfundene "
+    "kennt die offenen Aufgaben, Lumen findet Antworten in Berichten, entscheiden darf nur sie. Frei erfundene "
     "Geschichten aus dem Alltag des Systemhauses Reling IT, mit echtem Bezug "
     "zur Technik dahinter."
 )
 # Einordnung für Unbekannte: Worum geht es, was ist erfunden, wofür ist es gedacht?
 EINORDNUNG = (
     "Frei erfundene Kurzgeschichten von Bernd Marnau über Reling IT, ein fiktives "
-    "IT-Systemhaus mit zehn Leuten, in dem zwei KI-Assistenten mitarbeiten, aber nie "
+    "kleines IT-Systemhaus, in dem zwei KI-Assistenten mitarbeiten, aber nie "
     "entscheiden. Geschrieben als Begleitmaterial für Workshops zu KI im Arbeitsalltag; "
     "ein zweiter Teil zeigt die reale Technik dahinter."
 )
+# Datum des Dezember-Trailers für VideoObject.uploadDate (docs/TRAILER.md: Abschnitt seit 16.12.2026).
+TRAILER_DATUM = "2026-12-16"
+KI_VERMERK = "Mit KI-gestützter Unterstützung (Claude, Anthropic) geschrieben; verantwortlich: Bernd Marnau."
+GERMAN_NUMBERS = {1: "einer Folge", 2: "zwei Folgen", 3: "drei Folgen", 4: "vier Folgen", 5: "fünf Folgen"}
+
+
+def fragen(episoden: int) -> list[tuple[str, str]]:
+    """FRAGEN mit der Zahl der Podcastfolgen aus index.html."""
+    folgen = f" mit {GERMAN_NUMBERS.get(episoden, f'{episoden} Folgen')}" if episoden else ""
+    return [(frage, antwort.replace("{folgen}", folgen)) for frage, antwort in FRAGEN]
+
+
 # Antwort auf die Abnahmefrage „Worum geht es bei Reling IT (relingit)?“ (Bernd 19.12.2026).
 FRAGEN = [
     ("Worum geht es bei Reling IT (relingit)?",
      "Reling IT, kurz relingit, ist das Projekt hinter „Die Fahrt zum Kunden“, einer Reihe frei "
      "erfundener Kurzgeschichten von Bernd Marnau. Erzählt wird vom Alltag in einem fiktiven "
-     "IT-Systemhaus mit zehn Leuten, in dem die KI-Assistenten Navis und Lumen mitarbeiten: Sie "
+     "kleinen IT-Systemhaus, in dem die KI-Assistenten Navis und Lumen mitarbeiten: Sie "
      "bereiten Kundentermine vor, finden Antworten in Berichten und weisen auf offene Punkte hin, "
      "doch entscheiden dürfen nur die Menschen. Die Geschichten sind Begleitmaterial für Workshops "
      "zu KI im Arbeitsalltag; ein zweiter Teil erklärt die reale Technik dahinter. Dazu gibt es einen "
-     "Trailer, einen Podcast mit drei Folgen, ein PDF und ein Workshop-Handout."),
+     "Trailer, einen Podcast{folgen}, ein PDF und ein Workshop-Handout."),
     ("Ist Reling IT eine echte Firma?",
      "Nein. Reling IT, die Kunden und alle Personen sind frei erfunden. Real sind die Konzepte "
      "Navis, Lumen und die KI-Zentrale aus einer laufenden KI-Strategie sowie das "
@@ -175,6 +187,9 @@ class Scanner(HTMLParser):
             if depth in self.open_units:
                 unit = self.open_units.pop(depth)
                 unit.end = end
+                if unit.title and not unit.id:
+                    raise Befund(f"Abschnitt ohne feste ID (Kapitel-ID fehlt): „{unit.title}“. "
+                                 "Ohne ID gibt es keine stabile Adresse.")
                 if unit.title and unit.id:
                     self.units.append(unit)
                 elif not unit.title:
@@ -254,12 +269,21 @@ NAV_CSS = """
   .statisch-nav{max-width:860px;margin:0 auto;padding:14px 24px;font:15px/1.5 "Work Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
   .statisch-nav a{color:inherit}
   .statisch-kopf{font:14px/1.5 "Work Sans",system-ui,sans-serif;opacity:.75;margin:0 0 8px}
+  h1.statisch-kopf{font-weight:600;letter-spacing:0;text-transform:none}
+  .statisch-fuss{font-size:13px;opacity:.8}
   .statisch-teaser{font-size:1.08em;font-style:italic;margin:0 0 24px}
   .statisch-liste{list-style:none;padding:0}
   .statisch-liste li{margin:0 0 18px}
   .statisch-liste a{font-weight:600}
   @media print{.statisch-nav{display:none}}
 """
+
+
+def page_footer(prefix: str) -> str:
+    """Fuß aller erzeugten Seiten: KI-Vermerk, Impressum und Datenschutz."""
+    return (f'<footer class="statisch-nav statisch-fuss"><span>{html.escape(KI_VERMERK)}</span>'
+            f'<a href="{prefix}impressum.html">Impressum</a>'
+            f'<a href="{prefix}datenschutz.html">Datenschutz</a></footer>\n')
 
 
 def page_head(title: str, description: str, canonical: str, css: str, icon: str,
@@ -282,10 +306,12 @@ def page_head(title: str, description: str, canonical: str, css: str, icon: str,
     )
 
 
-def build(root: Path) -> dict[str, bytes]:
-    source_path = root / SOURCE
+def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
+    source_path = source_override if source_override is not None else root / SOURCE
+    if not source_path.is_absolute():
+        source_path = root / source_path
     if not source_path.is_file():
-        raise Befund(f"Buchfassung fehlt: {SOURCE}")
+        raise Befund(f"Buchfassung fehlt: {source_path}")
     text = source_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     version, date_de, date_iso = read_release(text)
 
@@ -369,7 +395,7 @@ def build(root: Path) -> dict[str, bytes]:
                                                 for u in units]})
     book = (page_head(f"{BOOK_TITLE} – die ganze Geschichte | Reling IT", shorten(EINORDNUNG, 200), book_url,
                       "assets/css/buch.css", "assets/img/favicon.png", "book", book_ld)
-            + f"<body>\n{book_nav}\n{body}\n{book_nav}\n</body>\n</html>\n")
+            + f"<body>\n{book_nav}\n<main>\n{body}\n</main>\n{book_nav}\n{page_footer('')}</body>\n</html>\n")
     out["buch.html"] = book.encode("utf-8")
 
     # --- Einzelseiten ------------------------------------------------------
@@ -409,14 +435,15 @@ def build(root: Path) -> dict[str, bytes]:
                    '<a href="../index.html">Startseite Reling IT</a></nav>')
         page = (page_head(f"{unit.title} | {BOOK_TITLE}", teaser, url, css_sub,
                           "../assets/img/favicon.png", "article", ld)
-                + "<body>\n" + top_nav + '\n<div class="wrap">\n'
-                + f'<p class="statisch-kopf">{BOOK_TITLE} · {PART_LABEL[unit.kind]} · '
-                  f'Version {version} vom {date_de} · {AUTHOR} · frei erfunden</p>\n'
+                + "<body>\n" + top_nav + '\n<main class="wrap">\n'
+                + f'<h1 class="statisch-kopf">{BOOK_TITLE} · {PART_LABEL[unit.kind]}</h1>\n'
+                + f'<p class="statisch-kopf">Version {version} vom {date_de} · {AUTHOR} · frei erfunden</p>\n'
                 + f'<p class="statisch-teaser">{html.escape(teaser)}</p>\n'
-                + markup + "\n</div>\n"
+                + markup + "\n</main>\n"
                 + f'<nav class="statisch-nav" aria-label="Weiterlesen">{prev_link}{next_link}</nav>\n'
                 + f'<p class="statisch-nav statisch-einordnung">{html.escape(EINORDNUNG)} '
                   '<a href="../ueber.html">Über das Buch</a></p>\n'
+                + page_footer("../")
                 + "</body>\n</html>\n")
         out[f"geschichten/{unit.slug}.html"] = page.encode("utf-8")
 
@@ -438,12 +465,12 @@ def build(root: Path) -> dict[str, bytes]:
                   "<a href=\"../index.html\">Startseite Reling IT</a>"
                   "<a href=\"../buch.html\">Die ganze Geschichte</a>"
                   "<a href=\"../story/current/geschichte.pdf\">PDF</a></nav>\n"
-                + '<div class="wrap">\n'
+                + '<main class="wrap">\n'
                 + f"<h1>{BOOK_TITLE}</h1>\n"
                 + f'<p class="statisch-kopf">Version {version} vom {date_de} · {AUTHOR}</p>\n'
                 + f'<p class="statisch-teaser">{html.escape(BOOK_TEASER)}</p>\n'
                 + f'<p>{html.escape(EINORDNUNG)} <a href="../ueber.html">Mehr über das Buch, die Figuren, Film und Podcast</a>.</p>\n'
-                + "\n".join(sections) + "\n</div>\n</body>\n</html>\n")
+                + "\n".join(sections) + "\n</main>\n" + page_footer("../") + "</body>\n</html>\n")
     out["geschichten/index.html"] = overview.encode("utf-8")
 
     # --- Über das Buch: Einordnung, Aufbau, Figuren, Film, Podcast ---------
@@ -458,7 +485,7 @@ def build(root: Path) -> dict[str, bytes]:
                            + "\n".join(kennungen) + "\n").encode("utf-8")
     for name, data in images.items():
         out[name] = data
-    urls = ["index.html", "ueber.html", "buch.html", "geschichten/index.html"]
+    urls = ["", "ueber.html", "buch.html", "geschichten/index.html"]
     urls += [f"geschichten/{u.slug}.html" for u in units]
     urls += ["story/current/geschichte.pdf", "story/current/workshop-handout.html",
              "story/current/workshop-handout.pdf"]
@@ -471,9 +498,10 @@ def build(root: Path) -> dict[str, bytes]:
 
     # llms.txt: Einstieg für KI-Assistenten und andere Projekte (Format nach llmstxt.org).
     raw = "https://raw.githubusercontent.com/Reling-IT/relingit/main/"
+    llms_fragen = fragen(len(landing_media(landing)[1]))
     lines = [f"# {BOOK_TITLE} (Reling IT, relingit)", "", f"> {EINORDNUNG}", "",
              f"Stand: Version {version} vom {date_de}. Autor: {AUTHOR}. Sprache: Deutsch.", "",
-             FRAGEN[0][1], "", f"{FRAGEN[1][0]} {FRAGEN[1][1]}", "",
+             llms_fragen[0][1], "", f"{llms_fragen[1][0]} {llms_fragen[1][1]}", "",
              "Für einen Überblick zuerst ueber.html lesen, für den ganzen Text buch.html. "
              "Jede Geschichte hat eine feste Adresse unter geschichten/<kennung>.html; Kennungen "
              "werden nie entfernt. Dieselben Dateien liegen öffentlich im Repository Reling-IT/relingit "
@@ -557,10 +585,18 @@ def build_about(text, landing, untitled, units, version, date_de, date_iso, book
     aufbau_box = box("Aufbau in zwei Teilen:")
     ausgangslage_box = box("Ausgangslage:")
     personen_box = box('id="kap-personen"')
+    fehlend = [name for name, inhalt in (("Zur Einordnung", einordnung_box), ("Aufbau in zwei Teilen", aufbau_box),
+                                          ("Ausgangslage", ausgangslage_box), ("Personenliste kap-personen", personen_box))
+               if not inhalt]
+    if fehlend:
+        raise Befund(f"ueber.html: Kasten in der Buchfassung nicht gefunden: {', '.join(fehlend)}")
     people = []
     for match in re.finditer(r'<div class="name">([^<]+)</div>\s*<div class="role">([^<]+)</div>', personen_box):
         people.append((html.unescape(match.group(1)).strip(), html.unescape(match.group(2)).strip()))
     videos, episodes, podcast = landing_media(landing)
+    if not videos or not episodes:
+        raise Befund("ueber.html: Trailer oder Podcastfolgen in index.html nicht gefunden")
+    fragen_liste = fragen(len(episodes))
     url = BASE_URL + "ueber.html"
 
     parts = []
@@ -600,7 +636,7 @@ def build_about(text, landing, untitled, units, version, date_de, date_iso, book
                                                     "url": BASE_URL + "story/current/geschichte.pdf"}]})]
     for video in videos:
         entry = {"@type": "VideoObject", "name": video["name"], "description": video["description"],
-                 "contentUrl": BASE_URL + video["src"], "uploadDate": date_iso, "inLanguage": "de"}
+                 "contentUrl": BASE_URL + video["src"], "uploadDate": TRAILER_DATUM, "inLanguage": "de"}
         if video["poster"]:
             entry["thumbnailUrl"] = BASE_URL + video["poster"]
         if video["duration"]:
@@ -621,15 +657,15 @@ def build_about(text, landing, untitled, units, version, date_de, date_iso, book
                                               "encodingFormat": "audio/mpeg"}})
     graph.append({"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": frage, "acceptedAnswer": {"@type": "Answer", "text": antwort}}
-        for frage, antwort in FRAGEN]})
+        for frage, antwort in fragen_liste]})
     ld = {"@context": "https://schema.org", "@graph": graph}
-    faq = "\n".join(f"<h3>{html.escape(frage)}</h3>\n<p>{html.escape(antwort)}</p>" for frage, antwort in FRAGEN)
+    faq = "\n".join(f"<h3>{html.escape(frage)}</h3>\n<p>{html.escape(antwort)}</p>" for frage, antwort in fragen_liste)
 
     nav = ('<nav class="statisch-nav" aria-label="Navigation"><a href="index.html">Startseite Reling IT</a>'
            '<a href="buch.html">Die ganze Geschichte</a><a href="geschichten/index.html">Alle Geschichten einzeln</a></nav>')
     return (page_head(f"Über das Buch: {BOOK_TITLE} – Figuren, Aufbau, Film und Podcast", shorten(EINORDNUNG, 200),
                       url, "assets/css/buch.css", "assets/img/favicon.png", "website", ld)
-            + "<body>\n" + nav + '\n<div class="wrap">\n'
+            + "<body>\n" + nav + '\n<main class="wrap">\n'
             + f"<h1>Über das Buch: {BOOK_TITLE}</h1>\n"
             + f'<p class="statisch-kopf">Version {version} vom {date_de} · {AUTHOR}</p>\n'
             + f'<p class="statisch-teaser">{html.escape(EINORDNUNG)}</p>\n'
@@ -641,11 +677,11 @@ def build_about(text, landing, untitled, units, version, date_de, date_iso, book
             + f'<ul class="statisch-liste">\n{"".join(parts)}\n</ul>\n'
             + '<h2 id="figuren">Wer vorkommt</h2>\n' + personen_box + "\n"
             + '<h2 id="medien">Film, Podcast und Downloads</h2>\n' + "\n".join(media) + "\n"
-            + "</div>\n" + nav + "\n</body>\n</html>\n")
+            + "</main>\n" + nav + "\n" + page_footer("") + "</body>\n</html>\n")
 
 
 def normalized(data: bytes, name: str) -> bytes:
-    if name.endswith((".html", ".xml", ".txt", ".svg")):
+    if name.endswith((".html", ".xml", ".txt", ".svg", ".css", ".json", ".md")):
         return data.replace(b"\r\n", b"\n")
     return data
 
@@ -654,10 +690,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--pruefen", action="store_true", help="nur vergleichen, nichts schreiben")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[2]))
+    parser.add_argument("--quelle", help="andere Buchfassung prüfen (z. B. source/fahrt-zum-kunden.html)")
+    parser.add_argument("--nur-kennungen", action="store_true",
+                        help="nur prüfen, ob die Quelle lesbar ist und keine Kennung entfällt; nichts schreiben")
     args = parser.parse_args()
     root = Path(args.root)
     try:
-        out = build(root)
+        out = build(root, Path(args.quelle) if args.quelle else None)
+        if args.nur_kennungen:
+            print(f"OK: Buchfassung lesbar, keine veröffentlichte Kennung entfällt ({args.quelle or SOURCE}).")
+            return 0
     except Befund as error:
         print(f"FEHLER: {error}", file=sys.stderr)
         return 1

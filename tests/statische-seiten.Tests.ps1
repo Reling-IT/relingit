@@ -77,6 +77,63 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         if ($sitemap -notmatch [regex]::Escape("<loc>https://berndmarnau.de/relingit/ueber.html</loc>")) { throw "Sitemap ohne ueber.html" }
     }
 
+    It "bleibt mit CRLF-Zeilenenden (Windows, core.autocrlf) gleich" {
+        $kopie = New-Kopie "crlf"
+        foreach ($relativ in @("assets/css/buch.css", "buch.html", "geschichten/umweg.html", "geschichten/teaser.json", "llms.txt", "sitemap.xml")) {
+            $pfad = Join-Path $kopie $relativ
+            $text = [System.IO.File]::ReadAllText($pfad).Replace("`r`n", "`n").Replace("`n", "`r`n")
+            [System.IO.File]::WriteAllText($pfad, $text, (New-Object System.Text.UTF8Encoding($false)))
+        }
+        $buchPfad = Join-Path $kopie "story/current/fahrt-zum-kunden.html"
+        [System.IO.File]::WriteAllText($buchPfad, [System.IO.File]::ReadAllText($buchPfad).Replace("`r`n", "`n").Replace("`n", "`r`n"), (New-Object System.Text.UTF8Encoding($false)))
+        $ergebnis = Invoke-Generator -Wurzel $kopie -Pruefen
+        if ($ergebnis.Exit -ne 0) { throw "Mit CRLF nicht gleich:`n$($ergebnis.Text)" }
+    }
+
+    It "hält die erzeugten Dateien in .gitattributes auf LF" {
+        $attribute = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot ".gitattributes") -Encoding utf8
+        foreach ($muster in @("buch.html text eol=lf", "ueber.html text eol=lf", "assets/css/buch.css text eol=lf", "geschichten/* text eol=lf")) {
+            if ($attribute -notmatch [regex]::Escape($muster)) { throw ".gitattributes ohne: $muster" }
+        }
+    }
+
+    It "führt die erzeugten Seiten in der gemeinsamen Paketliste für FTP-Paket und Vorschau" {
+        . (Join-Path $script:RepoRoot "scripts/gemeinsam.ps1")
+        $liste = @(Get-PaketDateien -Projekt $script:RepoRoot)
+        $erwartet = @("buch.html", "ueber.html", "llms.txt", "sitemap.xml", "assets/css/buch.css", "geschichten/index.html") +
+            @(Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot "geschichten") -Filter "*.html" | ForEach-Object { "geschichten/$($_.Name)" }) +
+            @(Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot "assets/img/buch") -File | ForEach-Object { "assets/img/buch/$($_.Name)" })
+        $fehlt = @($erwartet | Where-Object { $_ -notin $liste })
+        if ($fehlt.Count -gt 0) { throw "Paketliste ohne: $($fehlt -join ', ')" }
+        foreach ($arbeitsdatei in @("geschichten/kennungen.txt", "geschichten/teaser.json")) {
+            if ($arbeitsdatei -in $liste) { throw "Arbeitsdatei in der Paketliste: $arbeitsdatei" }
+        }
+        $vorschau = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot "scripts/vorschau.ps1") -Encoding utf8
+        if ($vorschau -notmatch 'Get-PaketDateien') { throw "vorschau.ps1 nutzt die gemeinsame Paketliste nicht." }
+    }
+
+    It "prüft eine neue Buchfassung mit --nur-kennungen, ohne etwas zu schreiben" {
+        $kopie = New-Kopie "nur-kennungen"
+        $neu = Join-Path $kopie "source/fahrt-zum-kunden.html"
+        New-Item -ItemType Directory -Path (Split-Path -Parent $neu) -Force | Out-Null
+        $text = [System.IO.File]::ReadAllText((Join-Path $kopie "story/current/fahrt-zum-kunden.html"))
+        [System.IO.File]::WriteAllText($neu, $text.Replace('id="kap-n8n"', 'id="kap-n8n-weg"'))
+        $vorher = (Get-FileHash -LiteralPath (Join-Path $kopie "geschichten/n8n.html")).Hash
+        $argumente = @($script:Python.Vorab) + @("-I", $script:Generator, "--root", $kopie, "--quelle", "source/fahrt-zum-kunden.html", "--nur-kennungen")
+        $ausgabe = (& $script:Python.Befehl @argumente 2>&1 | ForEach-Object { "$_" }) -join "`n"
+        if ($LASTEXITCODE -ne 1 -or $ausgabe -notmatch 'geschichten/n8n\.html') { throw "Erwartet Abbruch wegen n8n, erhalten Exit $($LASTEXITCODE):`n$ausgabe" }
+        if ((Get-FileHash -LiteralPath (Join-Path $kopie "geschichten/n8n.html")).Hash -ne $vorher) { throw "--nur-kennungen hat geschrieben." }
+    }
+
+    It "bricht ab, wenn ein Kapitel keine ID hat" {
+        $kopie = New-Kopie "ohne-id"
+        $buchPfad = Join-Path $kopie "story/current/fahrt-zum-kunden.html"
+        $text = [System.IO.File]::ReadAllText($buchPfad)
+        [System.IO.File]::WriteAllText($buchPfad, $text.Replace('<h2 id="kap-umweg">', '<h2>'))
+        $ergebnis = Invoke-Generator -Wurzel $kopie
+        if ($ergebnis.Exit -ne 1 -or $ergebnis.Text -notmatch 'Abschnitt ohne feste ID') { throw "Erwartet Abbruch wegen fehlender ID, erhalten Exit $($ergebnis.Exit):`n$($ergebnis.Text)" }
+    }
+
     It "bricht ab, wenn eine veröffentlichte Kennung entfällt" {
         $kopie = New-Kopie "kennung-entfaellt"
         $buchPfad = Join-Path $kopie "story/current/fahrt-zum-kunden.html"

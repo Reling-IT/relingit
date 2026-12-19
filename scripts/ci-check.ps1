@@ -4,19 +4,7 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
 $failures = [System.Collections.Generic.List[string]]::new()
 
-# Findet ein lauffähiges Python 3 (python3, python oder py -3). Gibt Befehl und
-# Vorab-Argumente zurück oder $null. Der Windows-Store-Platzhalter "python"
-# fällt dabei heraus, weil er --version nicht erfolgreich beantwortet.
-function Get-Python3Aufruf {
-    foreach ($kandidat in @(@("python3"), @("python"), @("py", "-3"))) {
-        $befehl = Get-Command $kandidat[0] -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-        if (-not $befehl) { continue }
-        $vorab = @($kandidat | Select-Object -Skip 1)
-        $ausgabe = & $befehl.Source @vorab --version 2>&1
-        if ($LASTEXITCODE -eq 0 -and "$ausgabe" -match 'Python 3\.') { return @{ Befehl = $befehl.Source; Vorab = $vorab } }
-    }
-    return $null
-}
+. (Join-Path $PSScriptRoot "gemeinsam.ps1")
 
 # Diese Dateien bilden die minimale veröffentlichungsfähige Website.
 $requiredFiles = @(

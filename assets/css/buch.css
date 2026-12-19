@@ -631,6 +631,8 @@
   .statisch-nav{max-width:860px;margin:0 auto;padding:14px 24px;font:15px/1.5 "Work Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
   .statisch-nav a{color:inherit}
   .statisch-kopf{font:14px/1.5 "Work Sans",system-ui,sans-serif;opacity:.75;margin:0 0 8px}
+  h1.statisch-kopf{font-weight:600;letter-spacing:0;text-transform:none}
+  .statisch-fuss{font-size:13px;opacity:.8}
   .statisch-teaser{font-size:1.08em;font-style:italic;margin:0 0 24px}
   .statisch-liste{list-style:none;padding:0}
   .statisch-liste li{margin:0 0 18px}
