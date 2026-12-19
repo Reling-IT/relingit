@@ -19,6 +19,7 @@ Stand 19.12.2026. Entscheidung des Product Owners (19.12.2026): Das Buch soll be
 | `assets/css/buch.css` | Gestaltung der Buchfassung für diese Seiten |
 | `assets/img/buch/*` | Bilder aus der Buchfassung, Name = Prüfsumme |
 | `sitemap.xml` | Liste aller Adressen für Suchmaschinen |
+| `llms.txt` | Einstieg für KI-Assistenten und andere Projekte (Format nach llmstxt.org), mit Website- und Repository-Adressen |
 | `geschichten/kennungen.txt` | vergebene Kennungen, nicht auf den Webspace |
 
 Jede Seite trägt Titel, Beschreibung (`meta description`), kanonische Adresse, Open-Graph-Angaben und strukturierte Daten (schema.org `Book` und `Chapter`). Skripte enthalten die Seiten nicht; die strukturierten Daten sind ein nicht ausführbarer `application/ld+json`-Block.
@@ -32,6 +33,10 @@ Abnahmefrage des Owners (19.12.2026): „Worum geht es bei relingit?“ muss sic
 Die Kennung ist die Kapitel-ID der Buchquelle ohne `kap-` (Beispiel: `kap-veraltete-daten` → `geschichten/veraltete-daten.html`). Einmal vergebene Kennungen stehen in `geschichten/kennungen.txt`. Fehlt eine davon in einer neuen Buchfassung, bricht der Generator ab („Kennung entfallen“); dann die Kapitel-ID in der Buchquelle wiederherstellen. Kapitel umbenennen heißt also: Titel ändern, ID behalten.
 
 Zum Verweisen aus anderen Projekten immer die Einzelseite nehmen, zum Beispiel `https://berndmarnau.de/relingit/geschichten/veraltete-daten.html`. `lesen.html#kap-…` funktioniert nur für Menschen mit JavaScript.
+
+## Zugriff aus anderen Projekten
+
+Cloud-Sitzungen erreichen berndmarnau.de nicht immer. Sie lesen dieselben Dateien aus dem öffentlichen Repository, zum Beispiel `https://raw.githubusercontent.com/Reling-IT/relingit/main/llms.txt`, dann `ueber.html`, `buch.html` oder `geschichten/<kennung>.html`.
 
 ## Kurztexte (Teaser)
 

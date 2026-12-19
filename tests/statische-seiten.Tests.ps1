@@ -27,7 +27,7 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         # Kopie der Eingaben und erzeugten Dateien, damit Fehlerfälle das Projekt nicht berühren.
         function New-Kopie([string]$Name) {
             $ziel = Join-Path $TestDrive $Name
-            foreach ($relativ in @("story/current/fahrt-zum-kunden.html", "geschichten", "assets/img/buch", "assets/css/buch.css", "buch.html", "ueber.html", "sitemap.xml", "index.html")) {
+            foreach ($relativ in @("story/current/fahrt-zum-kunden.html", "geschichten", "assets/img/buch", "assets/css/buch.css", "buch.html", "ueber.html", "sitemap.xml", "llms.txt", "index.html")) {
                 $quelle = Join-Path $script:RepoRoot $relativ
                 $zielPfad = Join-Path $ziel $relativ
                 New-Item -ItemType Directory -Path (Split-Path -Parent $zielPfad) -Force | Out-Null

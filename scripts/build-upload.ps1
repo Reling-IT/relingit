@@ -78,7 +78,7 @@ $publicFiles = @(
 # ci-check.ps1 oben bereits geprüft. kennungen.txt und teaser.json sind
 # Arbeitsdateien und gehören nicht auf den Webspace.
 if (Test-Path -LiteralPath (Join-Path $projectRoot "buch.html") -PathType Leaf) {
-    $publicFiles += @("buch.html", "ueber.html", "sitemap.xml", "assets/css/buch.css")
+    $publicFiles += @("buch.html", "ueber.html", "sitemap.xml", "llms.txt", "assets/css/buch.css")
     foreach ($staticDirectory in @("geschichten", "assets/img/buch")) {
         $staticPath = Join-Path $projectRoot $staticDirectory
         if (-not (Test-Path -LiteralPath $staticPath -PathType Container)) { continue }

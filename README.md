@@ -2,6 +2,15 @@
 
 Landingpage, Online-Lesefassung und Workshop-Handout zur fortlaufenden Kurzgeschichte von Bernd Marnau.
 
+**Worum es geht:** Frei erfundene Kurzgeschichten über Reling IT, ein fiktives IT-Systemhaus mit zehn Leuten, in dem zwei KI-Assistenten (Navis und Lumen) mitarbeiten, aber nie entscheiden. Geschrieben als Begleitmaterial für Workshops zu KI im Arbeitsalltag; ein zweiter Teil zeigt die reale Technik dahinter.
+
+**Zum Lesen und Verweisen** (Website [berndmarnau.de/relingit](https://berndmarnau.de/relingit/), dieselben Dateien hier im Repository):
+
+- [`ueber.html`](ueber.html): Über das Buch, mit Einordnung, Figuren, Aufbau, Film und Podcast
+- [`buch.html`](buch.html): die ganze Geschichte als einfache Seite
+- [`geschichten/`](geschichten/index.html): jede Geschichte einzeln unter fester Adresse `geschichten/<kennung>.html`
+- [`llms.txt`](llms.txt): Einstieg für KI-Assistenten und andere Projekte
+
 Die öffentliche Landingpage wird manuell per FTP bei DomainFactory gehostet. GitHub dient als Quellcode-Repository und CI-Plattform, führt aber kein Deployment aus. Supabase übernimmt Leserfeedback, Versionsmetadaten sowie die jeweils aktuelle HTML- und PDF-Fassung.
 
 ## Projektstruktur

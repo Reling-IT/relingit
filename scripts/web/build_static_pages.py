@@ -13,6 +13,7 @@ KI-Abrufer ohne JavaScript sehen dort nur „Geschichte wird geladen …“
   assets/img/buch/*            eingebettete Bilder als eigene Dateien
   assets/css/buch.css          Gestaltung der Buchfassung für diese Seiten
   sitemap.xml                  Wegweiser für Suchmaschinen
+  llms.txt                     Einstieg für KI-Assistenten und andere Projekte
 
 Kurztexte (Teaser) stehen in geschichten/teaser.json. Fehlt einer, wird der
 erste Absatz der Geschichte verwendet.
@@ -467,6 +468,34 @@ def build(root: Path) -> dict[str, bytes]:
         sitemap.append(f"  <url><loc>{BASE_URL}{path}</loc><lastmod>{date_iso}</lastmod></url>")
     sitemap.append("</urlset>")
     out["sitemap.xml"] = ("\n".join(sitemap) + "\n").encode("utf-8")
+
+    # llms.txt: Einstieg für KI-Assistenten und andere Projekte (Format nach llmstxt.org).
+    raw = "https://raw.githubusercontent.com/Reling-IT/relingit/main/"
+    lines = [f"# {BOOK_TITLE} (Reling IT, relingit)", "", f"> {EINORDNUNG}", "",
+             f"Stand: Version {version} vom {date_de}. Autor: {AUTHOR}. Sprache: Deutsch.", "",
+             FRAGEN[0][1], "", f"{FRAGEN[1][0]} {FRAGEN[1][1]}", "",
+             "Für einen Überblick zuerst ueber.html lesen, für den ganzen Text buch.html. "
+             "Jede Geschichte hat eine feste Adresse unter geschichten/<kennung>.html; Kennungen "
+             "werden nie entfernt. Dieselben Dateien liegen öffentlich im Repository Reling-IT/relingit "
+             "(Zweig main), falls die Website nicht erreichbar ist.", "",
+             "## Einstieg", "",
+             f"- [Über das Buch]({BASE_URL}ueber.html): Worum es geht, was erfunden und was real ist, Figuren, Aufbau, Film, Podcast ([Repository]({raw}ueber.html))",
+             f"- [Die ganze Geschichte]({BASE_URL}buch.html): vollständiger Text als einfache HTML-Seite ([Repository]({raw}buch.html))",
+             f"- [Alle Geschichten einzeln]({BASE_URL}geschichten/index.html): Übersicht mit Kurztext ([Repository]({raw}geschichten/index.html))",
+             f"- [PDF]({BASE_URL}story/current/geschichte.pdf): Buchfassung zum Herunterladen",
+             ""]
+    for kind in ("geschichte", "bezug", "anhang"):
+        items = [u for u in units if u.kind == kind]
+        if not items:
+            continue
+        lines += [f"## {PART_LABEL[kind]}", ""]
+        lines += [f"- [{u.title}]({BASE_URL}geschichten/{u.slug}.html): {teaser_of(u)}" for u in items]
+        lines.append("")
+    lines += ["## Optional", "",
+              f"- [Startseite]({BASE_URL}): Trailer, Podcast und Rückmeldung",
+              f"- [Workshop-Handout]({BASE_URL}story/current/workshop-handout.html)",
+              "- [Quellcode und Ablauf](https://github.com/Reling-IT/relingit): README.md, docs/AUFFINDBARKEIT.md", ""]
+    out["llms.txt"] = "\n".join(lines).encode("utf-8")
     return out
 
 
