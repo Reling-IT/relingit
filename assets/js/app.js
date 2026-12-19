@@ -7,7 +7,7 @@
 const fallbackRelease = {
   version: "1.43",
   date: "9. Dezember 2026",
-  pageCount: 94,
+  pageCount: 96,
 };
 
 /* ===== PFLEGESTELLE Hinweiskarte „Neu bei Reling IT“ =====
