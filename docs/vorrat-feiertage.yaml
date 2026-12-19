@@ -1,0 +1,37 @@
+# Vorrat für die Feiertage (24.12.2026 bis 03.01.2027), Gerüst.
+# Stand: 17.12.2026 (Entwurf der KI, Draft-PR); fertigstellen bis 23.12.2026 (Arbeitspaket 18.12.).
+# Kleine, unabhängige Aufgaben ohne Termindruck. Keine neue Terminplanung in dieser Zeit
+# (Entscheidung Product Owner 14.12.2026). Jede Aufgabe läuft nur, wenn ihr Auftrag in
+# queue/INDEX.yaml (ops/queue) auf status bereit steht.
+# Stand 18.12.: R120 und R121 hängen an R107 (in Arbeit); für das Transkript (N3-K2) gibt es
+# noch keinen Auftrag, er wird vor dem Start in der Warteschlange angelegt.
+# Öffentliches Repository: nur Rollen (TP-09).
+schema: reling-vorrat/v1
+zeitraum: {von: 2026-12-24, bis: 2027-01-03}
+stand: 2026-12-17
+status: entwurf                 # entwurf | bestaetigt (setzt nur der Product Owner)
+felder:                         # Pflichtfelder je Eintrag
+  - titel
+  - zielbezug.kennung           # aus docs/ZIELE.yaml
+  - schaetzung_stunden          # Einheit Stunden statt Sitzungen (Entscheidung Product Owner 17.12.2026)
+  - abbruchkriterium
+  - voraussetzung
+vorrat:
+  - titel: R121 Pester-Test zu pruefe-private-verweise.ps1 stabil machen
+    zielbezug: {kennung: N1-K2, text: Verlässliche Freigabe}
+    schaetzung_stunden: 1
+    abbruchkriterium: Test bleibt nach zwei Ansätzen instabil; dann nur Befund als Issue
+    voraussetzung: Upload v1.43 bestätigt
+  - titel: R120 ci-check, Lücken bei der Prüfung der Hinweiskarte schließen (Draft-PR)
+    zielbezug: {kennung: N1-K2, text: Verlässliche Freigabe}
+    schaetzung_stunden: 2
+    abbruchkriterium: Änderung berührt Workflows oder Deployment; dann stoppen und melden
+    voraussetzung: Upload v1.43 bestätigt
+  - titel: Transkript der neuen Podcast-Folge (falls am 22.12. geparkt)
+    zielbezug: {kennung: N3-K2, text: Barrierefreiheit Podcast, jede neue Folge mit Transkript}
+    schaetzung_stunden: 1
+    abbruchkriterium: Audio nicht verfügbar; dann Termin in der Übergabenotiz
+    voraussetzung: P1 live
+umfang: 'bewusst klein, 4 Stunden (Entscheidung Product Owner 17.12.2026); keine neuen Aufträge über die Grenze offener Änderungsvorschläge hinaus, die Pause hat Vorrang'
+offen:
+  - Einträge und Schätzungen bestätigen (Product Owner)
