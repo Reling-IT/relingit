@@ -46,6 +46,6 @@ Zum Verweisen aus anderen Projekten immer die Einzelseite nehmen, zum Beispiel `
 
 ## Einmalig durch den Owner
 
-1. In der `robots.txt` im Stamm der Domain (`https://berndmarnau.de/robots.txt`, nicht in diesem Repository) prüfen, dass `/relingit/` nicht gesperrt ist, und die Zeile `Sitemap: https://berndmarnau.de/relingit/sitemap.xml` ergänzen.
+1. `docs/vorlagen/robots.txt` einmalig in den Stamm des Webspace laden (`https://berndmarnau.de/robots.txt`, eine Ebene über `relingit`). Stand 19.12.2026: Live gibt es dort keine Datei (404), der Abruf als Googlebot und GoogleOther liefert 200; die Vorlage ergänzt nur den Verweis auf die Sitemap.
 2. In der Google Search Console die Domain bestätigen, `sitemap.xml` einreichen und `buch.html` per URL-Prüfung zur Indexierung anmelden.
 3. Nach dem Upload prüfen: `curl -s https://berndmarnau.de/relingit/buch.html | grep -c "Kaffeeecke"` liefert mindestens 1.
