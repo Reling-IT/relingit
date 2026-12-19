@@ -6,6 +6,7 @@ KI-Abrufer ohne JavaScript sehen dort nur „Geschichte wird geladen …“
 (Befund 19.12.2026, docs/AUFFINDBARKEIT.md). Dieses Skript schreibt deshalb:
 
   buch.html                    ganze Geschichte als einfache HTML-Seite
+  ueber.html                   Über das Buch: Einordnung, Aufbau, Figuren, Film, Podcast
   geschichten/index.html       Übersicht aller Geschichten mit Kurztext
   geschichten/<kennung>.html   eine Seite je Geschichte (stabile Adresse)
   geschichten/kennungen.txt    vergebene Kennungen; keine darf entfallen
@@ -48,6 +49,31 @@ BOOK_TEASER = (
     "Geschichten aus dem Alltag des Systemhauses Reling IT, mit echtem Bezug "
     "zur Technik dahinter."
 )
+# Einordnung für Unbekannte: Worum geht es, was ist erfunden, wofür ist es gedacht?
+EINORDNUNG = (
+    "Frei erfundene Kurzgeschichten von Bernd Marnau über Reling IT, ein fiktives "
+    "IT-Systemhaus mit zehn Leuten, in dem zwei KI-Assistenten mitarbeiten, aber nie "
+    "entscheiden. Geschrieben als Begleitmaterial für Workshops zu KI im Arbeitsalltag; "
+    "ein zweiter Teil zeigt die reale Technik dahinter."
+)
+# Antwort auf die Abnahmefrage „Worum geht es bei Reling IT (relingit)?“ (Bernd 19.12.2026).
+FRAGEN = [
+    ("Worum geht es bei Reling IT (relingit)?",
+     "Reling IT, kurz relingit, ist das Projekt hinter „Die Fahrt zum Kunden“, einer Reihe frei "
+     "erfundener Kurzgeschichten von Bernd Marnau. Erzählt wird vom Alltag in einem fiktiven "
+     "IT-Systemhaus mit zehn Leuten, in dem die KI-Assistenten Navis und Lumen mitarbeiten: Sie "
+     "bereiten Kundentermine vor, finden Antworten in Berichten und weisen auf offene Punkte hin, "
+     "doch entscheiden dürfen nur die Menschen. Die Geschichten sind Begleitmaterial für Workshops "
+     "zu KI im Arbeitsalltag; ein zweiter Teil erklärt die reale Technik dahinter. Dazu gibt es einen "
+     "Trailer, einen Podcast mit drei Folgen, ein PDF und ein Workshop-Handout."),
+    ("Ist Reling IT eine echte Firma?",
+     "Nein. Reling IT, die Kunden und alle Personen sind frei erfunden. Real sind die Konzepte "
+     "Navis, Lumen und die KI-Zentrale aus einer laufenden KI-Strategie sowie das "
+     "AVKK-Delegationsmodell, das im Buch als Coaching-Thema vorkommt."),
+    ("Wo kann ich die Geschichten lesen?",
+     "Kostenlos auf berndmarnau.de/relingit: als ganze Geschichte im Browser, als PDF oder "
+     "jede Geschichte einzeln unter berndmarnau.de/relingit/geschichten/."),
+]
 VOID = {"img", "br", "hr", "meta", "link", "input", "source", "wbr", "col",
         "area", "base", "embed", "param", "track"}
 PART_LABEL = {"geschichte": "Die Geschichten", "bezug": "Realer Bezug", "anhang": "Anhang"}
@@ -81,6 +107,7 @@ class Scanner(HTMLParser):
         self.stack: list[tuple[str, dict, int]] = []
         self.wrap_depth: int | None = None
         self.units: list[Unit] = []
+        self.untitled: list[Unit] = []
         self.open_units: dict[int, Unit] = {}
         self.h2_unit: Unit | None = None
         self.h2_depth: int | None = None
@@ -149,6 +176,8 @@ class Scanner(HTMLParser):
                 unit.end = end
                 if unit.title and unit.id:
                     self.units.append(unit)
+                elif not unit.title:
+                    self.untitled.append(unit)
             if open_tag == tag:
                 break
 
@@ -330,13 +359,14 @@ def build(root: Path) -> dict[str, bytes]:
     book_nav = ('<nav class="statisch-nav" aria-label="Navigation">'
                 '<a href="index.html">Startseite Reling IT</a>'
                 '<a href="geschichten/index.html">Alle Geschichten einzeln</a>'
+                '<a href="ueber.html">Über das Buch</a>'
                 '<a href="story/current/geschichte.pdf">PDF</a></nav>')
     book_ld = dict(book_ld_base, **{"@context": "https://schema.org", "datePublished": date_iso,
-                                    "description": BOOK_TEASER,
+                                    "description": f"{EINORDNUNG} {BOOK_TEASER}",
                                     "hasPart": [{"@type": "Chapter", "name": u.title,
                                                  "url": f"{BASE_URL}geschichten/{u.slug}.html"}
                                                 for u in units]})
-    book = (page_head(f"{BOOK_TITLE} – die ganze Geschichte | Reling IT", BOOK_TEASER, book_url,
+    book = (page_head(f"{BOOK_TITLE} – die ganze Geschichte | Reling IT", shorten(EINORDNUNG, 200), book_url,
                       "assets/css/buch.css", "assets/img/favicon.png", "book", book_ld)
             + f"<body>\n{book_nav}\n{body}\n{book_nav}\n</body>\n</html>\n")
     out["buch.html"] = book.encode("utf-8")
@@ -346,16 +376,16 @@ def build(root: Path) -> dict[str, bytes]:
     out[CSS_FILE] = ("/* Erzeugt von scripts/web/build_static_pages.py aus der Buchfassung. Nicht von Hand ändern. */\n"
                      + rewrite_fonts(css_raw, "../fonts/") + "\n" + NAV_CSS).encode("utf-8")
 
-    def rewrite_links(markup: str, unit: Unit) -> str:
+    def rewrite_links(markup: str, unit: Unit | None, pages: str = "", book: str = "../buch.html") -> str:
         def replace(match: re.Match) -> str:
             target = match.group(2)
             owner = id_to_unit.get(target)
-            if owner is unit:
+            if owner is not None and owner is unit:
                 return match.group(0)
             if owner is not None:
                 anchor = "" if target == owner.id else f"#{target}"
-                return f'{match.group(1)}{owner.slug}.html{anchor}{match.group(3)}'
-            return f'{match.group(1)}../buch.html#{target}{match.group(3)}'
+                return f'{match.group(1)}{pages}{owner.slug}.html{anchor}{match.group(3)}'
+            return f'{match.group(1)}{book}#{target}{match.group(3)}'
         return re.sub(r'(\bhref\s*=\s*["\'])#([^"\']+)(["\'])', replace, markup)
 
     for index, unit in enumerate(units):
@@ -384,6 +414,8 @@ def build(root: Path) -> dict[str, bytes]:
                 + f'<p class="statisch-teaser">{html.escape(teaser)}</p>\n'
                 + markup + "\n</div>\n"
                 + f'<nav class="statisch-nav" aria-label="Weiterlesen">{prev_link}{next_link}</nav>\n'
+                + f'<p class="statisch-nav statisch-einordnung">{html.escape(EINORDNUNG)} '
+                  '<a href="../ueber.html">Über das Buch</a></p>\n'
                 + "</body>\n</html>\n")
         out[f"geschichten/{unit.slug}.html"] = page.encode("utf-8")
 
@@ -399,7 +431,7 @@ def build(root: Path) -> dict[str, bytes]:
         sections.append(f'<h2 id="{kind}">{PART_LABEL[kind]}</h2>\n<ul class="statisch-liste">\n{lines}\n</ul>')
     overview_url = f"{BASE_URL}geschichten/index.html"
     overview_ld = dict(book_ld, url=overview_url)
-    overview = (page_head(f"Alle Geschichten | {BOOK_TITLE}", BOOK_TEASER, overview_url, css_sub,
+    overview = (page_head(f"Alle Geschichten | {BOOK_TITLE}", shorten(EINORDNUNG, 200), overview_url, css_sub,
                           "../assets/img/favicon.png", "website", overview_ld)
                 + "<body>\n<nav class=\"statisch-nav\" aria-label=\"Navigation\">"
                   "<a href=\"../index.html\">Startseite Reling IT</a>"
@@ -409,8 +441,15 @@ def build(root: Path) -> dict[str, bytes]:
                 + f"<h1>{BOOK_TITLE}</h1>\n"
                 + f'<p class="statisch-kopf">Version {version} vom {date_de} · {AUTHOR}</p>\n'
                 + f'<p class="statisch-teaser">{html.escape(BOOK_TEASER)}</p>\n'
+                + f'<p>{html.escape(EINORDNUNG)} <a href="../ueber.html">Mehr über das Buch, die Figuren, Film und Podcast</a>.</p>\n'
                 + "\n".join(sections) + "\n</div>\n</body>\n</html>\n")
     out["geschichten/index.html"] = overview.encode("utf-8")
+
+    # --- Über das Buch: Einordnung, Aufbau, Figuren, Film, Podcast ---------
+    landing_path = root / "index.html"
+    landing = landing_path.read_text(encoding="utf-8") if landing_path.is_file() else ""
+    out["ueber.html"] = build_about(text, landing, scanner.untitled, units, version, date_de, date_iso,
+                                    book_ld_base, images, rewrite_links).encode("utf-8")
 
     # --- Kennungen, Bilder, Sitemap ---------------------------------------
     out[KENNUNGEN_FILE] = ("# Vergebene Kennungen = stabile Adressen geschichten/<kennung>.html.\n"
@@ -418,9 +457,10 @@ def build(root: Path) -> dict[str, bytes]:
                            + "\n".join(kennungen) + "\n").encode("utf-8")
     for name, data in images.items():
         out[name] = data
-    urls = ["index.html", "buch.html", "geschichten/index.html"]
+    urls = ["index.html", "ueber.html", "buch.html", "geschichten/index.html"]
     urls += [f"geschichten/{u.slug}.html" for u in units]
-    urls += ["story/current/geschichte.pdf"]
+    urls += ["story/current/geschichte.pdf", "story/current/workshop-handout.html",
+             "story/current/workshop-handout.pdf"]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path in urls:
@@ -428,6 +468,151 @@ def build(root: Path) -> dict[str, bytes]:
     sitemap.append("</urlset>")
     out["sitemap.xml"] = ("\n".join(sitemap) + "\n").encode("utf-8")
     return out
+
+
+def iso_duration(text: str) -> str:
+    minutes = re.search(r"(\d+)\s*Minuten?", text)
+    seconds = re.search(r"(\d+)\s*Sekunden?", text)
+    return f"PT{int(minutes.group(1)) if minutes else 0}M{int(seconds.group(1)) if seconds else 0}S"
+
+
+def landing_media(landing: str) -> tuple[list[dict], list[dict], dict]:
+    """Liest Trailer und Podcastfolgen aus index.html (einzige Pflegestelle)."""
+    videos = []
+    trailer = re.search(r'<section class="trailer"[\s\S]*?</section>', landing)
+    if trailer:
+        block = trailer.group(0)
+        title = re.search(r"<h2[^>]*>([\s\S]*?)</h2>", block)
+        intro = re.search(r"<h2[\s\S]*?</h2>\s*<p>([\s\S]*?)</p>", block)
+        src = re.search(r'<video[^>]*controls[\s\S]*?<source src="([^"]+)"', block)
+        poster = re.search(r'<video[^>]*controls[^>]*poster="([^"]+)"', block)
+        caption = re.search(r"<figcaption>([\s\S]*?)</figcaption>", block)
+        if title and src:
+            videos.append({"name": plain_text(title.group(1)), "description": plain_text(intro.group(1)) if intro else "",
+                           "src": src.group(1), "poster": poster.group(1) if poster else "",
+                           "caption": plain_text(caption.group(1)) if caption else "",
+                           "duration": iso_duration(caption.group(1)) if caption else ""})
+    episodes = []
+    for card in re.finditer(r'<article class="audio-card">([\s\S]*?)</article>', landing):
+        block = card.group(1)
+        number = re.search(r'<span class="episode-number">(\d+)</span>', block)
+        title = re.search(r"<strong>([\s\S]*?)</strong><span>([^<]+)</span>", block)
+        summary = re.search(r'<p class="episode-summary">([\s\S]*?)</p>', block)
+        src = re.search(r'<source src="([^"]+)"', block)
+        size = re.search(r"<span>(MP3 · [^<]+)</span>", block)
+        if number and title and src:
+            episodes.append({"number": int(number.group(1)), "name": plain_text(title.group(1)),
+                             "length": plain_text(title.group(2)), "duration": iso_duration(title.group(2)),
+                             "description": plain_text(summary.group(1)) if summary else "",
+                             "src": src.group(1), "size": plain_text(size.group(1)) if size else ""})
+    podcast = {}
+    intro = re.search(r'<p class="podcast-intro">([\s\S]*?)</p>', landing)
+    note = re.search(r'<p class="source-note">([\s\S]*?)</p>', landing)
+    cover = re.search(r'<figure class="podcast-visual">\s*<img src="([^"]+)"', landing)
+    if intro:
+        podcast = {"description": plain_text(intro.group(1)), "note": plain_text(note.group(1)) if note else "",
+                   "cover": cover.group(1) if cover else ""}
+    return videos, episodes, podcast
+
+
+def build_about(text, landing, untitled, units, version, date_de, date_iso, book_ld_base,
+                images, rewrite_links) -> str:
+    def box(marker: str) -> str:
+        for unit in untitled:
+            markup = text[unit.start:unit.end]
+            if marker in markup:
+                return extract_images(rewrite_links(markup, None, "geschichten/", "buch.html"), images, "")
+        return ""
+
+    einordnung_box = box("Zur Einordnung:")
+    aufbau_box = box("Aufbau in zwei Teilen:")
+    ausgangslage_box = box("Ausgangslage:")
+    personen_box = box('id="kap-personen"')
+    people = []
+    for match in re.finditer(r'<div class="name">([^<]+)</div>\s*<div class="role">([^<]+)</div>', personen_box):
+        people.append((html.unescape(match.group(1)).strip(), html.unescape(match.group(2)).strip()))
+    videos, episodes, podcast = landing_media(landing)
+    url = BASE_URL + "ueber.html"
+
+    parts = []
+    for kind in ("geschichte", "bezug", "anhang"):
+        items = [u for u in units if u.kind == kind]
+        if items:
+            links = ", ".join(f'<a href="geschichten/{u.slug}.html">{html.escape(u.title)}</a>' for u in items)
+            parts.append(f"<li><b>{PART_LABEL[kind]}</b> ({len(items)}): {links}</li>")
+
+    media = []
+    for video in videos:
+        media.append(f'<h3>{html.escape(video["name"])}</h3>\n<p>{html.escape(video["description"])}</p>\n'
+                     f'<p><a href="{video["src"]}">Film ansehen (MP4)</a> · {html.escape(video["caption"])}. '
+                     'Die Texte im Film stehen zum Nachlesen auf der <a href="index.html#trailer">Startseite</a>.</p>')
+    if episodes:
+        rows = "\n".join(
+            f'<li><b>Folge {e["number"]:02d}: {html.escape(e["name"])}</b> ({html.escape(e["length"])}). '
+            f'{html.escape(e["description"])} <a href="{e["src"]}">Anhören (MP3)</a></li>' for e in episodes)
+        media.append(f'<h3>Podcast: {len(episodes)} Folgen</h3>\n<p>{html.escape(podcast.get("description", ""))}</p>\n'
+                     f'<ul class="statisch-liste">\n{rows}\n</ul>\n<p>{html.escape(podcast.get("note", ""))}</p>')
+    media.append('<h3>Zum Lesen und Mitnehmen</h3>\n<ul class="statisch-liste">'
+                 '<li><a href="buch.html">Die ganze Geschichte als Webseite</a></li>'
+                 '<li><a href="story/current/geschichte.pdf">Die ganze Geschichte als PDF</a></li>'
+                 '<li><a href="story/current/workshop-handout.html">Workshop-Handout</a> '
+                 '(<a href="story/current/workshop-handout.pdf">PDF</a>)</li>'
+                 '<li><a href="lesen.html">Leseansicht mit Inhaltsverzeichnis</a></li></ul>')
+
+    characters = [{"@type": "Person", "name": name, "description": f"Fiktive Figur: {role}"}
+                  for name, role in people if name not in ("Navis", "Lumen")]
+    concepts = [{"@type": "Thing", "name": name, "description": f"{role}; reales Konzept aus der KI-Strategie, im Buch als Figur"}
+                for name, role in people if name in ("Navis", "Lumen")]
+    graph = [dict(book_ld_base, **{"@id": BASE_URL + "buch.html#buch", "datePublished": date_iso,
+                                   "description": EINORDNUNG, "character": characters, "about": concepts,
+                                   "workExample": [{"@type": "Book", "bookFormat": "https://schema.org/EBook",
+                                                    "url": BASE_URL + "buch.html"},
+                                                   {"@type": "DigitalDocument", "encodingFormat": "application/pdf",
+                                                    "url": BASE_URL + "story/current/geschichte.pdf"}]})]
+    for video in videos:
+        entry = {"@type": "VideoObject", "name": video["name"], "description": video["description"],
+                 "contentUrl": BASE_URL + video["src"], "uploadDate": date_iso, "inLanguage": "de"}
+        if video["poster"]:
+            entry["thumbnailUrl"] = BASE_URL + video["poster"]
+        if video["duration"]:
+            entry["duration"] = video["duration"]
+        graph.append(entry)
+    if episodes:
+        series = {"@type": "PodcastSeries", "@id": url + "#podcast", "name": f"{BOOK_TITLE} – Podcast",
+                  "description": podcast.get("description", ""), "url": BASE_URL + "index.html#podcast",
+                  "inLanguage": "de"}
+        if podcast.get("cover"):
+            series["image"] = BASE_URL + podcast["cover"]
+        graph.append(series)
+        for e in episodes:
+            graph.append({"@type": "PodcastEpisode", "name": e["name"], "episodeNumber": e["number"],
+                          "description": e["description"], "timeRequired": e["duration"],
+                          "partOfSeries": {"@id": url + "#podcast"}, "inLanguage": "de",
+                          "associatedMedia": {"@type": "MediaObject", "contentUrl": BASE_URL + e["src"],
+                                              "encodingFormat": "audio/mpeg"}})
+    graph.append({"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": frage, "acceptedAnswer": {"@type": "Answer", "text": antwort}}
+        for frage, antwort in FRAGEN]})
+    ld = {"@context": "https://schema.org", "@graph": graph}
+    faq = "\n".join(f"<h3>{html.escape(frage)}</h3>\n<p>{html.escape(antwort)}</p>" for frage, antwort in FRAGEN)
+
+    nav = ('<nav class="statisch-nav" aria-label="Navigation"><a href="index.html">Startseite Reling IT</a>'
+           '<a href="buch.html">Die ganze Geschichte</a><a href="geschichten/index.html">Alle Geschichten einzeln</a></nav>')
+    return (page_head(f"Über das Buch: {BOOK_TITLE} – Figuren, Aufbau, Film und Podcast", shorten(EINORDNUNG, 200),
+                      url, "assets/css/buch.css", "assets/img/favicon.png", "website", ld)
+            + "<body>\n" + nav + '\n<div class="wrap">\n'
+            + f"<h1>Über das Buch: {BOOK_TITLE}</h1>\n"
+            + f'<p class="statisch-kopf">Version {version} vom {date_de} · {AUTHOR}</p>\n'
+            + f'<p class="statisch-teaser">{html.escape(EINORDNUNG)}</p>\n'
+            + f"<p>{html.escape(BOOK_TEASER)}</p>\n"
+            + '<h2 id="kurz-erklaert">Kurz erklärt</h2>\n' + faq + "\n"
+            + '<h2 id="einordnung">Was erfunden ist und was real</h2>\n' + einordnung_box + "\n"
+            + '<h2 id="ausgangslage">Ausgangslage</h2>\n' + ausgangslage_box + "\n"
+            + '<h2 id="aufbau">Aufbau</h2>\n' + aufbau_box + "\n"
+            + f'<ul class="statisch-liste">\n{"".join(parts)}\n</ul>\n'
+            + '<h2 id="figuren">Wer vorkommt</h2>\n' + personen_box + "\n"
+            + '<h2 id="medien">Film, Podcast und Downloads</h2>\n' + "\n".join(media) + "\n"
+            + "</div>\n" + nav + "\n</body>\n</html>\n")
 
 
 def normalized(data: bytes, name: str) -> bytes:

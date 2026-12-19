@@ -577,7 +577,8 @@ foreach ($htmlFile in $htmlFiles) {
         $cleanReference = ($reference -split '[?#]')[0]
         if ([string]::IsNullOrWhiteSpace($cleanReference)) { continue }
         # Nur die bekannten, bewusst nicht versionierten Podcast-Dateien (siehe oben).
-        if ($relativeHtmlPath -eq "index.html" -and $cleanReference -in $podcastMissing) { continue }
+        # ueber.html (statische Seiten, docs/AUFFINDBARKEIT.md) verlinkt dieselben Folgen.
+        if ($relativeHtmlPath -in @("index.html", "ueber.html") -and $cleanReference -in $podcastMissing) { continue }
         $resolved = Join-Path -Path $htmlFile.DirectoryName -ChildPath $cleanReference
         if (-not (Test-Path -LiteralPath $resolved)) {
             $failures.Add("Fehlender lokaler Verweis in ${relativeHtmlPath}: $reference")

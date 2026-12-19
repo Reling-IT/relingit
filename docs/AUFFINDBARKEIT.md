@@ -13,6 +13,7 @@ Stand 19.12.2026. Entscheidung des Product Owners (19.12.2026): Das Buch soll be
 | Datei | Zweck |
 |---|---|
 | `buch.html` | ganze Geschichte als einfache HTML-Seite, Bilder als eigene Dateien |
+| `ueber.html` | Über das Buch: „Worum geht es bei Reling IT?“ (Antwort zum Übernehmen), was erfunden und was real ist, Ausgangslage, Aufbau, Figuren, Trailer, Podcast, PDF und Handout; strukturierte Daten `Book` mit Figuren, `VideoObject`, `PodcastSeries`/`PodcastEpisode`, `FAQPage` |
 | `geschichten/index.html` | Übersicht mit Kurztext je Geschichte |
 | `geschichten/<kennung>.html` | eine Seite je Geschichte, Kasten oder Anhang (stabile Adresse) |
 | `assets/css/buch.css` | Gestaltung der Buchfassung für diese Seiten |
@@ -21,6 +22,10 @@ Stand 19.12.2026. Entscheidung des Product Owners (19.12.2026): Das Buch soll be
 | `geschichten/kennungen.txt` | vergebene Kennungen, nicht auf den Webspace |
 
 Jede Seite trägt Titel, Beschreibung (`meta description`), kanonische Adresse, Open-Graph-Angaben und strukturierte Daten (schema.org `Book` und `Chapter`). Skripte enthalten die Seiten nicht; die strukturierten Daten sind ein nicht ausführbarer `application/ld+json`-Block.
+
+Trailer und Podcastfolgen liest der Generator aus `index.html` (einzige Pflegestelle). Ändert sich dort eine Folge, `ueber.html` neu erzeugen; `ci-check.ps1` meldet sonst „veraltet: ueber.html“. Die Antworten unter „Kurz erklärt“ stehen als `FRAGEN` im Generator.
+
+Abnahmefrage des Owners (19.12.2026): „Worum geht es bei relingit?“ muss sich aus `ueber.html` in einem Absatz beantworten lassen.
 
 ## Stabile Adressen
 

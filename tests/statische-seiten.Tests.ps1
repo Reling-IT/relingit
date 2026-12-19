@@ -27,7 +27,7 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         # Kopie der Eingaben und erzeugten Dateien, damit Fehlerfälle das Projekt nicht berühren.
         function New-Kopie([string]$Name) {
             $ziel = Join-Path $TestDrive $Name
-            foreach ($relativ in @("story/current/fahrt-zum-kunden.html", "geschichten", "assets/img/buch", "assets/css/buch.css", "buch.html", "sitemap.xml")) {
+            foreach ($relativ in @("story/current/fahrt-zum-kunden.html", "geschichten", "assets/img/buch", "assets/css/buch.css", "buch.html", "ueber.html", "sitemap.xml", "index.html")) {
                 $quelle = Join-Path $script:RepoRoot $relativ
                 $zielPfad = Join-Path $ziel $relativ
                 New-Item -ItemType Directory -Path (Split-Path -Parent $zielPfad) -Force | Out-Null
@@ -64,6 +64,17 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         foreach ($stelle in @("Kaffeeecke", "Die veralteten Daten", "Versionshistorie")) {
             if ($buch -notmatch [regex]::Escape($stelle)) { throw "Buchtext unvollständig, fehlt: $stelle" }
         }
+    }
+
+    It "beantwortet auf ueber.html die Frage, worum es geht, mit Figuren, Film und Podcast" {
+        $ueber = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot "ueber.html") -Encoding utf8
+        foreach ($stelle in @("Worum geht es bei Reling IT (relingit)?", "frei erfundener Kurzgeschichten", "Workshops zu KI im Arbeitsalltag",
+                              "Ist Reling IT eine echte Firma?", '"@type": "FAQPage"', '"@type": "PodcastEpisode"', '"@type": "VideoObject"',
+                              "Petra Reling", "Mira Solken", "Nora Yildiz")) {
+            if ($ueber -notmatch [regex]::Escape($stelle)) { throw "ueber.html ohne: $stelle" }
+        }
+        $sitemap = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot "sitemap.xml") -Encoding utf8
+        if ($sitemap -notmatch [regex]::Escape("<loc>https://berndmarnau.de/relingit/ueber.html</loc>")) { throw "Sitemap ohne ueber.html" }
     }
 
     It "bricht ab, wenn eine veröffentlichte Kennung entfällt" {

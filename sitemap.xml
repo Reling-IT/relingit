@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://berndmarnau.de/relingit/index.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://berndmarnau.de/relingit/ueber.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://berndmarnau.de/relingit/buch.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://berndmarnau.de/relingit/geschichten/index.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://berndmarnau.de/relingit/geschichten/kaffeeecke.html</loc><lastmod>2026-12-09</lastmod></url>
@@ -42,4 +43,6 @@
   <url><loc>https://berndmarnau.de/relingit/geschichten/projektarbeit.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://berndmarnau.de/relingit/geschichten/versionen.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://berndmarnau.de/relingit/story/current/geschichte.pdf</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://berndmarnau.de/relingit/story/current/workshop-handout.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://berndmarnau.de/relingit/story/current/workshop-handout.pdf</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

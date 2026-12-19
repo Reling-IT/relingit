@@ -73,12 +73,12 @@ $publicFiles = @(
 )
 
 # Statische Seiten für Suchmaschinen und Verweise (docs/AUFFINDBARKEIT.md):
-# buch.html, sitemap.xml, die Gestaltung und alle erzeugten Dateien unter
+# buch.html, ueber.html, sitemap.xml, die Gestaltung und alle erzeugten Dateien unter
 # geschichten/ und assets/img/buch/. Ob sie zur Buchfassung passen, hat
 # ci-check.ps1 oben bereits geprüft. kennungen.txt und teaser.json sind
 # Arbeitsdateien und gehören nicht auf den Webspace.
 if (Test-Path -LiteralPath (Join-Path $projectRoot "buch.html") -PathType Leaf) {
-    $publicFiles += @("buch.html", "sitemap.xml", "assets/css/buch.css")
+    $publicFiles += @("buch.html", "ueber.html", "sitemap.xml", "assets/css/buch.css")
     foreach ($staticDirectory in @("geschichten", "assets/img/buch")) {
         $staticPath = Join-Path $projectRoot $staticDirectory
         if (-not (Test-Path -LiteralPath $staticPath -PathType Container)) { continue }

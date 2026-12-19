@@ -20,7 +20,7 @@ Folgende Dateien und Ordner in das Zielverzeichnis der Domain kopieren:
 - `admin.html`
 - `impressum.html`
 - `datenschutz.html`
-- `buch.html`, `sitemap.xml` und der Ordner `geschichten` ohne `kennungen.txt` und `teaser.json` (statische Seiten für Suchmaschinen, siehe [AUFFINDBARKEIT.md](AUFFINDBARKEIT.md))
+- `buch.html`, `ueber.html`, `sitemap.xml` und der Ordner `geschichten` ohne `kennungen.txt` und `teaser.json` (statische Seiten für Suchmaschinen, siehe [AUFFINDBARKEIT.md](AUFFINDBARKEIT.md))
 
 Nicht auf den Webspace gehören `.git`, `.github`, `archive`, `docs`, `ideen`, `output`, `scripts`, `source`, `supabase`, `tests`, `tmp`, `README.md`, `LICENSE`, `.gitignore`, `.gitattributes` und `repo-aktualisieren.ps1`. Am sichersten ist es, nur den Inhalt des FTP-Pakets zu übertragen (siehe [FTP-Paket hochladen](#ftp-paket-hochladen)).
 
