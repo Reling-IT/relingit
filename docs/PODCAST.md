@@ -22,12 +22,12 @@ die vier Folgen von Oktober 2026; die alten bleiben im Release
 
 | Folge | Datei (Einbindungspfad) | Größe | SHA-256 |
 |---|---|---|---|
-| 01 Echte KI-Praxis statt Hollywood-Hype (18:08) | `assets/audio/v1-43-01-ki-praxis-statt-hype.mp3` | 17 418 861 B (16,6 MiB) | `6586bbf342ebabe5277e05eb129577ade934616c57bc5d525deb19318c2ae112` |
-| 02 Ein vergessener Klick zerstört den KI-Kontext (14:03) | `assets/audio/v1-43-02-vergessener-klick.mp3` | 13 499 240 B (12,9 MiB) | `9b487d9678fc18fa849fe2ac2524a81cb4054fce03154a58a8347af14c0167d8` |
-| 03 Die gefährliche Illusion grüner IT-Haken (14:21) | `assets/audio/v1-43-03-gruene-haken.mp3` | 13 788 050 B (13,1 MiB) | `1035cdf49a0292e8228cb9fc7f8383df852751064e98d06c3cd44eb85aedba9a` |
+| 01 Echte KI-Praxis statt Hollywood-Hype (18:08) | `assets/audio/v1-43-01-ki-praxis-statt-hype.mp3` | 17 413 059 B (16,6 MiB) | `55ad7d401c41c41fc960a719e6e9874a9b3fd2a4389661ec61b605d7ac80bef4` |
+| 02 Ein vergessener Klick zerstört den KI-Kontext (14:03) | `assets/audio/v1-43-02-vergessener-klick.mp3` | 13 493 438 B (12,9 MiB) | `595d3ea9967afe0a87c0ff0b3f84f8ba0e5c13e70e0c7c39bde2020090150246` |
+| 03 Die gefährliche Illusion grüner IT-Haken (14:21) | `assets/audio/v1-43-03-gruene-haken.mp3` | 13 782 248 B (13,1 MiB) | `a0492bcce0845d8251e54200567c1f53f08a7d85d7973d6428bfb02cdfdee439` |
 | Cover | `assets/img/reling-it-podcast-cover.png` | 1 005 947 B | `6068294ea84e215e20d265d949b32d01f024cd4d9a7cbfee832b9d4be28d9edd` |
 
-Quelle: NotebookLM-Export als M4A (AAC, 44,1 kHz, mono, rund 98 kbit/s) vom 18.12.2026, mit ffmpeg (libmp3lame) nach MP3 mit 128 kbit/s mono umgewandelt, Metadaten entfernt; Dauer per ffprobe, abgerundet. Die Ablage im Claude-Projekt ergänzt beim Speichern ein C2PA-Herkunftsmanifest (ID3-Rahmen GEOB, rund 5,8 KB); Größe und Prüfsumme gelten für diese Ablagefassung. Die MP3 sind nicht reproduzierbar neu erzeugbar: für den Paketbau genau diese Dateien verwenden (Ablage im Claude-Projekt, später Release `podcast-2026-12`). Die Seite nennt Dezimal-MB. Beim Upload der Reihe v1.43 die vier alten MP3
+Quelle: NotebookLM-Export als M4A (AAC, 44,1 kHz, mono, rund 98 kbit/s) vom 18.12.2026, mit ffmpeg (libmp3lame) nach MP3 mit 128 kbit/s mono umgewandelt, Metadaten entfernt; Dauer per ffprobe, abgerundet. Größe und Prüfsumme gelten für die Fassung vom 19.12.2026, aus denselben M4A lokal neu umgewandelt (ffmpeg 9.1: `-map 0:a:0 -vn -map_metadata -1 -map_chapters -1 -c:a libmp3lame -b:a 128k -ac 1 -ar 44100`). Sie ersetzt die Fassung vom 18.12.2026 aus der Ablage im Claude-Projekt; diese trägt zusätzlich ein C2PA-Herkunftsmanifest (ID3-Rahmen GEOB, rund 5,8 KB) und passt nicht zu den Prüfsummen. Andere ffmpeg-Versionen können andere Bytes erzeugen: für den Paketbau genau diese Dateien verwenden (`assets/audio/` im Arbeitsklon, später Release `podcast-2026-12`). Die Seite nennt Dezimal-MB. Beim Upload der Reihe v1.43 die vier alten MP3
 auf dem Server löschen (siehe Upload-Checkliste); danach
 `pruefe-podcast-live.ps1` ausführen.
 

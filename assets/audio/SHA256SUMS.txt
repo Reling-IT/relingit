@@ -1,9 +1,9 @@
 # SHA-256-Prüfsummen und Größen der drei Podcast-MP3 zu v1.43 (Dateien nicht im Repository, siehe docs/PODCAST.md).
 # Prüfen im Ordner assets/audio: sha256sum -c SHA256SUMS.txt
 # scripts/build-upload.ps1 prüft die Prüfsummen vor dem Paketbau, scripts/pruefe-podcast-live.ps1 die Größen live.
-# groesse 17418861 v1-43-01-ki-praxis-statt-hype.mp3
-# groesse 13499240 v1-43-02-vergessener-klick.mp3
-# groesse 13788050 v1-43-03-gruene-haken.mp3
-6586bbf342ebabe5277e05eb129577ade934616c57bc5d525deb19318c2ae112  v1-43-01-ki-praxis-statt-hype.mp3
-9b487d9678fc18fa849fe2ac2524a81cb4054fce03154a58a8347af14c0167d8  v1-43-02-vergessener-klick.mp3
-1035cdf49a0292e8228cb9fc7f8383df852751064e98d06c3cd44eb85aedba9a  v1-43-03-gruene-haken.mp3
+# groesse 17413059 v1-43-01-ki-praxis-statt-hype.mp3
+# groesse 13493438 v1-43-02-vergessener-klick.mp3
+# groesse 13782248 v1-43-03-gruene-haken.mp3
+55ad7d401c41c41fc960a719e6e9874a9b3fd2a4389661ec61b605d7ac80bef4  v1-43-01-ki-praxis-statt-hype.mp3
+595d3ea9967afe0a87c0ff0b3f84f8ba0e5c13e70e0c7c39bde2020090150246  v1-43-02-vergessener-klick.mp3
+a0492bcce0845d8251e54200567c1f53f08a7d85d7973d6428bfb02cdfdee439  v1-43-03-gruene-haken.mp3
