@@ -67,32 +67,41 @@ Wochenziel (Product Owner, 13.12.2026; Vorgriff auf ADG #91, Übernahme offen): 
 
 Tagesabschluss-Bericht TA-12 (Product Owner, 13.12.2026, Entscheidung F-030 der Planungssitzung Meta; Vorschlag ADG #85, Abschnitt 5, Übernahme in `SITZUNGSROUTINE.md` offen): Jeder Tagesabschluss legt am Ende des Protokolls `reports/TAGESBERICHT-JJJJ-MM-TT.md` auf `ops/reports` (Profil `protokoll`) zusätzlich einen YAML-Block `tagesabschluss_bericht` ab, damit die Planungssitzung und die projektübergreifende Übersicht ihn aus Git lesen. Pflichtfelder: `projekt`, `datum`, `stand` (ISO-8601 mit Zone), `auftrag` (Quelle des Auftrags: Arbeitspaket mit Pfad und Commit, sonst Datum und Ort des Auftrags im Chat, sonst `ohne Auftrag`), `soll_ist` (je Block oder Auftragspunkt: `block`, `stand` = erfuellt, teilweise, offen, verschoben oder entfallen, `beleg`, bei teilweise und offen `rest`), `ungeplant`, `zielcheck_eingehalten` (ja oder nein mit Grund), `offene_fragen`; außerdem `zielbezug` und `technische_schulden` (wie die gleichnamigen Zeilen im Bericht); weitere Felder nach ADG #85 dürfen folgen. Dieser Block steht zusätzlich zum YAML-Abschluss des Skills; die Grenze „höchstens 15 Zeilen vor dem YAML-Block“ meint den Bericht vor beiden Blöcken. Ein Block ohne Beleg gilt nicht als erfüllt. Der Block enthält nur, was TP-09 und AGT-44 (Entscheidung Product Owner 03.12.2026) erlauben: Rollen, keine Kosten, zu privaten Repositories nur Kurzverweise ohne Nummer oder Commit; vor dem Push `scripts/pruefe-private-verweise.ps1` mit Exit 0. Er muss als YAML lesbar sein. Bei mehreren Tagesabschlüssen am Tag je einer mit Uhrzeit (TP-02); es gilt der letzte. Bis der claude.ai-Skill `tagesabschluss-reling-it` den Block selbst nennt, gilt diese Regel zusätzlich zum Skill.
 
-## Austausch mit Meta über Dropbox (Stand 20.12.2026)
+## Austausch mit Meta über Dropbox (Stand 21.12.2026)
 
 Basis: `C:\Users\bmarn\Dropbox\tools\claude\surface\` („surface“ ist ein historischer Name und gilt für beide PCs).
-Nur diese Ordner; `RECHNER` = `$env:COMPUTERNAME`, `projekt` = Ordnername des Hauptklons, in allen Wegen gleich.
+Nur diese Ordner (Wege A bis E); `RECHNER` = `$env:COMPUTERNAME`, `projekt` = Ordnername des Hauptklons, in allen Wegen gleich.
 Projektwerte: `key: reling`, `projekt: relingit`, Rechner `HUGOSURF2023` (auf einem anderen Rechner dessen Namen einsetzen).
 
-Herkunft: Meta-Auftrag „dropbox“ vom 20.12.2026; ersetzt den Abschnitt „Rückmeldung an Meta“ vom 13.12.2026 (Entscheidung F-031).
+Herkunft: Meta-Aufträge „dropbox“ vom 20.12.2026 und „auftrag-holen“ vom 21.12.2026; ersetzt den Abschnitt „Rückmeldung an Meta“ vom 13.12.2026 (Entscheidung F-031).
 
 | Weg | Ort | Richtung | Regel |
 |---|---|---|---|
-| A Meta-Auftrag | `meta-auftraege\meta-auftrag-reling-JJJJ-MM-TT-<zusatz>.md` | Meta → Projekt | Tagesstart zählt und nennt offene Dateien („Meta-Aufträge: n offen“), bearbeitet wird nach dem Tagesstart-Bericht. Nach `erledigt\` verschieben nur bei Endstatus (erledigt, abgelehnt, entfallen); bei teilweise, wartet, blockiert oder rueckfrage bleibt die Datei liegen. |
-| B Rückmeldung | `rueckmeldungen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | Je bearbeitetem Auftrag ein Eintrag (`datum`, `thema`, `status`, `belege` mit PR und SHA), nur anhängen. Jeder spätere Statuswechsel (z. B. Merge eines Entwurfs-PR) ist ein neuer Eintrag. Vollständiges Format (auch `key`, `kurztext`, `auftrag`): `LIESMICH-muster.yaml.txt` im selben Ordner. |
+| A Meta-Auftrag | `meta-auftraege\meta-auftrag-reling-JJJJ-MM-TT-<zusatz>.md` | Meta → Projekt | Tagesstart zählt und nennt offene Dateien („Meta-Aufträge: n offen“), bearbeitet wird nach dem Tagesstart-Bericht. Nach `erledigt\` verschieben nur bei Endstatus (erledigt, abgelehnt, entfallen, gemergt); bei teilweise, wartet, blockiert oder rueckfrage bleibt die Datei liegen. |
+| B Rückmeldung | `rueckmeldungen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | Je bearbeitetem Auftrag ein Eintrag nach `LIESMICH-muster.yaml.txt` im selben Ordner (`datum`, `key`, `thema`, `status`, `kurztext`, `belege` mit PR und SHA, `auftrag`), nur anhängen. `status`: erledigt, teilweise, wartet, blockiert, abgelehnt, rueckfrage, entfallen, gemergt. Jeder spätere Statuswechsel (z. B. Merge eines Entwurfs-PR) ist ein neuer Eintrag. |
 | C Ideen | `ideen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | ADG SITZUNGSROUTINE, Grundsätze „Rückmeldung an die projektübergreifende Übersicht“: allgemeine Verbesserungen und Widersprüche, Felder datum, art (idee, widerspruch), bereich, titel, beschreibung, nutzen, bezug; nur anhängen; Zeile `Gemeldet an Meta: <titel>`. Nicht während Tagesstart und Wochenstart schreiben, nur im Bericht nennen. |
 | D Übergabe Chat ↔ Code | `uebergabe\<projekt>\von-chat\`, `an-chat\`, `LIESMICH.txt` | beide | **Entfällt** für dieses Projekt (kein Übergabeordner, Stand 21.12.2026). Regeln unten gelten nur, falls der Ordner angelegt wird. |
+| E Sitzungszustand | `projektzustand\HUGOSURF2023_relingit.json` | Projekt → Meta | Schreibt nur der Bereit-Hook (Startskript richtet ihn ein), nie von Hand. Nur Anzeige, nicht führend. |
 
 Übergabe Chat ↔ Code (Weg D, Lernpunkte Yoga-Pilot LU-01 bis LU-04):
 
 - Dateinamen nur `<JJJJ-MM-TT>-<lfd>-<typ>[-N].md`, typ = auftrag, `anlage-<name>`, quittung, fragen, bericht, ergebnis. Gleiche Nummer = gleicher Vorgang.
 - Kopf jeder Auftragsdatei: `vorgang`, `fassung`, `art` (neu, ersetzt, ergaenzt), `gueltig_ab`, `status`. Fehlt `art`, in der Quittung fragen und „ergaenzt“ annehmen.
-- „Auftrag holen“ = ältester Vorgang ohne Quittung mit `gueltig_ab` heute oder früher; `Auftrag holen <JJJJ-MM-TT-lfd>` = genau dieser. Der Tagesstart zählt offene Vorgänge nur und holt sie nicht ab.
+- Wartend ist ein Vorgang ohne Quittung mit `gueltig_ab` heute oder früher. Der Tagesstart zählt offene Vorgänge nur und holt sie nicht ab.
 - Quittung schreiben, bevor die Arbeit beginnt. Jede Freigabe des Product Owners im Code-Chat (Merge, Löschen, Entscheidung) sofort als `<vorgang>-ergebnis-N.md` festhalten: Uhrzeit, PR, Kopf-SHA, Merge-SHA. Vorgänge ohne Auftrag aus dem Chat bekommen lfd 90 ff.
 - Ein Vorgang, der sich erledigt hat, ohne dass er bearbeitet wurde, bekommt eine Quittung mit `status: entfallen` und Grund.
 
+„Auftrag holen“ (Wege A und D, Ergänzung 21.12.2026, Regel AUS-11 im Standardvorschlag zum Austausch, Übernahme offen):
+
+- „Auftrag holen“ ohne Kennung arbeitet in der laufenden Sitzung alle wartenden Vorgänge nacheinander ab, ohne erneute Eingabe: zuerst die Meta-Aufträge dieses Projekts aus `meta-auftraege\` (älteste zuerst), dann die wartenden Vorgänge aus `uebergabe\<projekt>\von-chat\` (falls vorhanden). Vorher nennt die Sitzung die Liste („Auftrag holen: n wartend: …“).
+- Wartend bei Weg A ist jede Datei dieses Projekts im Ordner. Steht ihr letzter Eintrag nach Weg B auf wartet, blockiert oder rueckfrage, nur weiterarbeiten, wenn der Grund entfallen ist.
+- Je Vorgang: Quittung (Weg D) bzw. Nennung (Weg A), Arbeit, Rückmeldung nach Weg B, bei Endstatus nach `erledigt\` verschieben.
+- `Auftrag holen <Kennung>` (Dateiname des Meta-Auftrags oder `JJJJ-MM-TT-lfd`) holt genau diesen einen Vorgang.
+- Anhalten mit `Wartet auf Entscheidung: <Titel>` bei Rückfrage oder nötiger Freigabe, bei der PR-Grenze, beim Budget-Stopp und bei einem Stoppgrund des Projekts; die übrigen Vorgänge bleiben wartend und werden genannt. Die Merge-Freigabe für einen fertigen Entwurfs-PR hält nicht an: Sie wird gesammelt und am Ende je PR einzeln gefragt.
+
 Für alle Wege:
 
-- Ankunft prüfen (Datei da, Zeitstempel plausibel). Netzfehler: 3 Versuche nach 10, 30 und 90 Sekunden, danach „unklar (Netzfehler)“ melden statt abbrechen.
+- Ankunft prüfen (Datei da, Zeitstempel plausibel; wo das Startskript die Ablageliste von Meta mit SHA-256 vergleicht, dessen Warnung im Tagesstart nennen). Netzfehler: 3 Versuche nach 10, 30 und 90 Sekunden, danach „unklar (Netzfehler)“ melden statt abbrechen.
 - Nichts löschen, nichts überschreiben (einzige Ausnahme: Verschieben nach `meta-auftraege\erledigt\`).
 - Keine Zugangsdaten, keine personenbezogenen Daten, keine Kundendaten, keine Kürzel ohne Erklärung. Anlagen nur, wenn nötig, mit SHA-256 im Auftrag.
 - Kein Merge ohne Ja des Product Owners je PR und Head-SHA. Kein Eintrag in der Dropbox ist eine Freigabe.
