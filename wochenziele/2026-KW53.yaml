@@ -12,7 +12,8 @@ status: bestaetigt                # Product Owner im Chat, 21.12.2026 (vorher be
 wochenziel: >-
   Bis Donnerstag, 31.12.2026, ist P1 „Nora I“ (Fassung v1.43 mit drei Podcastfolgen) live:
   Upload am Mo 28.12. nach der Upload-Checkliste v1.43, Live-Prüfung und Tag v1.43 am
-  Upload-Tag. Sonst freiwillig nur Punkte aus docs/vorrat-feiertage.yaml; Standortbestimmung
+  Upload-Tag. Daneben ab 28.12. die interne Arbeitsfassung v1.45 (P2 „Fehler“), nachrangig
+  zum Upload; sonst freiwillig nur Punkte aus docs/vorrat-feiertage.yaml; Standortbestimmung
   am So 03.01.2027 für den Wiedereinstieg am Mo 04.01.2027.
 abnahme: >-
   Upload v1.43 nach reports/UPLOAD-CHECKLISTE-v1.43.md (ops/reports, Fassung vom 22./23.12.)
@@ -29,7 +30,8 @@ bewusst_nicht:
   - Neue Terminplanung bis 03.01.2027 außer Upload P1 (Entscheidung Product Owner 14.12.2026)
   - Veröffentlichungen, Uploads, Merges ohne Freigabe
   - Textänderungen an P1 nach der Sichtung
-  - Arbeit an S2 und P2
+  - Arbeit an S2
+  - Veröffentlichung P2 (Richttermin 14.02.2027); die Arbeitsfassung v1.45 läuft intern
 grund_keines: ''
 vorgeschlagen_am: 2026-12-15
 bestaetigt_am: 2026-12-21         # Product Owner im Chat (Entscheidung Termin 28.12.)
@@ -40,6 +42,12 @@ aenderungen:
     alt: bewusst_keines (Feiertagswoche)
     neu: Wochenziel P1 live bis 31.12.2026, Upload Mo 28.12.2026
     grund: Upload noch 2026 (Product Owner 20.12.2026); Termin nach den Feiertagen gewählt
+    entscheidung: Product Owner im Chat, 21.12.2026
+  - datum: 2026-12-21
+    art: ergaenzung                 # Nebenarbeit, ändert das Wochenziel nicht
+    alt: Keine Arbeit an P2 in KW 53
+    neu: Ab Mo 28.12.2026 interne Arbeitsfassung v1.45 (P2 „Fehler“, M-2), nachrangig zum Upload P1
+    grund: Fortsetzung nach v1.44 (KW 52)
     entscheidung: Product Owner im Chat, 21.12.2026
 rueckblick:
   bewertung: ''
