@@ -359,7 +359,9 @@ if (-not $gitCommand -or -not $baselineLabel) {
 
     $ftpReasons = @()
     $fallbackOnly = @()
-    foreach ($file in (Get-ChangedPublicFiles $baseline $ftpPaths)) {
+    # Arbeitsdateien des Generators gehen nicht ins Paket (Get-PaketDateien) und lösen keinen Upload aus.
+    $arbeitsdateien = @("geschichten/kennungen.txt", "geschichten/teaser.json")
+    foreach ($file in (Get-ChangedPublicFiles $baseline $ftpPaths | Where-Object { $_ -notin $arbeitsdateien })) {
         if (Test-OnlyReleaseValues $baseline $file) { $fallbackOnly += $file } else { $ftpReasons += $file }
     }
     $otherChanged = @()

@@ -433,11 +433,13 @@ def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
                    '<a href="index.html">Alle Geschichten</a>'
                    f'<a href="../buch.html#{unit.id}">An dieser Stelle im ganzen Buch</a>'
                    '<a href="../index.html">Startseite Reling IT</a></nav>')
+        # „frei erfunden“ nur bei Geschichten; „Realer Bezug“ und „Anhang“ sind Sachtexte (ueber.html).
+        fiktion = " · frei erfunden" if unit.kind == "geschichte" else ""
         page = (page_head(f"{unit.title} | {BOOK_TITLE}", teaser, url, css_sub,
                           "../assets/img/favicon.png", "article", ld)
                 + "<body>\n" + top_nav + '\n<main class="wrap">\n'
                 + f'<h1 class="statisch-kopf">{BOOK_TITLE} · {PART_LABEL[unit.kind]}</h1>\n'
-                + f'<p class="statisch-kopf">Version {version} vom {date_de} · {AUTHOR} · frei erfunden</p>\n'
+                + f'<p class="statisch-kopf">Version {version} vom {date_de} · {AUTHOR}{fiktion}</p>\n'
                 + f'<p class="statisch-teaser">{html.escape(teaser)}</p>\n'
                 + markup + "\n</main>\n"
                 + f'<nav class="statisch-nav" aria-label="Weiterlesen">{prev_link}{next_link}</nav>\n'
@@ -687,6 +689,10 @@ def normalized(data: bytes, name: str) -> bytes:
 
 
 def main() -> int:
+    # Umlaute in der Windows-Konsole lesbar ausgeben.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--pruefen", action="store_true", help="nur vergleichen, nichts schreiben")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parents[2]))
@@ -737,6 +743,7 @@ def main() -> int:
             path.write_bytes(data)
     for name in stale:
         (root / name).unlink()
+        print(f"  entfernt: {name}")
     print(f"OK: {len(out)} statische Dateien geschrieben, {len(stale)} veraltete entfernt.")
     return 0
 
