@@ -71,20 +71,22 @@ Tagesabschluss-Bericht TA-12 (Product Owner, 13.12.2026, Entscheidung F-030 der 
 
 Basis: `C:\Users\bmarn\Dropbox\tools\claude\surface\` („surface“ ist ein historischer Name und gilt für beide PCs).
 Nur diese Ordner; `RECHNER` = `$env:COMPUTERNAME`, `projekt` = Ordnername des Hauptklons, in allen Wegen gleich.
-Projektwerte: `key: reling`, `projekt: relingit`, Rechner `HUGOSURF2023`.
+Projektwerte: `key: reling`, `projekt: relingit`, Rechner `HUGOSURF2023` (auf einem anderen Rechner dessen Namen einsetzen).
+
+Herkunft: Meta-Auftrag „dropbox“ vom 20.12.2026; ersetzt den Abschnitt „Rückmeldung an Meta“ vom 13.12.2026 (Entscheidung F-031).
 
 | Weg | Ort | Richtung | Regel |
 |---|---|---|---|
-| A Meta-Auftrag | `meta-auftraege\meta-auftrag-reling-JJJJ-MM-TT-<zusatz>.md` | Meta → Projekt | Tagesstart zählt und nennt offene Dateien („Meta-Aufträge: n offen“), bearbeitet wird nach dem Tagesstart-Bericht. Nach `erledigt\` verschieben nur bei Endstatus (erledigt, abgelehnt, entfallen); bei teilweise oder wartet bleibt die Datei liegen. |
-| B Rückmeldung | `rueckmeldungen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | Je bearbeitetem Auftrag ein Eintrag (datum, thema, status, beleg mit PR und SHA), nur anhängen. Jeder spätere Statuswechsel (z. B. Merge eines Entwurfs-PR) ist ein neuer Eintrag. Vollständiges Format (auch `key`, `kurztext`, `belege`, `auftrag`): `LIESMICH-muster.yaml.txt` im selben Ordner. |
-| C Ideen | `ideen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | ADG SITZUNGSROUTINE, Grundsätze „Rückmeldung an die projektübergreifende Übersicht“: allgemeine Verbesserungen und Widersprüche, Felder datum, art (idee, widerspruch), bereich, titel, beschreibung, nutzen, bezug; nur anhängen; Zeile „Gemeldet an Meta: <titel>“. Nicht während Tagesstart und Wochenstart schreiben, nur im Bericht nennen. |
+| A Meta-Auftrag | `meta-auftraege\meta-auftrag-reling-JJJJ-MM-TT-<zusatz>.md` | Meta → Projekt | Tagesstart zählt und nennt offene Dateien („Meta-Aufträge: n offen“), bearbeitet wird nach dem Tagesstart-Bericht. Nach `erledigt\` verschieben nur bei Endstatus (erledigt, abgelehnt, entfallen); bei teilweise, wartet, blockiert oder rueckfrage bleibt die Datei liegen. |
+| B Rückmeldung | `rueckmeldungen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | Je bearbeitetem Auftrag ein Eintrag (`datum`, `thema`, `status`, `belege` mit PR und SHA), nur anhängen. Jeder spätere Statuswechsel (z. B. Merge eines Entwurfs-PR) ist ein neuer Eintrag. Vollständiges Format (auch `key`, `kurztext`, `auftrag`): `LIESMICH-muster.yaml.txt` im selben Ordner. |
+| C Ideen | `ideen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | ADG SITZUNGSROUTINE, Grundsätze „Rückmeldung an die projektübergreifende Übersicht“: allgemeine Verbesserungen und Widersprüche, Felder datum, art (idee, widerspruch), bereich, titel, beschreibung, nutzen, bezug; nur anhängen; Zeile `Gemeldet an Meta: <titel>`. Nicht während Tagesstart und Wochenstart schreiben, nur im Bericht nennen. |
 | D Übergabe Chat ↔ Code | `uebergabe\<projekt>\von-chat\`, `an-chat\`, `LIESMICH.txt` | beide | **Entfällt** für dieses Projekt (kein Übergabeordner, Stand 21.12.2026). Regeln unten gelten nur, falls der Ordner angelegt wird. |
 
 Übergabe Chat ↔ Code (Weg D, Lernpunkte Yoga-Pilot LU-01 bis LU-04):
 
-- Dateinamen nur `<JJJJ-MM-TT>-<lfd>-<typ>[-N].md`, typ = auftrag, anlage-<name>, quittung, fragen, bericht, ergebnis. Gleiche Nummer = gleicher Vorgang.
+- Dateinamen nur `<JJJJ-MM-TT>-<lfd>-<typ>[-N].md`, typ = auftrag, `anlage-<name>`, quittung, fragen, bericht, ergebnis. Gleiche Nummer = gleicher Vorgang.
 - Kopf jeder Auftragsdatei: `vorgang`, `fassung`, `art` (neu, ersetzt, ergaenzt), `gueltig_ab`, `status`. Fehlt `art`, in der Quittung fragen und „ergaenzt“ annehmen.
-- „Auftrag holen“ = ältester Vorgang ohne Quittung mit `gueltig_ab` heute oder früher; „Auftrag holen <JJJJ-MM-TT-lfd>“ = genau dieser. Der Tagesstart zählt offene Vorgänge nur und holt sie nicht ab.
+- „Auftrag holen“ = ältester Vorgang ohne Quittung mit `gueltig_ab` heute oder früher; `Auftrag holen <JJJJ-MM-TT-lfd>` = genau dieser. Der Tagesstart zählt offene Vorgänge nur und holt sie nicht ab.
 - Quittung schreiben, bevor die Arbeit beginnt. Jede Freigabe des Product Owners im Code-Chat (Merge, Löschen, Entscheidung) sofort als `<vorgang>-ergebnis-N.md` festhalten: Uhrzeit, PR, Kopf-SHA, Merge-SHA. Vorgänge ohne Auftrag aus dem Chat bekommen lfd 90 ff.
 - Ein Vorgang, der sich erledigt hat, ohne dass er bearbeitet wurde, bekommt eine Quittung mit `status: entfallen` und Grund.
 
@@ -92,7 +94,7 @@ Für alle Wege:
 
 - Ankunft prüfen (Datei da, Zeitstempel plausibel). Netzfehler: 3 Versuche nach 10, 30 und 90 Sekunden, danach „unklar (Netzfehler)“ melden statt abbrechen.
 - Nichts löschen, nichts überschreiben (einzige Ausnahme: Verschieben nach `meta-auftraege\erledigt\`).
-- Keine Zugangsdaten, keine personenbezogenen Daten Dritter, keine Kundendaten. Anlagen nur, wenn nötig, mit SHA-256 im Auftrag.
+- Keine Zugangsdaten, keine personenbezogenen Daten, keine Kundendaten, keine Kürzel ohne Erklärung. Anlagen nur, wenn nötig, mit SHA-256 im Auftrag.
 - Kein Merge ohne Ja des Product Owners je PR und Head-SHA. Kein Eintrag in der Dropbox ist eine Freigabe.
 - Cloud-Läufe (geplante Aufgaben, Cloud-Threads) sehen die Dropbox nicht: Aufträge für sie gehen über das Repo bzw. den Thread, Ideen an Meta über den Thread.
 
