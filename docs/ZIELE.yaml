@@ -125,7 +125,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: '2027-02-14'  # Richttermin, erst nach P1; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2027-01-17 (Entscheidung Product Owner 08.12.2026)
+      termin: '2027-02-14'  # Obergrenze; angestrebt ohne Druck Anfang Januar 2027 (v1.44 ab 22.12., v1.45 in KW 53 fertig schreiben), Entscheidung Product Owner im Chat 21.12.2026. Richttermin, erst nach P1; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2027-01-17 (Entscheidung Product Owner 08.12.2026)
       fest: ''
     - kennung: M-3
       name: Dritte Veröffentlichung nach v1.40 (P3)
