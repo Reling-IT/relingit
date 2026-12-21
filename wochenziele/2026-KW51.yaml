@@ -51,8 +51,14 @@ aenderungen:
     grund: Pause am 17.12. aufgehoben; mehr Reserve vor dem Upload am 21.12.
     entscheidung: Product Owner im Chat, 16.12.2026
 rueckblick:                       # füllt der nächste Wochenstart
-  bewertung: ''
-  belege: []
-  beitrag_zum_ziel: ''
-  bewertet_am: ''
-  bewertet_im: ''
+  bewertung: erreicht
+  belege:
+    - "ops/reports, reports/TAGESBERICHT-2026-12-17.md: Paket v1.43 aus main f7baa7f neu gebaut (SHA-256 92667C01…, pruefe-paket.ps1 Exit 0, Pester 113/113), Sichtung durch den Product Owner ohne Befunde"
+    - "PR #105 Upload-Checkliste v1.43: Kammerseiten am 17.12. bestätigt (ops/reports 66e11c0)"
+    - "PR #99 Wochenziele KW 52 und KW 53 bestätigt (Squash 34f4090)"
+  beitrag_zum_ziel: >-
+    M-1 war am 17.12. upload-bereit (Abnahme erfüllt, einen Tag vor Frist). Am 18.12. hat
+    der Product Owner entschieden, die drei Podcastfolgen noch in v1.43 aufzunehmen; das
+    Paket 92667C01 ist damit überholt und der Neubau ist Teil des Wochenziels KW 52.
+  bewertet_am: 2026-12-21
+  bewertet_im: Wochenstart KW 52 (Chat)
