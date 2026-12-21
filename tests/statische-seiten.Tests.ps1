@@ -7,14 +7,8 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
     BeforeAll {
         $script:RepoRoot = Split-Path -Parent $PSScriptRoot
         $script:Generator = Join-Path $script:RepoRoot "scripts/web/build_static_pages.py"
-        $script:Python = $null
-        foreach ($kandidat in @(@("python3"), @("python"), @("py", "-3"))) {
-            $befehl = Get-Command $kandidat[0] -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-            if (-not $befehl) { continue }
-            $vorab = @($kandidat | Select-Object -Skip 1)
-            $ausgabe = & $befehl.Source @vorab --version 2>&1
-            if ($LASTEXITCODE -eq 0 -and "$ausgabe" -match 'Python 3\.') { $script:Python = @{ Befehl = $befehl.Source; Vorab = $vorab }; break }
-        }
+        . (Join-Path $script:RepoRoot "scripts/gemeinsam.ps1")
+        $script:Python = Get-Python3Aufruf
         if (-not $script:Python) { throw "Python 3 wird für scripts/web/build_static_pages.py benötigt." }
 
         function Invoke-Generator([string]$Wurzel, [switch]$Pruefen) {
@@ -55,6 +49,23 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
             if ($seite -notmatch '<meta name="description" content="[^"]{40,}">') { throw "Beschreibung fehlt oder ist zu kurz: $kennung" }
             if ($sitemap -notmatch [regex]::Escape("<loc>$adresse</loc>")) { throw "Sitemap ohne $kennung" }
         }
+    }
+
+    It "nennt den Zusatz frei erfunden nur auf Geschichten, nicht auf Seiten zu realem Bezug und Anhang" {
+        $geschichten = 0; $sachseiten = 0
+        foreach ($datei in Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot "geschichten") -Filter "*.html" | Where-Object Name -ne "index.html") {
+            $seite = Get-Content -Raw -LiteralPath $datei.FullName -Encoding utf8
+            $kopf = [regex]::Match($seite, '<p class="statisch-kopf">[^<]*</p>').Value
+            if (-not $kopf) { throw "Kopfzeile fehlt: $($datei.Name)" }
+            if ($seite -match '<h1 class="statisch-kopf">[^<]*· Die Geschichten</h1>') {
+                $geschichten++
+                if ($kopf -notmatch 'frei erfunden') { throw "Geschichte ohne den Zusatz frei erfunden: $($datei.Name)" }
+            } else {
+                $sachseiten++
+                if ($kopf -match 'frei erfunden') { throw "Sachseite mit dem Zusatz frei erfunden: $($datei.Name)" }
+            }
+        }
+        if ($geschichten -lt 20 -or $sachseiten -lt 10) { throw "Unerwartete Aufteilung: $geschichten Geschichten, $sachseiten Sachseiten" }
     }
 
     It "liefert den Buchtext ohne JavaScript und ohne eingebettete Bilder" {
