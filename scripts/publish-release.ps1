@@ -27,6 +27,8 @@ if ($NurPruefen) {
 # -> Werte und Dateien für den Admin-Bereich ausgeben (Standardweg, q15).
 $ErrorActionPreference = "Stop"
 $projectRoot = Split-Path -Parent $PSScriptRoot
+
+. (Join-Path $PSScriptRoot "gemeinsam.ps1")
 Set-Location -LiteralPath $projectRoot
 
 $sourceHtml = "source/fahrt-zum-kunden.html"
@@ -134,9 +136,28 @@ $culture = [System.Globalization.CultureInfo]::GetCultureInfo('de-DE')
 $releaseDate = [datetime]::ParseExact($dateMatch.Groups['date'].Value, 'dd.MM.yyyy', $culture)
 $displayDate = $releaseDate.ToString('d. MMMM yyyy', $culture)
 
+# Statische Seiten (docs/AUFFINDBARKEIT.md): Python und Kennungen VOR dem
+# Überschreiben von story/current prüfen, damit ein Abbruch nichts halb ersetzt.
+$staticPagesScript = "scripts/web/build_static_pages.py"
+$python = $null
+if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
+    $python = Get-Python3Aufruf
+    if (-not $python) { throw "Python 3 fehlt: $staticPagesScript kann die statischen Seiten nicht erzeugen. story/current bleibt unverändert." }
+    & $python.Befehl @($python.Vorab) -I $staticPagesScript --root $projectRoot --quelle $sourceHtml --nur-kennungen
+    if ($LASTEXITCODE -ne 0) { throw "Neue Buchfassung passt nicht zu den veröffentlichten Kennungen (Exit $LASTEXITCODE). story/current bleibt unverändert." }
+}
+
 # Erst nach allen Eingangsprüfungen werden die öffentlichen Dateien ersetzt.
 Copy-Item -LiteralPath $sourceHtml -Destination $storyHtml -Force
 Copy-Item -LiteralPath $sourcePdf -Destination $storyPdf -Force
+
+# Statische Seiten für Suchmaschinen und Verweise (buch.html, geschichten/,
+# sitemap.xml) aus der neuen Buchfassung erzeugen. Bricht ab, wenn eine
+# veröffentlichte Kennung entfallen würde (docs/AUFFINDBARKEIT.md).
+if ($python) {
+    & $python.Befehl @($python.Vorab) -I $staticPagesScript --root $projectRoot
+    if ($LASTEXITCODE -ne 0) { throw "Statische Seiten konnten nicht erzeugt werden (Exit $LASTEXITCODE)." }
+}
 
 $appPath = "assets/js/app.js"
 $app = Get-Content -Raw -LiteralPath $appPath
@@ -330,13 +351,17 @@ if (-not $gitCommand -or -not $baselineLabel) {
     }
 
     # FTP-relevant laut Entscheidung q15.
-    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html")
+    # Seit 19.12.2026 auch die statischen Seiten: Sie kommen nur per FTP auf den
+    # Webspace und veralten sonst gegenüber der Fassung in Supabase.
+    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html", "buch.html", "ueber.html", "geschichten", "sitemap.xml", "llms.txt", "assets/img/buch", "assets/css/buch.css")
     # Weitere öffentliche Dateien, die ebenfalls nur per FTP auf den Webspace kommen.
     $otherPublicPaths = @(".htaccess", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "assets/css", "assets/img", "assets/video")
 
     $ftpReasons = @()
     $fallbackOnly = @()
-    foreach ($file in (Get-ChangedPublicFiles $baseline $ftpPaths)) {
+    # Arbeitsdateien des Generators gehen nicht ins Paket (Get-PaketDateien) und lösen keinen Upload aus.
+    $arbeitsdateien = @("geschichten/kennungen.txt", "geschichten/teaser.json")
+    foreach ($file in (Get-ChangedPublicFiles $baseline $ftpPaths | Where-Object { $_ -notin $arbeitsdateien })) {
         if (Test-OnlyReleaseValues $baseline $file) { $fallbackOnly += $file } else { $ftpReasons += $file }
     }
     $otherChanged = @()

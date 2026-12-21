@@ -10,3 +10,14 @@ assets/fonts/*-OFL.txt -text -whitespace
 
 # Prüfsummendatei für sha256sum -c: immer LF.
 assets/audio/SHA256SUMS.txt text eol=lf
+
+# Von scripts/web/build_static_pages.py erzeugte Seiten: immer LF, damit
+# ci-check.ps1 (--pruefen) und das FTP-Paket unter Windows mit core.autocrlf
+# bytegleich zum Generator bleiben (Zweitprüfung PR 121, Muss 1).
+buch.html text eol=lf
+ueber.html text eol=lf
+sitemap.xml text eol=lf
+llms.txt text eol=lf
+assets/css/buch.css text eol=lf
+assets/img/buch/*.svg text eol=lf
+geschichten/* text eol=lf

@@ -113,7 +113,7 @@ Aufruf: `./scripts/aufraeumen-pruefen.ps1` (Tabelle) oder `./scripts/aufraeumen-
 | Aussage | Quelle (Datei › Abschnitt oder „Suchbegriff“) |
 |---|---|
 | Projektstamm enthält die öffentlich aufrufbaren Seiten, README, Lizenz und Wartungsskript | README.md › Projektstruktur |
-| Liste der öffentlichen Seiten im Projektstamm | scripts/build-upload.ps1 „$publicFiles“; scripts/ci-check.ps1 „Diese Dateien bilden die minimale veröffentlichungsfähige Website“ |
+| Liste der öffentlichen Seiten im Projektstamm | scripts/gemeinsam.ps1 „Get-PaketDateien“ (genutzt von build-upload.ps1 und vorschau.ps1); scripts/ci-check.ps1 „Diese Dateien bilden die minimale veröffentlichungsfähige Website“ |
 | `source` enthält die ursprünglichen Quelldateien, die nicht veröffentlicht werden | README.md › Projektstruktur |
 | Dateinamen in `source` sind fest vorgegeben | README.md › Empfohlener lokaler Ablauf, Punkte 1 und 2; scripts/publish-release.ps1 „$sourceHtml“, „$sourcePdf“ |
 | `story/current` ist die lokale Rückfallfassung und entspricht dem Supabase-Pfad | README.md › Projektstruktur |

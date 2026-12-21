@@ -14,4 +14,18 @@
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://ondriolofnxpuockhxrc.supabase.co; frame-src 'self' https://ondriolofnxpuockhxrc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 </IfModule>
 
+# Statische Seiten für Suchmaschinen und KI (docs/AUFFINDBARKEIT.md):
+# llms.txt, sitemap.xml und CSS ausdrücklich als UTF-8 ausliefern.
+<IfModule mod_mime.c>
+  AddCharset UTF-8 .txt .xml .css
+</IfModule>
+
+# Die Rückfallfassung für lesen.html ist eine Dublette von buch.html und soll
+# nicht in Suchergebnissen erscheinen; lesen.html lädt sie weiter per fetch.
+<IfModule mod_headers.c>
+  <Files "fahrt-zum-kunden.html">
+    Header set X-Robots-Tag "noindex"
+  </Files>
+</IfModule>
+
 Options -Indexes

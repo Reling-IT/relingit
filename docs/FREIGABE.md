@@ -76,7 +76,7 @@ Wichtige Schalter:
 ./scripts/vorschau.ps1 -Port 8100 -Pdf
 ```
 
-Das Skript kopiert die öffentlichen Dateien (Liste aus `scripts/build-upload.ps1`) in einen temporären Ordner außerhalb des Repositorys, schaltet in der Kopie Supabase ab (die Seiten zeigen die lokale Rückfallfassung dieses Zweigs), startet `python -m http.server` ausschließlich auf `127.0.0.1` und öffnet die Startseite. Strg+C beendet den Server und löscht die Kopie. Kein FTP, keine Zugangsdaten, kein Netzwerkzugriff außer dem lokalen Server. Ohne lokale MP3 zeigt der Podcast-Player nur die Darstellung.
+Das Skript kopiert die öffentlichen Dateien (Paketliste `Get-PaketDateien` aus `scripts/gemeinsam.ps1`, dieselbe wie für `scripts/build-upload.ps1`) in einen temporären Ordner außerhalb des Repositorys, schaltet in der Kopie Supabase ab (die Seiten zeigen die lokale Rückfallfassung dieses Zweigs), startet `python -m http.server` ausschließlich auf `127.0.0.1` und öffnet die Startseite. Strg+C beendet den Server und löscht die Kopie. Kein FTP, keine Zugangsdaten, kein Netzwerkzugriff außer dem lokalen Server. Ohne lokale MP3 zeigt der Podcast-Player nur die Darstellung.
 
 ### 3. Sichtung
 

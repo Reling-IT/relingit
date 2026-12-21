@@ -4,7 +4,8 @@
 # und vergleicht sie mit dem Live-Stand:
 #   - Supabase-Tabelle story_release (id=current): Version, Datum, Seitenzahl
 #   - Supabase-Speicher story/current: die vier Dateien (SHA-256)
-#   - Webspace: index.html und assets/js/app.js gegen den lokalen Stand
+#   - Webspace: index.html und assets/js/app.js gegen den lokalen Stand, dazu
+#     buch.html, ueber.html, llms.txt und sitemap.xml, sofern lokal vorhanden
 #
 # Gelesen wird mit dem öffentlichen Schlüssel aus assets/js/supabase-config.js,
 # so wie die Live-Seite selbst. Das Skript schreibt nichts, weder lokal noch in
@@ -122,7 +123,11 @@ function Get-ReleaseSoll {
         $h = Get-InhaltsHash -Pfad (Join-Path $Projekt "story/current/$($datei.Name)") -Text:$datei.Text
         [pscustomobject]@{ Name = $datei.Name; Text = $datei.Text; Hash = $h.Hash; Groesse = $h.Groesse }
     }
-    $webspace = foreach ($pfad in $script:WebspaceDateien) {
+    # Statische Seiten (docs/AUFFINDBARKEIT.md) kommen nur per FTP; sie müssen nach
+    # jeder neuen Buchfassung ebenfalls live dem lokalen Stand entsprechen.
+    $webspaceListe = @($script:WebspaceDateien) + @(@("buch.html", "ueber.html", "llms.txt", "sitemap.xml") |
+        Where-Object { Test-Path -LiteralPath (Join-Path $Projekt $_) -PathType Leaf })
+    $webspace = foreach ($pfad in $webspaceListe) {
         $h = Get-InhaltsHash -Pfad (Join-Path $Projekt $pfad) -OhneRueckfallwerte
         [pscustomobject]@{ Pfad = $pfad; Hash = $h.Hash; Groesse = $h.Groesse }
     }
