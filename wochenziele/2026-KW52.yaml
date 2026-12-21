@@ -18,18 +18,23 @@ abnahme: >-
   docs/vorrat-feiertage.yaml bis 23.12. auf main. Transkript der neuen Folge (N3-K2)
   liegt vor oder ist mit Termin in der Übergabenotiz geparkt. Klappt der Upload bis
   21.12. nicht, gilt P1 ab KW 2 2027 als Richtwert (Puffer bis 31.01.2027) und das
-  Wochenziel wird mit art planaenderung angepasst.
+  Wochenziel wird mit art planaenderung angepasst. Seit 21.12.2026 (aenderungen): In KW 52
+  wird P1 upload-bereit (Änderungsvorschläge 121 und 123 zusammengeführt, Paket neu gebaut
+  und geprüft, Sichtung mit Anhören der drei Folgen ohne offenen Punkt, Upload-Checkliste
+  v1.43 auf ops/reports); Upload, Live-Prüfung und Tag v1.43 sind Wochenziel KW 53
+  (Upload Mo 28.12.2026).
 zielbezug:
   kennung: M-1
   text: Erste Veröffentlichung nach v1.40 (P1)
   fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[0].name
   commit: c82d8ed               # main am 15.12.2026 (Termin 22.12. seit PR #97)
 bewusst_nicht:
-  - Neue Terminplanung zwischen 24.12.2026 und 03.01.2027 (Entscheidung Product Owner 14.12.2026)
+  - Neue Terminplanung zwischen 24.12.2026 und 03.01.2027 (Entscheidung Product Owner 14.12.2026), außer Upload P1 am 28.12.2026 (Wochenziel KW 53)
+  - Upload, Tag v1.43 und Live-Prüfung in KW 52 (Termin Mo 28.12.2026)
   - R120 und R121 vor bestätigtem Upload v1.43
   - R119 (Betriebsweg der Agenten vor G-K2)
   - Arbeit an S2 vor P1
-  - Veröffentlichung P2 (Richttermin 14.02.2027)
+  - Veröffentlichung P2 (Richttermin 14.02.2027); die Arbeitsfassung v1.44 läuft intern (aenderungen 21.12.)
 grund_keines: ''
 vorgeschlagen_am: 2026-12-15
 bestaetigt_am: 2026-12-17         # Product Owner im Chat (Entscheidung)
@@ -45,6 +50,26 @@ aenderungen:
       Puffer bis 31.01.2027 (Rückfallregel vom 14.12.2026). Upload Mo 21.12. entfällt.
     grund: Die Fassung ist mit den Folgen stimmiger; mit dem Upload ist Zeit (Product Owner)
     entscheidung: Product Owner im Chat, 18.12.2026 (zwei Entscheidungen)
+  - datum: 2026-12-21
+    art: planaenderung              # kein Risiko, kein Verzug durch Fehler
+    alt: Upload frühestens Di 22.12.2026, sonst P1 in KW 2 2027
+    neu: >-
+      KW 52: P1 bis Mi 23.12.2026 upload-bereit (Änderungsvorschläge 121 und 123
+      zusammengeführt, Paket neu gebaut und geprüft, Sichtung ohne offenen Punkt,
+      Upload-Checkliste v1.43 auf ops/reports). Upload Mo 28.12.2026, Live-Prüfung und
+      Tag v1.43 als Wochenziel KW 53 (P1 live bis 31.12.2026). KW 2 2027 entfällt als
+      Rückfalltermin; der Puffer bis 31.01.2027 bleibt.
+    grund: Upload noch 2026 (Product Owner 20.12.2026); Termin nach den Feiertagen gewählt
+    entscheidung: Product Owner im Chat, 20.12.2026 (Upload noch 2026) und 21.12.2026 (Termin Mo 28.12.)
+  - datum: 2026-12-21
+    art: ergaenzung                 # Nebenarbeit, ändert das Wochenziel nicht
+    alt: Keine Arbeit an P2 in KW 52 genannt
+    neu: >-
+      Ab Di 22.12.2026 geht die interne Arbeitsfassung v1.44
+      (P2 „Fehler“, M-2) weiter, nachrangig zu P1 upload-bereit. Keine Veröffentlichung,
+      kein Upload, keine Änderung an P1.
+    grund: Die Zeit bis zum Upload am 28.12. für P2 nutzen
+    entscheidung: Product Owner im Chat, 21.12.2026
 rueckblick:                       # füllt der nächste Wochenstart
   bewertung: ''
   belege: []
