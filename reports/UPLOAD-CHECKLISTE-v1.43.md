@@ -1,11 +1,11 @@
 ---
 titel: 'Upload-Checkliste v1.43'
-datum: 2026-12-17
+datum: 2026-12-21
 ---
 
 # Upload-Checkliste v1.43
 
-Meilenstein P1 „Nora I“, Auftrag R107. Upload geplant am **Montag, 21.12.2026**, P1 live am Dienstag, 22.12.2026 (Richttermin seit [PR #97 Termine: P1 live auf 22.12.2026](https://github.com/Reling-IT/relingit/pull/97); klappt der Upload bis 21.12. nicht, P1 ab KW 2 2027 als Richtwert, Puffer bis 31.01.2027). Stand dieser Checkliste: `main` **f7baa7f** (Merge von [PR #100 Startseite: Dezember-Trailer mit Player im eigenen Abschnitt](https://github.com/Reling-IT/relingit/pull/100)). Überholt sind die Fassungen vom 11.12.2026 (Stand a74dd7d, Paket `0F7AE0D1…`), 9c711d5 (Stand cba7b08, Paket `DDCB377B…`) und 927242d (Stand 8e8d9d6, Paket `42A8BE0B…`).
+Meilenstein P1 „Nora I“, Auftrag R107. Upload am **Montag, 28.12.2026** (Entscheidung Product Owner 21.12.2026, `wochenziele/2026-KW53.yaml`); klappt er bis 31.12. nicht, gilt der Puffer bis 31.01.2027. Diese Fassung gilt für das Paket `5871730D…` aus `main` **edd4db3** und ersetzt alle früheren Fassungen, zuletzt die vom 17.12.2026 zum Paket `92667C01…`. Dessen Sichtung und G8 gelten nicht für das neue Paket.
 
 Erstellt von einer KI-Sitzung auf Auftrag des Product Owners im Chat. Upload, Admin-Bereich und Tag macht bzw. gibt der Product Owner frei.
 
@@ -13,74 +13,88 @@ Erstellt von einer KI-Sitzung auf Auftrag des Product Owners im Chat. Upload, Ad
 
 | Feld | Wert |
 |---|---|
-| Datei | `output/ftp/relingit-upload-v1.43-2026-12-09-f7baa7f-ohne-audio.zip` im Arbeitsklon `C:\dev\relingit` (nicht in Git) |
-| SHA-256 | `92667C011BE97F2DF1F8A74D6072F644979BFC7B4F3A4FDD61A27E5C8F43E9D9` |
-| Größe | 14191777 Byte, 43 Einträge (42 Nutzdateien + Manifest) |
-| Gebaut aus | `main` f7baa7f; `./scripts/build-upload.ps1 -OhneAudio -Suffix f7baa7f`, ohne Fehler beendet („42 aktuelle Quelldateien bytegenau im ZIP bestätigt“); Manifest erstellt 2026-12-17 05:43:22 +01:00 |
-| Prüfung | `pruefe-paket.ps1 -ErwartetHash 92667C01… -Vorgaenger <Paket 0F7AE0D1…>`, Exit 0: 42 von 42 Prüfsummen gleich Manifest, ZIP-Hash gleich Erwartung. Gegen das Vorgängerpaket `0F7AE0D1…`: 2 geändert (`index.html`, `assets/css/styles.css`), 2 neu (`assets/video/reling-it-dezember-2026-trailer.mp4`, `assets/img/trailer-dezember-2026-poster.jpg`), 38 unverändert, 0 entfallen |
-| Vorher | `Invoke-Pester -Path tests` 113 von 113 bestanden (Pester 6.3.0); `scripts/ci-check.ps1` Exit 0; CI auf `main` f7baa7f grün ([Lauf 49976317053](https://github.com/Reling-IT/relingit/actions/runs/49976317053)) (17.12.2026) |
-| Freigabe | Sichtung G3 bis G5 vollständig Ja (privat), G8 im [PR #77 Geschichte v1.43](https://github.com/Reling-IT/relingit/pull/77) durch den Product Owner; Hinweiskarte in PR #83 und #85; Dezember-Trailer in PR #100 (vom Product Owner am 17.12.2026 zusammengeführt) |
+| Datei | `output/ftp/relingit-upload-v1.43-2026-12-09-edd4db3.zip` im Arbeitsklon (nicht in Git) |
+| SHA-256 | `5871730DF214E86BA9FD2432C9A989D2C901A0DFE8EAF77CD15FEC49CC05C78F` |
+| Größe | 59891435 Byte, 97 Einträge (96 Nutzdateien + Manifest), mit den drei Podcastfolgen |
+| Gebaut aus | `main` edd4db3 ([PR #123](https://github.com/Reling-IT/relingit/pull/123)), `./scripts/build-upload.ps1 -Suffix edd4db3`, Exit 0, Manifest vom 2026-12-21 06:16:26 +01:00 |
+| Prüfung | `pruefe-paket.ps1` Exit 0, MP3 3 von 3 gleich `SHA256SUMS.txt`; CI auf `main` edd4db3 grün ([Lauf 50733887424](https://github.com/Reling-IT/relingit/actions/runs/50733887424)) |
+| Freigabe | **offen:** Sichtung G3 bis G5 mit Anhören, Freigabeprüfung mit allen Tests (G1), G8 durch den Product Owner |
 
-Im Paket weiterhin enthalten: Hero-Trailer `assets/video/fahrt-zum-kunden-trailer.mp4` mit Poster `assets/img/trailer-poster.jpg`, Avatare `assets/img/avatare/navis.svg` und `assets/img/avatare/lumen.svg`. Keine MP3 im Paket (gebaut mit `-OhneAudio`, `docs/PODCAST.md`).
+Stand 21.12.2026: `main` a1da404 ändert seit edd4db3 nur `CLAUDE.md` und `docs/PILOT.md`, keine Paketdatei.
 
-**FTP-Upload nötig: ja.** Gegenüber dem Live-Stand v1.40 hochzuladen:
+## Was per FTP hochgeladen wird
 
-| Datei | Grund |
-|---|---|
-| `assets/js/app.js` | Hinweiskarte „Neu bei Reling IT“ und Rückfallwerte v1.43 |
-| `assets/css/styles.css` | Stil der Hinweiskarte und des Abschnitts „Der Trailer“ |
-| `datenschutz.html` | Abschnitt 5: Satz zum Merker der Hinweiskarte, Stand 11. Dezember 2026 |
-| `index.html` | Abschnitt „Der Trailer“ (`#trailer`) und Rückfallwerte |
-| `lesen.html`, `anhang.html` | nur Rückfallwerte (Version, Datum, Seitenzahl); mit hochladen, damit die Rückfallwerte stimmen |
-| `assets/video/reling-it-dezember-2026-trailer.mp4`, `assets/img/trailer-dezember-2026-poster.jpg` | neu, Dezember-Trailer mit Poster (PR #100) |
+**FTP-Upload nötig: ja, 65 Dateien** (56 neu, 9 geändert; Vergleich des Pakets mit Tag v1.40, Textdateien ohne Unterschied der Zeilenenden). Die übrigen 31 Dateien sind unverändert. Sie mit hochzuladen schadet nicht. Binär übertragen.
 
-- `story/current/*` im ZIP nicht per FTP hochladen; die Buchfassung geht über den Admin-Bereich (Supabase). `story/current/fahrt-zum-kunden.html` im ZIP hat CRLF (`main`-Checkout); maßgeblich ist die LF-Fassung mit dem Sollwert unten.
+| Schritt | Dateien | Anzahl | Art |
+|---|---|---|---|
+| A | `assets/audio/v1-43-01-ki-praxis-statt-hype.mp3`, `v1-43-02-vergessener-klick.mp3`, `v1-43-03-gruene-haken.mp3` | 3 | neu |
+| A | `assets/video/reling-it-dezember-2026-trailer.mp4`, `assets/img/trailer-dezember-2026-poster.jpg` | 2 | neu |
+| A | Ordner `assets/img/buch/` | 7 | neu |
+| A | `assets/css/buch.css` | 1 | neu |
+| B | `story/current/fahrt-zum-kunden.html`, `story/current/geschichte.pdf` | 2 | geändert |
+| C | Ordner `geschichten/` | 39 | neu |
+| C | `buch.html`, `ueber.html`, `llms.txt`, `sitemap.xml` | 4 | neu |
+| D | `assets/css/styles.css`, `datenschutz.html`, `lesen.html`, `anhang.html`, `index.html` | 5 | geändert |
+| E | `assets/js/app.js` | 1 | geändert |
+| F | `.htaccess` | 1 | geändert |
+
+- **`story/current` diesmal auch per FTP.** Die früheren Fassungen schlossen das aus. Auf dem Webspace liegen dort Kopien der v1.40 (Abruf 21.12.2026). `ueber.html`, `llms.txt`, `sitemap.xml` und die Übersicht der Geschichten verlinken `story/current/geschichte.pdf` direkt; ohne den Upload führt der Link zum alten PDF.
+- `app.js` nach allen Seiten: Sonst kündigt die Hinweiskarte Geschichten an, die noch fehlen (`docs/NEUE-GESCHICHTE.md`).
+- `.htaccess` zuletzt und einzeln: Ein Fehler darin träfe die ganze Seite. Danach sofort die Startseite aufrufen.
 - Handout geändert: nein. Im Admin-Bereich kein Handout auswählen.
-- Beim Upload die Live-MP3 nicht löschen (Paket ohne Audio).
+- Die vier alten MP3 auf dem Server zunächst liegen lassen, sie werden für einen Rückfall gebraucht (Schritt 14).
 
 ## Supabase und Speicher
 
-Sollwerte abgeleitet aus Stand f7baa7f (2026-12-17), Branch main mit `scripts/live-pruefen.ps1 -NurSollwerte` (Exit 0; unverändert gegenüber a74dd7d).
-
-Reihenfolge laut Skript: 1. FTP-Paket (falls nötig), 2. Admin-Bereich: Eintrag `story_release`, 3. Admin-Bereich: Dateien in `story/current`, 4. Live-Prüfung mit `./scripts/publish-release.ps1 -NurPruefen` (Exit 0). Für diese Veröffentlichung gilt abweichend der Abschnitt „Reihenfolge“ unten.
-
-Ein FTP-Upload ändert die Startseitenzeile (Version, Seiten, Datum) und die Links zu PDF, Handout und Lesefassung nicht: Sie kommen aus Supabase. Zeigt die Seite Altes, zuerst privates Fenster oder hartes Neuladen, dann Supabase prüfen.
+Sollwerte aus `scripts/live-pruefen.ps1 -NurSollwerte`, Stand `main` a1da404 (21.12.2026), Buchfassung unverändert seit edd4db3.
 
 | Feld in `story_release` (id=current) | Sollwert |
 |---|---|
 | version | 1.43 |
 | display_date | 9. Dezember 2026 |
-| page_count | 94 (Quelle: pdfinfo story/current/geschichte.pdf) |
+| page_count | 96 (Quelle: pdfinfo story/current/geschichte.pdf) |
 
 | Datei in `story/current` | Größe (Byte) | SHA-256 |
 |---|---|---|
-| geschichte.pdf | 2471136 | `6923f2d6f33c6478ca12f734c364bea6e54e0a133c9f54bad43b451fdbc384c0` |
-| fahrt-zum-kunden.html | 1659260 (Zeilenenden LF) | `fe421de1ff6cc5c100506d2ce1a4956e58d593191e45e816f378034866941bbe` |
+| geschichte.pdf | 2527294 | `dc45791e85507c78a5c406a8a5661a5b31d584e41d32d394f01aca4c64985af4` |
+| fahrt-zum-kunden.html | 1673310 (Zeilenenden LF) | `4d794258a604b5cda422129442eed05f8f3051fc940a6661f7c03f75b1215655` |
 | workshop-handout.pdf | 217169 | `1ed0758b7d9d9fb9ea39201f50d3212b0c068ecc4c86e8aff5f53cc9328a0700` |
 | workshop-handout.html | 7054 (Zeilenenden LF) | `a75c8e4c859ff2bca0106b617c90f267e64bbbfcd47ac2974fec6d1485946a63` |
 
-Live-Stand vor dem Upload: zuletzt am 2026-12-11T06:52:16Z mit `publish-release.ps1 -NurPruefen` abgerufen (Sollstand a74dd7d, 6 Abweichungen wie erwartet; `story_release` auf 1.40). Am Upload-Tag erneut abrufen.
-
-## Reihenfolge
-
-Abweichend von der allgemeinen Reihenfolge (FTP zuerst) gilt für diese Veröffentlichung `docs/NEUE-GESCHICHTE.md`, Abschnitt „Hinweiskarte auf der Startseite“: **`assets/js/app.js` erst hochladen, wenn v1.43 über den Admin-Bereich veröffentlicht ist.** Sonst kündigt die Karte Geschichten an, die live noch fehlen. Deshalb zuerst Admin-Bereich, dann FTP.
+Größe und Prüfsumme der HTML-Dateien gelten für LF-Zeilenenden; `story/current/fahrt-zum-kunden.html` im ZIP hat CRLF. `live-pruefen.ps1` gleicht die Zeilenenden vor dem Vergleich an, beide Fassungen sind verwendbar. Die Anzeige von Version, Datum und Seitenzahl auf der Startseite kommt aus Supabase, nicht aus dem FTP-Upload.
 
 ## Vor dem Upload
 
-- [x] 1. Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“ neu abgerufen (nur lesend): **am 17.12.2026 durch den Product Owner abgerufen und bestätigt, kein Änderungsbedarf für P1** (Hinweis des Product Owners im Chat, 17.12.2026). Der Abruf am 18.12. entfällt. Der Stand der IHK Hannover wird mit P2 nachgezogen (siehe „Offen“).
-- [ ] 2. Am Upload-Tag: `git fetch`; Änderungen auf `main` seit f7baa7f nur außerhalb des Pakets? Sonst Paket neu bauen und diese Checkliste nachziehen. Prüfsumme des ZIP mit `92667C01…E9D9` vergleichen. Stand 17.12.2026: `main` 34f4090, seit f7baa7f nur `wochenziele/` geändert (nicht im Paket).
+- [ ] 1. Sichtung ohne offenen Punkt, alle Tests grün, G8 für `5871730D…` erteilt (bis Mi 23.12.)
+- [ ] 2. Am Upload-Tag: `git fetch`; `git diff --name-only edd4db3 origin/main` zeigt keine Paketdatei, sonst neu bauen und neu sichten. Prüfsumme des ZIP vergleichen
+- [ ] 3. Die `.htaccess` vom Server per FTP herunterladen und zur Rückfallsicherung legen (per HTTPS gesperrt, deshalb bisher nicht gesichert)
+- [ ] 4. Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“: am 17.12.2026 bestätigt; erneuter Blick nur, wenn der Product Owner es wünscht
 
-## Upload (geplant Mo 21.12.2026)
+## Upload (Mo 28.12.2026)
 
-- [ ] 3. Admin-Bereich: Eintrag `story_release` (Version, Datum, Seitenzahl wie oben)
-- [ ] 4. Admin-Bereich: Dateien in `story/current` (Buchfassung HTML und PDF; Handout nicht)
-- [ ] 5. FTP: `assets/js/app.js`, `assets/css/styles.css`, `datenschutz.html`, `index.html`, `lesen.html`, `anhang.html`, `assets/video/reling-it-dezember-2026-trailer.mp4`, `assets/img/trailer-dezember-2026-poster.jpg` aus dem Paket
-- [ ] 6. `./scripts/publish-release.ps1 -NurPruefen` mit Exit 0, Ausgabe mit Zeitstempel im R09-Bericht
-- [ ] 7. Startseite im privaten Fenster gesichtet (hartes Neuladen: `app.js` wird ohne Versionskennung geladen); Hinweiskarte erscheint, „Jetzt lesen“ führt zu „Der Antrag“; Abschnitt „Der Trailer“ zeigt das Poster und spielt nach Klick ab; `datenschutz.html` zeigt den neuen Absatz. Wenn möglich auch unter Safari: Karte lässt sich schließen
-- [ ] 8. Danach Tag v1.43 auf den Commit, aus dem das Paket gebaut wurde (f7baa7f; nur mit Freigabe)
+Zuerst Admin-Bereich, dann FTP.
+
+- [ ] 5. Admin-Bereich: Eintrag `story_release` (Version, Datum, Seitenzahl wie oben)
+- [ ] 6. Admin-Bereich: Dateien in `story/current` (Buchfassung HTML und PDF, kein Handout)
+- [ ] 7. FTP in der Reihenfolge A bis F
+- [ ] 8. `docs/vorlagen/robots.txt` in den Stamm der Domain laden (`https://berndmarnau.de/robots.txt`, eine Ebene über `relingit`; nicht im Paket)
+
+## Nach dem Upload
+
+- [ ] 9. `./scripts/publish-release.ps1 -NurPruefen` mit Exit 0, Ausgabe mit Zeitstempel im R09-Bericht
+- [ ] 10. `./scripts/pruefe-podcast-live.ps1` mit Exit 0
+- [ ] 11. R122 Phase B: 64 der 65 Dateien per HTTPS gegen `UPLOAD-MANIFEST.txt` (Text ohne Unterschied der Zeilenenden). `.htaccess` ist per HTTPS gesperrt (403) und wird an der Wirkung geprüft: `llms.txt` und `sitemap.xml` mit `charset=utf-8`, `story/current/fahrt-zum-kunden.html` mit `X-Robots-Tag: noindex`, Startseite 200
+- [ ] 12. `robots.txt` im Stamm liefert 200 und nennt die Sitemap; `buch.html` enthält „Kaffeeecke“
+- [ ] 13. Sichtung im privaten Fenster mit hartem Neuladen: Startseite, Hinweiskarte („Jetzt lesen“ führt zu „Der Antrag“, Karte lässt sich schließen), Trailer nach Klick, drei Podcastfolgen, PDF mit 96 Seiten, `ueber.html`, eine Seite unter `geschichten/`, `datenschutz.html`
+- [ ] 14. Erst wenn 9 bis 13 bestanden sind und kein Rückfall mehr nötig ist: die vier alten MP3 auf dem Server löschen (`ki-als-beifahrer-im-it-systemhaus.mp3`, `vom-logbuch-zum-ki-ticketsystem.mp3`, `warum-ki-nicht-lenken-darf.mp3`, `roman-als-ki-blaupause.mp3`). Gesichert im Release `podcast-2026-10`. Entscheidung und Ausführung: Product Owner
+- [ ] 15. Tag v1.43 auf edd4db3 (nur mit Freigabe)
+- [ ] 16. Google Search Console: Domain bestätigen, Sitemap einreichen, `buch.html` anmelden (`docs/AUFFINDBARKEIT.md`)
+
+Bei Abweichungen: `reports/RUECKFALL-v1.40.md`, Entscheidung beim Product Owner.
 
 ## Offen
 
-- Mit P2: Stand der IHK Hannover in der Anhang-Box „Projektarbeit in Zahlen“ nachziehen (Festlegung Product Owner 17.12.2026; für P1 kein Änderungsbedarf).
-
-- Folgeauftrag (Vorschlag, nach dem Upload): `scripts/ci-check.ps1` meldet nichts, wenn `link:` im Block der Hinweiskarte fehlt; die Fassung in einfachen Anführungszeichen hat keinen eigenen Test (Zweitprüfung zu PR #85, Soll 1 und 2). Betrifft nur das Prüfskript, nicht das Paket.
+- Mit P2: Stand der IHK Hannover in der Anhang-Box „Projektarbeit in Zahlen“ nachziehen (Product Owner, 17.12.2026).
+- Nach dem Upload: R120 (Lücken in `ci-check.ps1` bei der Hinweiskarte). Betrifft nur das Prüfskript.
+- Vorschlag (Claude): `story/current` und `.htaccess` in die Vorlage `docs/vorlagen/UPLOAD-CHECKLISTE.md` aufnehmen.
