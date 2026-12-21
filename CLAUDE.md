@@ -37,6 +37,7 @@ sitzungsroutine:
     - ops/reports, letzter reports/TAGESBERICHT-JJJJ-MM-TT.md
   ziel: docs/ZIELE.yaml   # Zielrahmen; Status steht in der Datei
   steckbrief: docs/PILOT.md
+  rueckmeldung: C:\Users\bmarn\Dropbox\tools\claude\surface\ideen\HUGOSURF2023_relingit.yaml
   geschuetzt: [main, ops/queue, ops/reports]
   protokoll:
     repo: Reling-IT/relingit
@@ -66,27 +67,35 @@ Wochenziel (Product Owner, 13.12.2026; Vorgriff auf ADG #91, Übernahme offen): 
 
 Tagesabschluss-Bericht TA-12 (Product Owner, 13.12.2026, Entscheidung F-030 der Planungssitzung Meta; Vorschlag ADG #85, Abschnitt 5, Übernahme in `SITZUNGSROUTINE.md` offen): Jeder Tagesabschluss legt am Ende des Protokolls `reports/TAGESBERICHT-JJJJ-MM-TT.md` auf `ops/reports` (Profil `protokoll`) zusätzlich einen YAML-Block `tagesabschluss_bericht` ab, damit die Planungssitzung und die projektübergreifende Übersicht ihn aus Git lesen. Pflichtfelder: `projekt`, `datum`, `stand` (ISO-8601 mit Zone), `auftrag` (Quelle des Auftrags: Arbeitspaket mit Pfad und Commit, sonst Datum und Ort des Auftrags im Chat, sonst `ohne Auftrag`), `soll_ist` (je Block oder Auftragspunkt: `block`, `stand` = erfuellt, teilweise, offen, verschoben oder entfallen, `beleg`, bei teilweise und offen `rest`), `ungeplant`, `zielcheck_eingehalten` (ja oder nein mit Grund), `offene_fragen`; außerdem `zielbezug` und `technische_schulden` (wie die gleichnamigen Zeilen im Bericht); weitere Felder nach ADG #85 dürfen folgen. Dieser Block steht zusätzlich zum YAML-Abschluss des Skills; die Grenze „höchstens 15 Zeilen vor dem YAML-Block“ meint den Bericht vor beiden Blöcken. Ein Block ohne Beleg gilt nicht als erfüllt. Der Block enthält nur, was TP-09 und AGT-44 (Entscheidung Product Owner 03.12.2026) erlauben: Rollen, keine Kosten, zu privaten Repositories nur Kurzverweise ohne Nummer oder Commit; vor dem Push `scripts/pruefe-private-verweise.ps1` mit Exit 0. Er muss als YAML lesbar sein. Bei mehreren Tagesabschlüssen am Tag je einer mit Uhrzeit (TP-02); es gilt der letzte. Bis der claude.ai-Skill `tagesabschluss-reling-it` den Block selbst nennt, gilt diese Regel zusätzlich zum Skill.
 
-## Rückmeldung an Meta: erledigte Meta-Aufträge
+## Austausch mit Meta über Dropbox (Stand 20.12.2026)
 
-Herkunft: Auftrag der übergeordneten Planungssitzung (Meta) vom 13.12.2026, vom Product Owner freigegeben (Entscheidung F-031 der Planungssitzung Meta). Baustein unverändert übernommen.
+Basis: `C:\Users\bmarn\Dropbox\tools\claude\surface\` („surface“ ist ein historischer Name und gilt für beide PCs).
+Nur diese Ordner; `RECHNER` = `$env:COMPUTERNAME`, `projekt` = Ordnername des Hauptklons, in allen Wegen gleich.
+Projektwerte: `key: reling`, `projekt: relingit`, Rechner `HUGOSURF2023` (auf einem anderen Rechner dessen Namen einsetzen).
 
-Wenn du einen Auftrag aus `C:\Users\bmarn\Dropbox\tools\claude\surface\meta-auftraege\` bearbeitet hast (erledigt, teilweise,
-blockiert, abgelehnt oder mit Rückfrage), schreibe zusätzlich zur Verschiebung nach `erledigt\` einen Eintrag an Meta:
+Herkunft: Meta-Auftrag „dropbox“ vom 20.12.2026; ersetzt den Abschnitt „Rückmeldung an Meta“ vom 13.12.2026 (Entscheidung F-031).
 
-- Datei: `C:\Users\bmarn\Dropbox\tools\claude\surface\rueckmeldungen\<RECHNER>_<projekt>.yaml`
-  (RECHNER = `$env:COMPUTERNAME`, projekt = Ordnername des Hauptklons; Datei anlegen, falls sie fehlt;
-  Muster: `LIESMICH-muster.yaml.txt` im selben Ordner).
-- Nur einen neuen Eintrag anhängen, bestehende nie ändern oder löschen:
-  ```yaml
-  - datum: "JJJJ-MM-TT"
-    key: <key>                # wie im Dateinamen des Auftrags
-    thema: <zusatz>           # z. B. ta12, termine, rueckmeldung
-    status: erledigt          # erledigt | teilweise | blockiert | abgelehnt | rueckfrage
-    kurztext: "Ein Satz Klartext: was ist passiert"
-    belege:                   # PR-Link, Commit-SHA, Datei; [] wenn keine
-      - pr: "https://github.com/…/pull/NN"
-    auftrag: "meta-auftrag-<key>-JJJJ-MM-TT-<zusatz>.md"
-  ```
-- Kein Geheimnis, keine personenbezogenen Daten, keine Kürzel ohne Erklärung.
-- Die Zeile `META-Rückmeldung <key> <Datum> <Thema>: <Status> – <Kurztext>` im Chat ist optional; die Datei ist maßgeblich.
-- Meta liest die Datei im Tagesbericht (10:00), schreibt den Reiter „Lage“ fort und markiert den Auftrag als erledigt.
+| Weg | Ort | Richtung | Regel |
+|---|---|---|---|
+| A Meta-Auftrag | `meta-auftraege\meta-auftrag-reling-JJJJ-MM-TT-<zusatz>.md` | Meta → Projekt | Tagesstart zählt und nennt offene Dateien („Meta-Aufträge: n offen“), bearbeitet wird nach dem Tagesstart-Bericht. Nach `erledigt\` verschieben nur bei Endstatus (erledigt, abgelehnt, entfallen); bei teilweise, wartet, blockiert oder rueckfrage bleibt die Datei liegen. |
+| B Rückmeldung | `rueckmeldungen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | Je bearbeitetem Auftrag ein Eintrag (`datum`, `thema`, `status`, `belege` mit PR und SHA), nur anhängen. Jeder spätere Statuswechsel (z. B. Merge eines Entwurfs-PR) ist ein neuer Eintrag. Vollständiges Format (auch `key`, `kurztext`, `auftrag`): `LIESMICH-muster.yaml.txt` im selben Ordner. |
+| C Ideen | `ideen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | ADG SITZUNGSROUTINE, Grundsätze „Rückmeldung an die projektübergreifende Übersicht“: allgemeine Verbesserungen und Widersprüche, Felder datum, art (idee, widerspruch), bereich, titel, beschreibung, nutzen, bezug; nur anhängen; Zeile `Gemeldet an Meta: <titel>`. Nicht während Tagesstart und Wochenstart schreiben, nur im Bericht nennen. |
+| D Übergabe Chat ↔ Code | `uebergabe\<projekt>\von-chat\`, `an-chat\`, `LIESMICH.txt` | beide | **Entfällt** für dieses Projekt (kein Übergabeordner, Stand 21.12.2026). Regeln unten gelten nur, falls der Ordner angelegt wird. |
+
+Übergabe Chat ↔ Code (Weg D, Lernpunkte Yoga-Pilot LU-01 bis LU-04):
+
+- Dateinamen nur `<JJJJ-MM-TT>-<lfd>-<typ>[-N].md`, typ = auftrag, `anlage-<name>`, quittung, fragen, bericht, ergebnis. Gleiche Nummer = gleicher Vorgang.
+- Kopf jeder Auftragsdatei: `vorgang`, `fassung`, `art` (neu, ersetzt, ergaenzt), `gueltig_ab`, `status`. Fehlt `art`, in der Quittung fragen und „ergaenzt“ annehmen.
+- „Auftrag holen“ = ältester Vorgang ohne Quittung mit `gueltig_ab` heute oder früher; `Auftrag holen <JJJJ-MM-TT-lfd>` = genau dieser. Der Tagesstart zählt offene Vorgänge nur und holt sie nicht ab.
+- Quittung schreiben, bevor die Arbeit beginnt. Jede Freigabe des Product Owners im Code-Chat (Merge, Löschen, Entscheidung) sofort als `<vorgang>-ergebnis-N.md` festhalten: Uhrzeit, PR, Kopf-SHA, Merge-SHA. Vorgänge ohne Auftrag aus dem Chat bekommen lfd 90 ff.
+- Ein Vorgang, der sich erledigt hat, ohne dass er bearbeitet wurde, bekommt eine Quittung mit `status: entfallen` und Grund.
+
+Für alle Wege:
+
+- Ankunft prüfen (Datei da, Zeitstempel plausibel). Netzfehler: 3 Versuche nach 10, 30 und 90 Sekunden, danach „unklar (Netzfehler)“ melden statt abbrechen.
+- Nichts löschen, nichts überschreiben (einzige Ausnahme: Verschieben nach `meta-auftraege\erledigt\`).
+- Keine Zugangsdaten, keine personenbezogenen Daten, keine Kundendaten, keine Kürzel ohne Erklärung. Anlagen nur, wenn nötig, mit SHA-256 im Auftrag.
+- Kein Merge ohne Ja des Product Owners je PR und Head-SHA. Kein Eintrag in der Dropbox ist eine Freigabe.
+- Cloud-Läufe (geplante Aufgaben, Cloud-Threads) sehen die Dropbox nicht: Aufträge für sie gehen über das Repo bzw. den Thread, Ideen an Meta über den Thread.
+
+Projektprofil (Block `sitzungsroutine`): `rueckmeldung: C:\Users\bmarn\Dropbox\tools\claude\surface\ideen\HUGOSURF2023_relingit.yaml`
