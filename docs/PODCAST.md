@@ -107,8 +107,8 @@ genannten Einbindungspfade kopieren.
 Den Podcast nur neu erzeugen, wenn der Erzähltext geändert wurde. Dann:
 
 1. Neue MP3 an den Einbindungspfad legen (gleicher Name oder neuer Name plus
-   Anpassung in `index.html`, `ci-check.ps1`, `build-upload.ps1` und
-   `tests/TestHelfer.ps1`).
+   Anpassung in `index.html`, `ci-check.ps1`, `scripts/gemeinsam.ps1`
+   (Paketliste `Get-PaketDateien`) und `tests/TestHelfer.ps1`).
 2. Größe, Dauer und SHA-256 in dieser Datei, in `assets/audio/SHA256SUMS.txt`
    und in `index.html` (Dezimal-MB) nachtragen.
 3. Zusätzliche Sicherung außerhalb von OneDrive anlegen (Vorschlag siehe unten).

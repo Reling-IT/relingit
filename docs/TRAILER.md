@@ -17,9 +17,9 @@ Erzeugt am 15.11.2026 mit Blender 5.3.0 (EEVEE) in einer KI-Sitzung. Die Szene i
 - `index.html`: `<video class="hero-video" aria-hidden="true" muted loop playsinline>` in `.hero-art`, über der gezeichneten Grafik. Lädt weder Video noch Standbild, bleibt die Grafik sichtbar. Das Video ist rein dekorativ und für Hilfstechnik ausgeblendet (auch `.hero-art` trägt `aria-hidden`).
 - `assets/css/styles.css`: Auf dem Desktop ist `.hero-art` 520 px hoch, das Video füllt die Fläche mit `object-fit: cover`. Unter 800 px Breite ist `.hero-art` quadratisch (`height: auto; aspect-ratio: 1`), so wird der quadratische Trailer auf dem Handy nicht oben und unten beschnitten (vorher feste 380 px Höhe). Unter 520 px Breite stehen die Signale Navis und Lumen der Rückfallgrafik bei 40 % statt 57 % Höhe, damit sie im kleineren Quadrat das Auto nicht überdecken.
 - `assets/js/app.js`: startet das Video, außer das System meldet `prefers-reduced-motion: reduce`. Ohne JavaScript bleibt das Standbild stehen.
-- `scripts/build-upload.ps1`: Video und Standbild stehen in `$publicFiles` und gehen mit dem FTP-Paket auf den Webspace.
+- `scripts/gemeinsam.ps1`: Video und Standbild stehen in der Paketliste `Get-PaketDateien`, die `scripts/build-upload.ps1` nutzt; sie gehen mit dem FTP-Paket auf den Webspace.
 - Die Content-Security-Policy in `.htaccess` braucht keine Änderung (`default-src 'self'` gilt auch für Medien).
-- `scripts/vorschau.ps1` liest die Dateiliste aus `build-upload.ps1`; die lokale Vorschau zeigt den Trailer also mit.
+- `scripts/vorschau.ps1` nutzt dieselbe Paketliste (`Get-PaketDateien` in `scripts/gemeinsam.ps1`); die lokale Vorschau zeigt den Trailer also mit.
 - `scripts/publish-release.ps1` meldet Änderungen unter `assets/video` als „Hinweis: weitere öffentliche Dateien geändert“.
 
 ## Hochladen
@@ -90,7 +90,7 @@ SSIM gegenüber dem Original 0,993; die Texttafeln sind im Standbildvergleich gl
 - Navigation: Link „Trailer“ in der Hauptnavigation.
 - `assets/css/styles.css`: Regeln `.trailer`, `.trailer-copy`, `.trailer-text`, `.trailer-player`; unter 800 px eine Spalte.
 - `assets/js/app.js`: keine Änderung; der Autostart gilt nur für `.hero-video`.
-- `scripts/build-upload.ps1` und `tests/TestHelfer.ps1`: Video und Standbild stehen in `$publicFiles` bzw. in der Platzhalterliste.
+- `scripts/gemeinsam.ps1` und `tests/TestHelfer.ps1`: Video und Standbild stehen in der Paketliste `Get-PaketDateien` bzw. in der Platzhalterliste.
 
 ## Hochladen
 
