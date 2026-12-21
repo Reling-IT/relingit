@@ -46,9 +46,11 @@ Das neue Paket v1.43 (`main` edd4db3, SHA-256 `5871730D…C78F`) ersetzt `92667C
 
 Der Rückfall wird nur auf Entscheidung des Product Owners ausgeführt, und zwar vom Product Owner selbst.
 
+Lädt die Seite direkt nach dem Upload der `.htaccess` nicht mehr, zuerst nur die gesicherte `.htaccess` per FTP zurückspielen und erneut prüfen. Oft ist danach kein weiterer Rückfall nötig. Sonst:
+
 1. `assets/js/app.js` in der Fassung v1.40 per FTP hochladen. Damit verschwindet die Hinweiskarte.
 2. Die übrigen Webspace-Dateien aus der Sicherung per FTP hochladen: `index.html`, `lesen.html`, `anhang.html`, `datenschutz.html`, `assets/css/styles.css`, dazu `story/current/fahrt-zum-kunden.html` und `story/current/geschichte.pdf` und die `.htaccess` der v1.40 (einzeln, danach sofort die Startseite aufrufen).
-3. Im Admin-Bereich `story_release` auf die Werte von v1.40 setzen (1.40, 16. November 2026, 80) und die vier Dateien in `story/current` aus der Sicherung einspielen.
+3. Im Admin-Bereich in einem Formular die Werte von v1.40 eintragen (1.40, 16. November 2026, 80), dazu `source/fahrt-zum-kunden.html` und `source/Die-Fahrt-zum-Kunden.pdf` vom Tag v1.40 auswählen (Worktree des Tags) und einmal veröffentlichen. Der Admin-Bereich nimmt die PDF nur unter diesem Namen an; die Datei `geschichte.pdf` aus der Sicherung wird abgelehnt. Beide Dateien sind am Tag gleich denen in `story/current`. Das Handout ist unverändert und bleibt.
 4. `./scripts/live-pruefen.ps1 -Projekt <Worktree Tag v1.40>` mit Exit 0, danach Sichtung im privaten Fenster.
 
 Video und Poster v1.43 (`assets/video/reling-it-dezember-2026-trailer.mp4`, `assets/img/trailer-dezember-2026-poster.jpg`) bleiben bei einem Rückfall auf dem Webspace liegen. Sie werden nicht gelöscht.

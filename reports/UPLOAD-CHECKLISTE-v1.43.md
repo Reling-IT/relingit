@@ -39,9 +39,9 @@ Stand 21.12.2026: `main` a1da404 ändert seit edd4db3 nur `CLAUDE.md` und `docs/
 | E | `assets/js/app.js` | 1 | geändert |
 | F | `.htaccess` | 1 | geändert |
 
-- **`story/current` diesmal auch per FTP.** Die früheren Fassungen schlossen das aus. Auf dem Webspace liegen dort Kopien der v1.40 (Abruf 21.12.2026). `ueber.html`, `llms.txt`, `sitemap.xml` und die Übersicht der Geschichten verlinken `story/current/geschichte.pdf` direkt; ohne den Upload führt der Link zum alten PDF.
+- **`story/current` diesmal auch per FTP.** Die früheren Fassungen schlossen das aus. Auf dem Webspace liegen dort Kopien der v1.40 (Abruf 21.12.2026). `index.html`, `buch.html`, `ueber.html`, `llms.txt`, `sitemap.xml` und die Übersicht der Geschichten verlinken `story/current/geschichte.pdf` direkt; ohne den Upload führt der Link zum alten PDF.
 - `app.js` nach allen Seiten: Sonst kündigt die Hinweiskarte Geschichten an, die noch fehlen (`docs/NEUE-GESCHICHTE.md`).
-- `.htaccess` zuletzt und einzeln: Ein Fehler darin träfe die ganze Seite. Danach sofort die Startseite aufrufen.
+- `.htaccess` zuletzt und einzeln: Ein Fehler darin träfe die ganze Seite. Danach sofort die Startseite aufrufen. Lädt sie nicht: nur die in Schritt 3 gesicherte `.htaccess` zurückspielen und erneut prüfen.
 - Handout geändert: nein. Im Admin-Bereich kein Handout auswählen.
 - Die vier alten MP3 auf dem Server zunächst liegen lassen, sie werden für einen Rückfall gebraucht (Schritt 14).
 
@@ -66,18 +66,18 @@ Größe und Prüfsumme der HTML-Dateien gelten für LF-Zeilenenden; `story/curre
 
 ## Vor dem Upload
 
-- [ ] 1. Sichtung ohne offenen Punkt, alle Tests grün, G8 für `5871730D…` erteilt (bis Mi 23.12.)
-- [ ] 2. Am Upload-Tag: `git fetch`; `git diff --name-only edd4db3 origin/main` zeigt keine Paketdatei, sonst neu bauen und neu sichten. Prüfsumme des ZIP vergleichen
-- [ ] 3. Die `.htaccess` vom Server per FTP herunterladen und zur Rückfallsicherung legen (per HTTPS gesperrt, deshalb bisher nicht gesichert)
+- [ ] 1. Sichtung ohne offenen Punkt, alle Tests grün, G8 für `5871730D…` erteilt (bis Mi 23.12.). Vorschlag für den Ort: Kommentar des Product Owners in [PR #123](https://github.com/Reling-IT/relingit/pull/123) mit der Prüfsumme des ZIP. `freigabe-pruefen.ps1` meldet G8 auf `main` immer als gesperrt, das ist erwartet (`docs/FREIGABE.md`)
+- [ ] 2. Am Upload-Tag: `git fetch`; Arbeitsklon auf `main`, sauber und gleich `origin/main`; `git diff --name-only edd4db3 origin/main` zeigt keine Paketdatei, sonst neu bauen und neu sichten. Prüfsumme des ZIP vergleichen
+- [ ] 3. Die `.htaccess` vom Server per FTP herunterladen und zur Rückfallsicherung legen; im FTP-Programm versteckte Dateien anzeigen (per HTTPS gesperrt, deshalb bisher nicht gesichert)
 - [ ] 4. Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“: am 17.12.2026 bestätigt; erneuter Blick nur, wenn der Product Owner es wünscht
 
 ## Upload (Mo 28.12.2026)
 
-Zuerst Admin-Bereich, dann FTP.
+Zuerst Admin-Bereich, dann FTP. Das weicht wegen der Hinweiskarte bewusst von der allgemeinen Reihenfolge (FTP zuerst) ab, siehe `docs/NEUE-GESCHICHTE.md`.
 
-- [ ] 5. Admin-Bereich: Eintrag `story_release` (Version, Datum, Seitenzahl wie oben)
-- [ ] 6. Admin-Bereich: Dateien in `story/current` (Buchfassung HTML und PDF, kein Handout)
-- [ ] 7. FTP in der Reihenfolge A bis F
+- [ ] 5. Admin-Bereich, ein Formular, Teil 1: Version, Datum und Seitenzahl wie oben eintragen, noch nicht absenden
+- [ ] 6. Teil 2: `source/fahrt-zum-kunden.html` und `source/Die-Fahrt-zum-Kunden.pdf` aus dem Arbeitsklon (`main`, Schritt 2) auswählen, kein Handout, dann einmal veröffentlichen. Der Admin-Bereich nimmt die PDF nur unter diesem Namen an, nicht als `geschichte.pdf`. Beide Dateien sind in Git gleich denen in `story/current`
+- [ ] 7. FTP in der Reihenfolge A bis F, versteckte Dateien anzeigen (`.htaccess`). `UPLOAD-MANIFEST.txt` nicht hochladen
 - [ ] 8. `docs/vorlagen/robots.txt` in den Stamm der Domain laden (`https://berndmarnau.de/robots.txt`, eine Ebene über `relingit`; nicht im Paket)
 
 ## Nach dem Upload
@@ -87,7 +87,7 @@ Zuerst Admin-Bereich, dann FTP.
 - [ ] 11. R122 Phase B: 64 der 65 Dateien per HTTPS gegen `UPLOAD-MANIFEST.txt` (Text ohne Unterschied der Zeilenenden). `.htaccess` ist per HTTPS gesperrt (403) und wird an der Wirkung geprüft: `llms.txt` und `sitemap.xml` mit `charset=utf-8`, `story/current/fahrt-zum-kunden.html` mit `X-Robots-Tag: noindex`, Startseite 200
 - [ ] 12. `robots.txt` im Stamm liefert 200 und nennt die Sitemap; `buch.html` enthält „Kaffeeecke“
 - [ ] 13. Sichtung im privaten Fenster mit hartem Neuladen: Startseite, Hinweiskarte („Jetzt lesen“ führt zu „Der Antrag“, Karte lässt sich schließen), Trailer nach Klick, drei Podcastfolgen, PDF mit 96 Seiten, `ueber.html`, eine Seite unter `geschichten/`, `datenschutz.html`
-- [ ] 14. Erst wenn 9 bis 13 bestanden sind und kein Rückfall mehr nötig ist: die vier alten MP3 auf dem Server löschen (`ki-als-beifahrer-im-it-systemhaus.mp3`, `vom-logbuch-zum-ki-ticketsystem.mp3`, `warum-ki-nicht-lenken-darf.mp3`, `roman-als-ki-blaupause.mp3`). Gesichert im Release `podcast-2026-10`. Entscheidung und Ausführung: Product Owner
+- [ ] 14. Erst wenn 9 bis 13 bestanden sind und kein Rückfall mehr nötig ist: die vier alten MP3 auf dem Server löschen (`ki-als-beifahrer-im-it-systemhaus.mp3`, `vom-logbuch-zum-ki-ticketsystem.mp3`, `warum-ki-nicht-lenken-darf.mp3`, `roman-als-ki-blaupause.mp3`). Danach `./scripts/pruefe-podcast-live.ps1` noch einmal mit Exit 0. Das spätere Löschen weicht bewusst von `docs/PODCAST.md` ab, weil ein Rückfall auf v1.40 die alten Folgen braucht. Gesichert im Release `podcast-2026-10`. Entscheidung und Ausführung: Product Owner
 - [ ] 15. Tag v1.43 auf edd4db3 (nur mit Freigabe)
 - [ ] 16. Google Search Console: Domain bestätigen, Sitemap einreichen, `buch.html` anmelden (`docs/AUFFINDBARKEIT.md`)
 
