@@ -34,7 +34,7 @@ bewusst_nicht:
   - R120 und R121 vor bestätigtem Upload v1.43
   - R119 (Betriebsweg der Agenten vor G-K2)
   - Arbeit an S2 vor P1
-  - Veröffentlichung P2 (Richttermin 14.02.2027)
+  - Veröffentlichung P2 (Richttermin 14.02.2027); die Arbeitsfassung v1.44 läuft intern (aenderungen 21.12.)
 grund_keines: ''
 vorgeschlagen_am: 2026-12-15
 bestaetigt_am: 2026-12-17         # Product Owner im Chat (Entscheidung)
@@ -61,6 +61,15 @@ aenderungen:
       Rückfalltermin; der Puffer bis 31.01.2027 bleibt.
     grund: Upload noch 2026 (Product Owner 20.12.2026); Termin nach den Feiertagen gewählt
     entscheidung: Product Owner im Chat, 20.12.2026 (Upload noch 2026) und 21.12.2026 (Termin Mo 28.12.)
+  - datum: 2026-12-21
+    art: ergaenzung                 # Nebenarbeit, ändert das Wochenziel nicht
+    alt: Keine Arbeit an P2 in KW 52 genannt
+    neu: >-
+      Ab Di 22.12.2026 geht die interne Arbeitsfassung v1.44
+      (P2 „Fehler“, M-2) weiter, nachrangig zu P1 upload-bereit. Keine Veröffentlichung,
+      kein Upload, keine Änderung an P1.
+    grund: Die Zeit bis zum Upload am 28.12. für P2 nutzen
+    entscheidung: Product Owner im Chat, 21.12.2026
 rueckblick:                       # füllt der nächste Wochenstart
   bewertung: ''
   belege: []
