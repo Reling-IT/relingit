@@ -1,22 +1,22 @@
 id: R122
-titel: 'P1: Rueckfallpaket v1.40 vor dem Upload und erweiterte Live-Pruefung aller acht Upload-Dateien danach'
+titel: 'P1: Rueckfallpaket v1.40 vor dem Upload und erweiterte Live-Pruefung aller Upload-Dateien danach'
 art: lesen
 gate: ja
 abhaengig_von: []
 status: bereit
-stand: '2026-12-17'
+stand: '2026-12-21'
 planer: Claude (Planer-Session, Empfehlung E2/E3 vom 17.12.2026)
-faellig: '2026-12-20'
-ziel: 'Vor dem Upload v1.43 muss ein gepruefter Rueckfallweg auf den Live-Stand v1.40 bereitliegen. Nach dem Upload muessen alle acht hochgeladenen Dateien gegen das Manifest des Pakets 92667C01...E9D9 geprueft sein, nicht nur index.html und assets/js/app.js.'
+faellig: '2026-12-28'
+ziel: 'Vor dem Upload v1.43 muss ein gepruefter Rueckfallweg auf den Live-Stand v1.40 bereitliegen. Nach dem Upload muessen alle per FTP hochgeladenen Dateien gegen das Manifest des Pakets 5871730D...C78F (main edd4db3, ersetzt 92667C01 und das Zwischenpaket aus 74b0f47) geprueft sein, nicht nur index.html und assets/js/app.js.'
 schritte:
-- 'Phase A (bis 20.12.2026, vor dem Upload): Ordner C:\dev\relingit-rueckfall\v1.40-live-<JJJJ-MM-TT>\ ausserhalb aller Repositorys anlegen.'
+- 'Phase A (erledigt am 18.12.2026, reports/RUECKFALL-v1.40.md): Ordner C:\dev\relingit-rueckfall\v1.40-live-<JJJJ-MM-TT>\ ausserhalb aller Repositorys anlegen.'
 - 'Per HTTPS GET (nur lesend) von der Live-Seite laden: index.html, lesen.html, anhang.html, datenschutz.html, assets/js/app.js, assets/css/styles.css; aus dem oeffentlichen Speicher story/current die vier Dateien geschichte.pdf, fahrt-zum-kunden.html, workshop-handout.pdf, workshop-handout.html.'
 - 'Mit ./scripts/live-pruefen.ps1 den Live-Stand abrufen und story_release (version, display_date, page_count) notieren.'
 - 'Worktree auf Tag v1.40 ausserhalb des Arbeitsklons anlegen, ./scripts/live-pruefen.ps1 -NurSollwerte -Projekt <worktree> ausfuehren; Abweichungen zwischen Tag v1.40 und Live-Abruf nur melden.'
 - 'SHA256SUMS.txt fuer alle geladenen Dateien schreiben (Textdateien zusaetzlich mit LF-normalisiertem Hash).'
 - 'Bericht reports/RUECKFALL-v1.40.md per PR auf ops/reports: Dateiliste mit Hash, story_release-Werte, Rueckfall-Reihenfolge (erst assets/js/app.js v1.40 per FTP, damit die Hinweiskarte verschwindet, dann uebrige FTP-Dateien, dann Admin-Bereich auf die v1.40-Werte), Abbruchkriterien (-NurPruefen nach einer Wiederholung nicht Exit 0; Abweichung in Phase B, die ein zweiter FTP-Lauf nicht behebt; Startseite, Lesefassung oder Datenschutz laden nicht). Video und Poster v1.43 bleiben bei einem Rueckfall liegen (keine Loeschung).'
-- 'Phase B (21./22.12.2026, direkt nach dem Upload, nur auf Zuruf des Product Owners): assets/js/app.js, assets/css/styles.css, datenschutz.html, index.html, lesen.html, anhang.html, assets/video/reling-it-dezember-2026-trailer.mp4, assets/img/trailer-dezember-2026-poster.jpg per HTTPS laden und gegen UPLOAD-MANIFEST.txt vergleichen (Text LF-normalisiert, sonst byteweise; Rueckfallwerte wie live-pruefen.ps1 behandeln). Tabelle Datei, Soll, Ist, Ergebnis mit Zeitstempel in den R09-Bericht.'
-nachweis: 'PR auf ops/reports mit reports/RUECKFALL-v1.40.md (Phase A) und Tabelle 8/8 im R09-Bericht (Phase B)'
+- 'Phase B (28.12.2026, direkt nach dem Upload, nur auf Zuruf des Product Owners): alle Dateien der FTP-Liste in der Upload-Checkliste v1.43 zum Paket 5871730D (dort mit den drei MP3 und den statischen Seiten) per HTTPS laden und gegen UPLOAD-MANIFEST.txt vergleichen (Text LF-normalisiert, sonst byteweise; Rueckfallwerte wie live-pruefen.ps1 behandeln). Tabelle Datei, Soll, Ist, Ergebnis mit Zeitstempel in den R09-Bericht.'
+nachweis: 'PR auf ops/reports mit reports/RUECKFALL-v1.40.md (Phase A) und Tabelle aller Dateien der FTP-Liste im R09-Bericht (Phase B)'
 grenzen: 'Nur lesend: kein FTP, kein Admin-Bereich, kein Schreiben in Supabase, kein Tag, keine Commits auf main, keine Aenderung am Paketinhalt. Keine Zugangsdaten in Dateien oder Berichten; oeffentlich nur Rollen (TP-09). Abweichungen nur melden, nicht beheben. Bei Unklarheit anhalten und fragen.'
 repo: Reling-IT/relingit
 hinweis: 'Auswahl des Product Owners im Chat am 17.12.2026 (Empfehlungen E2 und E3). Bezug: Meilenstein P1, Upload-Checkliste v1.43 auf ops/reports.'
