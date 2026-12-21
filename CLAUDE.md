@@ -77,7 +77,7 @@ Herkunft: Meta-Aufträge „dropbox“ vom 20.12.2026 und „auftrag-holen“ vo
 
 | Weg | Ort | Richtung | Regel |
 |---|---|---|---|
-| A Meta-Auftrag | `meta-auftraege\meta-auftrag-reling-JJJJ-MM-TT-<zusatz>.md` | Meta → Projekt | Tagesstart zählt und nennt offene Dateien („Meta-Aufträge: n offen“), bearbeitet wird nach dem Tagesstart-Bericht. Nach `erledigt\` verschieben nur bei Endstatus (erledigt, abgelehnt, entfallen); bei teilweise, wartet, blockiert oder rueckfrage bleibt die Datei liegen. |
+| A Meta-Auftrag | `meta-auftraege\meta-auftrag-reling-JJJJ-MM-TT-<zusatz>.md` | Meta → Projekt | Tagesstart zählt und nennt offene Dateien („Meta-Aufträge: n offen“), bearbeitet wird nach dem Tagesstart-Bericht. Nach `erledigt\` verschieben nur bei Endstatus (erledigt, abgelehnt, entfallen, gemergt); bei teilweise, wartet, blockiert oder rueckfrage bleibt die Datei liegen. |
 | B Rückmeldung | `rueckmeldungen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | Je bearbeitetem Auftrag ein Eintrag nach `LIESMICH-muster.yaml.txt` im selben Ordner (`datum`, `key`, `thema`, `status`, `kurztext`, `belege` mit PR und SHA, `auftrag`), nur anhängen. `status`: erledigt, teilweise, wartet, blockiert, abgelehnt, rueckfrage, entfallen, gemergt. Jeder spätere Statuswechsel (z. B. Merge eines Entwurfs-PR) ist ein neuer Eintrag. |
 | C Ideen | `ideen\HUGOSURF2023_relingit.yaml` | Projekt → Meta | ADG SITZUNGSROUTINE, Grundsätze „Rückmeldung an die projektübergreifende Übersicht“: allgemeine Verbesserungen und Widersprüche, Felder datum, art (idee, widerspruch), bereich, titel, beschreibung, nutzen, bezug; nur anhängen; Zeile `Gemeldet an Meta: <titel>`. Nicht während Tagesstart und Wochenstart schreiben, nur im Bericht nennen. |
 | D Übergabe Chat ↔ Code | `uebergabe\<projekt>\von-chat\`, `an-chat\`, `LIESMICH.txt` | beide | **Entfällt** für dieses Projekt (kein Übergabeordner, Stand 21.12.2026). Regeln unten gelten nur, falls der Ordner angelegt wird. |
@@ -94,9 +94,10 @@ Herkunft: Meta-Aufträge „dropbox“ vom 20.12.2026 und „auftrag-holen“ vo
 „Auftrag holen“ (Wege A und D, Ergänzung 21.12.2026, Regel AUS-11 im Standardvorschlag zum Austausch, Übernahme offen):
 
 - „Auftrag holen“ ohne Kennung arbeitet in der laufenden Sitzung alle wartenden Vorgänge nacheinander ab, ohne erneute Eingabe: zuerst die Meta-Aufträge dieses Projekts aus `meta-auftraege\` (älteste zuerst), dann die wartenden Vorgänge aus `uebergabe\<projekt>\von-chat\` (falls vorhanden). Vorher nennt die Sitzung die Liste („Auftrag holen: n wartend: …“).
+- Wartend bei Weg A ist jede Datei dieses Projekts im Ordner. Steht ihr letzter Eintrag nach Weg B auf wartet, blockiert oder rueckfrage, nur weiterarbeiten, wenn der Grund entfallen ist.
 - Je Vorgang: Quittung (Weg D) bzw. Nennung (Weg A), Arbeit, Rückmeldung nach Weg B, bei Endstatus nach `erledigt\` verschieben.
 - `Auftrag holen <Kennung>` (Dateiname des Meta-Auftrags oder `JJJJ-MM-TT-lfd`) holt genau diesen einen Vorgang.
-- Anhalten mit `Wartet auf Entscheidung: <Titel>` bei Rückfrage oder nötiger Freigabe, bei der PR-Grenze, beim Budget-Stopp und bei einem Stoppgrund des Projekts; die übrigen Vorgänge bleiben wartend und werden genannt.
+- Anhalten mit `Wartet auf Entscheidung: <Titel>` bei Rückfrage oder nötiger Freigabe, bei der PR-Grenze, beim Budget-Stopp und bei einem Stoppgrund des Projekts; die übrigen Vorgänge bleiben wartend und werden genannt. Die Merge-Freigabe für einen fertigen Entwurfs-PR hält nicht an: Sie wird gesammelt und am Ende je PR einzeln gefragt.
 
 Für alle Wege:
 
