@@ -18,14 +18,15 @@ abnahme: >-
   docs/vorrat-feiertage.yaml bis 23.12. auf main. Transkript der neuen Folge (N3-K2)
   liegt vor oder ist mit Termin in der Übergabenotiz geparkt. Klappt der Upload bis
   21.12. nicht, gilt P1 ab KW 2 2027 als Richtwert (Puffer bis 31.01.2027) und das
-  Wochenziel wird mit art planaenderung angepasst.
+  Wochenziel wird mit art planaenderung angepasst. Seit 21.12.2026 (aenderungen): Upload
+  Di 22.12., Ersatz Mi 23.12., spätestens 31.12.2026; Live-Prüfung und Tag am Upload-Tag.
 zielbezug:
   kennung: M-1
   text: Erste Veröffentlichung nach v1.40 (P1)
   fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[0].name
   commit: c82d8ed               # main am 15.12.2026 (Termin 22.12. seit PR #97)
 bewusst_nicht:
-  - Neue Terminplanung zwischen 24.12.2026 und 03.01.2027 (Entscheidung Product Owner 14.12.2026)
+  - Neue Terminplanung zwischen 24.12.2026 und 03.01.2027 (Entscheidung Product Owner 14.12.2026), außer Upload P1, falls 22./23.12. nicht reichen
   - R120 und R121 vor bestätigtem Upload v1.43
   - R119 (Betriebsweg der Agenten vor G-K2)
   - Arbeit an S2 vor P1
@@ -45,6 +46,16 @@ aenderungen:
       Puffer bis 31.01.2027 (Rückfallregel vom 14.12.2026). Upload Mo 21.12. entfällt.
     grund: Die Fassung ist mit den Folgen stimmiger; mit dem Upload ist Zeit (Product Owner)
     entscheidung: Product Owner im Chat, 18.12.2026 (zwei Entscheidungen)
+  - datum: 2026-12-21
+    art: planaenderung              # kein Risiko, kein Verzug durch Fehler
+    alt: Upload frühestens Di 22.12.2026, sonst P1 in KW 2 2027
+    neu: >-
+      Upload Di 22.12.2026 (nach Freigabe der Änderungsvorschläge 121 und 123, Neubau und
+      Sichtung am 21.12.), Ersatz Mi 23.12.2026, spätestens 31.12.2026; Live-Prüfung und
+      Tag v1.43 am Upload-Tag. Wird der zweite Ersatz in KW 53 nötig, bekommt KW 53 ein
+      Wochenziel „P1 live bis 31.12.2026“ (Entscheidung am 23.12.).
+    grund: Der Product Owner ist an allen Tagen erreichbar; der Upload soll noch 2026 sein
+    entscheidung: Product Owner im Chat, 20.12.2026 (Upload noch 2026) und 21.12.2026 (Termin)
 rueckblick:                       # füllt der nächste Wochenstart
   bewertung: ''
   belege: []
