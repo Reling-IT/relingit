@@ -33,13 +33,24 @@ Bei den Textdateien ist zusätzlich der Hash nach LF-Normalisierung angegeben, b
 | Speicher `story/current/workshop-handout.pdf` | 217169 | `1ED0758B7D9D9FB9EA39201F50D3212B0C068ECC4C86E8AFF5F53CC9328A0700` | – |
 | Speicher `story/current/workshop-handout.html` | 7054 | `A75C8E4C859FF2BCA0106B617C90F267E64BBBFCD47AC2974FEC6D1485946A63` | gleich |
 
+## Ergänzung vom 21.12.2026 (Paket `5871730D…`)
+
+Das neue Paket v1.43 (`main` edd4db3, SHA-256 `5871730D…C78F`) ersetzt `92667C01…` und bringt mehr Dateien mit. Upload am Mo 28.12.2026. Für den Rückfall heißt das:
+
+- **`story/current` auf dem Webspace** wird diesmal überschrieben. Die Kopien dort sind heute gleich Tag v1.40 (Abruf 21.12.2026, Text ohne Unterschied der Zeilenenden). Rückfall mit denselben Dateien aus der Sicherung.
+- **`.htaccess`** ist in der Sicherung nicht enthalten, weil der Server sie per HTTPS sperrt (403). Vor dem Upload per FTP herunterladen (Upload-Checkliste, Schritt 3). Ersatz ist die Fassung am Tag v1.40; ob sie gleich der Live-Fassung ist, ist nicht geprüft.
+- **Alte Podcastfolgen:** Die Startseite v1.40 bindet die vier alten MP3 ein. Sie bleiben deshalb auf dem Server, bis kein Rückfall mehr nötig ist. Sicherung: Release `podcast-2026-10`.
+- **Neue Dateien ohne Gegenstück in v1.40** (drei MP3, `geschichten/`, `buch.html`, `ueber.html`, `llms.txt`, `sitemap.xml`, `assets/css/buch.css`, `assets/img/buch/`, Trailer und Poster) bleiben liegen. Die statischen Seiten zeigen dann weiter v1.43; ob sie bei einem längeren Rückfall entfernt werden, entscheidet der Product Owner.
+
 ## Reihenfolge bei einem Rückfall
 
 Der Rückfall wird nur auf Entscheidung des Product Owners ausgeführt, und zwar vom Product Owner selbst.
 
+Lädt die Seite direkt nach dem Upload der `.htaccess` nicht mehr, zuerst nur die gesicherte `.htaccess` per FTP zurückspielen und erneut prüfen. Oft ist danach kein weiterer Rückfall nötig. Sonst:
+
 1. `assets/js/app.js` in der Fassung v1.40 per FTP hochladen. Damit verschwindet die Hinweiskarte.
-2. Die übrigen Webspace-Dateien aus der Sicherung per FTP hochladen: `index.html`, `lesen.html`, `anhang.html`, `datenschutz.html`, `assets/css/styles.css`.
-3. Im Admin-Bereich `story_release` auf die Werte von v1.40 setzen (1.40, 16. November 2026, 80) und die vier Dateien in `story/current` aus der Sicherung einspielen.
+2. Die übrigen Webspace-Dateien aus der Sicherung per FTP hochladen: `index.html`, `lesen.html`, `anhang.html`, `datenschutz.html`, `assets/css/styles.css`, dazu `story/current/fahrt-zum-kunden.html` und `story/current/geschichte.pdf` und die `.htaccess` der v1.40 (einzeln, danach sofort die Startseite aufrufen).
+3. Im Admin-Bereich in einem Formular die Werte von v1.40 eintragen (1.40, 16. November 2026, 80), dazu `source/fahrt-zum-kunden.html` und `source/Die-Fahrt-zum-Kunden.pdf` vom Tag v1.40 auswählen (Worktree des Tags) und einmal veröffentlichen. Der Admin-Bereich nimmt die PDF nur unter diesem Namen an; die Datei `geschichte.pdf` aus der Sicherung wird abgelehnt. Beide Dateien sind am Tag gleich denen in `story/current`. Das Handout ist unverändert und bleibt.
 4. `./scripts/live-pruefen.ps1 -Projekt <Worktree Tag v1.40>` mit Exit 0, danach Sichtung im privaten Fenster.
 
 Video und Poster v1.43 (`assets/video/reling-it-dezember-2026-trailer.mp4`, `assets/img/trailer-dezember-2026-poster.jpg`) bleiben bei einem Rückfall auf dem Webspace liegen. Sie werden nicht gelöscht.
@@ -52,4 +63,4 @@ Video und Poster v1.43 (`assets/video/reling-it-dezember-2026-trailer.mp4`, `ass
 
 ## Offen
 
-- Phase B (21./22.12.2026, direkt nach dem Upload, auf Zuruf des Product Owners): acht Dateien gegen `UPLOAD-MANIFEST.txt` des Pakets `92667C01…E9D9` vergleichen, die Tabelle mit Zeitstempel kommt in den R09-Bericht.
+- Phase B (28.12.2026, direkt nach dem Upload, auf Zuruf des Product Owners): alle Dateien der FTP-Liste in `reports/UPLOAD-CHECKLISTE-v1.43.md` gegen `UPLOAD-MANIFEST.txt` des Pakets `5871730D…C78F`, `.htaccess` an der Wirkung. Die Tabelle mit Zeitstempel kommt in den R09-Bericht.
