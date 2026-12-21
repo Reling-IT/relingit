@@ -1,4 +1,4 @@
-stand: 2026-12-18 07:45
+stand: 2026-12-21 07:08
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -853,7 +853,7 @@ auftraege:
   status: bereit
   abhaengig_von: []
   faellig: '2026-12-20'
-  hinweis: 'Auswahl Product Owner 17.12.2026 (Empfehlungen E2/E3). Phase A bis 20.12., Phase B direkt nach dem Upload am 21.12. auf Zuruf.'
+  hinweis: 'Auswahl Product Owner 17.12.2026 (Empfehlungen E2/E3). Phase A bis 20.12., Phase A erledigt (18.12.), Phase B direkt nach dem Upload am 28.12. auf Zuruf.'
 - id: R123
   titel: 'P1: Freigabenachweis fuer das Paket 92667C01 (Stand f7baa7f, mit Dezember-Trailer) vervollstaendigen'
   art: lesen
@@ -895,3 +895,5 @@ nachtraege:
   text: 'R29 bleibt bereit (wiederkehrend). Tagesabschluss 18.12.: ci-check auf main c4c22fa Exit 0, CI auf main gruen (Lauf 49995852766).'
 - datum: '2026-12-18'
   text: 'Planaenderung 18.12.2026 06:55 UTC (Entscheidung Product Owner im Chat): Die drei neuen Podcastfolgen kommen noch in das Paket v1.43 und ersetzen die vier alten. Damit sind ueberholt: Upload Mo 21.12. und live Di 22.12., das Arbeitspaket Mo 21.12. im Nachtrag oben und die Zusage zu Checkliste Punkt 2 am 21.12. vor dem Upload. Das Paket 92667C01 wird ersetzt (Neubau aus main nach Merge von PR #118). Neuer Upload-Termin: nach Lieferung, fruehestens 22.12., sonst KW 2 2027 (Puffer 31.01.2027); Festlegung am 21.12. Arbeitspaket Mo 21.12.2026 (ca. 2 Stunden, ersetzt das Paket im Nachtrag oben), fuehrend hier. Ziel: Paket v1.43 mit drei Folgen gebaut, geprueft und gesichtet; Upload-Termin fest. Zielbezug: M-1, Wochenziel 2026-KW52. Bloecke: (1, 10 min) Tagesstart, git fetch, Freigabe PR #118 je Head (CI gruen); (2, 15 min) Merge #118 nach Freigabe, main pruefen, ci-check Exit 0; (3, 40 min) Paket lokal neu bauen aus dem neuen main (build-upload.ps1, Auftrag als kopierbarer Text an die lokale Sitzung), Pruefsumme, pruefe-paket.ps1 und freigabe-pruefen.ps1, MP3 gegen SHA256SUMS.txt (Ablagefassung); (4, 35 min) Sichtung durch den Product Owner inklusive Anhoeren der drei Folgen, Sichtungsliste und G4/G8 neu, Upload-Checkliste auf das neue Paket; (5, 10 min) Upload-Termin festlegen, Wochenziel KW 52 aenderungen nachziehen; (6, 10 min) Tagesabschluss. Abnahme: main mit drei Folgen und CI gruen, neues Paket mit belegter Pruefsumme, Sichtung ohne offenen Punkt, Termin im Chat bestaetigt. Vorbedingungen: Freigabe #118 je Head; MP3 in der Ablagefassung (Groesse und SHA-256 gleich SHA256SUMS.txt). Risiken: Podcast-Release podcast-2026-12 nur mit Freigabe; Hoeren deckt inhaltliche Fehler auf (dann Folge neu bei NotebookLM, Termin rutscht auf KW 2); Rueckfall bleibt reports/RUECKFALL-v1.40.md. R122 Phase B und R29 bleiben bereit.'
+- datum: '2026-12-21'
+  text: 'Arbeitspaket naechste Sitzung (Di 22.12. oder Mi 23.12.2026, ca. 2 Stunden, ersetzt das Paket im Nachtrag Planaenderung 18.12.2026), fuehrend hier. Ziel: P1 v1.43 upload-bereit. Zielbezug: M-1, Wochenziel 2026-KW52. Paket: aus main edd4db3, SHA-256 5871730DF214E86BA9FD2432C9A989D2C901A0DFE8EAF77CD15FEC49CC05C78F, mit drei Podcastfolgen; ersetzt 92667C01. Bloecke: (1, 10 min) Tagesstart, git fetch, Paket gegen main, Pruefsumme, Sichtungskopie neu starten; (2, 60 min) Sichtung durch den Product Owner mit Anhoeren der drei Folgen, dazu Trailer und statische Seiten, Sichtungsliste ausfuellen; (3, 20 min) freigabe-pruefen.ps1 mit allen Tests, dann G8 durch den Product Owner, Ort des G8-Vermerks klaeren; (4, 20 min) nach Zustimmung Upload-Checkliste v1.43 auf ops/reports auf das neue Paket umstellen (Pruefsumme, 96 Seiten, neue Dateien, Termin 28.12.); (5, 10 min) Uebergabenotiz PR 103 an den Upload am 28.12. anpassen, Tagesabschluss. Abnahme: Sichtungsliste ohne offenen Punkt, alle Tests gruen, G8 fuer 5871730D, Checkliste auf ops/reports. Vorbedingungen: Zeit des Product Owners fuer Sichtung und Anhoeren. Risiken: Fehler in einer Folge (dann Folge neu, Paket neu, neue Sichtung); Aenderung auf main an Paketdateien (dann Neubau); Test zu live-pruefen.ps1 im Gesamtlauf am 21.12. einmal rot, einzeln zweimal gruen. Mi 23.12.: R91 Export durch den Product Owner. R122 Phase B und R29 bleiben bereit.'
