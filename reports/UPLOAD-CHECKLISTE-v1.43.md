@@ -18,7 +18,7 @@ Erstellt von einer KI-Sitzung auf Auftrag des Product Owners im Chat. Upload, Ad
 | Größe | 59891435 Byte, 97 Einträge (96 Nutzdateien + Manifest), mit den drei Podcastfolgen |
 | Gebaut aus | `main` edd4db3 ([PR #123](https://github.com/Reling-IT/relingit/pull/123)), `./scripts/build-upload.ps1 -Suffix edd4db3`, Exit 0, Manifest vom 2026-12-21 06:16:26 +01:00 |
 | Prüfung | `pruefe-paket.ps1` Exit 0, MP3 3 von 3 gleich `SHA256SUMS.txt`; CI auf `main` edd4db3 grün ([Lauf 50733887424](https://github.com/Reling-IT/relingit/actions/runs/50733887424)) |
-| Freigabe | **offen:** Sichtung G3 bis G5 mit Anhören, Freigabeprüfung mit allen Tests (G1), G8 durch den Product Owner |
+| Freigabe | **erteilt am 22.12.2026:** Sichtung 40 von 40 Ja (G3 bis G5, mit Anhören der drei Folgen), `freigabe-pruefen.ps1` mit allen Tests Exit 0 (G1, 135 Tests grün), G8 durch den Product Owner im [Kommentar in PR #123](https://github.com/Reling-IT/relingit/pull/123#issuecomment-7938203347) mit der Prüfsumme des ZIP |
 
 Stand 21.12.2026: `main` a1da404 ändert seit edd4db3 nur `CLAUDE.md` und `docs/PILOT.md`, keine Paketdatei.
 
@@ -66,7 +66,7 @@ Größe und Prüfsumme der HTML-Dateien gelten für LF-Zeilenenden; `story/curre
 
 ## Vor dem Upload
 
-- [ ] 1. Sichtung ohne offenen Punkt, alle Tests grün, G8 für `5871730D…` erteilt (bis Mi 23.12.). Vorschlag für den Ort: Kommentar des Product Owners in [PR #123](https://github.com/Reling-IT/relingit/pull/123) mit der Prüfsumme des ZIP. `freigabe-pruefen.ps1` meldet G8 auf `main` immer als gesperrt, das ist erwartet (`docs/FREIGABE.md`)
+- [x] 1. Sichtung ohne offenen Punkt, alle Tests grün, G8 für `5871730D…` erteilt (bis Mi 23.12.); erledigt am 22.12.2026, G8 im [Kommentar des Product Owners in PR #123](https://github.com/Reling-IT/relingit/pull/123#issuecomment-7938203347) (Ort: Entscheidung Product Owner 22.12.2026). `freigabe-pruefen.ps1` meldet G8 auf `main` immer als gesperrt, das ist erwartet (`docs/FREIGABE.md`)
 - [ ] 2. Am Upload-Tag: `git fetch`; Arbeitsklon auf `main`, sauber und gleich `origin/main`; `git diff --name-only edd4db3 origin/main` zeigt keine Paketdatei, sonst neu bauen und neu sichten. Prüfsumme des ZIP vergleichen
 - [ ] 3. Die `.htaccess` vom Server per FTP herunterladen und zur Rückfallsicherung legen; im FTP-Programm versteckte Dateien anzeigen (per HTTPS gesperrt, deshalb bisher nicht gesichert)
 - [ ] 4. Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“: am 17.12.2026 bestätigt; erneuter Blick nur, wenn der Product Owner es wünscht
