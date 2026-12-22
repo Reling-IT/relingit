@@ -18,9 +18,9 @@ Erstellt von einer KI-Sitzung auf Auftrag des Product Owners im Chat. Upload, Ad
 | Größe | 59891435 Byte, 97 Einträge (96 Nutzdateien + Manifest), mit den drei Podcastfolgen |
 | Gebaut aus | `main` edd4db3 ([PR #123](https://github.com/Reling-IT/relingit/pull/123)), `./scripts/build-upload.ps1 -Suffix edd4db3`, Exit 0, Manifest vom 2026-12-21 06:16:26 +01:00 |
 | Prüfung | `pruefe-paket.ps1` Exit 0, MP3 3 von 3 gleich `SHA256SUMS.txt`; CI auf `main` edd4db3 grün ([Lauf 50733887424](https://github.com/Reling-IT/relingit/actions/runs/50733887424)) |
-| Freigabe | **erteilt am 22.12.2026:** Sichtung 40 von 40 Ja (G3 bis G5, mit Anhören der drei Folgen), `freigabe-pruefen.ps1` mit allen Tests Exit 0 (G1, 135 Tests grün), G8 durch den Product Owner im [Kommentar in PR #123](https://github.com/Reling-IT/relingit/pull/123#issuecomment-7938203347) mit der Prüfsumme des ZIP |
+| Freigabe | **erteilt am 22.12.2026:** Sichtung 40 von 40 Ja (G3 bis G5, mit Anhören der drei Folgen), `freigabe-pruefen.ps1` mit allen Tests Exit 0 (G1, 135 Tests grün; Lauf auf `main` ffc6030, 22.12.2026 05:59), G8 durch den Product Owner im [Kommentar in PR #123](https://github.com/Reling-IT/relingit/pull/123#issuecomment-7938203347) mit der Prüfsumme des ZIP |
 
-Stand 21.12.2026: `main` a1da404 ändert seit edd4db3 nur `CLAUDE.md` und `docs/PILOT.md`, keine Paketdatei.
+Stand 22.12.2026: `main` ffc6030 ändert seit edd4db3 nur `CLAUDE.md`, `docs/PILOT.md` und `docs/vorrat-feiertage.yaml`, keine Paketdatei.
 
 ## Was per FTP hochgeladen wird
 
