@@ -31,10 +31,10 @@ Ergebniswerte: **bestanden**, **nicht bestanden**, **offen** (keine Automatik od
 
 | Rolle | Aufgabe |
 |---|---|
-| Bernd/Owner | Startet Vorschau und Freigabeprüfung, füllt die Sichtungsliste aus, erteilt G8, merged, lädt hoch |
+| Bernd/Owner | Startet Vorschau und Freigabeprüfung, füllt die Sichtungsliste aus, erteilt G8, merged oder gibt den Merge je Pull Request und Head frei, lädt hoch |
 | Skript | `scripts/freigabe-pruefen.ps1` prüft G1, G2, G6, G7 und schreibt Freigabebericht und Sichtungsliste; `scripts/vorschau.ps1` stellt die lokale Vorschau bereit |
 | CI | GitHub Actions „Website prüfen“; das Ergebnis geht über `gh` in G7 ein |
-| Claude/Agent | Bereitet Branch und PR vor, darf G3, G4, G5 und G8 nicht setzen, merged nicht |
+| Claude/Agent | Bereitet Branch und PR vor, darf G3, G4, G5 und G8 nicht setzen; merged nur nach Freigabe des Owners für einen genannten Pull Request und Head bei grüner CI und unverändertem Head (Regeln in `CLAUDE.md`, Entscheidungen Product Owner 11.12. und 22.12.2026) |
 
 ## Ablauf
 
