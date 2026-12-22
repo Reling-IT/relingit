@@ -1,5 +1,5 @@
-# Vorrat für die Feiertage (24.12.2026 bis 03.01.2027), Gerüst.
-# Stand: 22.12.2026 (Entwurf der KI, Draft-PR); aus Änderungsvorschlag 103 herausgelöst
+# Vorrat für die Feiertage (24.12.2026 bis 03.01.2027).
+# Stand: 22.12.2026, bestätigt vom Product Owner im Chat am 22.12.2026; aus Änderungsvorschlag 103 herausgelöst
 # (Entscheidung Product Owner im Chat, 22.12.2026), auf main bis 23.12.2026 (Abnahme Wochenziel KW 52).
 # Kleine, unabhängige Aufgaben ohne Termindruck. Keine neue Terminplanung in dieser Zeit
 # (Entscheidung Product Owner 14.12.2026). Jede Aufgabe läuft nur, wenn ihr Auftrag in
@@ -11,7 +11,7 @@
 schema: reling-vorrat/v1
 zeitraum: {von: 2026-12-24, bis: 2027-01-03}
 stand: 2026-12-22
-status: entwurf                 # entwurf | bestaetigt (setzt nur der Product Owner)
+status: bestaetigt              # entwurf | bestaetigt (setzt nur der Product Owner)
 felder:                         # Pflichtfelder je Eintrag
   - titel
   - zielbezug.kennung           # aus docs/ZIELE.yaml
@@ -35,5 +35,5 @@ vorrat:
     abbruchkriterium: Audio nicht verfügbar; dann Termin in der Übergabenotiz
     voraussetzung: P1 live
 umfang: 'bewusst klein, 4 Stunden (Entscheidung Product Owner 17.12.2026); keine neuen Aufträge über die Grenze offener Änderungsvorschläge hinaus, die Pause hat Vorrang'
-offen:
-  - Einträge und Schätzungen bestätigen (Product Owner)
+bestaetigt_am: 2026-12-22       # Product Owner im Chat: Einträge und Schätzungen (4 Stunden)
+offen: []
