@@ -18,7 +18,7 @@ $script:FixtureRoot = Join-Path $PSScriptRoot "fixtures"
 
 # Pflichtdateien aus ci-check.ps1, deren Inhalt dort nicht geprüft wird.
 $script:Platzhalter = @(
-    ".htaccess", "pdf.html", "handout.html", "handout-pdf.html", "impressum.html", "datenschutz.html",
+    ".htaccess", "pdf.html", "handout.html", "handout-pdf.html", "impressum.html", "datenschutz.html", "werkstatt.html",
     "story/current/workshop-handout.html",
     "assets/img/reling-it-logo.svg", "assets/img/favicon.png",
     "assets/css/styles.css", "assets/css/legal.css",

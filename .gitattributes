@@ -21,3 +21,4 @@ llms.txt text eol=lf
 assets/css/buch.css text eol=lf
 assets/img/buch/*.svg text eol=lf
 geschichten/* text eol=lf
+werkstatt.html text eol=lf
