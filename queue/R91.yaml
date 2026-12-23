@@ -10,9 +10,9 @@ schritte:
 - 'Nachweis: Datum, Zeilenzahl, Pruefsumme; nur diese Angaben im Bericht, keine Inhalte.'
 nachweis: Bericht mit Datum, Zeilenzahl, SHA-256
 grenzen: Kein Export ins Repository, keine Inhalte im Bericht, kein Schreiben in Supabase, keine Zugangsdaten.
-status: geplant
+status: erledigt
 termin: '2026-12-23'
-stand: 2026-12-17
+stand: 2026-12-23
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 hinweis: 'Entscheidung Bernd 23.11.: als geplanter Auftrag, haengt an der Pause-Entscheidung nach dem Workshop (Ende November). Datenbank-Backups (Pro, taeglich, 7 Tage) ersetzen den Export nicht.'
@@ -23,4 +23,13 @@ entscheidungen:
   b_weg: 'CSV-Export im Supabase-Dashboard (Table Editor) durch den Product Owner; Admin-Bereich nicht moeglich (admin.js ohne Feedback-Funktion, setup.sql entzieht anon und authenticated alle Rechte an reader_feedback)'
   c_ablage: 'verschluesseltes Archiv (AES-256) auf einem lokalen Laufwerk ausserhalb aller Repositorys; Passwort getrennt; Ort nennt nur der Product Owner, nicht im Bericht'
   d_aufbewahrung: 'Loeschung bis 10.01.2027 nach der Standortbestimmung am 03.01.2027; vorher pruefen, dass das Datenbank-Backup wieder laeuft'
-naechster_schritt: 'Nach dem Export durch den Product Owner: Zeilenzahl ohne Kopfzeile und SHA-256 per PowerShell (Get-FileHash), Inhalte nicht oeffnen; Kurzbericht auf ops/reports per PR (nur Rollen), Status hier nachziehen.'
+abschluss:
+  datum: '2026-12-23'
+  quelle: Product Owner im Chat
+  ergebnis: 'ohne Export abgeschlossen; reader_feedback hat 0 Zeilen, eine Exportdatei waere leer'
+  zeilenzahl: 0
+  gezaehlt_am: '2026-12-23 04:38 MEZ, nur lesend (select count), keine Inhalte'
+  sha256: 'entfaellt, keine Datei'
+  entfallen: 'Entscheidungen b bis d (Export, Archiv, Loeschung bis 10.01.2027)'
+  bericht: 'reports/R91-BERICHT.md auf ops/reports'
+naechster_schritt: 'keiner; vor einer spaeteren Pause Zeilen neu zaehlen'
