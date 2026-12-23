@@ -599,8 +599,8 @@ auftraege:
   - id: R86
     status: erledigt
   - id: R91
-    status: geplant
-    hinweis: 'Entscheidungen a bis d des Product Owners am 17.12.2026 (ops/queue 9dc9b19): Export am 23.12.2026, danach Zeilenzahl und SHA-256; Tabelle am 17.12. leer (0 Zeilen, Angabe Product Owner)'
+    status: erledigt
+    hinweis: 'Ohne Export abgeschlossen (Entscheidung Product Owner 23.12.2026): reader_feedback hat 0 Zeilen, gezaehlt 23.12.2026 04:38 MEZ; Bericht reports/R91-BERICHT.md'
   - id: R94
     status: erledigt
     hinweis: 'PILOT.md (PR #50); PODCAST.md PR #51 gemergt 30.11. (ee171d0); STATUS.yaml nachgezogen'
