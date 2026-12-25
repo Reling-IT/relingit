@@ -57,13 +57,14 @@ Describe "publish-release.ps1: PDF-Erzeugung (-PdfErzeugen)" {
             param(
                 [string]$Name,
                 [string]$NeuePdf = "deckblatt-v1.02.pdf",
+                [string]$AltePdf = "deckblatt-v1.01.pdf",
                 [int]$Seiten = 1,
                 [int]$RenderExit = 0,
                 [int]$LayoutExit = 0,
                 [switch]$OhneDatei
             )
             $projekt = New-MiniProjekt -Ziel (Join-Path $TestDrive "pdf-$Name")
-            $alt = Join-Path $PSScriptRoot "fixtures/pdf/deckblatt-v1.01.pdf"
+            $alt = Join-Path $PSScriptRoot "fixtures/pdf/$AltePdf"
             foreach ($relativ in @("source/Die-Fahrt-zum-Kunden.pdf", "story/current/geschichte.pdf")) {
                 Copy-Item -LiteralPath $alt -Destination (Join-Path $projekt $relativ) -Force
             }
@@ -96,10 +97,11 @@ with open(wurzel / 'aufrufe.txt', 'a', encoding='utf-8') as f:
         }
 
         # Startet mit -PdfErzeugen und verlangt: Abbruch mit Meldung, nichts ersetzt.
-        function Assert-AbbruchOhneAenderung([string]$Projekt, [string]$Muster, [string]$Python = $script:PythonPfad) {
+        function Assert-AbbruchOhneAenderung([string]$Projekt, [string]$Muster, [string]$Python = $script:PythonPfad, [switch]$OhneVersionspruefung) {
             $vorher = Get-Pruefsummen $Projekt
-            $ergebnis = Invoke-MiniSkript -Projekt $Projekt -Skript "publish-release.ps1" `
-                -Argumente @("-PageCount", "1", "-PdfErzeugen", "-PdfPython", $Python)
+            $argumente = @("-PageCount", "1", "-PdfErzeugen", "-PdfPython", $Python)
+            if ($OhneVersionspruefung) { $argumente += "-OhnePdfVersionspruefung" }
+            $ergebnis = Invoke-MiniSkript -Projekt $Projekt -Skript "publish-release.ps1" -Argumente $argumente
             Assert-Fehlschlag $ergebnis $Muster
             if ((Get-Pruefsummen $Projekt) -ne $vorher) { throw "Trotz Abbruch wurden Dateien geändert:`n$($ergebnis.Ausgabe)" }
         }
@@ -176,7 +178,51 @@ with open(wurzel / 'aufrufe.txt', 'a', encoding='utf-8') as f:
     }
 
     It "bricht ab, wenn die neue PDF eine andere Deckblatt-Version trägt" -Skip:$ohnePdfToText {
-        Assert-AbbruchOhneAenderung (New-PdfProjekt -Name "version" -NeuePdf "deckblatt-v1.01.pdf") "PDF passt nicht zur HTML-Quelle"
+        # Alte und neue PDF müssen sich unterscheiden, sonst fiele ein Ersetzen nicht auf.
+        Assert-AbbruchOhneAenderung (New-PdfProjekt -Name "version" -NeuePdf "deckblatt-v1.01.pdf" -AltePdf "deckblatt-v1.02.pdf") "PDF passt nicht zur HTML-Quelle"
+    }
+
+    It "bricht ab, wenn die Kennungen nicht zur neuen Buchfassung passen" {
+        $projekt = New-PdfProjekt -Name "kennungen"
+        Write-Utf8Datei (Join-Path $projekt "scripts/web/build_static_pages.py") "import sys`nsys.exit(1)`n"
+        Assert-AbbruchOhneAenderung $projekt "Neue Buchfassung passt nicht zu den veröffentlichten Kennungen" -OhneVersionspruefung
+    }
+
+    It "läuft mit RELINGIT_PDF_PYTHON und ohne vorhandene PDF in source" {
+        $projekt = New-PdfProjekt -Name "ohne-alte-pdf"
+        Remove-Item -LiteralPath (Join-Path $projekt "source/Die-Fahrt-zum-Kunden.pdf")
+        $env:RELINGIT_PDF_PYTHON = $script:PythonPfad
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "publish-release.ps1" -Argumente @("-PageCount", "1", "-OhnePdfVersionspruefung", "-PdfErzeugen")
+        Assert-Enthaelt $ergebnis "neu erzeugt, 1 Seiten"
+    }
+
+    It "ersetzt beide PDFs auch dann, wenn sich der temporäre Ordner nicht löschen lässt" {
+        $projekt = New-PdfProjekt -Name "gesperrt"
+        # Windows: Ein Prozess hält den Ordner als Arbeitsverzeichnis. Sonst: Ordner ohne Schreibrecht.
+        Write-Utf8Datei (Join-Path $projekt "scripts/pdf/verify_layout.py") @'
+import os, pathlib, subprocess, sys
+ordner = pathlib.Path(sys.argv[sys.argv.index("--pdf") + 1]).parent
+pid = 0
+if os.name == "nt":
+    still = subprocess.DEVNULL
+    pid = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(300)"], cwd=ordner, stdin=still, stdout=still, stderr=still).pid
+else:
+    os.chmod(ordner, 0o500)
+(pathlib.Path(__file__).resolve().parents[2] / "sperre.txt").write_text(str(pid), encoding="utf-8")
+'@
+        try {
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "publish-release.ps1" `
+                -Argumente @("-PageCount", "1", "-OhnePdfVersionspruefung", "-PdfErzeugen", "-PdfPython", $script:PythonPfad)
+        } finally {
+            $sperre = [int](Get-Content -Raw -LiteralPath (Join-Path $projekt "sperre.txt"))
+            if ($sperre -gt 0) { Stop-Process -Id $sperre -Force; Wait-Process -Id $sperre -Timeout 10 -ErrorAction SilentlyContinue }
+            else { Get-ChildItem -LiteralPath $script:PdfTemp -Filter "relingit-pdf-*" | ForEach-Object { & chmod 700 $_.FullName } }
+        }
+        Assert-Enthaelt $ergebnis "Temporärer Ordner blieb liegen"
+        $soll = (Get-FileHash -LiteralPath (Join-Path $projekt "neu.pdf")).Hash
+        foreach ($relativ in @("source/Die-Fahrt-zum-Kunden.pdf", "story/current/geschichte.pdf")) {
+            if ((Get-FileHash -LiteralPath (Join-Path $projekt $relativ)).Hash -ne $soll) { throw "$relativ ist nicht die neue PDF.`n$($ergebnis.Ausgabe)" }
+        }
     }
 
     It "meldet ein fehlendes oder falsches Python, ohne zu rendern" {

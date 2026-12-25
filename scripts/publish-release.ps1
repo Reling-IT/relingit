@@ -215,11 +215,15 @@ if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
 # Erst nach allen Eingangsprüfungen werden die öffentlichen Dateien ersetzt.
 if ($PdfErzeugen) {
     Copy-Item -LiteralPath $neuePdf -Destination $sourcePdf -Force
-    Remove-Item -LiteralPath $erzeugt.Ordner -Recurse -Force
     Write-Host "OK: $sourcePdf aus $sourceHtml neu erzeugt, $PageCount Seiten, Layoutprüfung bestanden."
 }
 Copy-Item -LiteralPath $sourceHtml -Destination $storyHtml -Force
 Copy-Item -LiteralPath $sourcePdf -Destination $storyPdf -Force
+if ($PdfErzeugen) {
+    # Erst nach dem Ersetzen aufräumen: Ein gesperrter Ordner darf keinen halben Stand hinterlassen.
+    try { Remove-Item -LiteralPath $erzeugt.Ordner -Recurse -Force -ErrorAction Stop }
+    catch { Write-Warning "Temporärer Ordner blieb liegen, bitte von Hand löschen: $($erzeugt.Ordner) ($($_.Exception.Message))" }
+}
 
 # Statische Seiten für Suchmaschinen und Verweise (buch.html, geschichten/,
 # sitemap.xml) aus der neuen Buchfassung erzeugen. Bricht ab, wenn eine

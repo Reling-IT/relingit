@@ -82,7 +82,8 @@ Der Vergleich für Handout und FTP läuft standardmäßig gegen den letzten Comm
 ./scripts/publish-release.ps1 -PdfErzeugen -PdfPython <Pfad zum Python der Renderumgebung>
 ```
 
-- Statt `-PdfPython` kann die Umgebungsvariable `RELINGIT_PDF_PYTHON` gesetzt sein. Fehlt beides, nimmt das Skript das gefundene Python 3.
+- Statt `-PdfPython` kann die Umgebungsvariable `RELINGIT_PDF_PYTHON` gesetzt sein. Fehlt beides, nimmt das Skript das gefundene Python 3. Ein relativer Pfad gilt ab dem Projektordner.
+- Jeder Lauf mit dem Schalter erzeugt wegen des Renderstands eine neue PDF-Datei. Ist die PDF schon gesichtet, ohne den Schalter bauen.
 - Gerendert wird in einen temporären Ordner. Dort laufen `verify_layout.py`, der Vergleich der Seitenzahl mit der PDF und die Prüfung der PDF-Version. Erst wenn alle Eingangsprüfungen bestanden sind, ersetzt das Skript `source/Die-Fahrt-zum-Kunden.pdf` und danach `story/current`.
 - Bei jedem Fehler davor bleiben `source` und `story/current` unverändert. Der temporäre Ordner bleibt dann zur Ansicht liegen; sein Pfad steht in der Ausgabe.
 - Fehlt Python, ein Python-Paket, der Browser oder Poppler, bricht das Skript mit einer Meldung ab. Es installiert nichts (Einrichtung: [docs/PDF-ERZEUGEN.md](PDF-ERZEUGEN.md)).
