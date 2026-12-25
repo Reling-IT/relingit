@@ -108,7 +108,7 @@ Aufruf: `./scripts/aufraeumen-pruefen.ps1` (Tabelle) oder `./scripts/aufraeumen-
 
 ## Merge prüfen: Head, CI und Zusammenführbarkeit (scripts/merge-pruefen.ps1, Auftrag R79)
 
-Vor einem Merge prüft `scripts/merge-pruefen.ps1` nur lesend, ob der Pull Request noch genau dem freigegebenen Head entspricht. Grundlage sind die Merge-Regeln in [CLAUDE.md](../CLAUDE.md) › Maßgebliche Regeln.
+Vor einem Merge prüft `scripts/merge-pruefen.ps1` nur lesend, ob der Pull Request noch genau dem freigegebenen Head entspricht. Grundlage sind die Merge-Regeln in [CLAUDE.md](../CLAUDE.md) › Maßgebliche Regeln. Voraussetzung: PowerShell 7, `gh` angemeldet.
 
 ```powershell
 ./scripts/merge-pruefen.ps1 -PullRequest <Nummer> -Head <freigegebener Head-SHA, 40 Zeichen>
@@ -119,12 +119,13 @@ Vor einem Merge prüft `scripts/merge-pruefen.ps1` nur lesend, ob der Pull Reque
 | Head | aktueller Head gleich freigegebenem Head; jeder andere Head braucht eine neue Freigabe |
 | Änderungszeilen | nur bei geändertem Head: hinzugefügte und entfernte Zeilen beider Stände gegen den Zielzweig, ohne Zeilennummern und Kontext. Nur Information: Auch gleiche Zeilen nach einem Nachziehen von `main` ersetzen keine Freigabe. |
 | CI | Check-Runs und Commit-Status genau am aktuellen Head; jede Pflichtprüfung des Zielzweigs muss erfolgreich sein. Fehlende, laufende und abgebrochene Prüfungen gelten nicht als grün. |
-| Zusammenführbarkeit | offen, kein Entwurf, ohne Konflikt, nicht blockiert und nicht hinter dem Zielzweig |
+| Zusammenführbarkeit | offen, kein Entwurf, ohne Konflikt, nicht blockiert und nicht hinter dem Zielzweig („hinter dem Zielzweig“ meldet GitHub nur bei strengem Branchschutz) |
 
 - Das Skript führt keinen Merge aus und ist keine Freigabe. Ob der Product Owner den Head freigegeben hat und ob die Tore in [FREIGABE.md](FREIGABE.md) bestanden sind, prüft es nicht. Passt alles, nennt es den Befehl mit `--match-head-commit` als Text.
 - Alle Daten kommen über `gh api --method GET`; Git wird nicht aufgerufen, ein `git fetch` ist nicht nötig.
 - Exit-Code: 0 alles passt, 1 mindestens eine Prüfung passt nicht oder ist unklar, 2 Abbruch ohne Ergebnis (ungültige Eingabe, `gh` fehlt, Netz- oder Rechtefehler, Push während der Prüfung).
 - Ein abgebrochener Lauf am selben Head zählt auch dann als Mangel, wenn ein zweiter Lauf erfolgreich war; dann den abgebrochenen Lauf auf GitHub neu starten.
+- Pull Requests auf `ops/reports` haben keine CI. Das Skript endet dort immer mit Exit 1, weil fehlende Prüfungen nicht als grün gelten.
 - Tests: `tests/merge-pruefen.Tests.ps1` (ohne Netz, Antworten von `gh` als Testdaten).
 
 ## Belegtabelle

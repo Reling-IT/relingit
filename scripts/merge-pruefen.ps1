@@ -10,6 +10,8 @@ Eingabe:
     -Head         Freigegebener Head-SHA, vollständig mit 40 Zeichen.
     -Repo         Repository (Standard: Reling-IT/relingit).
 
+Voraussetzung: PowerShell 7, gh (GitHub CLI) angemeldet.
+
 Prüfungen (Regeln: CLAUDE.md, Abschnitt „Maßgebliche Regeln“):
     Head                 Aktueller Head gleich freigegebenem Head. Jeder andere
                          Head braucht eine neue Freigabe, auch nach einem

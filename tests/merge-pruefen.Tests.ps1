@@ -119,6 +119,15 @@ exit 0
                 "gh pr merge 7 -R Reling-IT/relingit --merge --match-head-commit a{40}")
             if ($e.Aufrufe.Count -ne 6) { throw "Erwartet 6 Abfragen, erhalten: $($e.Aufrufe -join '; ')" }
         }
+        It "fragt Listen seitenweise ab: <Name>" -TestCases @(
+            @{ Name = "Check-Runs"; Pfad = "/check-runs\?" }
+            @{ Name = "Commit-Status"; Pfad = "/status\?" }
+            @{ Name = "Regeln"; Pfad = "/rules/branches/" }
+        ) {
+            param($Name, $Pfad)
+            $treffer = @((Invoke-Pruefung).Aufrufe | Where-Object { $_ -match $Pfad })
+            if ($treffer.Count -ne 1 -or $treffer[0] -notmatch ' --paginate --slurp ') { throw "$Name nicht seitenweise abgefragt: $($treffer -join '; ')" }
+        }
         It "nimmt einen Head in Großbuchstaben an" {
             Assert-ExitCode (Invoke-Pruefung -Argumente @("-PullRequest", "7", "-Head", $script:Alt.ToUpperInvariant())) 0 @("match-head-commit a{40}")
         }
@@ -143,6 +152,9 @@ exit 0
         }
         It "bricht ab, wenn der Head sich während der Prüfung ändert" {
             Assert-ExitCode (Invoke-Pruefung @{ pull2 = New-Pull @{ head = @{ sha = $script:Neu } } }) 2 @("während der Prüfung geändert")
+        }
+        It "bricht ab, wenn der Zielzweig sich während der Prüfung ändert" {
+            Assert-ExitCode (Invoke-Pruefung @{ pull2 = New-Pull @{ base = @{ ref = "anderer" } } }) 2 @("während der Prüfung geändert")
         }
     }
 
@@ -180,6 +192,25 @@ exit 0
             $status = @{ sha = $script:Alt; state = $Wert; total_count = 1; statuses = @(@{ context = "extern"; state = $Wert }) }
             Assert-ExitCode (Invoke-Pruefung @{ status = @(, $status) }) 1 @("\| CI \| passt nicht \| 1 von 2 .*extern: .*$Wert")
         }
+        It "wertet nur übersprungene freiwillige Prüfungen ohne Pflichtprüfung nicht als grün" {
+            $zweig = @{ protected = $false; commit = @{ sha = $script:Ziel }; protection = @{ enabled = $false } }
+            Assert-ExitCode (Invoke-Pruefung @{ zweig = $zweig; checks = @(, (New-Seite @(New-Check -Name "Freiwillig" -Ergebnis "skipped"))) }) 1 @("\| CI \| passt nicht \| 0 von 1 .*keine erfolgreiche Prüfung")
+        }
+        It "meldet unvollständig gelesene Commit-Status" {
+            $status = @{ sha = $script:Alt; state = "success"; total_count = 2; statuses = @(@{ context = "extern"; state = "success" }) }
+            Assert-ExitCode (Invoke-Pruefung @{ status = @(, $status) }) 1 @("\| CI \| passt nicht \|.*nur 1 von 2 Commit-Status gelesen")
+        }
+        It "bricht bei einem Commit-Status zu einem anderen Head ab" {
+            $status = @{ sha = $script:Neu; state = "pending"; total_count = 0; statuses = @() }
+            Assert-ExitCode (Invoke-Pruefung @{ status = @(, $status) }) 2 @("Commit-Status unvollständig oder zu einem anderen Head")
+        }
+        It "bricht ab, wenn der Branchschutz nicht lesbar ist: <Name>" -TestCases @(
+            @{ Name = "Angabe fehlt"; Zweig = @{ commit = @{ sha = "c" * 40 } } }
+            @{ Name = "geschützt ohne Einzelheiten"; Zweig = @{ protected = $true; commit = @{ sha = "c" * 40 } } }
+        ) {
+            param($Name, $Zweig)
+            Assert-ExitCode (Invoke-Pruefung @{ zweig = $Zweig }) 2 @("Branchschutz des Zielzweigs nicht lesbar")
+        }
         It "wertet alle Seiten der Check-Runs aus" {
             $seiten = @((New-Seite @(New-Check) 2), (New-Seite @(New-Check -Name "Seite zwei" -Ergebnis "failure") 2))
             Assert-ExitCode (Invoke-Pruefung @{ checks = $seiten }) 1 @("1 von 2 erfolgreich.*Seite zwei: failure")
@@ -201,6 +232,7 @@ exit 0
             @{ Name = "Konflikt"; Aenderung = @{ mergeable = $false; mergeable_state = "dirty" }; Muster = "passt nicht \| Konflikt" }
             @{ Name = "hinter dem Zielzweig"; Aenderung = @{ mergeable_state = "behind" }; Muster = "passt nicht \| .*behind.*neue Freigabe" }
             @{ Name = "blockiert"; Aenderung = @{ mergeable_state = "blocked" }; Muster = "passt nicht \| .*blocked" }
+            @{ Name = "Prüfung nicht erfolgreich"; Aenderung = @{ mergeable_state = "unstable" }; Muster = "passt nicht \| .*unstable" }
             @{ Name = "unbekannter Zustand"; Aenderung = @{ mergeable_state = "neuartig" }; Muster = "unklar \| unbekannter Zustand: neuartig" }
         ) {
             param($Name, $Aenderung, $Muster)
