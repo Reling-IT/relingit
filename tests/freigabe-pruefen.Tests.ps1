@@ -8,6 +8,10 @@ Describe "freigabe-pruefen.ps1" {
     BeforeAll {
         . (Join-Path $PSScriptRoot "TestHelfer.ps1")
         $script:Basis = Join-Path $TestDrive "freigabe"
+        # Punkte der Sichtungsliste im Mini-Projekt: 6 Seiten in 3 Breiten und 3 Podcast-Folgen (G4),
+        # 6 PDF (G3), 2 Inhalt und 3 Podcast-Folgen (G5). Legt der Testhelfer werkstatt.html an, kommen 3 dazu.
+        $script:G4Punkte = 21 + $(if ($script:Platzhalter -contains "werkstatt.html") { 3 } else { 0 })
+        $script:AllePunkte = $script:G4Punkte + 6 + 5
 
         # Mini-Projekt als Git-Repository auf einem gepushten Feature-Branch.
         # commit.gpgsign gilt nur im Wegwerf-Repository des Tests, damit die
@@ -93,6 +97,21 @@ Describe "freigabe-pruefen.ps1" {
             Write-Utf8Datei $pfad (($zeilen -join "`n") + "`n")
         }
 
+        # Ergänzt das Mini-Projekt um Trailer, statische Seiten und zwei Einzelseiten.
+        function Add-WeitereBereiche([string]$Projekt) {
+            $index = Join-Path $Projekt "index.html"
+            $html = (Get-Content -Raw -Encoding utf8 -LiteralPath $index) -replace '</body>', "<section class=`"trailer`" id=`"trailer`"></section>`n</body>"
+            Write-Utf8Datei $index $html
+            foreach ($seite in @("buch.html", "ueber.html", "werkstatt.html", "geschichten/index.html", "geschichten/a.html", "geschichten/b.html")) {
+                Write-Utf8Datei (Join-Path $Projekt $seite) "Platzhalter für Tests`n"
+            }
+        }
+
+        # Zeilen der Sichtungsliste zu einem Bereich (dritte Spalte).
+        function Get-Punkte([string]$Liste, [string]$Bereich) {
+            return @($Liste -split "`n" | Where-Object { $_ -match "^\| [WPI]\d{2,} \| G[345] \| $([regex]::Escape($Bereich)) \|" })
+        }
+
         # Nacharbeit S1 zu R78 (Hilfsfunktion im BeforeAll, damit Pester 5 sie in der Ausführungsphase kennt):
         # Kein Prüfpunkt darf still übergangen werden. Je Fall ist sonst alles Ja; die zusätzliche
         # Nein-Zeile muss gezählt werden oder G8 sperren.
@@ -136,7 +155,7 @@ Describe "freigabe-pruefen.ps1" {
         $sichtung = Get-Bericht $projekt "SICHTUNG-v1.02.md"
         if ($sichtung -notmatch '\| Nr \| Tor \| Bereich \| Prüfpunkt \| Breite \| Ergebnis \(Ja/Nein\) \| Bemerkung \|') { throw "Spaltenkopf der Sichtungsliste fehlt." }
         $punkte = [regex]::Matches($sichtung, '(?m)^\| [WPI]\d{2} \|').Count
-        if ($punkte -ne 26) { throw "Erwartet 26 Prüfpunkte (18 Webseiten, 6 PDF, 2 Inhalt), gefunden: $punkte" }
+        if ($punkte -ne $script:AllePunkte) { throw "Erwartet $script:AllePunkte Prüfpunkte ($script:G4Punkte Webseiten, 6 PDF, 5 Inhalt), gefunden: $punkte" }
         foreach ($muster in @("Startseite", "Lesefassung", "Handout", "Datenschutz", "Impressum", "Podcast-Player", "390 px", "768 px", "1280 px",
             "PDF: Deckblatt", "PDF: Neue Szene", "PDF: Codebox", "PDF: SVG-Seite", "PDF: Mini-TOC", "PDF: Seitenzahl")) {
             if (-not $sichtung.Contains($muster)) { throw "Prüfpunkt '$muster' fehlt in der Sichtungsliste." }
@@ -172,9 +191,9 @@ Describe "freigabe-pruefen.ps1" {
         Assert-Enthaelt $ergebnis "vorhanden, ausgewertet, nicht überschrieben"
 
         $sichtung = Get-Bericht $projekt "SICHTUNG-v1.02.md"
-        if ([regex]::Matches($sichtung, '\| Ja \| Test \|').Count -ne 26) { throw "Ausgefüllte Sichtungsliste wurde überschrieben." }
+        if ([regex]::Matches($sichtung, '\| Ja \| Test \|').Count -ne $script:AllePunkte) { throw "Ausgefüllte Sichtungsliste wurde überschrieben." }
         $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
-        if ($bericht -notmatch '\| G4 \| Sichtung Webseiten in 390, 768 und 1280 px \| offen \| SICHTUNG-v1\.02\.md: 18 Ja, 0 Nein, 0 leer von 18; vollständig') { throw "G4-Auswertung fehlt:`n$bericht" }
+        if ($bericht -notmatch "\| G4 \| Sichtung Webseiten in 390, 768 und 1280 px \| offen \| SICHTUNG-v1\.02\.md: $script:G4Punkte Ja, 0 Nein, 0 leer von $script:G4Punkte; vollständig") { throw "G4-Auswertung fehlt:`n$bericht" }
         Assert-NieBestanden $bericht
         if (git -C $projekt status --porcelain) { throw "Zweiter Lauf verändert git status." }
     }
@@ -186,7 +205,7 @@ Describe "freigabe-pruefen.ps1" {
         Set-SichtungErgebnis $projekt "Ja"
         [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
         $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
-        if ($bericht -notmatch 'SICHTUNG-v1\.02\.md: 17 Ja, 1 Nein, 0 leer von 18 \(Nein: W01\)') { throw "Nein-Punkt nicht ausgewertet:`n$bericht" }
+        if ($bericht -notmatch "SICHTUNG-v1\.02\.md: $($script:G4Punkte - 1) Ja, 1 Nein, 0 leer von $script:G4Punkte \(Nein: W01\)") { throw "Nein-Punkt nicht ausgewertet:`n$bericht" }
         if ($bericht -notmatch '\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*G4 Sichtung unvollständig \(1 Nein, 0 leer\)') { throw "G8 nicht wegen Nein gesperrt:`n$bericht" }
         Assert-NieBestanden $bericht
     }
@@ -201,7 +220,7 @@ Describe "freigabe-pruefen.ps1" {
         if ($sichtung -notmatch '(?m)^\| W01 \|[^\n]*\|  \| Test \|$') { throw "W01 nicht leer vorbereitet:`n$sichtung" }
         [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
         $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
-        if ($bericht -notmatch '\| G4 \| Sichtung Webseiten in 390, 768 und 1280 px \| offen \| SICHTUNG-v1\.02\.md: 17 Ja, 0 Nein, 1 leer von 18 \|') { throw "Leerer Punkt nicht ausgewertet:`n$bericht" }
+        if ($bericht -notmatch "\| G4 \| Sichtung Webseiten in 390, 768 und 1280 px \| offen \| SICHTUNG-v1\.02\.md: $($script:G4Punkte - 1) Ja, 0 Nein, 1 leer von $script:G4Punkte \|") { throw "Leerer Punkt nicht ausgewertet:`n$bericht" }
         if ($bericht -notmatch '\| G8 \| Freigabe durch Bernd \| gesperrt \|[^\n]*G4 Sichtung unvollständig \(0 Nein, 1 leer\)') { throw "G8 nicht wegen leerem Punkt gesperrt:`n$bericht" }
         Assert-NieBestanden $bericht
     }
@@ -305,6 +324,84 @@ Describe "freigabe-pruefen.ps1" {
         foreach ($nr in @("W07", "W08", "W09")) {
             if ($sichtung -notmatch "(?m)^\| $nr \| G4 \| Handout \| handout\.html: Handout lädt; Download-Link auf index\.html \(Abschnitt Handout\) und handout-pdf\.html vorhanden \|") { throw "$nr nennt die Fundstelle des Download-Links nicht richtig:`n$sichtung" }
         }
+    }
+
+    It "nimmt Trailer, statische Seiten, Einzelseiten und jede Podcast-Folge auf, und die Auswertung zählt jeden Punkt" {
+        $projekt = New-FreigabeProjekt "$script:Basis-bereiche"
+        Add-WeitereBereiche $projekt
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+        $sichtung = Get-Bericht $projekt "SICHTUNG-v1.02.md"
+
+        # Je Bereich: Text des Prüfpunkts und Breiten.
+        $alle = @("390 px", "768 px", "1280 px")
+        foreach ($soll in @(
+            @("Trailer", "index.html, Abschnitt Trailer: Poster sichtbar, startet erst nach Klick", $alle),
+            @("Buch-Seite", "buch.html: vollständig lesbar", $alle),
+            @("Über-Seite", "ueber.html: vollständig lesbar", $alle),
+            @("Geschichten-Übersicht", "geschichten/index.html: vollständig lesbar", $alle),
+            @("Werkstatt", "werkstatt.html: vollständig lesbar", $alle),
+            @("Einzelseite 1", "eine Seite unter geschichten/", $alle),
+            @("Einzelseite 2", "eine andere Seite unter geschichten/", @("1280 px"))
+        )) {
+            $punkte = @(Get-Punkte $sichtung $soll[0])
+            if ($punkte.Count -ne $soll[2].Count) { throw "$($soll[0]): $($soll[2].Count) Punkte erwartet, gefunden $($punkte.Count):`n$sichtung" }
+            for ($i = 0; $i -lt $punkte.Count; $i++) {
+                if (-not $punkte[$i].Contains("| G4 | $($soll[0]) | $($soll[1])") -or -not $punkte[$i].EndsWith("| $($soll[2][$i]) |  |  |")) { throw "$($soll[0]) falsch: $($punkte[$i])" }
+            }
+        }
+        # Je Folge aus SHA256SUMS.txt ein Punkt G4 (Player, Download, Quellenangabe) und ein Punkt G5 (angehört).
+        $folgen = @(Get-Punkte $sichtung "Podcast-Folge")
+        if ($folgen.Count -ne 2 * $script:PodcastMp3.Count) { throw "Falsche Zahl der Punkte je Folge: $($folgen.Count)`n$sichtung" }
+        $summen = Get-Content -Encoding utf8 -LiteralPath (Join-Path $projekt "assets/audio/SHA256SUMS.txt")
+        foreach ($mp3 in $script:PodcastMp3) {
+            $g4 = @($folgen | Where-Object { $_.Contains("| G4 |") -and $_.Contains("${mp3}: spielt im Player ab, Download-Link lädt diese MP3, Quellenangabe sichtbar | 1280 px |") })
+            $hash = ($summen | Where-Object { $_ -match "^[0-9a-f]{64}  $([regex]::Escape($mp3))$" }).Substring(0, 8)
+            $g5 = @($folgen | Where-Object { $_.Contains("| G5 |") -and $_.Contains("$mp3 (SHA-256 $hash…) ganz angehört") })
+            if ($g4.Count -ne 1 -or $g5.Count -ne 1) { throw "Punkte zu $mp3 fehlen oder doppelt:`n$sichtung" }
+        }
+
+        # sichtung-auswerten.ps1 zählt die neue Liste vollständig: 18 feste, 19 weitere und 3 Folgen (G4), 6 G3, 5 G5.
+        . (Join-Path $script:RepoRoot "scripts/sichtung-auswerten.ps1")
+        $soll = @{ G3 = 6; G4 = 40; G5 = 5 }
+        $leer = Get-SichtungAuswertung @($sichtung -split "`n")
+        Set-SichtungErgebnis $projekt "Ja"
+        $ja = Get-SichtungAuswertung @((Get-Bericht $projekt "SICHTUNG-v1.02.md") -split "`n")
+        foreach ($tor in $soll.Keys) {
+            if ($leer.Tore[$tor].Leer -ne $soll[$tor] -or $leer.Tore[$tor].Unlesbar -ne 0) { throw "$tor leer: $($leer.Tore[$tor].Leer) statt $($soll[$tor])" }
+            if ($ja.Tore[$tor].Ja -ne $soll[$tor] -or $ja.Tore[$tor].Leer -ne 0) { throw "$tor Ja: $($ja.Tore[$tor].Ja) statt $($soll[$tor])" }
+        }
+        if ($leer.TorUnbekannt.Count -ne 0 -or $ja.TorUnbekannt.Count -ne 0) { throw "Punkte ohne erkanntes Tor." }
+        $nummern = @([regex]::Matches($sichtung, '(?m)^\| (?<nr>[WPI]\d+) \|') | ForEach-Object { $_.Groups['nr'].Value })
+        if ($nummern.Count -ne 51 -or @($nummern | Select-Object -Unique).Count -ne 51) { throw "Nummern nicht vollständig oder doppelt: $($nummern -join ', ')" }
+    }
+
+    It "lässt den Punkt eines Bereichs weg, der im Projekt fehlt" {
+        $projekt = New-FreigabeProjekt "$script:Basis-ohnebereiche"
+        # Nur eine Einzelseite: Einzelseite 1 bleibt, Einzelseite 2 und die Übersicht entfallen.
+        Write-Utf8Datei (Join-Path $projekt "geschichten/a.html") "Platzhalter für Tests`n"
+        foreach ($datei in @("werkstatt.html", "assets/audio/SHA256SUMS.txt")) {
+            $pfad = Join-Path $projekt $datei
+            if (Test-Path -LiteralPath $pfad) { Remove-Item -LiteralPath $pfad }
+        }
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+        $sichtung = Get-Bericht $projekt "SICHTUNG-v1.02.md"
+        foreach ($bereich in @("Trailer", "Buch-Seite", "Über-Seite", "Geschichten-Übersicht", "Werkstatt", "Einzelseite 2", "Podcast-Folge")) {
+            if (@(Get-Punkte $sichtung $bereich).Count -ne 0) { throw "$bereich steht trotz fehlender Datei in der Liste:`n$sichtung" }
+        }
+        if (@(Get-Punkte $sichtung "Einzelseite 1").Count -ne 3) { throw "Einzelseite 1 fehlt:`n$sichtung" }
+        $punkte = [regex]::Matches($sichtung, '(?m)^\| [WPI]\d+ \|').Count
+        if ($punkte -ne 29) { throw "Erwartet 29 Prüfpunkte (18 feste, 3 Einzelseite 1, 6 PDF, 2 Inhalt), gefunden: $punkte" }
+    }
+
+    It "ergänzt eine vorhandene Sichtungsliste nicht, auch wenn neue Bereiche dazukommen" {
+        $projekt = New-FreigabeProjekt "$script:Basis-vorhanden"
+        $pfad = Join-Path $projekt "reports/SICHTUNG-v1.02.md"
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+        $vorher = (Get-FileHash -Algorithm SHA256 -LiteralPath $pfad).Hash
+        Add-WeitereBereiche $projekt
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh")
+        Assert-Enthaelt $ergebnis "vorhanden, ausgewertet, nicht überschrieben"
+        if ((Get-FileHash -Algorithm SHA256 -LiteralPath $pfad).Hash -ne $vorher) { throw "Vorhandene Sichtungsliste wurde verändert." }
     }
 
     It "prüft das Upload-Paket mit pruefe-paket.ps1 und nennt Hash und Einträge (R68)" {

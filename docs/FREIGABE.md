@@ -82,6 +82,11 @@ Das Skript kopiert die öffentlichen Dateien (Paketliste `Get-PaketDateien` aus 
 
 Bernd trägt in `reports/SICHTUNG-vX.YY.md` je Prüfpunkt **Ja** oder **Nein** ein, bei Nein mit Bemerkung. Breiten stellt man im Browser über die Entwicklerwerkzeuge ein (Strg+Umschalt+I, dann Strg+Umschalt+M). Das Skript überschreibt eine vorhandene Sichtungsliste nie; ein erneuter Lauf wertet sie aus. Die Liste ist der Nachweis für G3, G4 und G5.
 
+Beim Anlegen nimmt das Skript neben den festen Punkten (W01 bis W18, P01 bis P06, I01 und I02) weitere Bereiche auf, soweit sie im geprüften Stand vorhanden sind; fehlt ein Bereich, entfällt sein Punkt:
+
+- Trailer (Abschnitt `trailer` in `index.html`), `buch.html`, `ueber.html`, `geschichten/index.html`, `werkstatt.html` und eine Einzelseite unter `geschichten/`: je in 390, 768 und 1280 px. Eine zweite Einzelseite nur in 1280 px.
+- Jede Podcast-Folge aus `assets/audio/SHA256SUMS.txt`: Player, Download und Quellenangabe (G4, 1280 px) und „ganz angehört“ (G5).
+
 Auswertung (R78): Das Skript liest die Spalten **Tor** und **Ergebnis** je Tabelle aus deren Kopfzeile (erste Zelle „Nr“, oder eine Zeile, die Tor nicht vorn und Ergebnis nennt). Eine von Hand vorbereitete Liste darf deshalb andere oder zusätzliche Spalten haben (zum Beispiel „Stelle“ statt „Breite“ wie in v1.39). Hilfstabellen ohne Spalte Ergebnis, etwa Seitenverweise, zählen nicht. Steht ein Prüfpunkt mit Tor G3 bis G5 in einer Tabelle ohne Spalte Ergebnis oder fehlt ihm die Ergebniszelle, gilt er als **unlesbar** und sperrt G8 wie ein leerer Punkt. Hat eine Tabelle die Spalte Ergebnis und beginnt ihr Kopf mit „Nr“ oder nennt er auch die Spalte Tor (nicht als erste), zählt jede Datenzeile, gleich wie ihre Nummer aussieht, und muss in der Spalte **Tor** genau G3, G4 oder G5 nennen; sonst sperrt sie G8. Außerhalb solcher Tabellen sperrt eine Zeile mit Prüfnummer (wie W01), in der eine Zelle mit G3, G4 oder G5 beginnt oder „Nein“ lautet. Nicht erkannt wird dort eine Zeile ohne Prüfnummer oder ohne Tor und „Nein“. Fettschrift und Tabellen ohne führende Pipe werden mitgelesen.
 
 Der Download-Link des Handouts liegt auf der Startseite (Abschnitt Handout) und auf `handout-pdf.html`, nicht auf `handout.html`; die Punkte W07 bis W09 prüfen das so (Entscheidung des Product Owners, 24.11.2026).
