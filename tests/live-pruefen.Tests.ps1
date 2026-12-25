@@ -159,9 +159,24 @@ Describe "live-pruefen.ps1" {
     It "endet mit Exit 2 ohne Netzabruf, wenn supabase-config.js keine Konfiguration enthält" {
         $projekt = New-SollProjekt (Join-Path $TestDrive "ohne-konfig")
         Write-Utf8Datei (Join-Path $projekt "assets/js/supabase-config.js") "window.SUPABASE_CONFIG = Object.freeze({});`n"
-        $ausgabe = & (Get-PwshPfad) -NoProfile -File $script:Skript -Projekt $projekt 2>&1
-        if ($LASTEXITCODE -ne 2) { throw "Erwartet Exit 2, erhalten $LASTEXITCODE.`n$($ausgabe -join "`n")" }
-        if (($ausgabe -join "`n") -notmatch "keine öffentliche Konfiguration") { throw "Meldung fehlt." }
+        # Ausgabe fest in UTF-8 wie bei Invoke-MiniSkript (TestHelfer.ps1): Die Meldung enthält einen Umlaut
+        # und darf nicht von der Codepage der Konsole abhängen. "exit" reicht den Exit-Code 2 unverändert durch.
+        $befehl = "if (`$PSStyle) { `$PSStyle.OutputRendering = 'PlainText' }; `$ErrorView = 'NormalView'; " +
+            "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; " +
+            "& '$($script:Skript -replace "'", "''")' -Projekt '$($projekt -replace "'", "''")'; exit `$LASTEXITCODE"
+        $vorher = $ErrorActionPreference
+        $vorherEncoding = [Console]::OutputEncoding
+        $ErrorActionPreference = "Continue"
+        [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+        try {
+            $ausgabe = (& (Get-PwshPfad) -NoProfile -NonInteractive -Command $befehl 2>&1 | ForEach-Object { "$_" }) -join "`n"
+            $exitCode = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $vorher
+            [Console]::OutputEncoding = $vorherEncoding
+        }
+        if ($exitCode -ne 2) { throw "Erwartet Exit 2, erhalten $exitCode.`n$ausgabe" }
+        if ($ausgabe -notmatch "keine öffentliche Konfiguration") { throw "Meldung fehlt in der Ausgabe:`n$ausgabe" }
     }
 
     It "endet mit Exit 2, wenn die Sollwerte nicht ableitbar sind" {
