@@ -160,6 +160,25 @@ Describe "ci-check.ps1" {
             Assert-Enthaelt $ergebnis "CI-Prüfung mit 1 Fehler\(n\) abgebrochen"
         }
 
+        It "meldet ein Sprungziel mit anderer Groß- und Kleinschreibung" {
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-schreibung"
+            Set-Hinweiskarte $projekt "v1.02" "lesen.html#Kap-Eins"
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Fehlschlag $ergebnis "Sprungmarke der Hinweiskarte in assets/js/app\.js ohne Ziel in story/current/fahrt-zum-kunden\.html: lesen\.html#Kap-Eins"
+        }
+
+        It "meldet einen nicht lesbaren Block der Karte als Fehler: <fall>" -TestCases @(
+            @{ fall = "let statt const"; block = "let neuigkeiten = {`n  neu: {`n    link: `"lesen.html#kap-eins`",`n  },`n};`n" }
+            @{ fall = "in einer Zeile"; block = "const neuigkeiten = { neu: { link: `"lesen.html#kap-eins`" } };`n" }
+            @{ fall = "von einem offenen Backtick verdeckt"; block = "const muster = /``/g;`nconst neuigkeiten = {`n  neu: {`n    link: `"lesen.html#kap-eins`",`n  },`n};`nconst ende = /``/g;`n" }
+        ) {
+            param($fall, $block)
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-unlesbar"
+            [System.IO.File]::AppendAllText((Join-Path $projekt "assets/js/app.js"), $block, (New-Object System.Text.UTF8Encoding($false)))
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Fehlschlag $ergebnis "Hinweiskarte in assets/js/app\.js: Block 'const neuigkeiten = \{ \.\.\. \};' nicht lesbar"
+        }
+
         It "meldet ein fehlendes link: auch, wenn eines außerhalb des Abschnitts neu steht" {
             $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-link-woanders"
             Add-KarteMitZeilen $projekt "" -Davor '  link: "lesen.html#kap-eins", vorher: { neu: { link: "lesen.html#kap-eins" } },' -Danach '  demnaechst: { neu: { link: "lesen.html#kap-eins" } },' -Vorspann 'const anderes = { neu: { link: "lesen.html#kap-eins" } };'

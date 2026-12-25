@@ -623,7 +623,8 @@ if ($hinweisBlock.Success) {
             continue
         }
         $jumpTarget = $Matches['abschnitt']
-        if ($jumpTarget -notin $storyIds) {
+        # IDs unterscheiden im Browser Groß- und Kleinschreibung.
+        if ($jumpTarget -cnotin $storyIds) {
             $failures.Add("Sprungmarke der Hinweiskarte in assets/js/app.js ohne Ziel in story/current/fahrt-zum-kunden.html: lesen.html#$jumpTarget")
         }
     }
@@ -633,7 +634,7 @@ if ($hinweisBlock.Success) {
         Write-Host "Hinweis: Hinweiskarte in assets/js/app.js hat Fassung $($hinweisFassung.Groups['fassung'].Value), die Version ist $($appRelease.Groups['version'].Value). Inhalt und fassung pflegen (docs/NEUE-GESCHICHTE.md, Hinweiskarte)."
     }
 } elseif ($appText -match '\bneuigkeiten\b') {
-    Write-Host "Hinweis: Block 'const neuigkeiten = { ... };' in assets/js/app.js nicht lesbar; Sprungziel und Fassung der Hinweiskarte ungeprüft."
+    $failures.Add("Hinweiskarte in assets/js/app.js: Block 'const neuigkeiten = { ... };' nicht lesbar, Sprungziel und Fassung sind ungeprüft")
 }
 
 # Eine schnelle Signaturprüfung erkennt beschädigte oder falsch benannte PDFs.
