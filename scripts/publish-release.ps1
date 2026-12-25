@@ -14,7 +14,13 @@ param(
     # Nur lesende Live-Prüfung nach dem Upload (R87): story_release, Speicher
     # story/current und Webspace gegen den lokalen Stand. Ändert nichts und
     # startet keine Veröffentlichung. Siehe scripts/live-pruefen.ps1.
-    [switch]$NurPruefen
+    [switch]$NurPruefen,
+    # Erzeugt die PDF vor allen weiteren Prüfungen neu aus der HTML-Quelle (R103).
+    # Voreinstellung aus: Dann wird die vorhandene PDF aus source verwendet.
+    [switch]$PdfErzeugen,
+    # Python der Renderumgebung für -PdfErzeugen (docs/PDF-ERZEUGEN.md). Ohne
+    # Angabe gilt RELINGIT_PDF_PYTHON, sonst das gefundene Python 3.
+    [string]$PdfPython = $env:RELINGIT_PDF_PYTHON
 )
 
 if ($NurPruefen) {
@@ -36,7 +42,12 @@ $sourcePdf = "source/Die-Fahrt-zum-Kunden.pdf"
 $storyHtml = "story/current/fahrt-zum-kunden.html"
 $storyPdf = "story/current/geschichte.pdf"
 
+if ($PSBoundParameters.ContainsKey('PdfPython') -and -not $PdfErzeugen) {
+    throw "-PdfPython wirkt nur zusammen mit -PdfErzeugen."
+}
+
 foreach ($file in @($sourceHtml, $sourcePdf)) {
+    if ($PdfErzeugen -and $file -eq $sourcePdf) { continue }
     if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
         throw "Neue Quelldatei fehlt: $file"
     }
@@ -73,7 +84,58 @@ if ($html -match 'fonts\.(?:googleapis|gstatic)\.com') {
     throw "Die neue HTML-Datei enthält einen externen Google-Fonts-Aufruf."
 }
 
-$pdfStream = [System.IO.File]::OpenRead((Resolve-Path $sourcePdf))
+# Rendert die Quelle in einen temporären Ordner und prüft dort das Layout.
+# Ändert nichts in source oder story/current und installiert nichts. Bei einem
+# Abbruch bleibt der temporäre Ordner zur Ansicht liegen.
+function New-GepruefteStoryPdf([string]$Quelle, [string]$PythonPfad) {
+    $unveraendert = "Es wurde nichts installiert; source und story/current bleiben unverändert (Einrichtung: docs/PDF-ERZEUGEN.md)."
+    if ($PythonPfad) {
+        $python = $null
+        $befehl = Get-Command $PythonPfad -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($befehl) {
+            $ausgabe = & $befehl.Source --version 2>&1
+            if ($LASTEXITCODE -eq 0 -and "$ausgabe" -match 'Python 3\.') { $python = @{ Befehl = $befehl.Source; Vorab = @() } }
+        }
+        if (-not $python) { throw "PDF-Erzeugung: Unter '$PythonPfad' (-PdfPython oder RELINGIT_PDF_PYTHON) gibt es kein lauffähiges Python 3. $unveraendert" }
+    } else {
+        $python = Get-Python3Aufruf
+        if (-not $python) { throw "PDF-Erzeugung: Python 3 fehlt. Renderumgebung mit -PdfPython oder RELINGIT_PDF_PYTHON angeben. $unveraendert" }
+    }
+
+    $ordner = Join-Path ([System.IO.Path]::GetTempPath()) "relingit-pdf-$([guid]::NewGuid().ToString('N'))"
+    New-Item -ItemType Directory -Path $ordner | Out-Null
+    $pdf = Join-Path $ordner "Die-Fahrt-zum-Kunden.pdf"
+    Write-Host "PDF-Erzeugung in temporärem Ordner: $ordner"
+
+    # Beide Python-Skripte schreiben UTF-8.
+    $previousOutputEncoding = [Console]::OutputEncoding
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    try {
+        $renderText = @(& $python.Befehl @($python.Vorab) "scripts/pdf/render_story_pdf.py" --source $Quelle --out $pdf)
+        $renderExit = $LASTEXITCODE
+        $renderText | ForEach-Object { Write-Host $_ }
+        if ($renderExit -ne 0) { throw "PDF-Erzeugung fehlgeschlagen (render_story_pdf.py Exit $renderExit). Ursache steht in der Ausgabe darüber, zum Beispiel ein fehlendes Python-Paket oder ein fehlender Browser. $unveraendert" }
+        $seiten = [regex]::Match(($renderText -join "`n"), '(?m)^OK -> .*\| Seiten: (?<n>\d+) \|')
+        if (-not $seiten.Success -or -not (Test-Path -LiteralPath $pdf -PathType Leaf)) {
+            throw "PDF-Erzeugung: render_story_pdf.py meldet keine Seitenzahl oder hat keine PDF geschrieben. $unveraendert"
+        }
+
+        & $python.Befehl @($python.Vorab) "scripts/pdf/verify_layout.py" --source $Quelle --pdf $pdf --no-render | ForEach-Object { Write-Host $_ }
+        $layoutExit = $LASTEXITCODE
+        if ($layoutExit -ne 0) { throw "Layoutprüfung der neuen PDF nicht bestanden (verify_layout.py Exit $layoutExit; 1 = Layoutfehler, 2 = Werkzeug fehlt). PDF zur Ansicht: $pdf. $unveraendert" }
+    } finally { [Console]::OutputEncoding = $previousOutputEncoding }
+    return [pscustomobject]@{ Ordner = $ordner; Pdf = $pdf; Seiten = [int]$seiten.Groups['n'].Value }
+}
+
+# Alle folgenden Prüfungen lesen $neuePdf: ohne -PdfErzeugen die PDF in source,
+# sonst die eben erzeugte im temporären Ordner.
+$neuePdf = $sourcePdf
+if ($PdfErzeugen) {
+    $erzeugt = New-GepruefteStoryPdf -Quelle $sourceHtml -PythonPfad $PdfPython
+    $neuePdf = $erzeugt.Pdf
+}
+
+$pdfStream = [System.IO.File]::OpenRead((Resolve-Path $neuePdf))
 try {
     $header = New-Object byte[] 5
     [void]$pdfStream.Read($header, 0, 5)
@@ -86,7 +148,7 @@ try {
 # gelesen. Damit kann keine alte oder versehentlich geschätzte Zahl in die LP.
 $pdfInfoCommand = Get-Command pdfinfo -ErrorAction SilentlyContinue
 if ($pdfInfoCommand) {
-    $pdfInfo = & $pdfInfoCommand.Source $sourcePdf
+    $pdfInfo = & $pdfInfoCommand.Source $neuePdf
     $pageMatch = [regex]::Match(($pdfInfo -join "`n"), '(?m)^Pages:\s+(?<count>\d+)\s*$')
     if (-not $pageMatch.Success) { throw "PDF-Seitenzahl konnte nicht gelesen werden." }
     $detectedPageCount = [int]$pageMatch.Groups['count'].Value
@@ -96,6 +158,9 @@ if ($pdfInfoCommand) {
     $PageCount = $detectedPageCount
 } elseif ($PageCount -eq 0) {
     throw "pdfinfo fehlt. Bitte Seitenzahl ersatzweise mit -PageCount angeben."
+}
+if ($PdfErzeugen -and $PageCount -ne $erzeugt.Seiten) {
+    throw "Seitenzahl widersprüchlich: render_story_pdf.py meldet $($erzeugt.Seiten), geprüft wurden $PageCount. source und story/current bleiben unverändert."
 }
 
 # Die PDF muss zur HTML-Quelle passen: Die Version auf dem Deckblatt (erste
@@ -108,22 +173,22 @@ if ($pdfToTextCommand) {
     $previousOutputEncoding = [Console]::OutputEncoding
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
     try {
-        $coverText = (& $pdfToTextCommand.Source -f 1 -l 1 -enc UTF-8 $sourcePdf -) -join "`n"
+        $coverText = (& $pdfToTextCommand.Source -f 1 -l 1 -enc UTF-8 $neuePdf -) -join "`n"
         $pdfToTextExit = $LASTEXITCODE
     } finally { [Console]::OutputEncoding = $previousOutputEncoding }
     if ($pdfToTextExit -ne 0) {
-        throw "pdftotext konnte die erste Seite von $sourcePdf nicht lesen (Exit-Code $pdfToTextExit)."
+        throw "pdftotext konnte die erste Seite von $neuePdf nicht lesen (Exit-Code $pdfToTextExit)."
     }
     $pdfVersions = @([regex]::Matches($coverText, '\bVersion\s+(?<v>\d+\.\d+)\b') |
         ForEach-Object { $_.Groups['v'].Value } | Select-Object -Unique)
     if ($pdfVersions.Count -eq 0) {
-        throw "Auf dem Deckblatt (Seite 1) von $sourcePdf steht keine lesbare Versionsangabe 'Version X.YY'."
+        throw "Auf dem Deckblatt (Seite 1) von $neuePdf steht keine lesbare Versionsangabe 'Version X.YY'."
     }
     if ($pdfVersions.Count -gt 1) {
-        throw "Deckblatt von $sourcePdf nennt mehrere Versionen ($($pdfVersions -join ', ')); erwartet: $version."
+        throw "Deckblatt von $neuePdf nennt mehrere Versionen ($($pdfVersions -join ', ')); erwartet: $version."
     }
     if ($pdfVersions[0] -ne $version) {
-        throw "PDF passt nicht zur HTML-Quelle: $sourcePdf trägt Version $($pdfVersions[0]), $sourceHtml Version $version. Bitte die PDF aus der aktuellen HTML neu erzeugen (docs/PDF-ERZEUGEN.md)."
+        throw "PDF passt nicht zur HTML-Quelle: $neuePdf trägt Version $($pdfVersions[0]), $sourceHtml Version $version. Bitte die PDF aus der aktuellen HTML neu erzeugen (docs/PDF-ERZEUGEN.md)."
     }
     Write-Host "OK: PDF-Deckblatt trägt Version $version wie die HTML-Quelle."
 } elseif ($OhnePdfVersionspruefung) {
@@ -148,6 +213,11 @@ if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
 }
 
 # Erst nach allen Eingangsprüfungen werden die öffentlichen Dateien ersetzt.
+if ($PdfErzeugen) {
+    Copy-Item -LiteralPath $neuePdf -Destination $sourcePdf -Force
+    Remove-Item -LiteralPath $erzeugt.Ordner -Recurse -Force
+    Write-Host "OK: $sourcePdf aus $sourceHtml neu erzeugt, $PageCount Seiten, Layoutprüfung bestanden."
+}
 Copy-Item -LiteralPath $sourceHtml -Destination $storyHtml -Force
 Copy-Item -LiteralPath $sourcePdf -Destination $storyPdf -Force
 

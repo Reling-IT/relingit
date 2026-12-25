@@ -38,6 +38,174 @@ Describe "publish-release.ps1" {
     }
 }
 
+# PDF-Erzeugung als abschaltbarer Schritt (R103). Es wird nie echt gerendert:
+# scripts/pdf enthält im Mini-Projekt Attrappen, die nur Python 3 brauchen. Sie
+# schreiben ihren Aufruf in aufrufe.txt und kopieren eine Fixture-PDF.
+Describe "publish-release.ps1: PDF-Erzeugung (-PdfErzeugen)" {
+    BeforeAll {
+        . (Join-Path $PSScriptRoot "TestHelfer.ps1")
+        . (Join-Path (Split-Path -Parent $PSScriptRoot) "scripts/gemeinsam.ps1")
+        $gefunden = Get-Python3Aufruf
+        if (-not $gefunden) { throw "Python 3 wird für die Attrappen der PDF-Werkzeuge benötigt." }
+        $script:PythonPfad = "$(& $gefunden.Befehl @($gefunden.Vorab) -c 'import sys; print(sys.executable)')".Trim()
+        $script:PdfPythonVorher = $env:RELINGIT_PDF_PYTHON
+        $script:TempVorher = @{ TEMP = $env:TEMP; TMP = $env:TMP; TMPDIR = $env:TMPDIR }
+
+        # source und story/current tragen zu Beginn die alte PDF (Version 1.01),
+        # die Attrappe liefert standardmäßig die neue (Version 1.02).
+        function New-PdfProjekt {
+            param(
+                [string]$Name,
+                [string]$NeuePdf = "deckblatt-v1.02.pdf",
+                [int]$Seiten = 1,
+                [int]$RenderExit = 0,
+                [int]$LayoutExit = 0,
+                [switch]$OhneDatei
+            )
+            $projekt = New-MiniProjekt -Ziel (Join-Path $TestDrive "pdf-$Name")
+            $alt = Join-Path $PSScriptRoot "fixtures/pdf/deckblatt-v1.01.pdf"
+            foreach ($relativ in @("source/Die-Fahrt-zum-Kunden.pdf", "story/current/geschichte.pdf")) {
+                Copy-Item -LiteralPath $alt -Destination (Join-Path $projekt $relativ) -Force
+            }
+            Copy-Item -LiteralPath (Join-Path $PSScriptRoot "fixtures/pdf/$NeuePdf") -Destination (Join-Path $projekt "neu.pdf")
+            $kopf = @"
+import pathlib, shutil, sys
+wurzel = pathlib.Path(__file__).resolve().parents[2]
+with open(wurzel / 'aufrufe.txt', 'a', encoding='utf-8') as f:
+    f.write(' '.join([pathlib.Path(__file__).name] + sys.argv[1:]) + '\n')
+
+"@
+            $kopie = if ($OhneDatei) { "" } else { "shutil.copyfile(wurzel / 'neu.pdf', sys.argv[sys.argv.index('--out') + 1])`n" }
+            $render = if ($RenderExit -ne 0) { "sys.exit($RenderExit)`n" } else { "print('OK ->', 'x.pdf', '| Seiten:', $Seiten, '|', 'Renderstand: Test')`n" }
+            Write-Utf8Datei (Join-Path $projekt "scripts/pdf/render_story_pdf.py") ($kopf + $kopie + $render)
+            Write-Utf8Datei (Join-Path $projekt "scripts/pdf/verify_layout.py") ($kopf + "print('Attrappe Layout')`nsys.exit($LayoutExit)`n")
+            return $projekt
+        }
+
+        function Get-Pruefsummen([string]$Projekt) {
+            return @(foreach ($ordner in @("source", "story/current", "assets/js")) {
+                Get-ChildItem -LiteralPath (Join-Path $Projekt $ordner) -Recurse -File |
+                    ForEach-Object { "$($_.Name)|$((Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash)" }
+            }) -join "`n"
+        }
+
+        function Get-Aufrufe([string]$Projekt) {
+            $pfad = Join-Path $Projekt "aufrufe.txt"
+            if (-not (Test-Path -LiteralPath $pfad)) { return @() }
+            return @(Get-Content -LiteralPath $pfad -Encoding utf8)
+        }
+
+        # Startet mit -PdfErzeugen und verlangt: Abbruch mit Meldung, nichts ersetzt.
+        function Assert-AbbruchOhneAenderung([string]$Projekt, [string]$Muster, [string]$Python = $script:PythonPfad) {
+            $vorher = Get-Pruefsummen $Projekt
+            $ergebnis = Invoke-MiniSkript -Projekt $Projekt -Skript "publish-release.ps1" `
+                -Argumente @("-PageCount", "1", "-PdfErzeugen", "-PdfPython", $Python)
+            Assert-Fehlschlag $ergebnis $Muster
+            if ((Get-Pruefsummen $Projekt) -ne $vorher) { throw "Trotz Abbruch wurden Dateien geändert:`n$($ergebnis.Ausgabe)" }
+        }
+    }
+
+    BeforeEach {
+        # Eigener temporärer Ordner je Test, damit Reste sichtbar sind und nichts liegen bleibt.
+        $script:PdfTemp = Join-Path $TestDrive "temp-$([guid]::NewGuid().ToString('N'))"
+        New-Item -ItemType Directory -Path $script:PdfTemp | Out-Null
+        $env:TEMP = $script:PdfTemp; $env:TMP = $script:PdfTemp; $env:TMPDIR = $script:PdfTemp
+        $env:RELINGIT_PDF_PYTHON = $null
+    }
+
+    AfterEach {
+        foreach ($name in $script:TempVorher.Keys) { [Environment]::SetEnvironmentVariable($name, $script:TempVorher[$name]) }
+        $env:RELINGIT_PDF_PYTHON = $script:PdfPythonVorher
+    }
+
+    It "rendert ohne den Schalter nicht, auch wenn RELINGIT_PDF_PYTHON gesetzt ist" {
+        $projekt = New-PdfProjekt -Name "aus"
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot "fixtures/pdf/deckblatt-v1.02.pdf") -Destination (Join-Path $projekt "source/Die-Fahrt-zum-Kunden.pdf") -Force
+        $pdf = Join-Path $projekt "source/Die-Fahrt-zum-Kunden.pdf"
+        $vorher = (Get-Item -LiteralPath $pdf).LastWriteTimeUtc
+        $env:RELINGIT_PDF_PYTHON = $script:PythonPfad
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "publish-release.ps1" -Argumente @("-PageCount", "1", "-OhnePdfVersionspruefung")
+        Assert-Enthaelt $ergebnis "Aufbewahrung archive/ftp-packages"
+        if (@(Get-Aufrufe $projekt).Count -ne 0) { throw "Ohne -PdfErzeugen wurde gerendert." }
+        if ((Get-Item -LiteralPath $pdf).LastWriteTimeUtc -ne $vorher) { throw "Ohne -PdfErzeugen wurde die PDF in source geschrieben." }
+        if ($ergebnis.Ausgabe -match 'PDF-Erzeugung') { throw "Ohne -PdfErzeugen erscheint eine Meldung zur PDF-Erzeugung:`n$($ergebnis.Ausgabe)" }
+    }
+
+    It "ersetzt source und story/current nach bestandenen Prüfungen und räumt den temporären Ordner auf" {
+        $projekt = New-PdfProjekt -Name "gut"
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "publish-release.ps1" `
+            -Argumente @("-PageCount", "1", "-OhnePdfVersionspruefung", "-PdfErzeugen", "-PdfPython", $script:PythonPfad)
+        # Der Paketbau bricht im Mini-Projekt später ab (keine MP3), wie in den Tests oben.
+        Assert-Enthaelt $ergebnis "OK: source/Die-Fahrt-zum-Kunden\.pdf aus source/fahrt-zum-kunden\.html neu erzeugt, 1 Seiten"
+        $soll = (Get-FileHash -LiteralPath (Join-Path $projekt "neu.pdf")).Hash
+        foreach ($relativ in @("source/Die-Fahrt-zum-Kunden.pdf", "story/current/geschichte.pdf")) {
+            if ((Get-FileHash -LiteralPath (Join-Path $projekt $relativ)).Hash -ne $soll) { throw "$relativ ist nicht die neue PDF.`n$($ergebnis.Ausgabe)" }
+        }
+        $aufrufe = @(Get-Aufrufe $projekt)
+        if ($aufrufe.Count -ne 2 -or $aufrufe[0] -notmatch '^render_story_pdf\.py --source ' -or $aufrufe[1] -notmatch '^verify_layout\.py .*--no-render$') {
+            throw "Unerwartete Aufrufe:`n$($aufrufe -join "`n")"
+        }
+        if ($aufrufe[0] -notlike "*$($script:PdfTemp)*") { throw "Nicht in den temporären Ordner gerendert: $($aufrufe[0])" }
+        if (@(Get-ChildItem -LiteralPath $script:PdfTemp -Filter "relingit-pdf-*").Count -ne 0) { throw "Temporärer Ordner blieb nach Erfolg liegen." }
+    }
+
+    It "nimmt das Python aus RELINGIT_PDF_PYTHON" {
+        $projekt = New-PdfProjekt -Name "umgebung"
+        $env:RELINGIT_PDF_PYTHON = Join-Path $TestDrive "gibt-es-nicht/python"
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "publish-release.ps1" -Argumente @("-PageCount", "1", "-PdfErzeugen")
+        Assert-Fehlschlag $ergebnis "Unter '.*gibt-es-nicht.*kein lauffähiges Python 3"
+    }
+
+    It "bricht ab, wenn das Rendern scheitert (Python-Paket oder Browser fehlt)" {
+        $projekt = New-PdfProjekt -Name "renderfehler" -RenderExit 1
+        Assert-AbbruchOhneAenderung $projekt "render_story_pdf\.py Exit 1.*nichts installiert"
+        if (@(Get-Aufrufe $projekt).Count -ne 1) { throw "Nach dem Renderfehler lief die Layoutprüfung." }
+    }
+
+    It "bricht ab, wenn trotz Exit 0 keine PDF entstanden ist" {
+        Assert-AbbruchOhneAenderung (New-PdfProjekt -Name "ohne-datei" -OhneDatei) "keine PDF geschrieben"
+    }
+
+    It "bricht ab, wenn die Layoutprüfung scheitert (Exit <Code>)" -TestCases @(@{ Code = 1 }, @{ Code = 2 }) {
+        param($Code)
+        Assert-AbbruchOhneAenderung (New-PdfProjekt -Name "layout$Code" -LayoutExit $Code) "verify_layout\.py Exit $Code"
+    }
+
+    It "bricht ab, wenn die gemeldete Seitenzahl nicht zur PDF passt" {
+        Assert-AbbruchOhneAenderung (New-PdfProjekt -Name "seiten" -Seiten 2) "Seitenzahl widersprüchlich: render_story_pdf\.py meldet 2, geprüft wurden 1"
+    }
+
+    It "bricht ab, wenn die neue PDF eine andere Deckblatt-Version trägt" -Skip:$ohnePdfToText {
+        Assert-AbbruchOhneAenderung (New-PdfProjekt -Name "version" -NeuePdf "deckblatt-v1.01.pdf") "PDF passt nicht zur HTML-Quelle"
+    }
+
+    It "meldet ein fehlendes oder falsches Python, ohne zu rendern" {
+        $projekt = New-PdfProjekt -Name "python"
+        Assert-AbbruchOhneAenderung $projekt "kein lauffähiges Python 3.*nichts installiert" -Python (Join-Path $TestDrive "kein-venv/python")
+        Assert-AbbruchOhneAenderung $projekt "kein lauffähiges Python 3.*nichts installiert" -Python (Get-PwshPfad)
+        if (@(Get-Aufrufe $projekt).Count -ne 0) { throw "Trotz fehlendem Python wurde gerendert." }
+    }
+
+    It "lehnt -PdfPython ohne -PdfErzeugen ab" {
+        $projekt = New-PdfProjekt -Name "nur-python"
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "publish-release.ps1" -Argumente @("-PageCount", "1", "-PdfPython", $script:PythonPfad)
+        Assert-Fehlschlag $ergebnis "-PdfPython wirkt nur zusammen mit -PdfErzeugen"
+    }
+
+    It "bleibt mit -NurPruefen rein lesend, auch zusammen mit -PdfErzeugen" {
+        $projekt = New-PdfProjekt -Name "nur-pruefen"
+        Write-Utf8Datei (Join-Path $projekt "scripts/live-pruefen.ps1") "Write-Host 'Attrappe Live-Prüfung'`nexit 7`n"
+        $vorher = Get-Pruefsummen $projekt
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "publish-release.ps1" `
+            -Argumente @("-NurPruefen", "-PdfErzeugen", "-PdfPython", $script:PythonPfad)
+        # Exit-Code: pwsh -Command meldet das exit des Skripts als Fehlschlag weiter.
+        Assert-Fehlschlag $ergebnis "Attrappe Live-Prüfung"
+        if (@(Get-Aufrufe $projekt).Count -ne 0) { throw "-NurPruefen hat gerendert." }
+        if ((Get-Pruefsummen $projekt) -ne $vorher) { throw "-NurPruefen hat Dateien geändert." }
+        if (@(Get-ChildItem -LiteralPath $script:PdfTemp -Filter "relingit-pdf-*").Count -ne 0) { throw "-NurPruefen hat einen temporären Ordner angelegt." }
+    }
+}
+
 # Aufbewahrungsregel für archive/ftp-packages (R49). Die beiden Funktionen
 # werden per AST aus publish-release.ps1 gelesen, ohne das Skript zu starten.
 # Alle Ordner liegen im TestDrive; das echte Archiv wird nie berührt.
