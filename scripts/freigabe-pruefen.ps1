@@ -479,7 +479,7 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
         @("Versionshinweise", "Versionshistorie und Neu in v$Version beschreiben die Änderungen zutreffend")
     )
     foreach ($folge in $erwartet.Keys) {
-        $inhalt += , @("Podcast-Folge", "$folge (SHA-256 $($erwartet[$folge].Substring(0, 8).ToLowerInvariant())…) ganz angehört")
+        $inhalt += , @("Podcast-Folge", "$folge (SHA-256 $($erwartet[$folge].Substring(0, 8).ToLowerInvariant())…) ganz angehört; unveränderte Folge (gleiche SHA-256): frühere Sichtung genügt, Version in die Bemerkung")
     }
     $zeilen = [System.Collections.Generic.List[string]]::new()
     $zeilen.Add("# Sichtungsliste v$Version")

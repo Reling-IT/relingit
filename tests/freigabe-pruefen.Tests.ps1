@@ -356,7 +356,7 @@ Describe "freigabe-pruefen.ps1" {
         foreach ($mp3 in $script:PodcastMp3) {
             $g4 = @($folgen | Where-Object { $_.Contains("| G4 |") -and $_.Contains("${mp3}: spielt im Player ab, Download-Link lädt diese MP3, Quellenangabe sichtbar | 1280 px |") })
             $hash = ($summen | Where-Object { $_ -match "^[0-9a-f]{64}  $([regex]::Escape($mp3))$" }).Substring(0, 8)
-            $g5 = @($folgen | Where-Object { $_.Contains("| G5 |") -and $_.Contains("$mp3 (SHA-256 $hash…) ganz angehört") })
+            $g5 = @($folgen | Where-Object { $_.Contains("| G5 |") -and $_.Contains("$mp3 (SHA-256 $hash…) ganz angehört; unveränderte Folge (gleiche SHA-256): frühere Sichtung genügt, Version in die Bemerkung |") })
             if ($g4.Count -ne 1 -or $g5.Count -ne 1) { throw "Punkte zu $mp3 fehlen oder doppelt:`n$sichtung" }
         }
 
@@ -377,7 +377,8 @@ Describe "freigabe-pruefen.ps1" {
 
     It "lässt den Punkt eines Bereichs weg, der im Projekt fehlt" {
         $projekt = New-FreigabeProjekt "$script:Basis-ohnebereiche"
-        # Nur eine Einzelseite: Einzelseite 1 bleibt, Einzelseite 2 und die Übersicht entfallen.
+        # Übersicht und nur eine Einzelseite: Die Übersicht zählt nicht als Einzelseite, Einzelseite 2 entfällt.
+        Write-Utf8Datei (Join-Path $projekt "geschichten/index.html") "Platzhalter für Tests`n"
         Write-Utf8Datei (Join-Path $projekt "geschichten/a.html") "Platzhalter für Tests`n"
         foreach ($datei in @("werkstatt.html", "assets/audio/SHA256SUMS.txt")) {
             $pfad = Join-Path $projekt $datei
@@ -385,12 +386,14 @@ Describe "freigabe-pruefen.ps1" {
         }
         [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
         $sichtung = Get-Bericht $projekt "SICHTUNG-v1.02.md"
-        foreach ($bereich in @("Trailer", "Buch-Seite", "Über-Seite", "Geschichten-Übersicht", "Werkstatt", "Einzelseite 2", "Podcast-Folge")) {
+        foreach ($bereich in @("Trailer", "Buch-Seite", "Über-Seite", "Werkstatt", "Einzelseite 2", "Podcast-Folge")) {
             if (@(Get-Punkte $sichtung $bereich).Count -ne 0) { throw "$bereich steht trotz fehlender Datei in der Liste:`n$sichtung" }
         }
-        if (@(Get-Punkte $sichtung "Einzelseite 1").Count -ne 3) { throw "Einzelseite 1 fehlt:`n$sichtung" }
+        foreach ($bereich in @("Geschichten-Übersicht", "Einzelseite 1")) {
+            if (@(Get-Punkte $sichtung $bereich).Count -ne 3) { throw "$bereich fehlt:`n$sichtung" }
+        }
         $punkte = [regex]::Matches($sichtung, '(?m)^\| [WPI]\d+ \|').Count
-        if ($punkte -ne 29) { throw "Erwartet 29 Prüfpunkte (18 feste, 3 Einzelseite 1, 6 PDF, 2 Inhalt), gefunden: $punkte" }
+        if ($punkte -ne 32) { throw "Erwartet 32 Prüfpunkte (18 feste, 3 Übersicht, 3 Einzelseite 1, 6 PDF, 2 Inhalt), gefunden: $punkte" }
     }
 
     It "ergänzt eine vorhandene Sichtungsliste nicht, auch wenn neue Bereiche dazukommen" {
