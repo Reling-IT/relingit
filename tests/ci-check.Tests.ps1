@@ -79,6 +79,13 @@ Describe "ci-check.ps1" {
                 $block = "const neuigkeiten = {`n  fassung: `"$Fassung`",`n  neu: {`n    link: `"$Link`",`n  },`n};`n"
                 [System.IO.File]::AppendAllText($appPfad, $block, (New-Object System.Text.UTF8Encoding($false)))
             }
+            # Karte mit frei wählbaren Zeilen im Abschnitt neu; -Davor und -Danach stehen
+            # im selben Block vor bzw. hinter neu, -Vorspann vor dem ganzen Block.
+            function Add-KarteMitZeilen([string]$Projekt, [string]$Neu, [string]$Davor = "", [string]$Danach = "", [string]$Vorspann = "") {
+                $appPfad = Join-Path $Projekt "assets/js/app.js"
+                $block = "$Vorspann`nconst neuigkeiten = {`n  fassung: `"v1.02`",`n$Davor`n  neu: {`n    teil: `"Test`",`n$Neu`n    linkText: `"Jetzt lesen`",`n  },`n$Danach`n};`n"
+                [System.IO.File]::AppendAllText($appPfad, $block, (New-Object System.Text.UTF8Encoding($false)))
+            }
         }
 
         It "läuft mit passender Fassung und vorhandenem Sprungziel ohne Hinweis durch" {
@@ -110,6 +117,77 @@ Describe "ci-check.ps1" {
             [System.IO.File]::AppendAllText($appPfad, $block, (New-Object System.Text.UTF8Encoding($false)))
             $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
             Assert-Fehlschlag $ergebnis "Sprungmarke der Hinweiskarte in assets/js/app\.js ohne Ziel"
+        }
+
+        It "meldet eine abweichende Fassung in einfachen Anführungszeichen als Hinweis" {
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-fassung-einfach"
+            $appPfad = Join-Path $projekt "assets/js/app.js"
+            $block = "const neuigkeiten = {`n  fassung: 'v1.01',`n  neu: {`n    link: 'lesen.html#kap-eins',`n  },`n};`n"
+            [System.IO.File]::AppendAllText($appPfad, $block, (New-Object System.Text.UTF8Encoding($false)))
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Erfolg $ergebnis "Hinweis: Hinweiskarte in assets/js/app\.js hat Fassung v1\.01, die Version ist 1\.02"
+        }
+
+        It "meldet eine abweichende Fassung auch hinter einer auskommentierten fassung:" {
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-fassung-kommentar"
+            $appPfad = Join-Path $projekt "assets/js/app.js"
+            $block = "const neuigkeiten = {`n  // fassung: 'v1.02',`n  fassung: 'v1.01',`n  neu: {`n    link: 'lesen.html#kap-eins',`n  },`n};`n"
+            [System.IO.File]::AppendAllText($appPfad, $block, (New-Object System.Text.UTF8Encoding($false)))
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Erfolg $ergebnis "Hinweis: Hinweiskarte in assets/js/app\.js hat Fassung v1\.01, die Version ist 1\.02"
+        }
+
+        It "meldet ein abweichendes link: der Karte: <fall>" -TestCases @(
+            @{ fall = "fehlt"; neu = ''; meldung = "link: fehlt" }
+            @{ fall = "nur auskommentiert (Zeile)"; neu = '    // link: "lesen.html#kap-eins",'; meldung = "link: fehlt" }
+            @{ fall = "nur auskommentiert (Block)"; neu = "    /*`n    link: `"lesen.html#kap-eins`",`n    */"; meldung = "link: fehlt" }
+            @{ fall = "nur als Text in einer Zeichenkette"; neu = '    zusatz: "a, link: b",'; meldung = "link: fehlt" }
+            @{ fall = "nur in einem Unterobjekt"; neu = '    mehr: { link: "lesen.html#kap-eins" },'; meldung = "link: fehlt" }
+            @{ fall = "Großschreibung"; neu = '    Link: "lesen.html#kap-eins",'; meldung = "link: fehlt" }
+            @{ fall = "Leerzeichen vor dem Doppelpunkt"; neu = '    link : "lesen.html#kap-eins",'; meldung = "link: hat Leerzeichen vor dem Doppelpunkt" }
+            @{ fall = "ohne Anführungszeichen"; neu = '    link: sprungziel,'; meldung = "link: steht nicht in Anführungszeichen: sprungziel" }
+            @{ fall = "schräge Anführungszeichen"; neu = '    link: `lesen.html#kap-eins`,'; meldung = "link: steht nicht in Anführungszeichen" }
+            @{ fall = "zusammengesetzter Wert"; neu = '    link: "lesen.html#" + sprungziel,'; meldung = "link: steht nicht in Anführungszeichen" }
+            @{ fall = "andere Seite"; neu = '    link: "anhang.html#kap-eins",'; meldung = "link: verweist nicht auf lesen\.html#<Abschnitt>: anhang\.html#kap-eins" }
+            @{ fall = "ohne Sprungmarke"; neu = "    link: 'lesen.html',"; meldung = "link: verweist nicht auf lesen\.html#<Abschnitt>: lesen\.html" }
+            @{ fall = "leere Sprungmarke"; neu = '    link: "lesen.html#",'; meldung = "link: verweist nicht auf lesen\.html#<Abschnitt>: lesen\.html#" }
+        ) {
+            param($fall, $neu, $meldung)
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-link"
+            Add-KarteMitZeilen $projekt $neu
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Fehlschlag $ergebnis "Hinweiskarte in assets/js/app\.js: $meldung"
+            Assert-Enthaelt $ergebnis "CI-Prüfung mit 1 Fehler\(n\) abgebrochen"
+        }
+
+        It "meldet ein fehlendes link: auch, wenn eines außerhalb des Abschnitts neu steht" {
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-link-woanders"
+            Add-KarteMitZeilen $projekt "" -Davor '  link: "lesen.html#kap-eins", vorher: { neu: { link: "lesen.html#kap-eins" } },' -Danach '  demnaechst: { neu: { link: "lesen.html#kap-eins" } },' -Vorspann 'const anderes = { neu: { link: "lesen.html#kap-eins" } };'
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Fehlschlag $ergebnis "Hinweiskarte in assets/js/app\.js: link: fehlt"
+        }
+
+        It "läuft bei gültigem link: ohne Befund durch: <fall>" -TestCases @(
+            @{ fall = "doppelte Anführungszeichen"; neu = '    link: "lesen.html#kap-eins",' }
+            @{ fall = "einfache Anführungszeichen"; neu = "    link: 'lesen.html#kap-eins'," }
+            @{ fall = "ohne Leerzeichen nach dem Doppelpunkt"; neu = '    link:"lesen.html#kap-eins",' }
+            @{ fall = "Kommentar hinter dem Wert"; neu = '    link: "lesen.html#kap-eins", // link : anderswo' }
+            @{ fall = "abweichende Zeilen auskommentiert"; neu = "    // link : `"anhang.html`",`n    link: `"lesen.html#kap-eins`",`n    /* link: ohne */" }
+        ) {
+            param($fall, $neu)
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-link-ok"
+            Add-KarteMitZeilen $projekt $neu
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Erfolg $ergebnis "OK: \d+ HTML-Dateien"
+            if ($ergebnis.Ausgabe -match "Hinweiskarte") { throw "Unerwartete Meldung:`n$($ergebnis.Ausgabe)" }
+        }
+
+        It "wertet ein link: außerhalb des Abschnitts neu nicht als Fehler" {
+            $projekt = New-MiniProjekt -Ziel "$script:Basis-karte-link-fremd"
+            Add-KarteMitZeilen $projekt '    link: "lesen.html#kap-eins",' -Davor '  quelle: { link : "https://example.org/a" },' -Danach '  demnaechst: { link: "lesen.html#kap-gibt-es-nicht" },' -Vorspann "/*`nconst neuigkeiten = {`n  neu: { link: 'alt.html' },`n};`n*/`nconst anderes = { link: 5 };"
+            $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+            Assert-Erfolg $ergebnis "OK: \d+ HTML-Dateien"
+            if ($ergebnis.Ausgabe -match "Hinweiskarte") { throw "Unerwartete Meldung:`n$($ergebnis.Ausgabe)" }
         }
     }
 }
