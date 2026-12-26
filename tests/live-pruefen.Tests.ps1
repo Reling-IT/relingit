@@ -110,8 +110,8 @@ Describe "live-pruefen.ps1" {
         # Ersatz für den Netzabruf, nur in diesem Test; Signatur wie das echte Cmdlet.
         $script:Aufruf = $null
         function Invoke-WebRequest {
-            param([string]$Uri, [System.Collections.IDictionary]$Headers, [string]$UserAgent, [string]$OutFile, $ErrorAction)
-            $script:Aufruf = [pscustomobject]@{ Uri = $Uri; Headers = $Headers; UserAgent = $UserAgent; OutFile = $OutFile }
+            param([string]$Uri, [System.Collections.IDictionary]$Headers, [string]$UserAgent, [string]$OutFile, [int]$TimeoutSec, [int]$OperationTimeoutSeconds, $ErrorAction)
+            $script:Aufruf = [pscustomobject]@{ Uri = $Uri; Headers = $Headers; UserAgent = $UserAgent; OutFile = $OutFile; TimeoutSec = $TimeoutSec; OperationTimeoutSeconds = $OperationTimeoutSeconds }
             [System.IO.File]::WriteAllText($OutFile, "[]")
         }
         $ziel = Join-Path $TestDrive "abruf.json"
@@ -119,6 +119,8 @@ Describe "live-pruefen.ps1" {
         if ($ergebnis -ne $ziel) { throw "Get-OhneCache lieferte '$ergebnis' statt des Zielpfads." }
         if ($null -eq $script:Aufruf) { throw "Invoke-WebRequest wurde nicht aufgerufen." }
         if ($script:Aufruf.UserAgent -ne $script:UserAgent) { throw "User-Agent: '$($script:Aufruf.UserAgent)'" }
+        if ($script:Aufruf.TimeoutSec -le 0) { throw "Abruf ohne Zeitlimit." }
+        if ($script:Aufruf.OperationTimeoutSeconds -le 0) { throw "Stockende Übertragung ohne Zeitlimit." }
         foreach ($schluessel in @("Cache-Control", "Pragma", "apikey")) {
             if (-not $script:Aufruf.Headers.Contains($schluessel)) { throw "Kopfzeile fehlt: $schluessel" }
         }
@@ -139,6 +141,60 @@ Describe "live-pruefen.ps1" {
         $zeilen = Compare-LiveStand -Soll $soll -Ist $ist
         $version = $zeilen | Where-Object Pruefpunkt -eq "story_release version"
         if ($version.Ergebnis -ne "NICHT ABRUFBAR") { throw "version: $($version.Ergebnis)" }
+    }
+
+    It "vergleicht alle Einzelseiten aus dem Ordner geschichten: gleich, abweichend, nicht abrufbar" {
+        $projekt = New-SollProjekt (Join-Path $TestDrive "einzelseiten")
+        New-Item -ItemType Directory -Path (Join-Path $projekt "geschichten") -Force | Out-Null
+        foreach ($name in @("index", "umweg", "kurz-vor-neun")) { Write-Utf8Datei (Join-Path $projekt "geschichten/$name.html") "<p>$name</p>`r`n" }
+        Write-Utf8Datei (Join-Path $projekt "geschichten/kennungen.txt") "umweg`n"
+        Write-Utf8Datei (Join-Path $projekt "geschichten/teaser.json") "{}`n"
+        $soll = Get-ReleaseSoll -Projekt $projekt
+        $pfade = @($soll.Einzelseiten | ForEach-Object Pfad) -join ","
+        if ($pfade -ne "geschichten/index.html,geschichten/kurz-vor-neun.html,geschichten/umweg.html") { throw "Liste: $pfade" }
+
+        # Ersatz für den Netzabruf, nur in diesem Test: liefert die Seiten mit LF statt CRLF.
+        $script:AbrufPauseMs = 0
+        $script:LiveSeiten = @{}
+        function Get-OhneCache([string]$Url, [string]$Ziel, [hashtable]$Kopf = @{}) {
+            $treffer = [regex]::Match($Url, '^https://beispiel\.invalid/geschichten/([\w-]+)\.html\?nc=')
+            if (-not $treffer.Success -or -not $script:LiveSeiten.ContainsKey($treffer.Groups[1].Value)) { return $null }
+            [System.IO.File]::WriteAllText($Ziel, $script:LiveSeiten[$treffer.Groups[1].Value]); return $Ziel
+        }
+        function Get-Einzelzeilen {
+            $ist = Get-LiveIst -Soll $soll -Supabase ([pscustomobject]@{ Url = "https://beispiel.invalid"; Schluessel = "x" }) -SiteUrl "https://beispiel.invalid"
+            return @(Compare-LiveStand -Soll $soll -Ist $ist | Where-Object Pruefpunkt -like "Webspace geschichten/*" | ForEach-Object { ($_.Pruefpunkt -replace ' \(.*', ''), $_.Ist, $_.Ergebnis -join "|" })
+        }
+
+        $script:LiveSeiten = @{ index = "<p>index</p>`n"; umweg = "<p>umweg</p>`n"; "kurz-vor-neun" = "<p>kurz-vor-neun</p>`n" }
+        $zeilen = Get-Einzelzeilen
+        if (($zeilen -join ";") -ne "Webspace geschichten/*.html|3 von 3 Seiten gleich|OK") { throw "Alles gleich: $($zeilen -join ';')" }
+
+        $script:LiveSeiten.umweg = "<p>alt</p>`n"
+        $zeilen = Get-Einzelzeilen
+        if ($zeilen.Count -ne 2 -or $zeilen[0] -notmatch '^Webspace geschichten/umweg\.html\|[0-9a-f]{64}\|ABWEICHUNG$' -or $zeilen[1] -notmatch '2 von 3 Seiten gleich\|OK$') { throw "Eine abweichend: $($zeilen -join ';')" }
+
+        # Leere Datei nach abgebrochenem Upload: Abweichung mit Seitennamen, kein Abbruch.
+        $script:LiveSeiten.umweg = ""
+        $zeilen = Get-Einzelzeilen
+        if ($zeilen.Count -ne 2 -or $zeilen[0] -notmatch '^Webspace geschichten/umweg\.html\|[0-9a-f]{64}\|ABWEICHUNG$') { throw "Leere Seite: $($zeilen -join ';')" }
+
+        $script:LiveSeiten.umweg = "<p>umweg</p>`n"; $script:LiveSeiten.Remove("kurz-vor-neun")
+        $zeilen = Get-Einzelzeilen
+        if ($zeilen.Count -ne 2 -or $zeilen[0] -ne "Webspace geschichten/kurz-vor-neun.html|-|NICHT ABRUFBAR") { throw "Eine fehlt: $($zeilen -join ';')" }
+
+        $script:LiveSeiten = @{}
+        $zeilen = Get-Einzelzeilen
+        if ($zeilen.Count -ne 3 -or @($zeilen | Where-Object { $_ -notmatch 'NICHT ABRUFBAR$' }).Count -ne 0) { throw "Alle fehlen: $($zeilen -join ';')" }
+    }
+
+    It "bricht ab, wenn buch.html vorhanden ist, aber keine Einzelseiten" {
+        $projekt = New-SollProjekt (Join-Path $TestDrive "ohne-einzelseiten")
+        Write-Utf8Datei (Join-Path $projekt "buch.html") "<p>Buch</p>`n"
+        New-Item -ItemType Directory -Path (Join-Path $projekt "geschichten") -Force | Out-Null
+        $fehler = $null
+        try { Get-ReleaseSoll -Projekt $projekt | Out-Null } catch { $fehler = $_.Exception.Message }
+        if ($fehler -notmatch "Keine Einzelseiten") { throw "Unerwartet: $fehler" }
     }
 
     It "schreibt die Sollwerte als Markdown-Abschnitt für die Upload-Checkliste" {
