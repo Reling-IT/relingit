@@ -590,21 +590,51 @@ foreach ($jump in [regex]::Matches($indexText, 'href\s*=\s*["'']lesen\.html#([^"
 # Ihr Sprungziel muss in der Buchfassung existieren. Weicht ihre Fassungskennung
 # von der Version ab, nur ein Hinweis: Die Karte wird je Veröffentlichung von Hand
 # gepflegt (Entscheidung Product Owner 11.12.2026).
-$hinweisBlock = [regex]::Match($appText, 'const\s+neuigkeiten\s*=\s*\{[\s\S]*?\n\};')
+# Die Startseite liest nur neuigkeiten.neu.link. Damit Kommentare und Texte nicht als
+# link: zählen, entstehen zwei gleich lange Fassungen: $appOhneKommentare (Kommentare
+# geleert) für die Werte und $appMaske (zusätzlich Zeichenketten geleert) für die Suche.
+$jsTeile = '(?<text>"(?:\\.|[^"\\\r\n])*"|''(?:\\.|[^''\\\r\n])*''|`(?:\\[\s\S]|[^`\\])*`)|//[^\r\n]*|/\*[\s\S]*?\*/'
+$appOhneKommentare = [regex]::Replace($appText, $jsTeile, { param($teil) if ($teil.Groups['text'].Success) { $teil.Value } else { $teil.Value -replace '[^\r\n]', ' ' } })
+$appMaske = [regex]::Replace($appOhneKommentare, $jsTeile, { param($teil) $teil.Value -replace '[^\r\n]', '_' })
+$hinweisBlock = [regex]::Match($appMaske, 'const\s+neuigkeiten\s*=\s*\{(?<inhalt>[\s\S]*?)\n\};')
 if ($hinweisBlock.Success) {
-    foreach ($jump in [regex]::Matches($hinweisBlock.Value, 'link:\s*["'']lesen\.html#([^"'']+)["'']')) {
-        $jumpTarget = $jump.Groups[1].Value
-        if ($jumpTarget -notin $storyIds) {
+    # Abschnitt neu auf oberster Ebene des Blocks (Klammern gezählt), Unterobjekte darin geleert.
+    $hinweisInhalt = $hinweisBlock.Groups['inhalt']
+    $hinweisNeu = [regex]::Match($hinweisInhalt.Value, '^(?:[^{}]|(?<auf>\{)|(?<-auf>\}))*?(?(auf)(?!))(?<=(?:^|,)\s*)neu\s*:\s*\{(?<neu>(?:[^{}]|(?<tief>\{)|(?<-tief>\}))*)(?(tief)(?!))\}').Groups['neu']
+    $neuMaske = $hinweisNeu.Value
+    while ($neuMaske -match '\{[^{}]*\}') { $neuMaske = [regex]::Replace($neuMaske, '\{[^{}]*\}', { param($teil) '_' * $teil.Length }) }
+    $hinweisLinks = [regex]::Matches($neuMaske, '(?<=(?:^|,)\s*)link(?<leer>\s*):(?<wert>[^,]*)')
+    if ($hinweisLinks.Count -eq 0) {
+        $failures.Add("Hinweiskarte in assets/js/app.js: link: fehlt im Abschnitt neu oder ist anders geschrieben (erwartet: link: `"lesen.html#<Abschnitt>`")")
+    }
+    foreach ($jump in $hinweisLinks) {
+        if ($jump.Groups['leer'].Length -gt 0) {
+            $failures.Add("Hinweiskarte in assets/js/app.js: link: hat Leerzeichen vor dem Doppelpunkt")
+        }
+        $wertStart = $hinweisInhalt.Index + $hinweisNeu.Index + $jump.Groups['wert'].Index
+        $linkWert = $appOhneKommentare.Substring($wertStart, $jump.Groups['wert'].Length).Trim()
+        if ($linkWert -notmatch '^(?:"(?<ziel>[^"]*)"|''(?<ziel>[^'']*)'')$') {
+            $failures.Add("Hinweiskarte in assets/js/app.js: link: steht nicht in Anführungszeichen: $linkWert")
+            continue
+        }
+        $linkZiel = $Matches['ziel']
+        if ($linkZiel -cnotmatch '^lesen\.html#(?<abschnitt>.+)$') {
+            $failures.Add("Hinweiskarte in assets/js/app.js: link: verweist nicht auf lesen.html#<Abschnitt>: $linkZiel")
+            continue
+        }
+        $jumpTarget = $Matches['abschnitt']
+        # IDs unterscheiden im Browser Groß- und Kleinschreibung.
+        if ($jumpTarget -cnotin $storyIds) {
             $failures.Add("Sprungmarke der Hinweiskarte in assets/js/app.js ohne Ziel in story/current/fahrt-zum-kunden.html: lesen.html#$jumpTarget")
         }
     }
-    $hinweisFassung = [regex]::Match($hinweisBlock.Value, 'fassung:\s*["''](?<fassung>[^"'']+)["'']')
+    $hinweisFassung = [regex]::Match($appOhneKommentare.Substring($hinweisBlock.Index, $hinweisBlock.Length), 'fassung:\s*["''](?<fassung>[^"'']+)["'']')
     if ($hinweisFassung.Success -and $appRelease.Success -and
         $hinweisFassung.Groups['fassung'].Value -ne "v$($appRelease.Groups['version'].Value)") {
         Write-Host "Hinweis: Hinweiskarte in assets/js/app.js hat Fassung $($hinweisFassung.Groups['fassung'].Value), die Version ist $($appRelease.Groups['version'].Value). Inhalt und fassung pflegen (docs/NEUE-GESCHICHTE.md, Hinweiskarte)."
     }
 } elseif ($appText -match '\bneuigkeiten\b') {
-    Write-Host "Hinweis: Block 'const neuigkeiten = { ... };' in assets/js/app.js nicht lesbar; Sprungziel und Fassung der Hinweiskarte ungeprüft."
+    $failures.Add("Hinweiskarte in assets/js/app.js: Block 'const neuigkeiten = { ... };' nicht lesbar, Sprungziel und Fassung sind ungeprüft")
 }
 
 # Eine schnelle Signaturprüfung erkennt beschädigte oder falsch benannte PDFs.
