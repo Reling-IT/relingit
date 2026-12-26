@@ -6,8 +6,6 @@
 #   - Supabase-Speicher story/current: die vier Dateien (SHA-256)
 #   - Webspace: index.html und assets/js/app.js gegen den lokalen Stand, dazu
 #     buch.html, ueber.html, llms.txt und sitemap.xml, sofern lokal vorhanden
-#   - Webspace: alle Einzelseiten geschichten/*.html (Liste aus dem Ordner);
-#     gleiche Seiten in einer Sammelzeile, sonst je Seite eine Zeile
 #
 # Gelesen wird mit dem öffentlichen Schlüssel aus assets/js/supabase-config.js,
 # so wie die Live-Seite selbst. Das Skript schreibt nichts, weder lokal noch in
@@ -15,6 +13,9 @@
 #
 # Textdateien (HTML, JS) werden nach Normalisierung der Zeilenenden (CRLF zu LF)
 # verglichen, PDF-Dateien byteweise.
+#
+# Dazu kommen alle Einzelseiten geschichten/*.html auf dem Webspace (Liste aus dem
+# Ordner): gleiche Seiten in einer Sammelzeile, sonst je Seite eine Zeile.
 #
 # Aufruf:
 #   ./scripts/live-pruefen.ps1                # Abgleich, Ausgabe Soll/Ist/Ergebnis
