@@ -8,7 +8,9 @@ schritte:
 - Befund aus SICHTUNG-v1.39.md lesen, Aufwand und Wirkung beschreiben.
 nachweis: Kurzplan
 grenzen: Kein Merge, kein Tag, kein FTP, kein Upload, keine Aenderung an .github/workflows, Deployment, Supabase oder Admin.
-status: geplant
+status: in_arbeit
 stand: 2026-11-16 06:10
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
+pr_2026_12_26: 'Reling-IT/relingit#140 (Entwurf, Head c2d8ae0)'
+hinweis_2026_12_26: 'Entwurf A fuer das Handy-Menue bestaetigt (Product Owner, 26.12.2026); Merge erst nach dem Upload v1.43.'

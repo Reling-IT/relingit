@@ -3,7 +3,7 @@ titel: 'ci-check: Luecken bei der Pruefung der Hinweiskarte schliessen (Draft-PR
 art: code-pr
 gate: ja
 abhaengig_von: [R107]
-status: geplant
+status: erledigt
 stand: '2026-12-12 11:00'
 planer: Claude (Claude Code, Tagesstart)
 ziel: 'Befund aus der Zweitpruefung zu PR #85 (Soll 1 und 2, Tagesbericht 11.12.2026, Technische Schulden 1): scripts/ci-check.ps1 meldet nichts, wenn link: im Block der Hinweiskarte fehlt oder anders geschrieben ist; der Hinweis bei abweichender fassung: in einfachen Anfuehrungszeichen hat keinen Test. Einfache Anfuehrungszeichen akzeptiert ci-check.ps1 bereits (link: und fassung:).'
@@ -15,3 +15,5 @@ nachweis: Draft-PR mit Testlauf (Pester, ci-check.ps1), Zweitpruefung als PR-Kom
 grenzen: Kein Merge ohne Freigabe des Product Owners je Head, kein Tag, kein Upload, nichts an Deployment oder Supabase. Start, sobald der Upload v1.43 bestaetigt ist, unabhaengig vom Status von R107. Hoechstens 3 offene Agenten-PRs.
 repo: Reling-IT/relingit
 hinweis: 'Entscheidung Product Owner 12.12.2026 im Chat: Folgeauftrag anlegen (Frage aus dem Tagesabschluss 11.12.2026). Bezug: Nebenziel Verlaessliche Freigabe (docs/ZIELE.yaml).'
+pr_2026_12_26: 'Reling-IT/relingit#143 (gemergt, 3c26a0f)'
+hinweis_2026_12_26: 'Vor dem Upload zusammengefuehrt (Entscheidung Product Owner, 26.12.2026); keine Paketdatei geaendert.'
