@@ -136,14 +136,18 @@ function Get-ReleaseSoll {
         $h = Get-InhaltsHash -Pfad (Join-Path $Projekt $pfad) -OhneRueckfallwerte
         [pscustomobject]@{ Pfad = $pfad; Hash = $h.Hash; Groesse = $h.Groesse }
     }
-    # Einzelseiten: veröffentlicht werden genau die HTML-Dateien (wie Get-PaketDateien
-    # in gemeinsam.ps1); kennungen.txt und teaser.json sind Arbeitsdateien.
+    # Einzelseiten: alle HTML-Dateien des Ordners; kennungen.txt und teaser.json sind
+    # Arbeitsdateien und kommen nicht auf den Webspace (Get-PaketDateien in gemeinsam.ps1).
     $geschichtenOrdner = Join-Path $Projekt "geschichten"
     $einzelseiten = if (Test-Path -LiteralPath $geschichtenOrdner -PathType Container) {
         foreach ($seite in Get-ChildItem -LiteralPath $geschichtenOrdner -Filter "*.html" -File | Sort-Object Name) {
             $h = Get-InhaltsHash -Pfad $seite.FullName -OhneRueckfallwerte
             [pscustomobject]@{ Pfad = "geschichten/$($seite.Name)"; Hash = $h.Hash; Groesse = $h.Groesse }
         }
+    }
+    # Stände vor den statischen Seiten (bis v1.40) haben weder buch.html noch geschichten/.
+    if (-not $einzelseiten -and (Test-Path -LiteralPath (Join-Path $Projekt "buch.html") -PathType Leaf)) {
+        Write-Warning "Keine Einzelseiten unter geschichten/ gefunden, obwohl buch.html vorhanden ist; sie werden nicht geprüft."
     }
     return [pscustomobject]@{
         Version          = $version.Groups['v'].Value
@@ -235,7 +239,7 @@ function Get-OhneCache([string]$Url, [string]$Ziel, [hashtable]$Kopf = @{}) {
     $alleKoepfe = @{ "Cache-Control" = "no-cache"; Pragma = "no-cache" } + $Kopf
     try {
         # Eigener User-Agent: Supabase behandelt den Standard-User-Agent von PowerShell wie einen Browser.
-        Invoke-WebRequest -Uri $Url -Headers $alleKoepfe -UserAgent $script:UserAgent -OutFile $Ziel -ErrorAction Stop | Out-Null
+        Invoke-WebRequest -Uri $Url -Headers $alleKoepfe -UserAgent $script:UserAgent -OutFile $Ziel -TimeoutSec 30 -ErrorAction Stop | Out-Null
         return $Ziel
     } catch {
         Write-Warning "Nicht abrufbar: $Url ($($_.Exception.Message))"
