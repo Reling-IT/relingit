@@ -141,6 +141,42 @@ Describe "live-pruefen.ps1" {
         if ($version.Ergebnis -ne "NICHT ABRUFBAR") { throw "version: $($version.Ergebnis)" }
     }
 
+    It "vergleicht alle Einzelseiten aus dem Ordner geschichten: gleich, abweichend, nicht abrufbar" {
+        $projekt = New-SollProjekt (Join-Path $TestDrive "einzelseiten")
+        New-Item -ItemType Directory -Path (Join-Path $projekt "geschichten") -Force | Out-Null
+        foreach ($name in @("index", "umweg", "ankunft")) { Write-Utf8Datei (Join-Path $projekt "geschichten/$name.html") "<p>$name</p>`r`n" }
+        Write-Utf8Datei (Join-Path $projekt "geschichten/kennungen.txt") "umweg`n"
+        Write-Utf8Datei (Join-Path $projekt "geschichten/teaser.json") "{}`n"
+        $soll = Get-ReleaseSoll -Projekt $projekt
+        $pfade = @($soll.Einzelseiten | ForEach-Object Pfad) -join ","
+        if ($pfade -ne "geschichten/ankunft.html,geschichten/index.html,geschichten/umweg.html") { throw "Liste: $pfade" }
+
+        # Ersatz für den Netzabruf, nur in diesem Test: liefert die Seiten mit LF statt CRLF.
+        $script:AbrufPauseMs = 0
+        $script:LiveSeiten = @{}
+        function Get-OhneCache([string]$Url, [string]$Ziel, [hashtable]$Kopf = @{}) {
+            $treffer = [regex]::Match($Url, 'geschichten/(\w+)\.html\?')
+            if (-not $treffer.Success -or -not $script:LiveSeiten.ContainsKey($treffer.Groups[1].Value)) { return $null }
+            [System.IO.File]::WriteAllText($Ziel, $script:LiveSeiten[$treffer.Groups[1].Value]); return $Ziel
+        }
+        function Get-Einzelzeilen {
+            $ist = Get-LiveIst -Soll $soll -Supabase ([pscustomobject]@{ Url = "https://beispiel.invalid"; Schluessel = "x" }) -SiteUrl "https://beispiel.invalid"
+            return @(Compare-LiveStand -Soll $soll -Ist $ist | Where-Object Pruefpunkt -like "Webspace geschichten/*" | ForEach-Object { ($_.Pruefpunkt -replace ' \(.*', ''), $_.Ist, $_.Ergebnis -join "|" })
+        }
+
+        $script:LiveSeiten = @{ index = "<p>index</p>`n"; umweg = "<p>umweg</p>`n"; ankunft = "<p>ankunft</p>`n" }
+        $zeilen = Get-Einzelzeilen
+        if (($zeilen -join ";") -ne "Webspace geschichten/*.html|3 von 3 Seiten gleich|OK") { throw "Alles gleich: $($zeilen -join ';')" }
+
+        $script:LiveSeiten.umweg = "<p>alt</p>`n"
+        $zeilen = Get-Einzelzeilen
+        if ($zeilen.Count -ne 2 -or $zeilen[0] -notmatch '^Webspace geschichten/umweg\.html\|[0-9a-f]{64}\|ABWEICHUNG$' -or $zeilen[1] -notmatch '2 von 3 Seiten gleich\|OK$') { throw "Eine abweichend: $($zeilen -join ';')" }
+
+        $script:LiveSeiten.umweg = "<p>umweg</p>`n"; $script:LiveSeiten.Remove("ankunft")
+        $zeilen = Get-Einzelzeilen
+        if ($zeilen.Count -ne 2 -or $zeilen[0] -ne "Webspace geschichten/ankunft.html|-|NICHT ABRUFBAR") { throw "Eine fehlt: $($zeilen -join ';')" }
+    }
+
     It "schreibt die Sollwerte als Markdown-Abschnitt für die Upload-Checkliste" {
         $projekt = New-SollProjekt (Join-Path $TestDrive "soll-md")
         $md = Format-SollwerteMarkdown -Soll (Get-ReleaseSoll -Projekt $projekt) -Stand "Stand test"
