@@ -46,7 +46,9 @@ Cloud-Sitzungen erreichen berndmarnau.de nicht immer. Sie lesen dieselben Dateie
 
 - Neu erzeugen: `python scripts/web/build_static_pages.py` (unter Windows auch `py -3 …`).
 - `scripts/publish-release.ps1` erzeugt die Seiten nach dem Kopieren der neuen Buchfassung automatisch und meldet sie als „FTP-Upload nötig“: Die statischen Seiten kommen nur per FTP auf den Webspace und veralten sonst gegenüber der Fassung in Supabase.
-- Änderungsdatum (`lastmod`) in `sitemap.xml`: Eine erzeugte Seite behält ihr bisheriges Datum, solange ihr Inhalt gleich ist; neue Versionsnummer, neues Datum und Änderungen an Kopf, Navigation oder Fuß zählen nicht. Vergleichsstand sind die vorhandenen Seiten und die vorhandene `sitemap.xml`, deshalb immer im Arbeitsklon erzeugen und beide zusammen einchecken. Geänderte und neue Seiten erhalten das Buchdatum, ebenso immer die Startseite, die PDF-Dateien und das Handout.
+- Änderungsdatum (`lastmod`) in `sitemap.xml`: Eine erzeugte Seite behält ihr bisheriges Datum, solange ihr Inhalt gleich ist. Versionsnummer, Datum, Kopf, Navigation, Fuß und `buch.css` zählen nicht. Geänderte und neue Seiten erhalten das Buchdatum; bei einer Korrektur ohne neues Buchdatum gilt das Tagesdatum. Alle nicht erzeugten Adressen (Startseite, PDF, Handout) tragen immer das Buchdatum.
+  - Vergleichsstand sind die vorhandenen Seiten und die vorhandene `sitemap.xml`. Deshalb im Arbeitsklon erzeugen und alles zusammen einchecken. Nach Probeläufen mit einem Entwurf die erzeugten Dateien vor dem endgültigen Lauf auf den eingecheckten Stand zurücksetzen.
+  - `--pruefen` erkennt ungültige Daten, aber kein zu altes. Bei einem Merge-Konflikt `sitemap.xml` und alle erzeugten Seiten vom selben Zweig nehmen und danach neu erzeugen.
 - `scripts/ci-check.ps1` prüft mit `--pruefen`, dass alle Dateien zur Buchfassung passen; `tests/statische-seiten.Tests.ps1` prüft Kennungen, Beschreibungen und Sitemap.
 - `scripts/build-upload.ps1` nimmt die Seiten ins FTP-Paket auf (ohne `kennungen.txt` und `teaser.json`).
 

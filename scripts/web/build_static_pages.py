@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import datetime
 import hashlib
 import html
 import json
@@ -324,19 +325,33 @@ def page_content(page: str) -> str:
     return re.sub(r'<div\s+class="cover-meta">[\s\S]*?</div>', neutral_cover, content)
 
 
+def valid_date(value: str, latest: str) -> bool:
+    try:
+        return datetime.date.fromisoformat(value).isoformat() == value and value <= latest
+    except ValueError:
+        return False
+
+
 def lastmod_for(root: Path, path: str, out: dict[str, bytes], known: dict[str, str], date_iso: str) -> str:
     """Änderungsdatum für die Sitemap: bisheriges Datum, solange der Inhalt gleich ist.
 
     Vergleichsstand sind die vorhandenen Seiten und die vorhandene sitemap.xml.
     Seiten ohne Vergleichsstand (neu, oder nicht von diesem Skript erzeugt wie
-    Startseite und PDF) erhalten das Buchdatum.
+    Startseite und PDF) erhalten das Buchdatum. Geänderte Seiten ebenso; ist das
+    Buchdatum nicht neuer als das bisherige Datum (Korrektur ohne neue Fassung),
+    gilt das Tagesdatum, sonst bliebe die Änderung unsichtbar.
     """
-    old_date = known.get(path)
+    today = datetime.date.today()
+    # Ein Tag Spielraum: Die CI rechnet in UTC, lokal kann schon der nächste Tag sein.
+    latest = max(date_iso, (today + datetime.timedelta(days=1)).isoformat())
+    old_date = known.get(path, "")
     old_page = root / path
-    if not old_date or old_date > date_iso or path not in out or not old_page.is_file():
+    if not valid_date(old_date, latest) or path not in out or not old_page.is_file():
         return date_iso
-    same = page_content(old_page.read_text(encoding="utf-8")) == page_content(out[path].decode("utf-8"))
-    return old_date if same else date_iso
+    old_text = old_page.read_text(encoding="utf-8", errors="replace")
+    if page_content(old_text) == page_content(out[path].decode("utf-8")):
+        return old_date
+    return date_iso if date_iso > old_date else max(old_date, today.isoformat())
 
 
 def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
@@ -527,7 +542,7 @@ def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap_path = root / "sitemap.xml"
-    old_sitemap = sitemap_path.read_text(encoding="utf-8") if sitemap_path.is_file() else ""
+    old_sitemap = sitemap_path.read_text(encoding="utf-8", errors="replace") if sitemap_path.is_file() else ""
     known = dict(re.findall(r"<loc>" + re.escape(BASE_URL) + r"([^<]*)</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod>",
                             old_sitemap))
     for path in urls:
@@ -774,7 +789,9 @@ def main() -> int:
               f"({sum(1 for n in out if n.startswith('geschichten/') and n.endswith('.html')) - 1} Einzelseiten).")
         return 0
 
-    for name, data in out.items():
+    # sitemap.xml zuerst: Bricht der Lauf danach ab, gelten die noch alten Seiten beim
+    # nächsten Lauf weiter als geändert, und kein Änderungsdatum geht verloren.
+    for name, data in sorted(out.items(), key=lambda item: item[0] != "sitemap.xml"):
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.is_file() or path.read_bytes() != data:
