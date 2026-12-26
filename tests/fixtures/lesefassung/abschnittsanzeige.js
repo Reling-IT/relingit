@@ -68,6 +68,7 @@ function starten(datei, hash = "") {
   return {
     buch, link,
     waehlen(id) { auswahl.value = id; auswahl.ausloesen("change"); },
+    zoomen() { elemente["#zoom-in"].ausloesen("click"); },
     scrollen(y) { buch.scrollY = y; buch.ausloesen("scroll"); },
     warten(ms) {
       zeit += ms;
@@ -108,6 +109,21 @@ const FAELLE = {
     v.link.ausloesen("click");
     fahren(v, "kap-d");
   },
+  doppelt(datei) {
+    const v = starten(datei);
+    v.waehlen("kap-d");
+    v.scrollen(1100);
+    v.warten(100);
+    v.waehlen("kap-b");
+    fahren(v, "kap-b");
+  },
+  zoom(datei) {
+    const v = starten(datei);
+    v.waehlen("kap-d");
+    v.scrollen(1100);
+    v.zoomen();
+    fahren(v, "kap-d");
+  },
   eingriff(datei) {
     for (const typ of ["wheel", "touchstart", "pointerdown", "keydown"]) {
       const v = starten(datei);
@@ -127,7 +143,7 @@ const FAELLE = {
     pruefen();
     v.waehlen("kap-c");
     v.scrollen(3000);
-    v.warten(5000);
+    v.warten(400);
     pruefen();
   },
   sprungmarke(datei) {

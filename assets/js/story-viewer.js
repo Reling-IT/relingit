@@ -197,7 +197,8 @@ function applyZoom() {
   zoomResetButton.setAttribute("aria-label", `${zoomPercent} – Originalgröße wiederherstellen`);
   zoomOutButton.disabled = zoomLevel <= minimumZoom;
   zoomInButton.disabled = zoomLevel >= maximumZoom;
-  updateCurrentSection();
+  // Waehrend eines Sprungs bleibt das Ziel stehen, endJump() rechnet neu.
+  if (!jumpTimer) updateCurrentSection();
 }
 
 function changeZoom(change) {
@@ -223,14 +224,20 @@ function updateCurrentSection(scrollTop = frame.contentWindow?.scrollY) {
 
   if (currentIndex < 0) {
     chapterSelect.value = "__top";
-    currentSectionNode.textContent = "Anfang";
+    showCurrentSection("Anfang");
     return;
   }
 
   const current = storyChapters[currentIndex];
   chapterSelect.value = current.id;
-  currentSectionNode.textContent =
-    `Abschnitt ${currentIndex + 1} von ${storyChapters.length}: ${current.title}`;
+  showCurrentSection(
+    `Abschnitt ${currentIndex + 1} von ${storyChapters.length}: ${current.title}`,
+  );
+}
+
+/** Gleicher Text wird nicht neu gesetzt, sonst wiederholt ihn die Sprachausgabe. */
+function showCurrentSection(text) {
+  if (currentSectionNode.textContent !== text) currentSectionNode.textContent = text;
 }
 
 /**

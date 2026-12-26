@@ -26,6 +26,14 @@ Describe "story-viewer.js (Abschnittsanzeige der Lesefassung)" {
         Assert-Abschnittsanzeige "link"
     }
 
+    It "nennt bei zwei schnellen Sprüngen das letzte Ziel" {
+        Assert-Abschnittsanzeige "doppelt"
+    }
+
+    It "behält das Ziel, wenn während des Sprungs gezoomt wird" {
+        Assert-Abschnittsanzeige "zoom"
+    }
+
     It "folgt wieder der Leseposition, wenn der Leser während des Sprungs eingreift" {
         Assert-Abschnittsanzeige "eingriff"
     }
