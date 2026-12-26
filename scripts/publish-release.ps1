@@ -162,6 +162,14 @@ if ($pdfInfoCommand) {
 if ($PdfErzeugen -and $PageCount -ne $erzeugt.Seiten) {
     throw "Seitenzahl widersprüchlich: render_story_pdf.py meldet $($erzeugt.Seiten), geprüft wurden $PageCount. source und story/current bleiben unverändert."
 }
+# Andere Seitenzahl bei gleicher Fassung ist nur ein Hinweis, kein Abbruch
+# (Entscheidung Product Owner 26.12.2026). Vergleichswert ist der letzte Release-Stand in app.js.
+if ($PdfErzeugen) {
+    $bisher = [regex]::Match((Get-Content -Raw -LiteralPath "assets/js/app.js"), 'fallbackRelease\s*=\s*\{[^}]*?version:\s*"(?<v>[^"]+)"[^}]*?pageCount:\s*(?<n>\d+)')
+    if ($bisher.Success -and $bisher.Groups['v'].Value -eq $version -and [int]$bisher.Groups['n'].Value -ne $PageCount) {
+        Write-Host "HINWEIS: Seitenzahl der Fassung $version geändert: bisher $($bisher.Groups['n'].Value), neu $PageCount. Umbruch ansehen; der Lauf geht weiter."
+    }
+}
 
 # Die PDF muss zur HTML-Quelle passen: Die Version auf dem Deckblatt (erste
 # Seite) wird per pdftotext gelesen und mit dem Deckblatt der HTML verglichen.

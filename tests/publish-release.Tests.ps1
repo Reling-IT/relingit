@@ -151,6 +151,25 @@ with open(wurzel / 'aufrufe.txt', 'a', encoding='utf-8') as f:
         if (@(Get-ChildItem -LiteralPath $script:PdfTemp -Filter "relingit-pdf-*").Count -ne 0) { throw "Temporärer Ordner blieb nach Erfolg liegen." }
     }
 
+    It "Seitenzahl-Hinweis ohne Abbruch: <Fall>" -TestCases @(
+        @{ Fall = "gleiche Fassung, andere Seitenzahl"; Fassung = "1.02"; Seiten = 3; Hinweis = $true }
+        @{ Fall = "gleiche Fassung, gleiche Seitenzahl"; Fassung = "1.02"; Seiten = 1; Hinweis = $false }
+        @{ Fall = "neue Fassung, andere Seitenzahl"; Fassung = "1.01"; Seiten = 3; Hinweis = $false }
+    ) {
+        param($Fall, $Fassung, $Seiten, $Hinweis)
+        $projekt = New-PdfProjekt -Name "hinweis-$Fassung-$Seiten"
+        $appPfad = Join-Path $projekt "assets/js/app.js"
+        $app = Get-Content -Raw -LiteralPath $appPfad
+        $neu = $app -replace '(fallbackRelease\s*=\s*\{[^}]*?version:\s*")[^"]+("[^}]*?pageCount:\s*)\d+', "`${1}$Fassung`${2}$Seiten"
+        if ($neu -notmatch "version:\s*`"$([regex]::Escape($Fassung))`"[^}]*pageCount:\s*$Seiten\b") { throw "Release-Stand in app.js nicht gesetzt." }
+        Write-Utf8Datei $appPfad $neu
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "publish-release.ps1" `
+            -Argumente @("-PageCount", "1", "-OhnePdfVersionspruefung", "-PdfErzeugen", "-PdfPython", $script:PythonPfad)
+        Assert-Enthaelt $ergebnis "neu erzeugt, 1 Seiten"
+        if ($Hinweis) { Assert-Enthaelt $ergebnis "HINWEIS: Seitenzahl der Fassung 1\.02 geändert: bisher 3, neu 1" }
+        elseif ($ergebnis.Ausgabe -match "HINWEIS: Seitenzahl") { throw "Unerwarteter Hinweis:`n$($ergebnis.Ausgabe)" }
+    }
+
     It "nimmt das Python aus RELINGIT_PDF_PYTHON" {
         $projekt = New-PdfProjekt -Name "umgebung"
         $env:RELINGIT_PDF_PYTHON = Join-Path $TestDrive "gibt-es-nicht/python"
