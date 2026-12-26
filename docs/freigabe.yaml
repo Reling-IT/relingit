@@ -53,6 +53,7 @@ tore:
       - Datenschutz
       - Impressum
       - Podcast-Player
+    weitere_bereiche: "Trailer, statische Seiten und Podcast-Folgen, soweit vorhanden (docs/FREIGABE.md, Abschnitt Sichtung)"
     pruefungen:
       - "Jede Seite in jeder Breite in der lokalen Vorschau (scripts/vorschau.ps1) gesichtet"
     handout: "handout.html: Handout lädt; Download-Link auf index.html (Abschnitt Handout) und handout-pdf.html (W07 bis W09, Entscheidung des Product Owners 24.11.2026, R78)"
@@ -64,6 +65,7 @@ tore:
     pruefungen:
       - "Neue Szene vollständig gelesen"
       - "Deckblatt, Hinweis Neu in vX.YY und Versionshistorie inhaltlich stimmig"
+      - "Jede Podcast-Folge ganz angehört; bei gleicher SHA-256 genügt die frühere Sichtung (docs/FREIGABE.md, Abschnitt Sichtung)"
     nachweis: "reports/SICHTUNG-v{version}.md, Abschnitt Inhalt, alle Punkte Ja"
   - id: G6
     name: Lokal
