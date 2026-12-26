@@ -1,4 +1,4 @@
-stand: 2026-12-22T10:27+01:00
+stand: 2026-12-26T14:27+01:00
 repo: Reling-IT/relingit
 quelle_queue: 'origin/ops/queue 71cfb3d (Stand 16.11. 06:10, Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert), vorher e94d7c5, vorher 103c0f6, vorher 25506ea, vorher 75c5d53, vorher 750ce73, 02cbacf (Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert); vorher origin/ops/queue 59aac02; vorher origin/ops/queue ab9e873 (vorher 3a99d68, a071da7, f355790, 0f77f9f) (Planer Claude, Cloud-Sitzung, Co-Authored-By und Claude-Session-Link; Commit nicht signiert)'
 hinweis_queue: 'Commit 08ec617 ("x", Konto claude, Signatur verifiziert) traegt weder Co-Authored-By noch Claude-Session-Link. Inhalt unauffaellig und deckungsgleich mit dem Owner-Auftrag vom 06.11.2026; ausgefuehrt auf ausdrueckliche Anweisung des Owners, als Abweichung gemeldet.'
@@ -410,6 +410,7 @@ auftraege:
     ende: 2026-11-12T04:51+01:00
     bericht: reports/R70-BERICHT.md
     hinweis: 'Teil 1: sechs lose Dateien im Arbeitsverzeichnis inventarisiert (Groesse, Datum, SHA-256), keine gehoert zu relingit, kein Bezug zu #25 bis #34; nichts verschoben. Teil 2 (Papierkorb) wartet auf Bestaetigung des Product Owners'
+    hinweis_2026_12_26: 'Teil 2 gegenstandslos, Auftrag abgeschlossen; Entscheidung Product Owner im Chat'
   - id: R69
     status: erledigt
     start: 2026-11-12T04:42+01:00
@@ -559,9 +560,11 @@ auftraege:
     hinweis: 'resilience-recovery #6 und identity-rbac-standard #14: kein Muss, je ein Soll'
     bericht: reports/R90-BERICHT.md
   - id: R53
-    status: in_arbeit
+    status: erledigt
+    ende: 2026-12-26
     hinweis: 'einzige Kopien nach C:\dev\relingit\archive\_gesichert-2026-11-23 gesichert (163 Dateien); entfernt: zweiter Klon, Worktrees r60 und trailer mit Branches, OneDrive-Klon; 30.11.: paket-v139 geprueft (Code auf main), ZIP nach archive\_gesichert-2026-11-30 (SHA-256 gleich), Worktree in den Papierkorb, Branch entfernt; offen: Papierkorb leeren (Entscheidung Product Owner)'
     bericht: reports/R53-VORBEREITUNG.md
+    hinweis_2026_12_26: 'Rest gegenstandslos (Papierkorb ohne Eintraege aus diesem Projekt); Entscheidung Product Owner im Chat'
   - id: R102
     status: erledigt
     ende: 2026-11-27T05:30+01:00
@@ -629,6 +632,7 @@ auftraege:
   - id: R107
     status: in_arbeit
     hinweis: 'Stand 22.12.2026: Paket v1.43 aus main edd4db3 (SHA-256 5871730D, pruefe-paket Exit 0), Checkliste reports/UPLOAD-CHECKLISTE-v1.43.md (PR #130, #134); Sichtung 40 von 40, freigabe-pruefen Exit 0, G8 durch den Product Owner am 22.12.2026 per Kommentar in PR #123; main 176fa52 aendert gegenueber edd4db3 keine Paketdatei. Upload Mo 28.12.2026, Puffer bis 31.01.2027. Offen: Upload, Live-Pruefung (R122 Phase B), Tag v1.43 auf edd4db3 (Checkliste Punkte 2 bis 15). Das Paket 92667C01 (f7baa7f) und seine Freigabe (R123) sind seit der Planaenderung vom 18.12. ueberholt. Stand 17.12.2026 und frueher (alles ueberholt): Paket v1.43 aus main f7baa7f neu gebaut (Dezember-Trailer #100; SHA-256 92667C01, pruefe-paket Exit 0, Pester 113/113), Checkliste nachgezogen (#102, #105), Kammerseiten bestaetigt, Sichtung durch den Product Owner ohne Befunde; main d9a7002 aendert gegenueber f7baa7f keine Paketdatei. Upload Mo 21.12., live Di 22.12., Tag v1.43 auf f7baa7f. Stand 14.12.2026: Planaenderung (PR #93): Kammerseiten 18.12., Upload, Live-Pruefung und Tag in KW 52, Richttermin P1 22.12.2026 (Upload 21.12.; sonst ab KW 2 2027 als Richtwert, Puffer bis 31.01.2027; Entscheidung Product Owner 14.12.2026); Paket und Checkliste auf a74dd7d weiter gueltig. Stand 11.12.2026: Upload-Paket v1.43 aus main a74dd7d gebaut (SHA-256 0F7AE0D1, pruefe-paket Exit 0), Checkliste reports/UPLOAD-CHECKLISTE-v1.43.md (1981a0f); Hinweiskarte der Startseite mit #83 und #85 gemergt, FTP-Upload noetig. Offen: Kammerseiten am 15./16.12. neu abrufen, Upload durch den Product Owner am 17.12., Live-Pruefung, Tag v1.43 auf a74dd7d'
+    hinweis_2026_12_26: 'main ea65e47 aendert gegenueber edd4db3 keine Paketdatei; Paket 5871730D weiter gueltig, Upload Mo 28.12.2026'
   - id: R118
     status: erledigt
     ende: 2026-12-17
@@ -712,14 +716,18 @@ auftraege:
     status: geplant
     hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Wiederaufnahme-Checkliste docs/PAUSE.md (Draft-PR)'
   - id: R79
-    status: geplant
-    hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Merge-Pruefung als Skript (Aenderungszeilen, CI, --match-head-commit)'
+    status: erledigt
+    ende: 2026-12-26
+    pr: https://github.com/Reling-IT/relingit/pull/146
+    hinweis: 'gemergt nach Freigabe des Product Owners im Chat (5a35141); scripts/merge-pruefen.ps1 auf main; Bericht im TAGESBERICHT-2026-12-26.md'
   - id: R81
-    status: geplant
-    hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Menue fuer Handys unter 800 px (Planung)'
+    status: in_arbeit
+    pr: https://github.com/Reling-IT/relingit/pull/140
+    hinweis: 'Entwurf A bestaetigt (Product Owner, 26.12.2026), im Entwurf #140 umgesetzt; Merge nach dem Upload v1.43'
   - id: R82
-    status: geplant
-    hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Lesefassung: Anzeige unter dem Inhaltsverzeichnis zeigt nach einem Sprung kurz den Abschnitt davor'
+    status: in_arbeit
+    branch: lesefassung-abschnittsanzeige
+    hinweis: 'Behebung fertig (Head f1e2b84), Zweitpruefung ohne Muss und Soll; PR nach dem Upload v1.43 (Paketdateien)'
   - id: R83
     status: geplant
     hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Hinweis an bmarnau-standards/uebersicht: dort noch sieben Standards (Buch nennt neun)'
@@ -730,8 +738,10 @@ auftraege:
     status: geplant
     hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Plan Navis/Lumen und Lernjournal in Git ablegen (privates Repository, Draft-PR)'
   - id: R103
-    status: geplant
-    hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): V3 schliessen: PDF-Erzeugung im Veroeffentlichungsskript aufrufen (Draft-PR)'
+    status: erledigt
+    ende: 2026-12-26
+    pr: https://github.com/Reling-IT/relingit/pull/145
+    hinweis: 'gemergt nach Freigabe des Product Owners im Chat (e7707a8); PDF-Erzeugung als abschaltbarer Schritt in publish-release.ps1; Bericht im TAGESBERICHT-2026-12-26.md'
   - id: R104
     status: geplant
     hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Landingpage bmarnau-standards/uebersicht: sieben auf neun Standards angleichen (Draft-PR)'
@@ -745,11 +755,19 @@ auftraege:
     status: geplant
     hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Agenten: Betriebsweg klaeren (geschaeftliches Konto, Vertrag zur Auftragsverarbeitung; EA-09, AGT-26) vor G-K2'
   - id: R120
-    status: geplant
-    hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): ci-check: Luecken bei der Pruefung der Hinweiskarte schliessen (Draft-PR, nach dem Upload v1.43)'
+    status: erledigt
+    ende: 2026-12-26
+    pr: https://github.com/Reling-IT/relingit/pull/143
+    hinweis: 'gemergt nach Freigabe des Product Owners im Chat (3c26a0f); ci-check prueft die Hinweiskarte vollstaendig; Bericht im TAGESBERICHT-2026-12-26.md'
   - id: R121
-    status: geplant
-    hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Pester-Test zu pruefe-private-verweise.ps1 stabil machen (zufaellige Commit-Kennung ohne Buchstaben a bis f)'
+    status: erledigt
+    ende: 2026-12-26
+    pr: https://github.com/Reling-IT/relingit/pull/142
+    hinweis: 'gemergt nach Freigabe des Product Owners im Chat (b2c7d6e); Zufallsfehler im Test beseitigt; Bericht im TAGESBERICHT-2026-12-26.md'
+  - id: R29
+    status: erledigt
+    ende: 2026-12-26
+    hinweis: 'Tagesabschluss 26.12.: ci-check auf main ea65e47 Exit 0; keine doppelten IDs, keine toten Anker; Ergebnis im TAGESBERICHT-2026-12-26.md'
 leerlauf:
   - zeit: 2026-11-10T07:16+01:00
     hinweis: 'Tagesabschluss 10.11.: R29-Pruefung (R29-20261110-BERICHT.md, ein Muss-Befund C1 zur Merge-Reihenfolge 26/27), Tagesbericht TA-01 bis TA-07; 0 Auftraege bereit; Ablage-Worktrees entfernt.'
@@ -805,10 +823,12 @@ planung_v140:
     auftraege: [R77, R78, R68, R29]
     hinweis: 'Stand 06:00: R77 ausgefuehrt (#40). Offene PRs aus KI-Sitzungen: 3 (#38, #39, #40), Grenze erreicht; R78, R68, R79, R80 erst nach Merge oder Schliessen eines PRs. R81 bis R83 geplant.'
   abweichung: 'R77 nennt fuer den 15.11. 3 Stunden; laut TAGESBERICHT-2026-11-15.md (TA-09, Commit faf9338) vom Product Owner bestaetigt: 7 Stunden. Entscheidung Product Owner 16.11.2026: 7 Stunden am 15.11. eintragen (R77 entsprechend ausfuehren; Korrektur des Auftragstexts durch den Planer).'
-  standbericht: reports/STANDBERICHT-2026-11-16.md
+  standbericht: reports/2026-12-26T13:48+01:00BERICHT-2026-11-16.md
   lage_fuer_planer: 'reports/BERICHT-FUER-PLANER-2026-11-16.md (07:20, ersetzt LAGE-FUER-PLANER-2026-11-16.md)'
   pilot_nachtrag: 'Entscheidung Product Owner 16.11.: Zeile Entscheidung in docs/PILOT.md als Commit in #40, erst nach Sichtung von #40'
 leerlauf_ende:
+  - zeit: 2026-12-26T13:48+01:00
+    hinweis: 'Tagesabschluss 26.12.; #141 bis #151 nach Einzelfreigabe gemergt; wartet auf den Upload v1.43 am 28.12.: #103, #109, #140 und zwei fertige Zweige. Tagesbericht reports/TAGESBERICHT-2026-12-26.md'
   - zeit: 2026-12-14T07:50+01:00
     hinweis: 'Tagesabschluss 14.12.; #92 (TA-12, Rueckmeldung an Meta) und #93 (Planaenderung P1 23.12., P2 14.02.2027) nach Freigabe gemergt, #89 durch den Product Owner; Ideen 23 und 24 im internen Repository; offen #94 (ops/queue, R107 Nachtrag, R121) und #95 (Pilot 14.12.); Pause 15. bis 17.12. Tagesbericht reports/TAGESBERICHT-2026-12-14.md'
   - zeit: 2026-12-12T05:35+01:00
