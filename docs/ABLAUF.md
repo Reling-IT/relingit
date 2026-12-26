@@ -125,7 +125,7 @@ Vor einem Merge prüft `scripts/merge-pruefen.ps1` nur lesend, ob der Pull Reque
 - Alle Daten kommen über `gh api --method GET`; Git wird nicht aufgerufen, ein `git fetch` ist nicht nötig.
 - Exit-Code: 0 alles passt, 1 mindestens eine Prüfung passt nicht oder ist unklar, 2 Abbruch ohne Ergebnis (ungültige Eingabe, `gh` fehlt, Netz- oder Rechtefehler, Push während der Prüfung).
 - Ein abgebrochener Lauf am selben Head zählt auch dann als Mangel, wenn ein zweiter Lauf erfolgreich war; dann den abgebrochenen Lauf auf GitHub neu starten.
-- Pull Requests auf `ops/reports` haben keine CI. Das Skript endet dort immer mit Exit 1, weil fehlende Prüfungen nicht als grün gelten.
+- Pull Requests auf `ops/reports` haben keine CI. Das Skript endet dort immer mit Exit 1, weil fehlende Prüfungen nicht als grün gelten. Für reine Berichte dort wird keine grüne CI verlangt (Entscheidung Product Owner 26.12.2026): Die Zeile „CI“ und Exit 1 sind dann erwartet, Head und Zusammenführbarkeit müssen trotzdem passen.
 - Tests: `tests/merge-pruefen.Tests.ps1` (ohne Netz, Antworten von `gh` als Testdaten).
 
 ## Belegtabelle
