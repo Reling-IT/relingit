@@ -37,13 +37,13 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         if ($ergebnis.Exit -ne 0) { throw "Statische Seiten veraltet:`n$($ergebnis.Text)" }
     }
 
-    It "bricht lange Wörter und die Versionstabelle unter 360 px um (WCAG 1.4.10)" {
+    It "bricht lange Wörter und die Versionstabelle bis 480 px um (WCAG 1.4.10)" {
         $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot "assets/css/buch.css") -Encoding utf8
-        $regel = [regex]::Match($css, '@media \(max-width:359\.98px\)\{(?:[^{}]*\{[^{}]*\})+\s*\}').Value
-        if (-not $regel) { throw "buch.css ohne Regeln für Breiten unter 360 px." }
+        $regel = [regex]::Match($css, '@media \(max-width:480px\)\{(?:[^{}]*\{[^{}]*\})+\s*\}').Value
+        if (-not $regel) { throw "buch.css ohne Regeln für Breiten bis 480 px." }
         if ($regel -notmatch '\.wrap\{overflow-wrap:break-word\}') { throw "Lange Wörter im Fließtext brechen nicht um." }
         foreach ($stelle in @(".voice .say", ".draftitem", ".vtable td:last-child")) {
-            if ($regel -notmatch ([regex]::Escape($stelle) + '[^{}]*\{overflow-wrap:anywhere')) { throw "Kein Umbruch unter 360 px für: $stelle" }
+            if ($regel -notmatch ([regex]::Escape($stelle) + '[^{}]*\{overflow-wrap:anywhere')) { throw "Kein Umbruch bis 480 px für: $stelle" }
         }
     }
 
