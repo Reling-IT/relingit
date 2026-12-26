@@ -14,6 +14,9 @@
 # Textdateien (HTML, JS) werden nach Normalisierung der Zeilenenden (CRLF zu LF)
 # verglichen, PDF-Dateien byteweise.
 #
+# Dazu kommen alle Einzelseiten geschichten/*.html auf dem Webspace (Liste aus dem
+# Ordner): gleiche Seiten in einer Sammelzeile, sonst je Seite eine Zeile.
+#
 # Aufruf:
 #   ./scripts/live-pruefen.ps1                # Abgleich, Ausgabe Soll/Ist/Ergebnis
 #   ./scripts/live-pruefen.ps1 -NurSollwerte  # nur Sollwerte als Markdown, ohne Netz
@@ -35,6 +38,8 @@ $script:StoryDateien = @(
 )
 $script:WebspaceDateien = @("index.html", "assets/js/app.js")
 $script:UserAgent = "relingit-live-pruefen/1.0"
+# Pause zwischen den Abrufen der Einzelseiten, damit der Webspace nicht drosselt.
+$script:AbrufPauseMs = 200
 
 # Bytes mit LF statt CRLF. ISO-8859-1 bildet jedes Byte 1:1 auf ein Zeichen ab,
 # daher bleibt der übrige Inhalt (auch UTF-8) unverändert.
@@ -63,8 +68,12 @@ function ConvertTo-ReleaseNeutralBytes([byte[]]$Bytes) {
 function Get-InhaltsHash {
     param([Parameter(Mandatory)][string]$Pfad, [switch]$Text, [switch]$OhneRueckfallwerte)
     $bytes = [System.IO.File]::ReadAllBytes($Pfad)
-    if ($Text -or $OhneRueckfallwerte) { $bytes = ConvertTo-LfBytes $bytes }
-    if ($OhneRueckfallwerte) { $bytes = ConvertTo-ReleaseNeutralBytes $bytes }
+    # Leere Datei (z. B. nach abgebrochenem Upload): nichts zu normalisieren. PowerShell gäbe
+    # ein leeres Array als $null zurück, und der ganze Abgleich bräche ab.
+    if ($bytes.Length -gt 0) {
+        if ($Text -or $OhneRueckfallwerte) { $bytes = ConvertTo-LfBytes $bytes }
+        if ($OhneRueckfallwerte) { $bytes = ConvertTo-ReleaseNeutralBytes $bytes }
+    }
     $sha = [System.Security.Cryptography.SHA256]::Create()
     try { $hash = ([System.BitConverter]::ToString($sha.ComputeHash($bytes)) -replace '-', '').ToLowerInvariant() }
     finally { $sha.Dispose() }
@@ -131,6 +140,19 @@ function Get-ReleaseSoll {
         $h = Get-InhaltsHash -Pfad (Join-Path $Projekt $pfad) -OhneRueckfallwerte
         [pscustomobject]@{ Pfad = $pfad; Hash = $h.Hash; Groesse = $h.Groesse }
     }
+    # Einzelseiten: alle HTML-Dateien des Ordners; kennungen.txt und teaser.json sind
+    # Arbeitsdateien und kommen nicht auf den Webspace (Get-PaketDateien in gemeinsam.ps1).
+    $geschichtenOrdner = Join-Path $Projekt "geschichten"
+    $einzelseiten = if (Test-Path -LiteralPath $geschichtenOrdner -PathType Container) {
+        foreach ($seite in Get-ChildItem -LiteralPath $geschichtenOrdner -Filter "*.html" -File | Sort-Object Name) {
+            $h = Get-InhaltsHash -Pfad $seite.FullName -OhneRueckfallwerte
+            [pscustomobject]@{ Pfad = "geschichten/$($seite.Name)"; Hash = $h.Hash; Groesse = $h.Groesse }
+        }
+    }
+    # Stände vor den statischen Seiten (bis v1.40) haben weder buch.html noch geschichten/.
+    if (-not $einzelseiten -and (Test-Path -LiteralPath (Join-Path $Projekt "buch.html") -PathType Leaf)) {
+        throw "Keine Einzelseiten unter geschichten/ gefunden, obwohl buch.html vorhanden ist."
+    }
     return [pscustomobject]@{
         Version          = $version.Groups['v'].Value
         Datum            = $anzeigedatum
@@ -138,6 +160,7 @@ function Get-ReleaseSoll {
         SeitenQuelle     = $(if ($null -ne $pdfSeiten) { "pdfinfo story/current/geschichte.pdf" } else { "assets/js/app.js (pdfinfo fehlt)" })
         Dateien          = @($dateien)
         Webspace         = @($webspace)
+        Einzelseiten     = @($einzelseiten)
     }
 }
 
@@ -191,6 +214,17 @@ function Compare-LiveStand {
         if ($Ist.Webspace -and $Ist.Webspace.ContainsKey($datei.Pfad)) { $istHash = $Ist.Webspace[$datei.Pfad] }
         Add-Zeile "Webspace $($datei.Pfad) (ohne Rückfallwerte)" $datei.Hash $istHash
     }
+    # Einzelseiten: gleiche Seiten nur zählen, jede andere bekommt eine eigene Zeile.
+    $gleich = 0
+    foreach ($seite in $Soll.Einzelseiten) {
+        $istHash = $null
+        if ($Ist.Einzelseiten -and $Ist.Einzelseiten.ContainsKey($seite.Pfad)) { $istHash = $Ist.Einzelseiten[$seite.Pfad] }
+        if ($seite.Hash -ceq $istHash) { $gleich++ } else { Add-Zeile "Webspace $($seite.Pfad) (ohne Rückfallwerte)" $seite.Hash $istHash }
+    }
+    if ($gleich -gt 0) {
+        $text = "$gleich von $(@($Soll.Einzelseiten).Count) Seiten gleich"
+        Add-Zeile "Webspace geschichten/*.html (ohne Rückfallwerte)" $text $text
+    }
     return $zeilen.ToArray()
 }
 
@@ -209,7 +243,8 @@ function Get-OhneCache([string]$Url, [string]$Ziel, [hashtable]$Kopf = @{}) {
     $alleKoepfe = @{ "Cache-Control" = "no-cache"; Pragma = "no-cache" } + $Kopf
     try {
         # Eigener User-Agent: Supabase behandelt den Standard-User-Agent von PowerShell wie einen Browser.
-        Invoke-WebRequest -Uri $Url -Headers $alleKoepfe -UserAgent $script:UserAgent -OutFile $Ziel -ErrorAction Stop | Out-Null
+        # TimeoutSec gilt bis zu den Kopfzeilen, OperationTimeoutSeconds (ab PowerShell 7.4) für Pausen in der Übertragung.
+        Invoke-WebRequest -Uri $Url -Headers $alleKoepfe -UserAgent $script:UserAgent -OutFile $Ziel -TimeoutSec 30 -OperationTimeoutSeconds 30 -ErrorAction Stop | Out-Null
         return $Ziel
     } catch {
         Write-Warning "Nicht abrufbar: $Url ($($_.Exception.Message))"
@@ -247,7 +282,13 @@ function Get-LiveIst {
             $ziel = Get-OhneCache "$($SiteUrl.TrimEnd('/'))/$($sollWeb.Pfad)?nc=$nonce" (Join-Path $ordner ("web-" + ($sollWeb.Pfad -replace '[/\\]', '_')))
             if ($ziel) { $webspace[$sollWeb.Pfad] = (Get-InhaltsHash -Pfad $ziel -OhneRueckfallwerte).Hash }
         }
-        return [pscustomobject]@{ Release = $release; Dateien = $dateien; Webspace = $webspace }
+        $einzelseiten = @{}
+        foreach ($sollSeite in $Soll.Einzelseiten) {
+            Start-Sleep -Milliseconds $script:AbrufPauseMs
+            $ziel = Get-OhneCache "$($SiteUrl.TrimEnd('/'))/$($sollSeite.Pfad)?nc=$nonce" (Join-Path $ordner ("web-" + ($sollSeite.Pfad -replace '[/\\]', '_')))
+            if ($ziel) { $einzelseiten[$sollSeite.Pfad] = (Get-InhaltsHash -Pfad $ziel -OhneRueckfallwerte).Hash }
+        }
+        return [pscustomobject]@{ Release = $release; Dateien = $dateien; Webspace = $webspace; Einzelseiten = $einzelseiten }
     } finally {
         Remove-Item -LiteralPath $ordner -Recurse -Force -ErrorAction SilentlyContinue
     }
