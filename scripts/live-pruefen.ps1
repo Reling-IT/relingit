@@ -68,8 +68,12 @@ function ConvertTo-ReleaseNeutralBytes([byte[]]$Bytes) {
 function Get-InhaltsHash {
     param([Parameter(Mandatory)][string]$Pfad, [switch]$Text, [switch]$OhneRueckfallwerte)
     $bytes = [System.IO.File]::ReadAllBytes($Pfad)
-    if ($Text -or $OhneRueckfallwerte) { $bytes = ConvertTo-LfBytes $bytes }
-    if ($OhneRueckfallwerte) { $bytes = ConvertTo-ReleaseNeutralBytes $bytes }
+    # Leere Datei (z. B. nach abgebrochenem Upload): nichts zu normalisieren. PowerShell gäbe
+    # ein leeres Array als $null zurück, und der ganze Abgleich bräche ab.
+    if ($bytes.Length -gt 0) {
+        if ($Text -or $OhneRueckfallwerte) { $bytes = ConvertTo-LfBytes $bytes }
+        if ($OhneRueckfallwerte) { $bytes = ConvertTo-ReleaseNeutralBytes $bytes }
+    }
     $sha = [System.Security.Cryptography.SHA256]::Create()
     try { $hash = ([System.BitConverter]::ToString($sha.ComputeHash($bytes)) -replace '-', '').ToLowerInvariant() }
     finally { $sha.Dispose() }
@@ -147,7 +151,7 @@ function Get-ReleaseSoll {
     }
     # Stände vor den statischen Seiten (bis v1.40) haben weder buch.html noch geschichten/.
     if (-not $einzelseiten -and (Test-Path -LiteralPath (Join-Path $Projekt "buch.html") -PathType Leaf)) {
-        Write-Warning "Keine Einzelseiten unter geschichten/ gefunden, obwohl buch.html vorhanden ist; sie werden nicht geprüft."
+        throw "Keine Einzelseiten unter geschichten/ gefunden, obwohl buch.html vorhanden ist."
     }
     return [pscustomobject]@{
         Version          = $version.Groups['v'].Value
@@ -239,7 +243,8 @@ function Get-OhneCache([string]$Url, [string]$Ziel, [hashtable]$Kopf = @{}) {
     $alleKoepfe = @{ "Cache-Control" = "no-cache"; Pragma = "no-cache" } + $Kopf
     try {
         # Eigener User-Agent: Supabase behandelt den Standard-User-Agent von PowerShell wie einen Browser.
-        Invoke-WebRequest -Uri $Url -Headers $alleKoepfe -UserAgent $script:UserAgent -OutFile $Ziel -TimeoutSec 30 -ErrorAction Stop | Out-Null
+        # TimeoutSec gilt bis zu den Kopfzeilen, OperationTimeoutSeconds (ab PowerShell 7.4) für Pausen in der Übertragung.
+        Invoke-WebRequest -Uri $Url -Headers $alleKoepfe -UserAgent $script:UserAgent -OutFile $Ziel -TimeoutSec 30 -OperationTimeoutSeconds 30 -ErrorAction Stop | Out-Null
         return $Ziel
     } catch {
         Write-Warning "Nicht abrufbar: $Url ($($_.Exception.Message))"
