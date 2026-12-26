@@ -54,6 +54,20 @@ Describe 'Seite Aus der Werkstatt (werkstatt.html)' {
         if ($teaser -notmatch [regex]::Escape('href="werkstatt.html"')) { throw 'Teaser verlinkt werkstatt.html nicht.' }
     }
 
+    It 'zeigt die Hauptnavigation auch auf schmalen Bildschirmen (R81)' {
+        $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'assets/css/styles.css') -Encoding utf8
+        if ($css -match '\.site-header nav\s*\{[^}]*display:\s*none') { throw 'styles.css blendet die Hauptnavigation aus.' }
+        if ($css -notmatch '\.site-header nav a\s*\{[^}]*min-height:\s*44px') { throw 'Tippfläche der Menüpunkte unter 44 px.' }
+    }
+
+    It 'führt die Gestaltung der Seite in der Liste der FTP-Pfade' {
+        $skript = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'scripts/publish-release.ps1') -Encoding utf8
+        $liste = [regex]::Match($skript, '\$ftpPaths = @\(([^)]*)\)').Groups[1].Value
+        foreach ($pfad in @('"werkstatt.html"', '"assets/css"')) {
+            if (-not $liste.Contains($pfad)) { throw "FTP-Pfade ohne $pfad" }
+        }
+    }
+
     It 'steht in Paketliste, Sitemap und llms.txt' {
         . (Join-Path $script:RepoRoot 'scripts/gemeinsam.ps1')
         if ('werkstatt.html' -notin @(Get-PaketDateien -Projekt $script:RepoRoot)) { throw 'Paketliste ohne werkstatt.html.' }

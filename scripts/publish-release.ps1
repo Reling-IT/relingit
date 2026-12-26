@@ -353,9 +353,9 @@ if (-not $gitCommand -or -not $baselineLabel) {
     # FTP-relevant laut Entscheidung q15.
     # Seit 19.12.2026 auch die statischen Seiten: Sie kommen nur per FTP auf den
     # Webspace und veralten sonst gegenüber der Fassung in Supabase.
-    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html", "werkstatt.html", "buch.html", "ueber.html", "geschichten", "sitemap.xml", "llms.txt", "assets/img/buch", "assets/css/buch.css")
+    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html", "werkstatt.html", "buch.html", "ueber.html", "geschichten", "sitemap.xml", "llms.txt", "assets/img/buch", "assets/css")
     # Weitere öffentliche Dateien, die ebenfalls nur per FTP auf den Webspace kommen.
-    $otherPublicPaths = @(".htaccess", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "assets/css", "assets/img", "assets/video")
+    $otherPublicPaths = @(".htaccess", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "assets/img", "assets/video")
 
     $ftpReasons = @()
     $fallbackOnly = @()

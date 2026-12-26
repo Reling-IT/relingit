@@ -165,7 +165,7 @@ Aufruf: `./scripts/aufraeumen-pruefen.ps1` (Tabelle) oder `./scripts/aufraeumen-
 | L: Reihenfolge erst Pull Request, dann Admin-Bereich | docs/NEUE-GESCHICHTE.md › 4. und 5. |
 | M: Supabase ersetzt Dateien unter stabilen Adressen und aktualisiert Versionsangaben | README.md › Veröffentlichung über Supabase (letzter Absatz) |
 | N: FTP-Regel: alle geänderten Dateien, die nicht über den Admin-Bereich gehen | docs/NEUE-GESCHICHTE.md › FTP-Fall; docs/DOMAINFACTORY-DEPLOYMENT.md › Neue Fortsetzung veröffentlichen |
-| N: `publish-release.ps1` meldet `index.html`, `assets/js`, `impressum.html`, `datenschutz.html` als „FTP-Upload nötig: ja“, weitere öffentliche Dateien als „Hinweis“ | scripts/publish-release.ps1 „FTP-relevant laut Entscheidung q15“, „Weitere öffentliche Dateien“ |
+| N: `publish-release.ps1` meldet `index.html`, `assets/js`, `impressum.html`, `datenschutz.html`, die statischen Seiten und `assets/css` als „FTP-Upload nötig: ja“, weitere öffentliche Dateien als „Hinweis“ | scripts/publish-release.ps1 „FTP-relevant laut Entscheidung q15“, „Weitere öffentliche Dateien“ |
 | O: FTP-Upload erfolgt manuell zu DomainFactory | README.md (Einleitung); docs/DOMAINFACTORY-DEPLOYMENT.md (Einleitung) |
 | O: Paket liegt in `output/ftp`, Upload von Hand | docs/DOMAINFACTORY-DEPLOYMENT.md › FTP-Paket hochladen; scripts/publish-release.ps1 „Upload erfolgt von Hand“ |
 | P: Nach dem Veröffentlichen die öffentliche Landingpage prüfen, im privaten Browserfenster | docs/NEUE-GESCHICHTE.md › 5. Über den Admin-Bereich hochladen; docs/DOMAINFACTORY-DEPLOYMENT.md › Vor dem FTP-Upload |
