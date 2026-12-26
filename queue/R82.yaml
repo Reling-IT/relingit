@@ -8,7 +8,8 @@ schritte:
 - Ursache eingrenzen, Vorschlag beschreiben.
 nachweis: Kurzplan
 grenzen: Kein Merge, kein Tag, kein FTP, kein Upload, keine Aenderung an .github/workflows, Deployment, Supabase oder Admin.
-status: geplant
+status: in_arbeit
 stand: 2026-11-16 06:10
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
+hinweis_2026_12_26: 'Behebung auf Branch lesefassung-abschnittsanzeige (Head f1e2b84), Zweitpruefung ohne Muss und Soll; PR nach dem Upload v1.43, weil lesen.html, anhang.html und story-viewer.js Paketdateien sind.'

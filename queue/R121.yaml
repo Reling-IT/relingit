@@ -3,7 +3,7 @@ titel: 'Pester-Test zu pruefe-private-verweise.ps1 stabil machen (zufaellige Com
 art: code-pr
 gate: nein
 abhaengig_von: [R107]
-status: geplant
+status: erledigt
 stand: '2026-12-14'
 planer: Claude (Claude Code, Tagesabschluss)
 ziel: 'Der Test "meldet Commits aus dem privaten Klon, kurz, lang und in Grossbuchstaben" in tests/pruefe-private-verweise.Tests.ps1 legt einen Test-Commit mit zufaelliger Kennung an. scripts/pruefe-private-verweise.ps1 ueberspringt Kennungen ohne Buchstaben a bis f (Schutz vor Zahlen). Bestehen die ersten 7 Zeichen nur aus Ziffern, scheitert der Test (etwa 3,7 Prozent). Erster Fall: CI-Lauf 49214541033 zu PR #92 am 14.12.2026.'
@@ -14,3 +14,5 @@ nachweis: Draft-PR mit Testlauf, Zweitpruefung als PR-Kommentar
 grenzen: Kein Merge ohne Freigabe des Product Owners je Head, nichts an Workflows, Deployment oder Supabase. Start nach dem Upload v1.43. Hoechstens 3 offene Agenten-PRs.
 repo: Reling-IT/relingit
 hinweis: 'Technische Schuld aus dem Tagesabschluss 14.12.2026. Bezug: Nebenziel Verlaessliche Freigabe (docs/ZIELE.yaml).'
+pr_2026_12_26: 'Reling-IT/relingit#142 (gemergt, b2c7d6e)'
+hinweis_2026_12_26: 'Vor dem Upload zusammengefuehrt (Entscheidung Product Owner, 26.12.2026); keine Paketdatei geaendert.'

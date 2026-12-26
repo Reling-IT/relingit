@@ -10,8 +10,10 @@ schritte:
 - Pester-Test; docs/ABLAUF.md ergaenzen; Draft-PR; Bericht.
 nachweis: Draft-PR, Bericht
 grenzen: Kein Merge, kein Tag, kein FTP, kein Upload, keine Aenderung an .github/workflows, Deployment, Supabase oder Admin. Das Skript fuehrt keinen Merge aus. Dauer etwa 45 Minuten.
-status: geplant
+status: erledigt
 stand: 2026-11-16 06:40
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 hinweis_lage_2026_11_16: Erst bei freiem PR-Platz.
+pr_2026_12_26: 'Reling-IT/relingit#146 (gemergt, 5a35141)'
+hinweis_2026_12_26: 'scripts/merge-pruefen.ps1 auf main; Freigabe Product Owner im Chat, 26.12.2026.'

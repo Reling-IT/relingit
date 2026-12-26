@@ -2,7 +2,7 @@ id: R53
 titel: 'Nach dem Release v1.40: Aufraeumen (OneDrive-Klon, zweiter Klon, Papierkorb, Worktrees r60 und r86)'
 art: lokal
 gate: ja
-status: in_arbeit
+status: erledigt
 abhaengig_von:
 - R88
 voraussetzung: R09 bestanden (23.11.2026) und Tag v1.40 gesetzt (R88). Vorher nicht beginnen.
@@ -24,3 +24,4 @@ hinweis_2026_11_23: 'Die Merge-Kette fuer #25 bis #28 ist erledigt (14./15.11.);
 freigabe_branch_2026_11_23: Bernd gibt die Loeschung des gemergten Remote-Branches auftrag-R87-supabase-betrieb frei (in main f48da7b enthalten, vorher pruefen). Nur dieser Branch; ops/queue und ops/reports nie loeschen.
 hinweis_neu: 'Entscheidung Bernd 23.11. 17:08: (1) nur die beiden ZIP-Pakete v1.37 und das Flyer-PDF aus dem OneDrive-Klon nach C:\dev\relingit\archive\_gesichert-2026-11-23 sichern (ohne entpackte Ordner), SHA-256 je Datei vergleichen; (2) erst nach bestandenem Vergleich den OneDrive-Klon, den Worktree r60 und den Ordner trailer in den Papierkorb legen (nichts endgueltig loeschen, Liste vorher und nachher melden); (3) der Remote-Branch auftrag-R87-supabase-betrieb darf geloescht werden, wenn er in main enthalten ist. Alles andere nicht.'
 ergebnis_stand: 'Stand 23.11. 17:35 (Claude Code): ZIPs v1.37 und Flyer-PDF gesichert, OneDrive-Klon und r60 erledigt; offen: Worktree paket-v139 und Papierkorb leeren (Entscheidung Bernd offen). Entscheidung Bernd 23.11. 17:40: Papierkorb nicht jetzt leeren, Worktree paket-v139 bleibt; beides nach dem Workshop (mit der Pause-Entscheidung) neu entscheiden. R53 bleibt in_arbeit bis dahin.'
+hinweis_2026_12_26: 'Rest gegenstandslos (Papierkorb am 25.12.2026 ohne Eintraege aus diesem Projekt); Entscheidung Product Owner im Chat, 26.12.2026.'

@@ -1,4 +1,4 @@
-stand: 2026-12-23 04:45
+stand: 2026-12-26 13:55
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -414,9 +414,10 @@ auftraege:
   titel: 'Nach dem Release v1.40: Aufraeumen (OneDrive-Klon, zweiter Klon, Papierkorb, Worktrees r60 und r86)'
   art: lokal
   gate: ja
-  status: in_arbeit
+  status: erledigt
   abhaengig_von:
   - R88
+  hinweis_2026_12_26: 'Rest gegenstandslos (Papierkorb am 25.12.2026 ohne Eintraege aus diesem Projekt); Entscheidung Product Owner im Chat, 26.12.2026.'
 - id: R54
   titel: 'freigabe-pruefen.ps1: G6 bei Paketen ohne Audio als nicht zutreffend werten'
   art: code-pr
@@ -526,8 +527,9 @@ auftraege:
   titel: Lose Dateien in C:\dev inventarisieren (nur lesen), Papierkorb erst nach Bestaetigung [Teil 1 erledigt, Teil 2 Papierkorb wartet auf Bestaetigung]
   art: lokal-aufraeumen
   gate: nein
-  status: geplant
+  status: erledigt
   abhaengig_von: []
+  hinweis_2026_12_26: 'Teil 2 gegenstandslos (Befund 25.12.2026); Entscheidung Product Owner im Chat, 26.12.2026.'
 - id: R71
   titel: Pausen-Check nach Release v1.39 (nur lesen)
   art: lesen
@@ -584,9 +586,11 @@ auftraege:
   titel: Merge-Pruefung als Skript (Aenderungszeilen, CI, --match-head-commit)
   art: code-pr
   gate: nein
-  status: geplant
+  status: erledigt
   abhaengig_von:
   - R77
+  pr: 'Reling-IT/relingit#146 (gemergt, 5a35141)'
+  hinweis_2026_12_26: 'scripts/merge-pruefen.ps1 auf main; Freigabe Product Owner im Chat, 26.12.2026.'
 - id: R80
   titel: Pester in die CI aufnehmen (Vorschlag reports/VORSCHLAG-PESTER-CI.md)
   art: code-pr
@@ -598,14 +602,17 @@ auftraege:
   titel: Menue fuer Handys unter 800 px (Planung)
   art: planung
   gate: nein
-  status: geplant
+  status: in_arbeit
   abhaengig_von: []
+  pr: 'Reling-IT/relingit#140 (Entwurf, Head c2d8ae0)'
+  hinweis_2026_12_26: 'Entwurf A fuer das Handy-Menue bestaetigt (Product Owner, 26.12.2026); Merge erst nach dem Upload v1.43.'
 - id: R82
   titel: 'Lesefassung: Anzeige unter dem Inhaltsverzeichnis zeigt nach einem Sprung kurz den Abschnitt davor'
   art: planung
   gate: nein
-  status: geplant
+  status: in_arbeit
   abhaengig_von: []
+  hinweis_2026_12_26: 'Behebung auf Branch lesefassung-abschnittsanzeige (Head f1e2b84), Zweitpruefung ohne Muss und Soll; PR nach dem Upload v1.43, weil lesen.html, anhang.html und story-viewer.js Paketdateien sind.'
 - id: R83
   titel: 'Hinweis an bmarnau-standards/uebersicht: dort noch sieben Standards (Buch nennt neun)'
   art: hinweis
@@ -731,8 +738,10 @@ auftraege:
   titel: 'V3 schliessen: PDF-Erzeugung im Veroeffentlichungsskript aufrufen (Draft-PR)'
   art: code-pr
   gate: ja
-  status: geplant
+  status: erledigt
   abhaengig_von: []
+  pr: 'Reling-IT/relingit#145 (gemergt, e7707a8)'
+  hinweis_2026_12_26: 'PDF-Erzeugung ist ein abschaltbarer Schritt in publish-release.ps1; Freigabe Product Owner im Chat, 26.12.2026.'
 - id: R104
   titel: 'Landingpage bmarnau-standards/uebersicht: sieben auf neun Standards angleichen (Draft-PR)'
   art: code-pr
@@ -836,16 +845,20 @@ auftraege:
   titel: 'ci-check: Luecken bei der Pruefung der Hinweiskarte schliessen (Draft-PR, nach dem Upload v1.43)'
   art: code-pr
   gate: ja
-  status: geplant
+  status: erledigt
   abhaengig_von: [R107]
   hinweis: 'Entscheidung Product Owner 12.12.2026: Folgeauftrag zu den ci-check-Luecken der Hinweiskarte (Zweitpruefung PR #85, Soll 1 und 2); Start nach dem Upload v1.43.'
+  pr: 'Reling-IT/relingit#143 (gemergt, 3c26a0f)'
+  hinweis_2026_12_26: 'Vor dem Upload zusammengefuehrt (Entscheidung Product Owner, 26.12.2026); keine Paketdatei geaendert.'
 - id: R121
   titel: 'Pester-Test zu pruefe-private-verweise.ps1 stabil machen (zufaellige Commit-Kennung ohne Buchstaben a bis f)'
   art: code-pr
   gate: nein
-  status: geplant
+  status: erledigt
   abhaengig_von: [R107]
   hinweis: 'Befund Zweitpruefung PR #92 (14.12.2026): tests/pruefe-private-verweise.Tests.ps1 scheitert in etwa 3,7 Prozent der Laeufe, weil das Skript Kennungen ohne Buchstaben a bis f ueberspringt. Start nach dem Upload v1.43.'
+  pr: 'Reling-IT/relingit#142 (gemergt, b2c7d6e)'
+  hinweis_2026_12_26: 'Vor dem Upload zusammengefuehrt (Entscheidung Product Owner, 26.12.2026); keine Paketdatei geaendert.'
 - id: R122
   titel: 'P1: Rueckfallpaket v1.40 vor dem Upload und erweiterte Live-Pruefung aller Upload-Dateien danach'
   art: lesen
@@ -899,3 +912,9 @@ nachtraege:
   text: 'Arbeitspaket naechste Sitzung (Di 22.12. oder Mi 23.12.2026, ca. 2 Stunden, ersetzt das Paket im Nachtrag Planaenderung 18.12.2026), fuehrend hier. Ziel: P1 v1.43 upload-bereit. Zielbezug: M-1, Wochenziel 2026-KW52. Paket: aus main edd4db3, SHA-256 5871730DF214E86BA9FD2432C9A989D2C901A0DFE8EAF77CD15FEC49CC05C78F, mit drei Podcastfolgen; ersetzt 92667C01 und das Zwischenpaket aus 74b0f47. Bloecke: (1, 10 min) Tagesstart, git fetch, Paket gegen main, Pruefsumme, Sichtungskopie neu starten; (2, 60 min) Sichtung durch den Product Owner mit Anhoeren der drei Folgen, dazu Trailer und statische Seiten. Es gilt nur reports/SICHTUNG-v1.43.md im Arbeitsklon (Commit edd4db3), nicht die aelteren Listen gleichen Namens unter output/. Vorher Punkte fuer Trailer, Folgen und statische Seiten ergaenzen, die Vorlage hat sie nicht; (3, 20 min) freigabe-pruefen.ps1 mit allen Tests, dann G8 durch den Product Owner, Ort des Vermerks klaeren (auf main meldet das Skript G8 immer als gesperrt, das ist erwartet; Vorschlag: PR-Kommentar mit Pruefsumme); (4, 20 min) nach Zustimmung Upload-Checkliste v1.43 auf ops/reports auf das neue Paket umstellen (Pruefsumme, 96 Seiten, neue Dateien, Termin 28.12.); (5, 10 min) Frage an den Product Owner zu PR 103: Laut Abnahme des Wochenziels KW 52 sollen Uebergabenotiz und docs/vorrat-feiertage.yaml bis 23.12. auf main sein, der Upload ist aber erst am 28.12. Empfehlung: Vorrat bis 23.12. auf main, Uebergabenotiz nach dem Upload; dann Tagesabschluss. Abnahme: Sichtungsliste ohne offenen Punkt, alle Tests gruen, G8 fuer 5871730D, Checkliste auf ops/reports. Vorbedingungen: Zeit des Product Owners fuer Sichtung und Anhoeren. Risiken: Fehler in einer Folge (dann Folge neu, Paket neu, neue Sichtung); Aenderung auf main an Paketdateien (dann Neubau); Test zu live-pruefen.ps1 im Gesamtlauf am 21.12. einmal rot, einzeln zweimal gruen. Mi 23.12.: R91 Export durch den Product Owner. R122 Phase B und R29 bleiben bereit.'
 - datum: '2026-12-23'
   text: 'R91 erledigt ohne Export (Entscheidung Product Owner im Chat, 23.12.2026): reader_feedback hat 0 Zeilen (gezaehlt 23.12.2026, 04:38 MEZ, nur lesend), eine Exportdatei waere leer. Archiv und Loeschung bis 10.01.2027 entfallen damit. Status geplant -> erledigt.'
+- datum: '2026-12-26'
+  text: 'Tagesabschluss 26.12. (KI-Sitzung): R53, R70, R79, R103, R120, R121 erledigt; R81 und R82 in_arbeit. PR 141 bis 150 nach Einzelfreigabe des Product Owners im Chat zusammengefuehrt, main ea65e47. Seit edd4db3 keine Paketdatei geaendert, Paket 5871730D bleibt gueltig. Die Bedingung "Start nach dem Upload v1.43" bei R120 und R121 hat der Product Owner am 26.12.2026 aufgehoben. Bis zum Upload v1.43 gelten sechs statt drei offene PRs (Entscheidung Product Owner 26.12.2026), danach wieder drei. Ausnahme von der CI-Pflicht fuer Berichte auf ops/reports: CLAUDE.md, PR 147.'
+- datum: '2026-12-26'
+  text: 'Entscheidungen Product Owner im Chat, 26.12.2026, zu v1.45: Upload Mo 04.01.2027 als Ziel, keine Zusage; Transkripte der drei Podcastfolgen spaeter (N3-K2 bleibt offen); Podcastfolgen unveraendert; Handy-Menue Entwurf A; kurze Sichtungsliste mit 33 Punkten genuegt, einmalige Ausnahme von G4 nur fuer v1.45; Versionstabelle bis etwa 480 px enger. Offen: Tag v1.43 auf edd4db3 (Empfehlung, Frage am 28.12. nach der Live-Pruefung).'
+- datum: '2026-12-26'
+  text: 'Arbeitspaket Mo 28.12.2026 (ca. 2 Stunden, ersetzt das Paket im Nachtrag vom 21.12.2026), fuehrend hier. Ziel: P1 v1.43 live, geprueft und getaggt. Zielbezug: M-1, Wochenziel 2026-KW53. Bloecke: (1, 10 min) Tagesstart, git fetch, Paket gegen main, Pruefsumme 5871730DF214E86BA9FD2432C9A989D2C901A0DFE8EAF77CD15FEC49CC05C78F; (2, 40 min) Upload durch den Product Owner nach reports/UPLOAD-CHECKLISTE-v1.43.md, Admin-Bereich vor FTP; (3, 30 min) R122 Phase B: publish-release.ps1 -NurPruefen (prueft jetzt auch alle Einzelseiten, braucht PowerShell 7.4 oder neuer), pruefe-podcast-live.ps1, Pruefskript 64 von 64, robots.txt; (4, 15 min) Checkliste und STATUS nachziehen, Tag v1.43 nach eigener Freigabe; (5, 25 min) PR 140 auf main nachziehen, CI und Zweitpruefung, Freigabefrage; danach schmale-bildschirme und lesefassung-abschnittsanzeige als PR, soweit Zeit bleibt, sonst naechste Sitzung zusammen mit PR 103 und 109 und dem Paket v1.45. Abnahme: -NurPruefen Exit 0, 64 von 64 gleich, Tag v1.43 gesetzt. Vorbedingungen: G8 liegt vor (Kommentar in PR 123); Zeit und Zugaenge des Product Owners. Risiken: Abweichung nach FTP (dann Rueckfall nach reports/RUECKFALL-v1.40.md, Entscheidung Product Owner); Zwischenspeicher (nach fuenf Minuten wiederholen); ab dem Upload gilt wieder die Grenze von drei offenen PRs. R29, R98 und R122 bleiben bereit.'
