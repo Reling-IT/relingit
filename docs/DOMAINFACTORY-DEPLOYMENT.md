@@ -68,6 +68,6 @@ Standardweg für eine neue Buchfassung ist der Admin-Bereich (Entscheidung des O
 6. Falls geändert, das Handout als zusammengehöriges HTML/PDF-Paar auswählen.
 7. Veröffentlichen und die öffentliche Landingpage prüfen.
 
-Supabase ersetzt dabei die Dateien unter stabilen Adressen. Ein erneuter FTP-Upload ist nur für geänderte Dateien nötig, die nicht über den Admin-Bereich gehen: `index.html`, `assets/js`, `assets/css`, `assets/fonts` (sobald vorhanden), `impressum.html`, `datenschutz.html` und weitere Seiten. Die vollständige Regel steht im [FTP-Fall in docs/NEUE-GESCHICHTE.md](NEUE-GESCHICHTE.md#ftp-fall). `publish-release.ps1` meldet die ersten vier Pfade aus Entscheidung q15 als „FTP-Upload nötig: ja“ und die übrigen als „Hinweis: weitere öffentliche Dateien geändert“; in beiden Fällen das Paket hochladen.
+Supabase ersetzt dabei die Dateien unter stabilen Adressen. Ein erneuter FTP-Upload ist nur für geänderte Dateien nötig, die nicht über den Admin-Bereich gehen: `index.html`, `assets/js`, `assets/css`, `assets/fonts` (sobald vorhanden), `impressum.html`, `datenschutz.html` und weitere Seiten. Die vollständige Regel steht im [FTP-Fall in docs/NEUE-GESCHICHTE.md](NEUE-GESCHICHTE.md#ftp-fall). `publish-release.ps1` meldet die dort genannten Pfade als „FTP-Upload nötig: ja“ und die übrigen als „Hinweis: weitere öffentliche Dateien geändert“; in beiden Fällen das Paket hochladen.
 
 Das Repository liegt kanonisch unter `Reling-IT/relingit`. Unter dem persönlichen Konto `bmarnau` darf kein Repository `relingit` neu angelegt werden.

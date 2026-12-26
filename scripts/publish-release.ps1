@@ -286,7 +286,7 @@ Write-Host "OK: Version $version vom $displayDate mit $PageCount Seiten veröffe
 
 # Übergabe an den Admin-Bereich. Seit der Entscheidung q15 (06.11.2026) ist
 # admin.html mit Supabase der Standardweg für neue Buchfassungen. FTP ist nur
-# nötig, wenn sich Startseite, JavaScript, Impressum oder Datenschutz ändern.
+# nötig, wenn sich Dateien aus $ftpPaths oder $otherPublicPaths (unten) ändern.
 # Es wird nichts hochgeladen; die Ausgabe ist nur eine Anleitung.
 
 # Vergleicht Zeilen ohne die Werte, die dieses Skript bei jedem Release selbst

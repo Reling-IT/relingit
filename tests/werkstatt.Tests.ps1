@@ -58,6 +58,7 @@ Describe 'Seite Aus der Werkstatt (werkstatt.html)' {
         $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'assets/css/styles.css') -Encoding utf8
         if ($css -match '\.site-header nav\s*\{[^}]*display:\s*none') { throw 'styles.css blendet die Hauptnavigation aus.' }
         if ($css -notmatch '\.site-header nav a\s*\{[^}]*min-height:\s*44px') { throw 'Tippfläche der Menüpunkte unter 44 px.' }
+        if ($css -notmatch '\.site-header nav\s*\{[^}]*flex-wrap:\s*wrap') { throw 'Hauptnavigation bricht auf schmalen Bildschirmen nicht um.' }
     }
 
     It 'führt die Gestaltung der Seite in der Liste der FTP-Pfade' {
@@ -66,6 +67,9 @@ Describe 'Seite Aus der Werkstatt (werkstatt.html)' {
         foreach ($pfad in @('"werkstatt.html"', '"assets/css"')) {
             if (-not $liste.Contains($pfad)) { throw "FTP-Pfade ohne $pfad" }
         }
+        $weitere = [regex]::Match($skript, '\$otherPublicPaths = @\(([^)]*)\)').Groups[1].Value
+        if (-not $weitere) { throw 'Liste $otherPublicPaths nicht gefunden.' }
+        if ($weitere.Contains('"assets/css"')) { throw 'assets/css steht doppelt: auch in $otherPublicPaths.' }
     }
 
     It 'steht in Paketliste, Sitemap und llms.txt' {
