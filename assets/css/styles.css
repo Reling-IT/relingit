@@ -779,7 +779,12 @@ footer nav { text-align: right; }
 
 /* ---------- Responsive behavior ---------- */
 @media (max-width: 800px) {
-  .site-header nav { display: none; }
+  /* Menüpunkte unter dem Seitentitel, umbrechend; Tippfläche mindestens 44 × 44 px. */
+  .site-header { flex-wrap: wrap; height: auto; }
+  .site-header .brand { min-height: 72px; }
+  .site-header nav { flex-wrap: wrap; flex-basis: 100%; gap: 0 18px; padding-bottom: 8px; }
+  .site-header nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+  .site-header nav a[aria-current="page"] { color: var(--ink); }
   .hero { grid-template-columns: 1fr; padding-top: 52px; }
   .hero h1 { font-size: clamp(4rem, 20vw, 6rem); }
   /* Quadratisch wie der Trailer (1080 × 1080), damit er auf dem Handy nicht beschnitten wird. */

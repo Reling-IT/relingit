@@ -16,6 +16,7 @@ Für einen Überblick zuerst ueber.html lesen, für den ganzen Text buch.html. J
 - [Die ganze Geschichte](https://berndmarnau.de/relingit/buch.html): vollständiger Text als einfache HTML-Seite ([Repository](https://raw.githubusercontent.com/Reling-IT/relingit/main/buch.html))
 - [Alle Geschichten einzeln](https://berndmarnau.de/relingit/geschichten/index.html): Übersicht mit Kurztext ([Repository](https://raw.githubusercontent.com/Reling-IT/relingit/main/geschichten/index.html))
 - [PDF](https://berndmarnau.de/relingit/story/current/geschichte.pdf): Buchfassung zum Herunterladen
+- [Aus der Werkstatt](https://berndmarnau.de/relingit/werkstatt.html): Wie eine Geschichte entsteht, von der Idee über den Entwurf mit KI und die Prüfung bis zur Freigabe durch den Autor ([Repository](https://raw.githubusercontent.com/Reling-IT/relingit/main/werkstatt.html))
 
 ## Die Geschichten
 

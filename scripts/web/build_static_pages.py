@@ -487,7 +487,7 @@ def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
                            + "\n".join(kennungen) + "\n").encode("utf-8")
     for name, data in images.items():
         out[name] = data
-    urls = ["", "ueber.html", "buch.html", "geschichten/index.html"]
+    urls = ["", "ueber.html", "werkstatt.html", "buch.html", "geschichten/index.html"]
     urls += [f"geschichten/{u.slug}.html" for u in units]
     urls += ["story/current/geschichte.pdf", "story/current/workshop-handout.html",
              "story/current/workshop-handout.pdf"]
@@ -513,6 +513,7 @@ def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
              f"- [Die ganze Geschichte]({BASE_URL}buch.html): vollständiger Text als einfache HTML-Seite ([Repository]({raw}buch.html))",
              f"- [Alle Geschichten einzeln]({BASE_URL}geschichten/index.html): Übersicht mit Kurztext ([Repository]({raw}geschichten/index.html))",
              f"- [PDF]({BASE_URL}story/current/geschichte.pdf): Buchfassung zum Herunterladen",
+             f"- [Aus der Werkstatt]({BASE_URL}werkstatt.html): Wie eine Geschichte entsteht, von der Idee über den Entwurf mit KI und die Prüfung bis zur Freigabe durch den Autor ([Repository]({raw}werkstatt.html))",
              ""]
     for kind in ("geschichte", "bezug", "anhang"):
         items = [u for u in units if u.kind == kind]

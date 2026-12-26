@@ -286,7 +286,7 @@ Write-Host "OK: Version $version vom $displayDate mit $PageCount Seiten veröffe
 
 # Übergabe an den Admin-Bereich. Seit der Entscheidung q15 (06.11.2026) ist
 # admin.html mit Supabase der Standardweg für neue Buchfassungen. FTP ist nur
-# nötig, wenn sich Startseite, JavaScript, Impressum oder Datenschutz ändern.
+# nötig, wenn sich Dateien aus $ftpPaths oder $otherPublicPaths (unten) ändern.
 # Es wird nichts hochgeladen; die Ausgabe ist nur eine Anleitung.
 
 # Vergleicht Zeilen ohne die Werte, die dieses Skript bei jedem Release selbst
@@ -353,9 +353,9 @@ if (-not $gitCommand -or -not $baselineLabel) {
     # FTP-relevant laut Entscheidung q15.
     # Seit 19.12.2026 auch die statischen Seiten: Sie kommen nur per FTP auf den
     # Webspace und veralten sonst gegenüber der Fassung in Supabase.
-    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html", "buch.html", "ueber.html", "geschichten", "sitemap.xml", "llms.txt", "assets/img/buch", "assets/css/buch.css")
+    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html", "werkstatt.html", "buch.html", "ueber.html", "geschichten", "sitemap.xml", "llms.txt", "assets/img/buch", "assets/css")
     # Weitere öffentliche Dateien, die ebenfalls nur per FTP auf den Webspace kommen.
-    $otherPublicPaths = @(".htaccess", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "assets/css", "assets/img", "assets/video")
+    $otherPublicPaths = @(".htaccess", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "assets/img", "assets/video")
 
     $ftpReasons = @()
     $fallbackOnly = @()
