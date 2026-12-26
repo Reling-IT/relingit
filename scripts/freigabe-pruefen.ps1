@@ -375,7 +375,15 @@ if (-not $paketPfad) {
     }
 }
 
+# Podcast-Folgen und Prüfsummen: gelesen für G6 und für die Punkte je Folge in der Sichtungsliste.
 $summenDatei = Join-Path $Projekt "assets/audio/SHA256SUMS.txt"
+$erwartet = [ordered]@{}
+if (Test-Path -LiteralPath $summenDatei) {
+    foreach ($zeile in (Get-Content -LiteralPath $summenDatei -Encoding utf8)) {
+        $m = [regex]::Match($zeile, '^(?<hash>[0-9a-fA-F]{64}) [ *](?<name>\S+)$')
+        if ($m.Success) { $erwartet[$m.Groups['name'].Value] = $m.Groups['hash'].Value.ToUpperInvariant() }
+    }
+}
 if ($paketOhneAudio -and $paketMp3.Count -gt 0) {
     Add-Pruefung "G6" "Podcast-MP3 gegen SHA256SUMS.txt" "nicht bestanden" "Paket $paketName ist als ohne Audio gekennzeichnet, enthält aber $($paketMp3.Count) MP3: $($paketMp3 -join ', ')"
 } elseif ($paketOhneAudio) {
@@ -384,11 +392,6 @@ if ($paketOhneAudio -and $paketMp3.Count -gt 0) {
 } elseif (-not (Test-Path -LiteralPath $summenDatei)) {
     Add-Pruefung "G6" "Podcast-MP3 gegen SHA256SUMS.txt" "nicht bestanden" "assets/audio/SHA256SUMS.txt fehlt"
 } else {
-    $erwartet = [ordered]@{}
-    foreach ($zeile in (Get-Content -LiteralPath $summenDatei -Encoding utf8)) {
-        $m = [regex]::Match($zeile, '^(?<hash>[0-9a-fA-F]{64}) [ *](?<name>\S+)$')
-        if ($m.Success) { $erwartet[$m.Groups['name'].Value] = $m.Groups['hash'].Value.ToUpperInvariant() }
-    }
     $fehlend = @(); $abweichend = @(); $passend = @()
     foreach ($name in $erwartet.Keys) {
         $pfad = Join-Path $AudioOrdner $name
@@ -437,6 +440,32 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
         @("Impressum", "impressum.html: vollständig lesbar, nichts abgeschnitten"),
         @("Podcast-Player", "index.html, Abschnitt Podcast: Player und Cover sichtbar, Quellenangabe Google NotebookLM (ohne lokale MP3 nur Darstellung)")
     )
+    # Weitere Bereiche stehen hinter den festen Seiten, damit W01 bis W18 ihre Nummern behalten.
+    # Fehlt ein Bereich im Projekt, entfällt sein Punkt. Das dritte Feld nennt abweichende Breiten.
+    $indexHtml = Join-Path $Projekt "index.html"
+    if ((Test-Path -LiteralPath $indexHtml -PathType Leaf) -and (Get-Content -Raw -Encoding utf8 -LiteralPath $indexHtml) -match '<section\b[^>]*\sid="trailer"') {
+        $seiten += , @("Trailer", "index.html, Abschnitt Trailer: Poster sichtbar, startet erst nach Klick, Bild und Musik laufen bis zum Ende")
+    }
+    foreach ($statisch in @(
+        @("Buch-Seite", "buch.html"),
+        @("Über-Seite", "ueber.html"),
+        @("Geschichten-Übersicht", "geschichten/index.html"),
+        @("Werkstatt", "werkstatt.html")
+    )) {
+        if (Test-Path -LiteralPath (Join-Path $Projekt $statisch[1]) -PathType Leaf) {
+            $seiten += , @($statisch[0], "$($statisch[1]): vollständig lesbar, Links führen ans Ziel")
+        }
+    }
+    $einzelseiten = @(Get-ChildItem -LiteralPath (Join-Path $Projekt "geschichten") -Filter "*.html" -File -ErrorAction SilentlyContinue | Where-Object Name -ne "index.html")
+    if ($einzelseiten.Count -ge 1) {
+        $seiten += , @("Einzelseite 1", "eine Seite unter geschichten/ (Dateiname in die Bemerkung): vollständig lesbar, Links führen ans Ziel")
+    }
+    if ($einzelseiten.Count -ge 2) {
+        $seiten += , @("Einzelseite 2", "eine andere Seite unter geschichten/ als bei Einzelseite 1 (Dateiname in die Bemerkung): vollständig lesbar, Links führen ans Ziel", @(1280))
+    }
+    foreach ($folge in $erwartet.Keys) {
+        $seiten += , @("Podcast-Folge", "index.html, Abschnitt Podcast, ${folge}: spielt im Player ab, Download-Link lädt diese MP3, Quellenangabe sichtbar", @(1280))
+    }
     $pdf = @(
         @("Deckblatt", "Version $Version, Datum und Hinweis Neu in v$Version stimmen"),
         @("Neue Szene", "beginnt sauber, Überschrift vorhanden, kein abgeschnittener Text"),
@@ -449,6 +478,9 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
         @("Neue Szene gelesen", "neue Szene vollständig gelesen, keine inhaltlichen oder sprachlichen Fehler"),
         @("Versionshinweise", "Versionshistorie und Neu in v$Version beschreiben die Änderungen zutreffend")
     )
+    foreach ($folge in $erwartet.Keys) {
+        $inhalt += , @("Podcast-Folge", "$folge (SHA-256 $($erwartet[$folge].Substring(0, 8).ToLowerInvariant())…) ganz angehört; unveränderte Folge (gleiche SHA-256): frühere Sichtung genügt, Version in die Bemerkung")
+    }
     $zeilen = [System.Collections.Generic.List[string]]::new()
     $zeilen.Add("# Sichtungsliste v$Version")
     $zeilen.Add("")
@@ -464,7 +496,8 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
     $zeilen.Add("|---|---|---|---|---|---|---|")
     $nr = 0
     foreach ($seite in $seiten) {
-        foreach ($breite in @(390, 768, 1280)) {
+        $breiten = if ($seite.Count -gt 2) { $seite[2] } else { @(390, 768, 1280) }
+        foreach ($breite in $breiten) {
             $nr++
             $zeilen.Add(("| W{0:D2} | G4 | {1} | {2} | {3} px |  |  |" -f $nr, $seite[0], $seite[1], $breite))
         }
