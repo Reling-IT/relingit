@@ -161,6 +161,70 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         if ($ergebnis.Exit -ne 1 -or $ergebnis.Text -notmatch 'veraltet: geschichten/umweg\.html') { throw "Erwartet Befund 'veraltet', erhalten Exit $($ergebnis.Exit):`n$($ergebnis.Text)" }
     }
 
+    It "behält das Änderungsdatum in der Sitemap, solange sich der Inhalt einer Seite nicht ändert" {
+        $kopie = New-Kopie "lastmod"
+        $buchPfad = Join-Path $kopie "story/current/fahrt-zum-kunden.html"
+        $sitemapPfad = Join-Path $kopie "sitemap.xml"
+        function Get-Lastmod([string]$Pfad) {
+            return [regex]::Match([System.IO.File]::ReadAllText($sitemapPfad), "<loc>https://berndmarnau\.de/relingit/$([regex]::Escape($Pfad))</loc><lastmod>([^<]+)</lastmod>").Groups[1].Value
+        }
+        $alt = Get-Lastmod "geschichten/umweg.html"
+        if (-not $alt) { throw "Ausgangsdatum fehlt." }
+
+        # Nur Version und Datum im Deckblatt: alle erzeugten Seiten behalten ihr Datum.
+        $text = [System.IO.File]::ReadAllText($buchPfad)
+        $deckblatt = [regex]::Match($text, '<div\s+class="cover-meta">[\s\S]*?</div>').Value
+        $neuesDeckblatt = $deckblatt -replace 'Version\s+\d+\.\d+', 'Version 9.98' -replace '\d{2}\.\d{2}\.\d{4}', '02.01.2030'
+        $text = $text.Replace($deckblatt, $neuesDeckblatt)
+        [System.IO.File]::WriteAllText($buchPfad, $text)
+        $ergebnis = Invoke-Generator -Wurzel $kopie
+        if ($ergebnis.Exit -ne 0) { throw $ergebnis.Text }
+        foreach ($pfad in @("geschichten/umweg.html", "geschichten/index.html", "buch.html", "ueber.html")) {
+            if ((Get-Lastmod $pfad) -ne $alt) { throw "Unverändert, aber neues Datum: $pfad $(Get-Lastmod $pfad)" }
+        }
+        # Nicht erzeugte Adressen haben keinen Vergleichsstand und tragen das Buchdatum.
+        if ((Get-Lastmod "story/current/geschichte.pdf") -ne "2030-01-02") { throw "PDF: $(Get-Lastmod 'story/current/geschichte.pdf')" }
+
+        # Eine Geschichte geändert: nur sie und die Seiten, die ihren Text enthalten.
+        $stelle = [regex]::Match($text, '<h2 id="kap-umweg">[\s\S]*?<p>')
+        $text = $text.Insert($stelle.Index + $stelle.Length, "Ein neuer Satz. ")
+        [System.IO.File]::WriteAllText($buchPfad, $text)
+        $ergebnis = Invoke-Generator -Wurzel $kopie
+        if ($ergebnis.Exit -ne 0) { throw $ergebnis.Text }
+        foreach ($pfad in @("geschichten/umweg.html", "buch.html")) {
+            if ((Get-Lastmod $pfad) -ne "2030-01-02") { throw "Geändert, aber altes Datum: $pfad" }
+        }
+        if ((Get-Lastmod "geschichten/ankunft.html") -ne $alt) { throw "Nachbarseite hat ein neues Datum." }
+
+        # Zweiter Lauf: gleiches Ergebnis, und die Prüfung ist grün.
+        $vorher = (Get-FileHash -LiteralPath $sitemapPfad).Hash
+        $ergebnis = Invoke-Generator -Wurzel $kopie
+        if ($ergebnis.Exit -ne 0 -or (Get-FileHash -LiteralPath $sitemapPfad).Hash -ne $vorher) { throw "Zweiter Lauf ändert die Sitemap." }
+        $ergebnis = Invoke-Generator -Wurzel $kopie -Pruefen
+        if ($ergebnis.Exit -ne 0) { throw "Prüfung nach zwei Läufen rot:`n$($ergebnis.Text)" }
+    }
+
+    It "setzt für neue Seiten das Buchdatum und übernimmt entfallene Adressen nicht" {
+        $kopie = New-Kopie "lastmod-neu"
+        $sitemapPfad = Join-Path $kopie "sitemap.xml"
+        $sitemap = [System.IO.File]::ReadAllText($sitemapPfad)
+        $buchdatum = [regex]::Match($sitemap, '/geschichten/umweg\.html</loc><lastmod>([^<]+)<').Groups[1].Value
+        # Alle Einträge auf ein altes Datum, „umweg“ fehlt (neu), dazu eine entfallene Adresse
+        # und ein Datum in der Zukunft, das nicht übernommen werden darf.
+        $sitemap = $sitemap -replace '<lastmod>[^<]+</lastmod>', '<lastmod>2020-01-01</lastmod>'
+        $sitemap = $sitemap -replace '(?m)^.*/geschichten/umweg\.html<.*\r?\n', ''
+        $sitemap = $sitemap -replace '(/geschichten/ankunft\.html</loc><lastmod>)[^<]+', '${1}2099-01-01'
+        $sitemap = $sitemap.Replace('</urlset>', "  <url><loc>https://berndmarnau.de/relingit/geschichten/entfallen.html</loc><lastmod>2020-01-01</lastmod></url>`n</urlset>")
+        [System.IO.File]::WriteAllText($sitemapPfad, $sitemap)
+        $ergebnis = Invoke-Generator -Wurzel $kopie
+        if ($ergebnis.Exit -ne 0) { throw $ergebnis.Text }
+        $neu = [System.IO.File]::ReadAllText($sitemapPfad)
+        if ($neu -match 'entfallen\.html') { throw "Entfallene Adresse übernommen." }
+        foreach ($erwartet in @("umweg.html</loc><lastmod>$buchdatum<", "ankunft.html</loc><lastmod>$buchdatum<", "kaffeeecke.html</loc><lastmod>2020-01-01<")) {
+            if (-not $neu.Contains($erwartet)) { throw "Fehlt in der Sitemap: $erwartet" }
+        }
+    }
+
     It "lehnt einen Kurztext ohne passende Geschichte ab" {
         $kopie = New-Kopie "teaser-unbekannt"
         $teaserPfad = Join-Path $kopie "geschichten/teaser.json"

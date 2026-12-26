@@ -18,7 +18,7 @@ Stand 19.12.2026. Entscheidung des Product Owners (19.12.2026): Das Buch soll be
 | `geschichten/<kennung>.html` | eine Seite je Geschichte, Kasten oder Anhang (stabile Adresse) |
 | `assets/css/buch.css` | Gestaltung der Buchfassung für diese Seiten |
 | `assets/img/buch/*` | Bilder aus der Buchfassung, Name = Prüfsumme |
-| `sitemap.xml` | Liste aller Adressen für Suchmaschinen |
+| `sitemap.xml` | Liste aller Adressen für Suchmaschinen mit Änderungsdatum je Seite |
 | `llms.txt` | Einstieg für KI-Assistenten und andere Projekte (Format nach llmstxt.org), mit Website- und Repository-Adressen |
 | `geschichten/kennungen.txt` | vergebene Kennungen, nicht auf den Webspace |
 
@@ -46,6 +46,7 @@ Cloud-Sitzungen erreichen berndmarnau.de nicht immer. Sie lesen dieselben Dateie
 
 - Neu erzeugen: `python scripts/web/build_static_pages.py` (unter Windows auch `py -3 …`).
 - `scripts/publish-release.ps1` erzeugt die Seiten nach dem Kopieren der neuen Buchfassung automatisch und meldet sie als „FTP-Upload nötig“: Die statischen Seiten kommen nur per FTP auf den Webspace und veralten sonst gegenüber der Fassung in Supabase.
+- Änderungsdatum (`lastmod`) in `sitemap.xml`: Eine erzeugte Seite behält ihr bisheriges Datum, solange ihr Inhalt gleich ist; neue Versionsnummer, neues Datum und Änderungen an Kopf, Navigation oder Fuß zählen nicht. Vergleichsstand sind die vorhandenen Seiten und die vorhandene `sitemap.xml`, deshalb immer im Arbeitsklon erzeugen und beide zusammen einchecken. Geänderte und neue Seiten erhalten das Buchdatum, ebenso immer die Startseite, die PDF-Dateien und das Handout.
 - `scripts/ci-check.ps1` prüft mit `--pruefen`, dass alle Dateien zur Buchfassung passen; `tests/statische-seiten.Tests.ps1` prüft Kennungen, Beschreibungen und Sitemap.
 - `scripts/build-upload.ps1` nimmt die Seiten ins FTP-Paket auf (ohne `kennungen.txt` und `teaser.json`).
 

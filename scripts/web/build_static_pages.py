@@ -306,6 +306,39 @@ def page_head(title: str, description: str, canonical: str, css: str, icon: str,
     )
 
 
+def page_content(page: str) -> str:
+    """Inhalt einer erzeugten Seite ohne Seitenrahmen, Versionsnummer und Datum.
+
+    Kopf, Navigation und Fuß liegen außerhalb von <main>. Die Kopfzeile
+    „Version … vom …“ und die beiden Angaben im Deckblatt zählen nicht als Inhalt.
+    """
+    page = page.replace("\r\n", "\n")
+    main_part = re.search(r"<main\b[^>]*>([\s\S]*)</main>", page)
+    content = main_part.group(1) if main_part else page
+    content = re.sub(r'<p class="statisch-kopf">[\s\S]*?</p>\n?', "", content)
+
+    def neutral_cover(match: re.Match) -> str:
+        cover = re.sub(r"<span>\s*Version\s+\d+\.\d+\s*</span>", "<span>Version</span>", match.group(0))
+        return re.sub(r"<span>\s*\d{2}\.\d{2}\.\d{4}\s*</span>", "<span>Datum</span>", cover)
+
+    return re.sub(r'<div\s+class="cover-meta">[\s\S]*?</div>', neutral_cover, content)
+
+
+def lastmod_for(root: Path, path: str, out: dict[str, bytes], known: dict[str, str], date_iso: str) -> str:
+    """Änderungsdatum für die Sitemap: bisheriges Datum, solange der Inhalt gleich ist.
+
+    Vergleichsstand sind die vorhandenen Seiten und die vorhandene sitemap.xml.
+    Seiten ohne Vergleichsstand (neu, oder nicht von diesem Skript erzeugt wie
+    Startseite und PDF) erhalten das Buchdatum.
+    """
+    old_date = known.get(path)
+    old_page = root / path
+    if not old_date or old_date > date_iso or path not in out or not old_page.is_file():
+        return date_iso
+    same = page_content(old_page.read_text(encoding="utf-8")) == page_content(out[path].decode("utf-8"))
+    return old_date if same else date_iso
+
+
 def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
     source_path = source_override if source_override is not None else root / SOURCE
     if not source_path.is_absolute():
@@ -493,8 +526,13 @@ def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
              "story/current/workshop-handout.pdf"]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sitemap_path = root / "sitemap.xml"
+    old_sitemap = sitemap_path.read_text(encoding="utf-8") if sitemap_path.is_file() else ""
+    known = dict(re.findall(r"<loc>" + re.escape(BASE_URL) + r"([^<]*)</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod>",
+                            old_sitemap))
     for path in urls:
-        sitemap.append(f"  <url><loc>{BASE_URL}{path}</loc><lastmod>{date_iso}</lastmod></url>")
+        lastmod = lastmod_for(root, path, out, known, date_iso)
+        sitemap.append(f"  <url><loc>{BASE_URL}{path}</loc><lastmod>{lastmod}</lastmod></url>")
     sitemap.append("</urlset>")
     out["sitemap.xml"] = ("\n".join(sitemap) + "\n").encode("utf-8")
 
