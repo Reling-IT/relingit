@@ -832,6 +832,7 @@ footer nav { text-align: right; }
 @media (max-width: 359.98px) {
   h2,
   .podcast-faq h2 { font-size: 1.85rem; overflow-wrap: anywhere; }
+  .ai-note h2 { font-size: 1.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
