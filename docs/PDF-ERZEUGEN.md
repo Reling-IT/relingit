@@ -71,6 +71,8 @@ pdfinfo output/Die-Fahrt-zum-Kunden.pdf
 
 Ohne Parameter gelten genau diese Standardpfade.
 
+Beim Veröffentlichen erledigt `./scripts/publish-release.ps1 -PdfErzeugen` beide Schritte in einem temporären Ordner und übernimmt die PDF nur nach bestandener Prüfung (siehe [NEUE-GESCHICHTE.md](NEUE-GESCHICHTE.md#3-bauen-und-prüfen)).
+
 ## Handout rendern
 
 Dasselbe Skript rendert mit `--profil handout` das Workshop-Handout aus `story/current/workshop-handout.html`: gleiche Seitenränder und gleiches Format wie die Geschichte, eigene Fußzeile („Der Reling-IT-Transfer · frei erfunden“) und eigene PDF-Metadaten. Der Renderstand wird in die Fußzeile des Handouts geschrieben.
