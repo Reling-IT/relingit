@@ -338,8 +338,9 @@ def lastmod_for(root: Path, path: str, out: dict[str, bytes], known: dict[str, s
     Vergleichsstand sind die vorhandenen Seiten und die vorhandene sitemap.xml.
     Seiten ohne Vergleichsstand (neu, oder nicht von diesem Skript erzeugt wie
     Startseite und PDF) erhalten das Buchdatum. Geänderte Seiten ebenso; ist das
-    Buchdatum nicht neuer als das bisherige Datum (Korrektur ohne neue Fassung),
-    gilt das Tagesdatum, sonst bliebe die Änderung unsichtbar.
+    Buchdatum nicht neuer als das bisherige (Korrektur ohne neue Fassung), gilt das
+    Tagesdatum. Das bisherige Buchdatum steht am Eintrag der Startseite, denn die
+    Seite selbst kann ein älteres Datum tragen.
     """
     today = datetime.date.today()
     # Ein Tag Spielraum: Die CI rechnet in UTC, lokal kann schon der nächste Tag sein.
@@ -351,7 +352,12 @@ def lastmod_for(root: Path, path: str, out: dict[str, bytes], known: dict[str, s
     old_text = old_page.read_text(encoding="utf-8", errors="replace")
     if page_content(old_text) == page_content(out[path].decode("utf-8")):
         return old_date
-    return date_iso if date_iso > old_date else max(old_date, today.isoformat())
+    old_book_date = known.get("", "")
+    if not valid_date(old_book_date, latest):
+        old_book_date = old_date
+    if date_iso > max(old_date, old_book_date):
+        return date_iso
+    return max(date_iso, old_date, today.isoformat())
 
 
 def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
@@ -790,7 +796,7 @@ def main() -> int:
         return 0
 
     # sitemap.xml zuerst: Bricht der Lauf danach ab, gelten die noch alten Seiten beim
-    # nächsten Lauf weiter als geändert, und kein Änderungsdatum geht verloren.
+    # nächsten Lauf weiter als geändert (dann mit Tagesdatum), und keine Änderung bleibt unsichtbar.
     for name, data in sorted(out.items(), key=lambda item: item[0] != "sitemap.xml"):
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)

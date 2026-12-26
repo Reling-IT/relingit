@@ -161,8 +161,8 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         if ($ergebnis.Exit -ne 1 -or $ergebnis.Text -notmatch 'veraltet: geschichten/umweg\.html') { throw "Erwartet Befund 'veraltet', erhalten Exit $($ergebnis.Exit):`n$($ergebnis.Text)" }
     }
 
-    # Die folgenden Tests hängen nicht von den
-    # Daten der eingecheckten Sitemap ab, denn die unterscheiden sich künftig je Seite.
+    # Die folgenden Tests hängen nicht von den Daten der eingecheckten Sitemap ab,
+    # denn die unterscheiden sich künftig je Seite.
     It "behält das Änderungsdatum in der Sitemap, solange sich der Inhalt einer Seite nicht ändert" {
         $kopie = New-Kopie "lastmod"
         $buchPfad = Join-Path $kopie "story/current/fahrt-zum-kunden.html"
@@ -217,6 +217,8 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         $deckblatt = [regex]::Match($text, '<div\s+class="cover-meta">[\s\S]*?</div>').Value
         $text = $text.Replace($deckblatt, ($deckblatt -replace '\d{2}\.\d{2}\.\d{4}', '03.02.2020'))
         $sitemap = [System.IO.File]::ReadAllText($sitemapPfad) -replace '<lastmod>[^<]+</lastmod>', '<lastmod>2020-02-03</lastmod>'
+        # „umweg“ blieb in der letzten Fassung gleich und ist daher älter als das Buchdatum.
+        $sitemap = $sitemap -replace '(/geschichten/umweg\.html</loc><lastmod>)[^<]+', '${1}2019-12-01'
         [System.IO.File]::WriteAllText($sitemapPfad, $sitemap)
         $stelle = [regex]::Match($text, '<h2 id="kap-umweg">[\s\S]*?<p>')
         [System.IO.File]::WriteAllText($buchPfad, $text.Insert($stelle.Index + $stelle.Length, "Eine Korrektur. "))
@@ -225,8 +227,10 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         $tage += (Get-Date).ToString("yyyy-MM-dd")
         if ($ergebnis.Exit -ne 0) { throw $ergebnis.Text }
         $neu = [System.IO.File]::ReadAllText($sitemapPfad)
-        $datum = [regex]::Match($neu, '/geschichten/umweg\.html</loc><lastmod>([^<]+)<').Groups[1].Value
-        if ($datum -notin $tage) { throw "umweg.html: $datum statt Tagesdatum." }
+        foreach ($seite in @("geschichten/umweg.html", "buch.html")) {
+            $datum = [regex]::Match($neu, "/relingit/$([regex]::Escape($seite))</loc><lastmod>([^<]+)<").Groups[1].Value
+            if ($datum -notin $tage) { throw "${seite}: $datum statt Tagesdatum." }
+        }
         if (-not $neu.Contains("/geschichten/ankunft.html</loc><lastmod>2020-02-03<")) { throw "Unveränderte Seite hat ein neues Datum." }
         $ergebnis = Invoke-Generator -Wurzel $kopie -Pruefen
         if ($ergebnis.Exit -ne 0) { throw "Prüfung rot:`n$($ergebnis.Text)" }
