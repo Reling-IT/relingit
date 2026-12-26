@@ -37,6 +37,16 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         if ($ergebnis.Exit -ne 0) { throw "Statische Seiten veraltet:`n$($ergebnis.Text)" }
     }
 
+    It "bricht lange Wörter und die Versionstabelle unter 360 px um (WCAG 1.4.10)" {
+        $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot "assets/css/buch.css") -Encoding utf8
+        $regel = [regex]::Match($css, '@media \(max-width:359\.98px\)\{(?:[^{}]*\{[^{}]*\})+\s*\}').Value
+        if (-not $regel) { throw "buch.css ohne Regeln für Breiten unter 360 px." }
+        if ($regel -notmatch '\.wrap\{overflow-wrap:break-word\}') { throw "Lange Wörter im Fließtext brechen nicht um." }
+        foreach ($stelle in @(".voice .say", ".draftitem", ".vtable td:last-child")) {
+            if ($regel -notmatch ([regex]::Escape($stelle) + '[^{}]*\{overflow-wrap:anywhere')) { throw "Kein Umbruch unter 360 px für: $stelle" }
+        }
+    }
+
     It "hat für jede Kennung eine Seite mit Beschreibung, kanonischer Adresse und Eintrag in der Sitemap" {
         $kennungen = @(Get-Content -LiteralPath (Join-Path $script:RepoRoot "geschichten/kennungen.txt") -Encoding utf8 |
             Where-Object { $_ -and -not $_.StartsWith("#") })

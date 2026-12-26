@@ -61,6 +61,30 @@ Describe 'Seite Aus der Werkstatt (werkstatt.html)' {
         if ($css -notmatch '\.site-header nav\s*\{[^}]*flex-wrap:\s*wrap') { throw 'Hauptnavigation bricht auf schmalen Bildschirmen nicht um.' }
     }
 
+    It 'lässt breite Tabellen im eigenen Bereich scrollen, per Tastatur erreichbar (WCAG 1.4.10)' {
+        $bereiche = [regex]::Matches($script:Seite, '<div class="tabellenbereich"[^>]*>\s*<table>')
+        $tabellen = [regex]::Matches($script:Seite, '<table\b')
+        if ($tabellen.Count -eq 0) { throw 'werkstatt.html ohne Tabelle.' }
+        if ($bereiche.Count -ne $tabellen.Count) { throw "Tabellen: $($tabellen.Count), davon im Bereich tabellenbereich: $($bereiche.Count)" }
+        foreach ($bereich in $bereiche) {
+            foreach ($merkmal in @('role="region"', 'tabindex="0"', 'aria-label="[^"]+"')) {
+                if ($bereich.Value -notmatch $merkmal) { throw "Tabellenbereich ohne $merkmal" }
+            }
+        }
+        $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'assets/css/legal.css') -Encoding utf8
+        if ($css -notmatch '@media \(max-width: 359\.98px\)\s*\{\s*\.tabellenbereich\s*\{[^}]*overflow-x:\s*auto') { throw 'legal.css: Tabellenbereich scrollt nicht seitlich.' }
+        if ($css -notmatch '\.tabellenbereich:focus-visible\s*\{[^}]*outline:\s*3px solid') { throw 'legal.css: Tabellenbereich ohne sichtbaren Fokus.' }
+    }
+
+    It 'verkleinert große Überschriften unter 360 px und verdeckt keinen Überlauf (WCAG 1.4.10)' {
+        $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'assets/css/styles.css') -Encoding utf8
+        if ($css -notmatch '@media \(max-width: 359\.98px\)\s*\{\s*h2,[^}]*font-size:\s*1\.85rem;[^}]*overflow-wrap:\s*anywhere') { throw 'styles.css ohne Umbruchregel für Überschriften unter 360 px.' }
+        foreach ($datei in @('styles.css', 'legal.css', 'buch.css')) {
+            $inhalt = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot "assets/css/$datei") -Encoding utf8
+            if ($inhalt -match '(?m)(^|[\s,}])(html|body)\s*(,[^{}]*)?\{[^}]*overflow(-x)?:\s*(hidden|clip)') { throw "$datei verdeckt den Überlauf mit overflow auf html oder body." }
+        }
+    }
+
     It 'führt die Gestaltung der Seite in der Liste der FTP-Pfade' {
         $skript = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'scripts/publish-release.ps1') -Encoding utf8
         $liste = [regex]::Match($skript, '\$ftpPaths = @\(([^)]*)\)').Groups[1].Value

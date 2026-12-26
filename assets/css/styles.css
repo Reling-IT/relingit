@@ -827,6 +827,13 @@ footer nav { text-align: right; }
   #handout-frame { min-height: calc(100vh - 160px); }
 }
 
+/* Umbruch bis 320 px (WCAG 2.2, 1.4.10): Lange Wörter wie „Entscheidungen.“ passen
+   sonst nicht in die Spalte und schieben die Seite zur Seite. */
+@media (max-width: 359.98px) {
+  h2,
+  .podcast-faq h2 { font-size: 1.85rem; overflow-wrap: anywhere; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button { transition: none; }

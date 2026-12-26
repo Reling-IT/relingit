@@ -276,6 +276,13 @@ NAV_CSS = """
   .statisch-liste li{margin:0 0 18px}
   .statisch-liste a{font-weight:600}
   @media print{.statisch-nav{display:none}}
+  /* Umbruch bis 320 px (WCAG 2.2, 1.4.10): lange Wörter und Adressen umbrechen, Versionstabelle enger setzen. */
+  @media (max-width:359.98px){
+    .wrap{overflow-wrap:break-word}
+    .voice .say, .draftitem, .vtable td:last-child{overflow-wrap:anywhere; hyphens:auto}
+    .appendix{padding:24px 12px}
+    .vtable th, .vtable td{padding:8px 4px}
+  }
 """
 
 

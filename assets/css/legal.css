@@ -79,9 +79,21 @@ main.legal {
   color: var(--ink);
 }
 
+/* Unter 360 px scrollt nur die Tabelle, nicht die Seite; per Tastatur erreichbar
+   über tabindex="0" am Bereich (WCAG 2.2, 1.4.10 und 2.1.1). */
+.tabellenbereich { margin: 18px 0; }
+
+@media (max-width: 359.98px) {
+  .tabellenbereich { overflow-x: auto; }
+}
+
+.tabellenbereich:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .werkstatt table {
   width: 100%;
-  margin: 18px 0;
   border-collapse: collapse;
 }
 
