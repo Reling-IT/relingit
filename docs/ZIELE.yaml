@@ -19,6 +19,8 @@
 # N<n>-K1 … (n = Reihenfolge unter nebenziele), Meilensteine M-1, M-2 …. Kennungen werden nie neu
 # vergeben; ein gestrichenes Kriterium behält seine Kennung mit Vermerk gestrichen. Wochenziele
 # (wochenziele/JJJJ-KWnn.yaml) nennen die Kennung im Feld zielbezug.kennung.
+# Zusammenfassung als Bild: „Zielbild Reling IT 2027“ (intern, nicht öffentlich). Es setzt keine
+# Termine; maßgeblich ist diese Datei. Ändert sich hier ein Termin, wird das Zielbild nachgezogen.
 
 zielrahmen:
   stand: 2026-12-14
