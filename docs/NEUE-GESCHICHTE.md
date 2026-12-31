@@ -121,6 +121,10 @@ Wird gleichzeitig per FTP hochgeladen (FTP-Fall unten), ist der Admin-Bereich ei
 
 Schritt 3 meldet Änderungen an `index.html`, `assets/js`, `assets/css`, `impressum.html`, `datenschutz.html` und den statischen Seiten (`werkstatt.html`, `buch.html`, `ueber.html`, `geschichten`, `sitemap.xml`, `llms.txt`, `assets/img/buch`) als „FTP-Upload nötig: ja“, die übrigen als „Hinweis: weitere öffentliche Dateien geändert“. In beiden Fällen zusätzlich das Paket aus `output/ftp` nach [docs/DOMAINFACTORY-DEPLOYMENT.md](DOMAINFACTORY-DEPLOYMENT.md#ftp-paket-hochladen) hochladen.
 
+### Navigation und Kästen auf der Startseite
+
+Seit v1.45 hat das Menü genau vier Punkte: Lesen, Hören, Werkstatt, Mitmachen (Entscheidung Product Owner 27.12.2026). Unter dem Titel steht zu jedem Punkt ein Kasten. Neue Inhalte bekommen eine Zeile im passenden Kasten in `index.html`, keinen eigenen Menüpunkt. `werkstatt.html` trägt dasselbe Menü. Ändert sich die Zahl der Podcastfolgen oder die Länge des Trailers, auch den Satz im Kasten „Hören und sehen“ anpassen. Geprüft in `tests/startseite.Tests.ps1`.
+
 ### Hinweiskarte auf der Startseite
 
 Die Startseite zeigt eine kleine Karte „Neu bei Reling IT“ (neue Geschichten und was als Nächstes kommt). Inhalt und Fassungskennung stehen an genau einer Stelle: im Block `PFLEGESTELLE` oben in `assets/js/app.js` (Objekt `neuigkeiten`).

@@ -72,7 +72,7 @@ Describe 'Seite Aus der Werkstatt (werkstatt.html)' {
             }
         }
         $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'assets/css/legal.css') -Encoding utf8
-        if ($css -notmatch '@media \(max-width: 359\.98px\)\s*\{\s*\.tabellenbereich\s*\{[^}]*overflow-x:\s*auto') { throw 'legal.css: Tabellenbereich scrollt nicht seitlich.' }
+        if ($css -notmatch '@media \(max-width: 480px\)\s*\{\s*\.tabellenbereich\s*\{[^}]*overflow-x:\s*auto') { throw 'legal.css: Tabellenbereich scrollt nicht seitlich.' }
         if ($css -notmatch '\.tabellenbereich:focus-visible\s*\{[^}]*outline:\s*3px solid') { throw 'legal.css: Tabellenbereich ohne sichtbaren Fokus.' }
     }
 
