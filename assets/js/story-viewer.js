@@ -34,9 +34,11 @@ const loadedStatusText = frame.dataset.statusText || "";
 const minimumZoom = 0.7;
 const maximumZoom = 1.6;
 const zoomStep = 0.1;
+const jumpIdleTime = 300;
 
 let zoomLevel = 1;
 let storyChapters = [];
+let jumpTimer = 0;
 
 function hasSupabaseConfig() {
   return Boolean(
@@ -195,7 +197,8 @@ function applyZoom() {
   zoomResetButton.setAttribute("aria-label", `${zoomPercent} – Originalgröße wiederherstellen`);
   zoomOutButton.disabled = zoomLevel <= minimumZoom;
   zoomInButton.disabled = zoomLevel >= maximumZoom;
-  updateCurrentSection();
+  // Waehrend eines Sprungs bleibt das Ziel stehen, endJump() rechnet neu.
+  if (!jumpTimer) updateCurrentSection();
 }
 
 function changeZoom(change) {
@@ -206,11 +209,11 @@ function changeZoom(change) {
   applyZoom();
 }
 
-function updateCurrentSection() {
+function updateCurrentSection(scrollTop = frame.contentWindow?.scrollY) {
   const storyWindow = frame.contentWindow;
   if (!storyWindow || storyChapters.length === 0) return;
 
-  const readingLine = storyWindow.scrollY + 140;
+  const readingLine = scrollTop + 140;
   let currentIndex = -1;
 
   storyChapters.forEach((chapter, index) => {
@@ -221,14 +224,55 @@ function updateCurrentSection() {
 
   if (currentIndex < 0) {
     chapterSelect.value = "__top";
-    currentSectionNode.textContent = "Anfang";
+    showCurrentSection("Anfang");
     return;
   }
 
   const current = storyChapters[currentIndex];
   chapterSelect.value = current.id;
-  currentSectionNode.textContent =
-    `Abschnitt ${currentIndex + 1} von ${storyChapters.length}: ${current.title}`;
+  showCurrentSection(
+    `Abschnitt ${currentIndex + 1} von ${storyChapters.length}: ${current.title}`,
+  );
+}
+
+/** Gleicher Text wird nicht neu gesetzt, sonst wiederholt ihn die Sprachausgabe. */
+function showCurrentSection(text) {
+  if (currentSectionNode.textContent !== text) currentSectionNode.textContent = text;
+}
+
+/**
+ * Weicher Sprung zu einem Ziel (null = Anfang). Die Anzeige nennt sofort den
+ * Abschnitt am Ziel. Die Scroll-Ereignisse unterwegs aendern sie nicht, sonst
+ * stuenden dort nacheinander der alte und alle ueberfahrenen Abschnitte (R82).
+ */
+function jumpTo(target) {
+  const storyWindow = frame.contentWindow;
+  const targetTop = target
+    ? target.getBoundingClientRect().top + storyWindow.scrollY
+    : 0;
+
+  waitForJumpEnd();
+  updateCurrentSection(targetTop);
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  else storyWindow.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/** Der Sprung gilt als beendet, wenn eine Weile kein Scroll-Ereignis kam. */
+function waitForJumpEnd() {
+  window.clearTimeout(jumpTimer);
+  jumpTimer = window.setTimeout(endJump, jumpIdleTime);
+}
+
+function endJump() {
+  if (!jumpTimer) return;
+  window.clearTimeout(jumpTimer);
+  jumpTimer = 0;
+  updateCurrentSection();
+}
+
+function handleStoryScroll() {
+  if (jumpTimer) waitForJumpEnd();
+  else updateCurrentSection();
 }
 
 function buildChapterNavigation() {
@@ -252,8 +296,12 @@ function buildChapterNavigation() {
   });
   chapterSelect.disabled = storyChapters.length === 0;
 
-  storyWindow.addEventListener("scroll", updateCurrentSection, {
+  storyWindow.addEventListener("scroll", handleStoryScroll, {
     passive: true,
+  });
+  // Greift der Leser waehrend eines Sprungs ein, gilt wieder die Leseposition.
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => {
+    storyWindow.addEventListener(type, endJump, { passive: true });
   });
   updateCurrentSection();
 }
@@ -280,7 +328,7 @@ function enableInternalStoryLinks() {
       }
 
       event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      jumpTo(target);
     });
   });
 }
@@ -360,13 +408,12 @@ chapterSelect.addEventListener("change", () => {
   if (!storyDocument || !storyWindow) return;
 
   if (chapterSelect.value === "__top") {
-    storyWindow.scrollTo({ top: 0, behavior: "smooth" });
+    jumpTo(null);
     return;
   }
 
-  storyDocument
-    .getElementById(chapterSelect.value)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const target = storyDocument.getElementById(chapterSelect.value);
+  if (target) jumpTo(target);
 });
 zoomOutButton.addEventListener("click", () => changeZoom(-zoomStep));
 zoomInButton.addEventListener("click", () => changeZoom(zoomStep));
