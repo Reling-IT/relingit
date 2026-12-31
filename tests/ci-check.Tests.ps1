@@ -19,6 +19,14 @@ Describe "ci-check.ps1" {
         Assert-Fehlschlag $ergebnis "Interner Story-Link hat kein Ziel: #kap-gibt-es-nicht"
     }
 
+    It "meldet einen QR-Code über eine blob:-Adresse, die die Content-Security-Policy sperrt" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-qr"
+        $adminJs = Join-Path $projekt "assets/js/admin.js"
+        Add-Content -LiteralPath $adminJs -Encoding UTF8 -Value 'const alt = URL.createObjectURL(new Blob([qrCode], { type: "image/svg+xml" }));'
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "blob:-Adresse"
+    }
+
     It "meldet eine doppelte ID" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-id" -Geschichte "doppelte-id.html.fixture"
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"

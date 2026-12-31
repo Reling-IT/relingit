@@ -2,7 +2,7 @@
 const challenge = "/factors/id/challenge";
 const verify = "/factors/id/verify";
 const user = authRequest("/user");
-const blob = new Blob([qrCode], { type: "image/svg+xml" });
+const qrBild = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrCode)}`;
 const isSvg = qrCode.trimStart().startsWith("<");
 const cleanup = factor.status === "unverified" ? { method: "DELETE" } : null;
 const totp = { issuer: "https://berndmarnau.de/relingit" };
