@@ -919,7 +919,7 @@ footer nav { text-align: right; }
   .podcast-faq h2 { font-size: 1.85rem; overflow-wrap: anywhere; }
   .ai-note h2 { font-size: 1.4rem; }
   .site-header nav { gap: 0 8px; }
-  .site-header nav a { min-width: 0; font-size: 0.9rem; }
+  .site-header nav a { font-size: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
