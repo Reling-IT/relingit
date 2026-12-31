@@ -136,6 +136,6 @@ Gespeichert wird nur nach dem Schließen ein Merker im `localStorage` des Browse
 
 ## 6. Podcast
 
-Nur wenn sich der Erzähltext geändert hat: Die Podcast-Fassung mit Google NotebookLM neu erzeugen. Bei reinen Korrekturen an Metadaten, Versionshistorie oder Layout entfällt dieser Schritt.
+Nur wenn sich der Erzähltext geändert hat: Die Podcast-Fassung mit Google Gemini Notebook (früher NotebookLM) neu erzeugen. Bei reinen Korrekturen an Metadaten, Versionshistorie oder Layout entfällt dieser Schritt.
 
 Erwartetes Ergebnis: Die neue Podcast-Fassung gibt den aktuellen Erzähltext wieder.

@@ -165,11 +165,27 @@ Describe "ci-check.ps1 (Podcast-Abschnitt der Startseite)" {
         Assert-Fehlschlag $ergebnis "Bildunterschrift nennt 4 Folgen, SHA256SUMS\.txt 3"
     }
 
-    It "meldet den Begriff 'Gemini Notebook' aus der NotebookLM-Vorlage" {
-        $projekt = New-MiniProjekt -Ziel "$script:Basis-gemini"
-        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) $h + '<p>Audio-Synthese via Gemini Notebook</p>' }
+    It "meldet den alten Namen NotebookLM ohne den Zusatz 'früher'" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-altername"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) $h + '<p>Audio-Synthese via Google NotebookLM</p>' }
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
-        Assert-Fehlschlag $ergebnis "index\.html enthält den Begriff 'Gemini Notebook'"
+        Assert-Fehlschlag $ergebnis "index\.html nennt den alten Namen NotebookLM ohne den Zusatz 'früher'"
+    }
+
+    It "verlangt die Quellenangabe mit dem neuen Namen" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-quelle"
+        $indexPfad = Join-Path $projekt "index.html"
+        $html = [System.IO.File]::ReadAllText($indexPfad)
+        Write-Utf8Datei $indexPfad ($html.Replace('Google Gemini Notebook (früher NotebookLM)', 'Google NotebookLM'))
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "Podcast enthält keine sichtbare Quellenangabe 'Google Gemini Notebook \(früher NotebookLM\)'"
+    }
+
+    It "meldet den Begriff 'Digitalgeschichte' aus der Vorlage des Podcast-Werkzeugs" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-digital"
+        Add-PodcastAbschnitt -Projekt $projekt -Aendern { param($h) $h + '<p>Eine Digitalgeschichte</p>' }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "ci-check.ps1"
+        Assert-Fehlschlag $ergebnis "index\.html enthält den Begriff 'Digitalgeschichte'"
     }
 
     It "meldet einen nicht ersetzten Platzhalter" {
