@@ -85,13 +85,14 @@ genannten Einbindungspfade kopieren.
   `SHA256SUMS.txt`. Immer Pflicht: das Cover (PNG-Kennung), eine
   `SHA256SUMS.txt` mit Prüfsumme und Größe für genau die MP3 der Reihe, die
   Einbindung aller MP3 und des Covers in `index.html` und die sichtbare
-  Quellenangabe „Google NotebookLM“ und „KI-generiert“.
+  Quellenangabe „Google Gemini Notebook (früher NotebookLM)“ und „KI-generiert“.
+  Der alte Name darf in `index.html` nur im Zusatz „früher NotebookLM“ stehen.
 - `scripts/ci-check.ps1`, Abschnitt `#podcast` (seit v1.43): je MP3 aus
   `SHA256SUMS.txt` genau eine Karte mit Dauer („<m> Minuten <ss> Sekunden“),
   Download-Link auf dieselbe Datei und Größe in Dezimal-MB passend zur Byte-Zahl;
   die Bildunterschrift nennt die richtige Folgenzahl; keine MP3 außerhalb der
-  Liste (alte Reihe), keine Platzhalter `{{…}}`, nicht die Begriffe
-  „Gemini Notebook“ und „Digitalgeschichte“. Tests: `tests/build-upload.Tests.ps1`.
+  Liste (alte Reihe), keine Platzhalter `{{…}}`, nicht der Begriff
+  „Digitalgeschichte“. Tests: `tests/build-upload.Tests.ps1`.
 - `scripts/build-upload.ps1` (und damit `publish-release.ps1`): bricht ab,
   bevor ein Paketordner angelegt wird, wenn eine MP3 fehlt oder ihre SHA-256
   nicht zu `SHA256SUMS.txt` passt. Ein FTP-Paket ohne Podcast kann so nicht
@@ -116,7 +117,10 @@ Den Podcast nur neu erzeugen, wenn der Erzähltext geändert wurde. Dann:
 ## Werkzeug
 
 Entscheidung des Owners vom 07.11.2026: Der Podcast wird mit **Google NotebookLM**
-erzeugt. `datenschutz.html`, `index.html`, `ci-check.ps1`, `docs/NEUE-GESCHICHTE.md` §6
+erzeugt.
+
+Entscheidung des Owners vom 27.12.2026: Google hat NotebookLM im Juli 2026 umbenannt.
+Ab v1.45 steht überall **„Google Gemini Notebook (früher NotebookLM)“**. `datenschutz.html`, `index.html`, `werkstatt.html`, `ci-check.ps1`, `docs/NEUE-GESCHICHTE.md` §6
 und `docs/vorlagen/EINBAU-CHECKLISTE.md` nennen einheitlich dieses Werkzeug. Bei einem
 Wechsel müssen Datenschutz, Quellenangabe, FAQ und die Prüfung in `ci-check.ps1`
 gemeinsam angepasst werden.

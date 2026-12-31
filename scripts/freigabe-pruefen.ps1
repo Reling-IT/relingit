@@ -438,7 +438,7 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
         @("Handout", "handout.html: Handout lädt; Download-Link auf index.html (Abschnitt Handout) und handout-pdf.html vorhanden"),
         @("Datenschutz", "datenschutz.html: vollständig lesbar, nichts abgeschnitten"),
         @("Impressum", "impressum.html: vollständig lesbar, nichts abgeschnitten"),
-        @("Podcast-Player", "index.html, Abschnitt Podcast: Player und Cover sichtbar, Quellenangabe Google NotebookLM (ohne lokale MP3 nur Darstellung)")
+        @("Podcast-Player", "index.html, Abschnitt Podcast: Player und Cover sichtbar, Quellenangabe Google Gemini Notebook (früher NotebookLM) (ohne lokale MP3 nur Darstellung)")
     )
     # Weitere Bereiche stehen hinter den festen Seiten, damit W01 bis W18 ihre Nummern behalten.
     # Fehlt ein Bereich im Projekt, entfällt sein Punkt. Das dritte Feld nennt abweichende Breiten.

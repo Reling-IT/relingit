@@ -56,7 +56,7 @@ flowchart TD
     O["Bernd/Owner<br/>FTP-Upload des Pakets aus output/ftp<br/>von Hand nach DomainFactory"]
     P["Bernd/Owner<br/>Live-Prüfung der öffentlichen<br/>Landingpage im privaten Browserfenster"]
     R{"Erzähltext geändert?"}
-    S["Bernd/Owner<br/>Podcast mit Google NotebookLM<br/>neu erzeugen"]
+    S["Bernd/Owner<br/>Podcast mit Google Gemini Notebook<br/>(früher NotebookLM)<br/>neu erzeugen"]
     Z(["fertig"])
 
     A --> B --> Q --> C --> D --> E --> F --> G --> H --> I --> J --> T --> K --> L --> M --> N

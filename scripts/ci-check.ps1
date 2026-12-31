@@ -505,9 +505,9 @@ if ($landingText -match 'id="podcast"') {
     }
 }
 
-# Begriffe aus der NotebookLM-Vorlage, die auf der Seite falsch wären
-# (Werkzeug heißt Google NotebookLM, die Geschichte nennt sich Kurzgeschichten).
-foreach ($falsch in @('Gemini Notebook', 'Digitalgeschichte')) {
+# Begriff aus der Vorlage des Podcast-Werkzeugs, der auf der Seite falsch wäre
+# (die Geschichte nennt sich Kurzgeschichten).
+foreach ($falsch in @('Digitalgeschichte')) {
     if ($landingText -match [regex]::Escape($falsch)) { $failures.Add("index.html enthält den Begriff '$falsch'") }
 }
 
@@ -516,9 +516,15 @@ foreach ($falsch in @('Gemini Notebook', 'Digitalgeschichte')) {
 foreach ($platzhalter in [regex]::Matches($landingText, '\{\{[A-Z0-9_]+\}\}')) {
     $failures.Add("Platzhalter in index.html noch nicht ersetzt: $($platzhalter.Value)")
 }
-# Die sichtbare Quellenangabe bleibt Pflicht, auch ohne Audiodateien.
-if ($landingText -notmatch 'Google NotebookLM' -or $landingText -notmatch 'KI-generiert') {
-    $failures.Add("Podcast enthält keine sichtbare Google-NotebookLM- und KI-Quellenangabe")
+# Die sichtbare Quellenangabe bleibt Pflicht, auch ohne Audiodateien. Name des
+# Werkzeugs seit v1.45 (Entscheidung Product Owner 27.12.2026, docs/PODCAST.md);
+# der alte Name steht nur noch im Zusatz „früher NotebookLM“.
+$landingOhneTags = $landingText -replace '<[^>]+>', ''
+if ($landingOhneTags -notmatch 'Google Gemini Notebook \(früher NotebookLM\)' -or $landingOhneTags -notmatch 'KI-generiert') {
+    $failures.Add("Podcast enthält keine sichtbare Quellenangabe 'Google Gemini Notebook (früher NotebookLM)' und 'KI-generiert'")
+}
+if ($landingOhneTags -match '(?<!früher )NotebookLM') {
+    $failures.Add("index.html nennt den alten Namen NotebookLM ohne den Zusatz 'früher'")
 }
 
 # Statische, maschinenlesbare Seiten (buch.html, geschichten/, sitemap.xml;
