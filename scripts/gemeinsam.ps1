@@ -26,6 +26,8 @@ function Get-PaketDateien {
         "handout.html", "impressum.html", "index.html", "lesen.html", "pdf.html",
         # Anhang-Seite (R07, R46): Viewer, der den Anhang aus der Buchfassung herausschneidet.
         "anhang.html",
+        # Blick in die Werkstatt: wie eine Geschichte entsteht (Menüpunkt und Teaser auf index.html).
+        "werkstatt.html",
         "assets/css/legal.css", "assets/css/styles.css",
         # Webschriften der Geschichte (R27); lesen.html und story/current laden sie von hier.
         "assets/fonts/Fraunces-Variable.woff2", "assets/fonts/WorkSans-Regular.woff2",

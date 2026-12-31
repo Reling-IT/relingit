@@ -20,6 +20,7 @@ Folgende Dateien und Ordner in das Zielverzeichnis der Domain kopieren:
 - `admin.html`
 - `impressum.html`
 - `datenschutz.html`
+- `werkstatt.html` (Seite „Aus der Werkstatt“, ab v1.45)
 - `buch.html`, `ueber.html`, `sitemap.xml`, `llms.txt` und der Ordner `geschichten` ohne `kennungen.txt` und `teaser.json` (statische Seiten für Suchmaschinen, siehe [AUFFINDBARKEIT.md](AUFFINDBARKEIT.md))
 
 Nicht auf den Webspace gehören `.git`, `.github`, `archive`, `docs`, `ideen`, `output`, `scripts`, `source`, `supabase`, `tests`, `tmp`, `README.md`, `LICENSE`, `.gitignore`, `.gitattributes` und `repo-aktualisieren.ps1`. Am sichersten ist es, nur den Inhalt des FTP-Pakets zu übertragen (siehe [FTP-Paket hochladen](#ftp-paket-hochladen)).
@@ -68,6 +69,6 @@ Standardweg für eine neue Buchfassung ist der Admin-Bereich (Entscheidung des O
 6. Falls geändert, das Handout als zusammengehöriges HTML/PDF-Paar auswählen.
 7. Veröffentlichen und die öffentliche Landingpage prüfen.
 
-Supabase ersetzt dabei die Dateien unter stabilen Adressen. Ein erneuter FTP-Upload ist nur für geänderte Dateien nötig, die nicht über den Admin-Bereich gehen: `index.html`, `assets/js`, `assets/css`, `assets/fonts` (sobald vorhanden), `impressum.html`, `datenschutz.html` und weitere Seiten. Die vollständige Regel steht im [FTP-Fall in docs/NEUE-GESCHICHTE.md](NEUE-GESCHICHTE.md#ftp-fall). `publish-release.ps1` meldet die ersten vier Pfade aus Entscheidung q15 als „FTP-Upload nötig: ja“ und die übrigen als „Hinweis: weitere öffentliche Dateien geändert“; in beiden Fällen das Paket hochladen.
+Supabase ersetzt dabei die Dateien unter stabilen Adressen. Ein erneuter FTP-Upload ist nur für geänderte Dateien nötig, die nicht über den Admin-Bereich gehen: `index.html`, `assets/js`, `assets/css`, `assets/fonts` (sobald vorhanden), `impressum.html`, `datenschutz.html` und weitere Seiten. Die vollständige Regel steht im [FTP-Fall in docs/NEUE-GESCHICHTE.md](NEUE-GESCHICHTE.md#ftp-fall). `publish-release.ps1` meldet die dort genannten Pfade als „FTP-Upload nötig: ja“ und die übrigen als „Hinweis: weitere öffentliche Dateien geändert“; in beiden Fällen das Paket hochladen.
 
 Das Repository liegt kanonisch unter `Reling-IT/relingit`. Unter dem persönlichen Konto `bmarnau` darf kein Repository `relingit` neu angelegt werden.
