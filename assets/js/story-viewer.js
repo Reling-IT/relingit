@@ -39,6 +39,8 @@ const jumpIdleTime = 300;
 let zoomLevel = 1;
 let storyChapters = [];
 let jumpTimer = 0;
+let browsingByKey = false;
+let pendingFocusTarget = null;
 
 function hasSupabaseConfig() {
   return Boolean(
@@ -257,6 +259,25 @@ function jumpTo(target) {
   else storyWindow.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+/**
+ * Setzt den Tastaturfokus auf die Ueberschrift am Ziel (null = Anfang), damit
+ * Tab dort weitergeht. tabindex="-1" nimmt sie nicht in die Tab-Reihenfolge auf
+ * und verschwindet beim Verlassen. preventScroll laesst den weichen Sprung laufen.
+ */
+function focusTarget(target) {
+  const storyDocument = frame.contentDocument;
+  const headings = "h1, h2, h3, h4, h5, h6";
+  let node = storyDocument.querySelector("h1") ??
+    storyDocument.querySelector(".cover-toc") ?? storyDocument.body;
+  if (target) node = target.matches(headings) ? target : target.querySelector(headings) ?? target;
+
+  if (node.tabIndex < 0 && !node.hasAttribute("tabindex")) {
+    node.setAttribute("tabindex", "-1");
+    node.addEventListener("blur", () => node.removeAttribute("tabindex"), { once: true });
+  }
+  node.focus({ preventScroll: true });
+}
+
 /** Der Sprung gilt als beendet, wenn eine Weile kein Scroll-Ereignis kam. */
 function waitForJumpEnd() {
   window.clearTimeout(jumpTimer);
@@ -329,6 +350,27 @@ function enableInternalStoryLinks() {
 
       event.preventDefault();
       jumpTo(target);
+      focusTarget(target);
+    });
+  });
+}
+
+/**
+ * Fremde Seiten darf der Rahmen nicht laden (frame-src), und seine Sandbox
+ * erlaubt keine neuen Fenster. Deshalb oeffnet die aeussere Seite den neuen Tab.
+ */
+function enableExternalStoryLinks() {
+  const storyDocument = frame.contentDocument;
+  if (!storyDocument) return;
+
+  storyDocument.querySelectorAll("a[href]").forEach((link) => {
+    if (link.getAttribute("href").startsWith("#")) return;
+    const url = new URL(link.href, document.baseURI);
+    if (!["http:", "https:"].includes(url.protocol) || url.origin === window.location.origin) return;
+
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.open(url.href, "_blank", "noopener");
     });
   });
 }
@@ -399,6 +441,7 @@ loadStory();
 frame.addEventListener("load", () => {
   buildChapterNavigation();
   enableInternalStoryLinks();
+  enableExternalStoryLinks();
   applyZoom();
   scrollToLocationHash();
 });
@@ -407,13 +450,33 @@ chapterSelect.addEventListener("change", () => {
   const storyWindow = frame.contentWindow;
   if (!storyDocument || !storyWindow) return;
 
-  if (chapterSelect.value === "__top") {
-    jumpTo(null);
-    return;
-  }
+  const target = chapterSelect.value === "__top"
+    ? null
+    : storyDocument.getElementById(chapterSelect.value);
+  if (target === null && chapterSelect.value !== "__top") return;
 
-  const target = storyDocument.getElementById(chapterSelect.value);
-  if (target) jumpTo(target);
+  jumpTo(target);
+  if (browsingByKey) pendingFocusTarget = { target };
+  else focusTarget(target);
+});
+// Bei geschlossener Liste waehlt jede Pfeiltaste sofort das naechste Kapitel.
+// Dabei bleibt der Fokus in der Liste; erst die Eingabetaste setzt ihn ins Buch.
+chapterSelect.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && pendingFocusTarget) {
+    event.preventDefault();
+    focusTarget(pendingFocusTarget.target);
+  }
+  pendingFocusTarget = null;
+  browsingByKey = !event.altKey && (
+    /^(Arrow|Page|Home$|End$)/.test(event.key) ||
+    (event.key.length === 1 && event.key !== " ")
+  );
+});
+["pointerdown", "blur"].forEach((type) => {
+  chapterSelect.addEventListener(type, () => {
+    browsingByKey = false;
+    pendingFocusTarget = null;
+  });
 });
 zoomOutButton.addEventListener("click", () => changeZoom(-zoomStep));
 zoomInButton.addEventListener("click", () => changeZoom(zoomStep));

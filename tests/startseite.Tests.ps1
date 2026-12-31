@@ -58,4 +58,25 @@ Describe 'Startseite: Navigation und Kästen (index.html)' {
     It 'verlinkt die einfache Webseite des Buchs für Suchmaschinen' {
         if ($script:Start -notmatch 'href="buch\.html"') { throw 'Verweis auf buch.html fehlt.' }
     }
+
+    It 'zeigt „Ihre Perspektive“ über dem Rückmeldeformular mit mindestens 4,5:1 Kontrast' {
+        $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'assets/css/styles.css') -Encoding utf8
+        function Get-Farbe([string]$Auswahl, [string]$Eigenschaft) {
+            $treffer = [regex]::Match($css, "(?m)^$([regex]::Escape($Auswahl)) \{[^}]*?(?<![-\w])${Eigenschaft}: var\((?<name>--[\w-]+)\)")
+            if (-not $treffer.Success) { throw "$Auswahl ohne $Eigenschaft als Farbvariable" }
+            [regex]::Match($css, "(?m)^\s*$($treffer.Groups['name'].Value): (?<hex>#[0-9a-fA-F]{6});").Groups['hex'].Value
+        }
+        function Get-Leuchtdichte([string]$Hex) {
+            $anteile = foreach ($i in 1, 3, 5) {
+                $c = [Convert]::ToInt32($Hex.Substring($i, 2), 16) / 255
+                if ($c -le 0.04045) { $c / 12.92 } else { [Math]::Pow(($c + 0.055) / 1.055, 2.4) }
+            }
+            0.2126 * $anteile[0] + 0.7152 * $anteile[1] + 0.0722 * $anteile[2]
+        }
+        if ($script:Start -notmatch '<section class="feedback"[\s\S]*?<p class="section-label">Ihre Perspektive</p>') { throw 'Zeile „Ihre Perspektive“ fehlt.' }
+        $schrift = Get-Leuchtdichte (Get-Farbe '.feedback .section-label' 'color')
+        $grund = Get-Leuchtdichte (Get-Farbe '.feedback' 'background')
+        $kontrast = ([Math]::Max($schrift, $grund) + 0.05) / ([Math]::Min($schrift, $grund) + 0.05)
+        if ($kontrast -lt 4.5) { throw "Kontrast $([Math]::Round($kontrast, 2)):1" }
+    }
 }
