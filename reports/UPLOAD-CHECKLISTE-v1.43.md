@@ -5,7 +5,7 @@ datum: 2026-12-21
 
 # Upload-Checkliste v1.43
 
-Meilenstein P1 „Nora I“, Auftrag R107. Upload am **Montag, 28.12.2026** (Entscheidung Product Owner 21.12.2026, `wochenziele/2026-KW53.yaml`); klappt er bis 31.12. nicht, gilt der Puffer bis 31.01.2027. Diese Fassung gilt für das Paket `5871730D…` aus `main` **edd4db3** und ersetzt alle früheren Fassungen, zuletzt die vom 17.12.2026 zum Paket `92667C01…`. Dessen Sichtung und G8 gelten nicht für das neue Paket.
+Meilenstein P1 „Nora I“, Auftrag R107. **Ausgeführt am Dienstag, 29.12.2026**, durch den Product Owner von Hand. Geplant war Montag, 28.12.2026 (Entscheidung Product Owner 21.12.2026, `wochenziele/2026-KW53.yaml`); der Puffer bis 31.01.2027 wurde nicht gebraucht. Diese Fassung gilt für das Paket `5871730D…` aus `main` **edd4db3** und ersetzt alle früheren Fassungen, zuletzt die vom 17.12.2026 zum Paket `92667C01…`. Dessen Sichtung und G8 gelten nicht für das neue Paket.
 
 Erstellt von einer KI-Sitzung auf Auftrag des Product Owners im Chat. Upload, Admin-Bereich und Tag macht bzw. gibt der Product Owner frei.
 
@@ -67,25 +67,25 @@ Größe und Prüfsumme der HTML-Dateien gelten für LF-Zeilenenden; `story/curre
 ## Vor dem Upload
 
 - [x] 1. Sichtung ohne offenen Punkt, alle Tests grün, G8 für `5871730D…` erteilt (bis Mi 23.12.); erledigt am 22.12.2026, G8 im [Kommentar des Product Owners in PR #123](https://github.com/Reling-IT/relingit/pull/123#issuecomment-7938203347) (Ort: Entscheidung Product Owner 22.12.2026). `freigabe-pruefen.ps1` meldet G8 auf `main` immer als gesperrt, das ist erwartet (`docs/FREIGABE.md`)
-- [ ] 2. Am Upload-Tag: `git fetch`; Arbeitsklon auf `main`, sauber und gleich `origin/main`; `git diff --name-only edd4db3 origin/main` zeigt keine Paketdatei, sonst neu bauen und neu sichten. Prüfsumme des ZIP vergleichen
-- [ ] 3. Die `.htaccess` vom Server per FTP herunterladen und zur Rückfallsicherung legen; im FTP-Programm versteckte Dateien anzeigen (per HTTPS gesperrt, deshalb bisher nicht gesichert)
+- [x] 2. Am Upload-Tag: `git fetch`; Arbeitsklon auf `main`, sauber und gleich `origin/main`; `git diff --name-only edd4db3 origin/main` zeigt keine Paketdatei, sonst neu bauen und neu sichten. Prüfsumme des ZIP vergleichen. **Erledigt am 29.12.2026** laut Sitzungsnotiz (Prüfsumme gleich, keine Paketdatei geändert); am 31.12.2026 erneut bestätigt.
+- [ ] 3. Die `.htaccess` vom Server per FTP herunterladen und zur Rückfallsicherung legen; im FTP-Programm versteckte Dateien anzeigen (per HTTPS gesperrt, deshalb bisher nicht gesichert). **Nicht belegt:** Ob die Datei am Upload-Tag gesichert wurde, bestätigt nur der Product Owner.
 - [ ] 4. Kammerseiten der Anhang-Box „Projektarbeit in Zahlen“: am 17.12.2026 bestätigt; erneuter Blick nur, wenn der Product Owner es wünscht
 
-## Upload (Mo 28.12.2026)
+## Upload (geplant Mo 28.12.2026, ausgeführt Di 29.12.2026)
 
 Zuerst Admin-Bereich, dann FTP. Das weicht wegen der Hinweiskarte bewusst von der allgemeinen Reihenfolge (FTP zuerst) ab, siehe `docs/NEUE-GESCHICHTE.md`.
 
-- [ ] 5. Admin-Bereich, ein Formular, Teil 1: Version, Datum und Seitenzahl wie oben eintragen, noch nicht absenden
-- [ ] 6. Teil 2: `source/fahrt-zum-kunden.html` und `source/Die-Fahrt-zum-Kunden.pdf` aus dem Arbeitsklon (`main`, Schritt 2) auswählen, kein Handout, dann einmal veröffentlichen. Der Admin-Bereich nimmt die PDF nur unter diesem Namen an, nicht als `geschichte.pdf`. Beide Dateien sind in Git gleich denen in `story/current`
-- [ ] 7. FTP in der Reihenfolge A bis F, versteckte Dateien anzeigen (`.htaccess`). `UPLOAD-MANIFEST.txt` nicht hochladen
-- [ ] 8. `docs/vorlagen/robots.txt` in den Stamm der Domain laden (`https://berndmarnau.de/robots.txt`, eine Ebene über `relingit`; nicht im Paket)
+- [x] 5. Admin-Bereich, ein Formular, Teil 1: Version, Datum und Seitenzahl wie oben eintragen, noch nicht absenden. **Erledigt am 29.12.2026** (Meldung des Product Owners, Ergebnis am 31.12.2026 live geprüft).
+- [x] 6. Teil 2: `source/fahrt-zum-kunden.html` und `source/Die-Fahrt-zum-Kunden.pdf` aus dem Arbeitsklon (`main`, Schritt 2) auswählen, kein Handout, dann einmal veröffentlichen. Der Admin-Bereich nimmt die PDF nur unter diesem Namen an, nicht als `geschichte.pdf`. Beide Dateien sind in Git gleich denen in `story/current`. **Erledigt am 29.12.2026** (Meldung des Product Owners, Ergebnis am 31.12.2026 live geprüft).
+- [x] 7. FTP in der Reihenfolge A bis F, versteckte Dateien anzeigen (`.htaccess`). `UPLOAD-MANIFEST.txt` nicht hochladen. **Erledigt am 29.12.2026** (Meldung des Product Owners, Ergebnis am 31.12.2026 live geprüft). Abweichung: `UPLOAD-MANIFEST.txt` wurde mit hochgeladen.
+- [x] 8. `docs/vorlagen/robots.txt` in den Stamm der Domain laden (`https://berndmarnau.de/robots.txt`, eine Ebene über `relingit`; nicht im Paket). **Erledigt am 29.12.2026** (Meldung des Product Owners, Ergebnis am 31.12.2026 live geprüft).
 
-## Nach dem Upload (Upload am 29.12.2026 durch den Product Owner von Hand)
+## Nach dem Upload
 
-- [x] 9. `./scripts/publish-release.ps1 -NurPruefen` mit Exit 0, Ausgabe mit Zeitstempel im R09-Bericht **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
-- [x] 10. `./scripts/pruefe-podcast-live.ps1` mit Exit 0 **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
-- [x] 11. R122 Phase B: 64 der 65 Dateien per HTTPS gegen `UPLOAD-MANIFEST.txt` (Text ohne Unterschied der Zeilenenden). `.htaccess` ist per HTTPS gesperrt (403) und wird an der Wirkung geprüft: `llms.txt` und `sitemap.xml` mit `charset=utf-8`, `story/current/fahrt-zum-kunden.html` mit `X-Robots-Tag: noindex`, Startseite 200 **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
-- [x] 12. `robots.txt` im Stamm liefert 200 und nennt die Sitemap; `buch.html` enthält „Kaffeeecke“ **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
+- [x] 9. `./scripts/publish-release.ps1 -NurPruefen` mit Exit 0, Ausgabe mit Zeitstempel im R09-Bericht. **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
+- [x] 10. `./scripts/pruefe-podcast-live.ps1` mit Exit 0. **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
+- [x] 11. R122 Phase B: 64 der 65 Dateien per HTTPS gegen `UPLOAD-MANIFEST.txt` (Text ohne Unterschied der Zeilenenden). `.htaccess` ist per HTTPS gesperrt (403) und wird an der Wirkung geprüft: `llms.txt` und `sitemap.xml` mit `charset=utf-8`, `story/current/fahrt-zum-kunden.html` mit `X-Robots-Tag: noindex`, Startseite 200. **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
+- [x] 12. `robots.txt` im Stamm liefert 200 und nennt die Sitemap; `buch.html` enthält „Kaffeeecke“. **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
 - [ ] 13. Sichtung im privaten Fenster mit hartem Neuladen: Startseite, Hinweiskarte („Jetzt lesen“ führt zu „Der Antrag“, Karte lässt sich schließen), Trailer nach Klick, drei Podcastfolgen, PDF mit 96 Seiten, `ueber.html`, eine Seite unter `geschichten/`, `datenschutz.html`
 - [ ] 14. Erst wenn 9 bis 13 bestanden sind und kein Rückfall mehr nötig ist: die vier alten MP3 auf dem Server löschen (`ki-als-beifahrer-im-it-systemhaus.mp3`, `vom-logbuch-zum-ki-ticketsystem.mp3`, `warum-ki-nicht-lenken-darf.mp3`, `roman-als-ki-blaupause.mp3`). Danach `./scripts/pruefe-podcast-live.ps1` noch einmal mit Exit 0. Das spätere Löschen weicht bewusst von `docs/PODCAST.md` ab, weil ein Rückfall auf v1.40 die alten Folgen braucht. Gesichert im Release `podcast-2026-10`. Entscheidung und Ausführung: Product Owner
 - [ ] 15. Tag v1.43 auf edd4db3 (nur mit Freigabe)

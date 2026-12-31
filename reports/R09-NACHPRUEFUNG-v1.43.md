@@ -18,15 +18,15 @@ Den Upload hat der Product Owner am 29.12.2026 von Hand ausgeführt und als abge
 
 | Checkliste | Prüfung | Abruf (MEZ) | Ergebnis |
 |---|---|---|---|
-| 9 | `./scripts/publish-release.ps1 -NurPruefen` auf `main` 679e6ec | 31.12.2026, 05:10 | Exit 0, „Live-Stand entspricht dem Sollstand“; `story_release` 1.43, 9. Dezember 2026, 96 Seiten; vier Dateien im Speicher gleich; 39 von 39 Einzelseiten gleich |
-| 10 | `./scripts/pruefe-podcast-live.ps1` | 31.12.2026, 04:42 | Exit 0, 3 von 3 MP3 in der erwarteten Größe |
+| 9 | `./scripts/publish-release.ps1 -NurPruefen` auf `main` 679e6ec | 31.12.2026, 05:20 (Wiederholung; zuerst 05:10) | Exit 0, „Live-Stand entspricht dem Sollstand“; `story_release` 1.43, 9. Dezember 2026, 96 Seiten; vier Dateien im Speicher gleich; 39 von 39 Einzelseiten gleich |
+| 10 | `./scripts/pruefe-podcast-live.ps1` | 31.12.2026, 05:20 | Exit 0, 3 von 3 MP3 in der erwarteten Größe |
 | 11 | 64 abrufbare Upload-Dateien gegen das Paket, `.htaccess` an der Wirkung | 31.12.2026, 05:09 | Exit 0, 64 von 64 gleich, Wirkung OK |
 | 12 | `robots.txt` im Stamm, „Kaffeeecke“ in `buch.html` | 31.12.2026, 05:10 | 200, nennt die Sitemap und sperrt nichts; Text enthalten |
 | 13 | Sichtung im privaten Fenster | offen | nimmt der Product Owner vor |
 
 - Prüfsumme des ZIP am 31.12.2026 nachgerechnet: gleich.
 - `git diff --name-only edd4db3 origin/main` zeigt keine Paketdatei. Der Sollstand `main` 679e6ec ist deshalb für v1.43 gültig.
-- Schritt 11 lief mit dem lokalen Prüfskript aus R122, das noch nicht im Repository liegt. Es vergleicht mit den Bytes im ZIP, Text ohne Unterschied der Zeilenenden.
+- Schritt 11 lief mit dem lokalen Prüfskript aus R122, das noch nicht im Repository liegt. Es vergleicht mit den Bytes im ZIP, Text ohne Unterschied der Zeilenenden. Bei sieben Dateien (`styles.css`, `app.js`, `story/current/fahrt-zum-kunden.html`, `anhang.html`, `datenschutz.html`, `index.html`, `lesen.html`) steht in der Tabelle deshalb der Hash nach Umwandlung in LF; er weicht vom Wert in `UPLOAD-MANIFEST.txt` ab.
 
 ## Abweichung
 
@@ -35,14 +35,39 @@ Den Upload hat der Product Owner am 29.12.2026 von Hand ausgeführt und als abge
 ## Offen
 
 - Schritt 13: Sichtung durch den Product Owner.
-- Schritt 14: vier alte MP3 auf dem Server löschen (Product Owner).
+- Schritt 14: vier alte MP3 auf dem Server löschen (Product Owner), erst nach bestandener Sichtung und wenn kein Rückfall auf v1.40 mehr nötig ist.
 - Schritt 15: Tag v1.43. Empfehlung edd4db3, aus diesem Commit ist das Paket gebaut.
 - Schritt 16: Google Search Console (Product Owner).
 
 ## Vorschläge und Ideen (Claude)
 
-- Der Upload hat zwei Stufen: Nach dem FTP kopiert der Product Owner die Dateien in der Verwaltung des Webspace in den Ordner der Domain. Erst danach ist die Fassung online. Der Schritt gehört ab v1.45 in die Upload-Checkliste und in jedes Rückfallblatt.
-- Abrufe gegen die Website nacheinander und mit Pause ausführen. Viele gleichzeitige Abrufe können den Schutz des Hosters auslösen; er liefert dann Status 200 mit einer Warteseite.
+- Der Upload hat laut Product Owner zwei Stufen: Nach dem FTP kopiert der Product Owner die Dateien in der Verwaltung des Webspace in den Ordner der Domain. Erst danach ist die Fassung online. Der Schritt gehört ab v1.45 in die Upload-Checkliste und in jedes Rückfallblatt.
+- Abrufe gegen die Website nacheinander und mit Pause ausführen.
+
+## Ausgabe zu Schritt 9
+
+Leerzeichen zwischen den Spalten gekürzt.
+
+```text
+Live-Prüfung (nur lesend), Abruf 2026-12-31T04:20:23Z, Sollstand 679e6ec (2026-12-28), Branch main
+Pruefpunkt  Soll  Ist  Ergebnis
+----------  ----  ---  --------
+story_release version  1.43  1.43  OK
+story_release display_date  9. Dezember 2026  9. Dezember 2026  OK
+story_release page_count  96  96  OK
+Speicher story/current/geschichte.pdf  dc45791e85507c78a5c406a8a5661a5b31d584e41d32d394f01aca4c64985af4 dc45791e85507c78a5c406a8a5661a5b31d584e41d32d394f01aca4c64985af4 OK
+Speicher story/current/fahrt-zum-kunden.html  4d794258a604b5cda422129442eed05f8f3051fc940a6661f7c03f75b1215655 4d794258a604b5cda422129442eed05f8f3051fc940a6661f7c03f75b1215655 OK
+Speicher story/current/workshop-handout.pdf  1ed0758b7d9d9fb9ea39201f50d3212b0c068ecc4c86e8aff5f53cc9328a0700 1ed0758b7d9d9fb9ea39201f50d3212b0c068ecc4c86e8aff5f53cc9328a0700 OK
+Speicher story/current/workshop-handout.html  a75c8e4c859ff2bca0106b617c90f267e64bbbfcd47ac2974fec6d1485946a63 a75c8e4c859ff2bca0106b617c90f267e64bbbfcd47ac2974fec6d1485946a63 OK
+Webspace index.html (ohne Rückfallwerte)  d81a008c63175cb70b9155684cb41dc24f73ea95e8fa84a0e912819a5319fcc9 d81a008c63175cb70b9155684cb41dc24f73ea95e8fa84a0e912819a5319fcc9 OK
+Webspace assets/js/app.js (ohne Rückfallwerte)  970dd5fa1c5d22995d7feb1e3cb459888933498a13ebb61dfc3fd741307515ef 970dd5fa1c5d22995d7feb1e3cb459888933498a13ebb61dfc3fd741307515ef OK
+Webspace buch.html (ohne Rückfallwerte)  741534800f55577c583a227d76d4585662d6d29f87328c306a5d815f1eb9aba9 741534800f55577c583a227d76d4585662d6d29f87328c306a5d815f1eb9aba9 OK
+Webspace ueber.html (ohne Rückfallwerte)  501d1651db470e7490da2a0a09bf94f522c5872c465887ad07ae99bb4c69032a 501d1651db470e7490da2a0a09bf94f522c5872c465887ad07ae99bb4c69032a OK
+Webspace llms.txt (ohne Rückfallwerte)  dc62ca360f2752fd73a4ac3636a015987fcfb6df1de942ae398a99fa7ad4d61c dc62ca360f2752fd73a4ac3636a015987fcfb6df1de942ae398a99fa7ad4d61c OK
+Webspace sitemap.xml (ohne Rückfallwerte)  023924ba8784aacd270890832629bc263413e1ebe0eb50dd3ebe35ac2cc0231b 023924ba8784aacd270890832629bc263413e1ebe0eb50dd3ebe35ac2cc0231b OK
+Webspace geschichten/*.html (ohne Rückfallwerte) 39 von 39 Seiten gleich  39 von 39 Seiten gleich  OK
+OK: Live-Stand entspricht dem Sollstand.
+```
 
 ## Tabelle zu Schritt 11
 
