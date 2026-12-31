@@ -365,8 +365,12 @@ function enableExternalStoryLinks() {
 
   storyDocument.querySelectorAll("a[href]").forEach((link) => {
     if (link.getAttribute("href").startsWith("#")) return;
-    if (!URL.canParse(link.href, document.baseURI)) return;
-    const url = new URL(link.href, document.baseURI);
+    let url;
+    try {
+      url = new URL(link.href, document.baseURI);
+    } catch {
+      return;
+    }
     if (!["http:", "https:"].includes(url.protocol) || url.origin === window.location.origin) return;
 
     link.addEventListener("click", (event) => {

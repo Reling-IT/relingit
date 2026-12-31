@@ -24,6 +24,10 @@ function knoten(mehr = {}) {
   };
 }
 
+// Wie in älteren Browsern ohne URL.canParse.
+class AeltereURL extends URL {}
+AeltereURL.canParse = undefined;
+
 function starten(datei, hash = "") {
   let zeit = 0;
   let naechste = 1;
@@ -89,7 +93,7 @@ function starten(datei, hash = "") {
     open: (...angaben) => { geoeffnet.push(angaben); return null; },
   };
   vm.runInNewContext(fs.readFileSync(datei, "utf8"), {
-    window, document, console, URL, AbortController,
+    window, document, console, URL: AeltereURL, AbortController,
     fetch: () => new Promise(() => {}),
     Option: function Option() {},
   }, { filename: datei });
