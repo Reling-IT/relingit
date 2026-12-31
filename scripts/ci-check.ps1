@@ -8,7 +8,7 @@ $failures = [System.Collections.Generic.List[string]]::new()
 
 # Diese Dateien bilden die minimale veröffentlichungsfähige Website.
 $requiredFiles = @(
-    ".htaccess", "index.html", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "impressum.html", "datenschutz.html",
+    ".htaccess", "index.html", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "impressum.html", "datenschutz.html", "werkstatt.html",
     "story/current/fahrt-zum-kunden.html", "story/current/geschichte.pdf", "story/current/workshop-handout.html", "story/current/workshop-handout.pdf",
     "assets/img/reling-it-logo.svg", "assets/img/favicon.png",
     "assets/css/styles.css", "assets/css/legal.css",
@@ -42,8 +42,13 @@ if ($adminText -notmatch '/factors/.+/challenge' -or $adminText -notmatch '/fact
 if ($adminText -notmatch 'authRequest\("/user"\)' -or $adminText -match 'const factors = await authRequest\("/factors"\)') {
     $failures.Add("Adminbereich liest MFA-Faktoren nicht über den unterstützten Benutzer-Endpunkt")
 }
-if ($adminText -notmatch 'new Blob\(\[qrCode\].+image/svg\+xml') {
+if ($adminText -notmatch 'data:image/svg\+xml[^`]*\$\{encodeURIComponent\(qrCode\)\}') {
     $failures.Add("Adminbereich kann den von Supabase gelieferten SVG-QR-Code nicht sicher anzeigen")
+}
+# Die Content-Security-Policy in .htaccess erlaubt Bilder nur von 'self' und
+# data:. Ein QR-Code als blob:-Adresse bliebe im Browser leer.
+if ($adminText -match 'createObjectURL') {
+    $failures.Add("Adminbereich zeigt Bilder über eine blob:-Adresse an, die die Content-Security-Policy sperrt")
 }
 if ($adminText -notmatch 'trimStart\(\)\.startsWith\("<"\)') {
     $failures.Add("Adminbereich erkennt keinen SVG-QR-Code mit XML-Deklaration")

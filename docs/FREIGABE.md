@@ -34,7 +34,7 @@ Ergebniswerte: **bestanden**, **nicht bestanden**, **offen** (keine Automatik od
 | Bernd/Owner | Startet Vorschau und Freigabeprüfung, füllt die Sichtungsliste aus, erteilt G8, merged oder gibt den Merge je Pull Request und Head frei, lädt hoch |
 | Skript | `scripts/freigabe-pruefen.ps1` prüft G1, G2, G6, G7 und schreibt Freigabebericht und Sichtungsliste; `scripts/vorschau.ps1` stellt die lokale Vorschau bereit |
 | CI | GitHub Actions „Website prüfen“; das Ergebnis geht über `gh` in G7 ein |
-| Claude/Agent | Bereitet Branch und PR vor, darf G3, G4, G5 und G8 nicht setzen; merged nur nach Freigabe des Owners für einen genannten Pull Request und Head bei grüner CI und unverändertem Head (Regeln in `CLAUDE.md`, Entscheidungen Product Owner 11.12. und 22.12.2026) |
+| Claude/Agent | Bereitet Branch und PR vor, darf G3, G4, G5 und G8 nicht setzen; merged nur nach Freigabe des Owners für einen genannten Pull Request und Head bei grüner CI und unverändertem Head; für Berichte auf `ops/reports` ohne CI-Pflicht (Regeln in `CLAUDE.md`, Entscheidungen Product Owner 11.12., 22.12. und 26.12.2026) |
 
 ## Ablauf
 
@@ -97,4 +97,4 @@ Ist G8 im Freigabebericht **offen** (nicht gesperrt), erteilt Bernd die Freigabe
 
 ### 5. Nach dem Upload
 
-Die Upload-Checkliste folgt der Vorlage [vorlagen/UPLOAD-CHECKLISTE.md](vorlagen/UPLOAD-CHECKLISTE.md) mit den Sollwerten aus `./scripts/live-pruefen.ps1 -NurSollwerte`. Nach FTP und Admin-Bereich prüft `./scripts/publish-release.ps1 -NurPruefen` nur lesend, ob `story_release`, der Speicher `story/current` sowie `index.html` und `assets/js/app.js` auf dem Webspace (ohne Rückfallwerte) dem Stand von `main` entsprechen (Exit 0). Andere Webspace-Dateien vergleicht die Prüfung nicht. Erst danach wird getaggt. Einzelheiten: [SUPABASE-BETRIEB.md](SUPABASE-BETRIEB.md).
+Die Upload-Checkliste folgt der Vorlage [vorlagen/UPLOAD-CHECKLISTE.md](vorlagen/UPLOAD-CHECKLISTE.md) mit den Sollwerten aus `./scripts/live-pruefen.ps1 -NurSollwerte`. Nach FTP und Admin-Bereich prüft `./scripts/publish-release.ps1 -NurPruefen` nur lesend, ob `story_release`, der Speicher `story/current` sowie auf dem Webspace `index.html`, `assets/js/app.js`, die statischen Seiten und alle Einzelseiten unter `geschichten/` (ohne Rückfallwerte) dem Stand von `main` entsprechen (Exit 0). Weitere Webspace-Dateien (CSS, Bilder, Schriften, Audio, übrige HTML-Seiten) vergleicht die Prüfung nicht. Erst danach wird getaggt. Liegt auf `main` schon eine neue öffentliche Datei, die erst mit der nächsten Veröffentlichung hochgeladen wird, endet die Prüfung mit Exit 2 (erwarteter Fehlalarm); dann gegen den Arbeitsbaum des letzten Tags prüfen. Einzelheiten: [SUPABASE-BETRIEB.md](SUPABASE-BETRIEB.md).

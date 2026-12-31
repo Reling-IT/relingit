@@ -29,6 +29,8 @@ Einrichtung, Layoutprüfung und Stolpersteine stehen in [docs/PDF-ERZEUGEN.md](P
 
 Erwartetes Ergebnis: In `source/` liegen genau die neue HTML-Datei und die dazu passende PDF.
 
+Alternativ übernimmt Schritt 3 das Rendern und die Layoutprüfung mit dem Schalter `-PdfErzeugen`; dann entfällt der Befehl oben.
+
 ## 3. Bauen und prüfen
 
 ```powershell
@@ -74,6 +76,20 @@ Diese Werte werden in Schritt 5 gebraucht. Bricht das Skript mit einer roten Feh
 
 Der Vergleich für Handout und FTP läuft standardmäßig gegen den letzten Commit, der `story/current/fahrt-zum-kunden.html` geändert hat. Ein anderer Stand lässt sich mit `-VergleichMit <Commit oder Tag>` angeben.
 
+**PDF gleich mit erzeugen (abschaltbar, Voreinstellung aus):** Ohne Schalter verwendet das Skript die vorhandene PDF aus `source/`. Mit `-PdfErzeugen` rendert es sie vorher neu aus der HTML-Quelle:
+
+```powershell
+./scripts/publish-release.ps1 -PdfErzeugen -PdfPython <Pfad zum Python der Renderumgebung>
+```
+
+- Statt `-PdfPython` kann die Umgebungsvariable `RELINGIT_PDF_PYTHON` gesetzt sein. Fehlt beides, nimmt das Skript das gefundene Python 3. Ein relativer Pfad gilt ab dem Projektordner.
+- Jeder Lauf mit dem Schalter erzeugt wegen des Renderstands eine neue PDF-Datei. Ist die PDF schon gesichtet, ohne den Schalter bauen.
+- Gerendert wird in einen temporären Ordner. Dort laufen `verify_layout.py`, der Vergleich der Seitenzahl mit der PDF und die Prüfung der PDF-Version. Erst wenn alle Eingangsprüfungen bestanden sind, ersetzt das Skript `source/Die-Fahrt-zum-Kunden.pdf` und danach `story/current`.
+- Hat die neue PDF bei gleicher Fassung eine andere Seitenzahl als der letzte Release-Stand in `assets/js/app.js`, gibt das Skript einen `HINWEIS` aus und läuft weiter. Eine falsche Angabe mit `-PageCount` bleibt ein Fehler.
+- Bei jedem Fehler davor bleiben `source` und `story/current` unverändert. Der temporäre Ordner bleibt dann zur Ansicht liegen; sein Pfad steht in der Ausgabe.
+- Fehlt Python, ein Python-Paket, der Browser oder Poppler, bricht das Skript mit einer Meldung ab. Es installiert nichts (Einrichtung: [docs/PDF-ERZEUGEN.md](PDF-ERZEUGEN.md)).
+- `-NurPruefen` bleibt rein lesend und hat Vorrang, auch zusammen mit `-PdfErzeugen`.
+
 ## 4. Per Branch und Pull Request veröffentlichen
 
 ```powershell
@@ -103,7 +119,7 @@ Wird gleichzeitig per FTP hochgeladen (FTP-Fall unten), ist der Admin-Bereich ei
 
 Über den Admin-Bereich gehen nur die Buchfassung (HTML und PDF), das Handout und die Versionsangaben. Alle anderen geänderten öffentlichen Dateien kommen nur per FTP live: `index.html`, `assets/js`, `assets/css`, `assets/fonts` (sobald vorhanden), `impressum.html`, `datenschutz.html` und weitere Seiten und Dateien, die nicht über den Admin-Bereich gehen (`lesen.html`, `anhang.html`, `pdf.html`, `handout.html`, `handout-pdf.html`, `admin.html`, `.htaccess`, `assets/img`, `assets/video`, `assets/audio`).
 
-Schritt 3 meldet Änderungen an `index.html`, `assets/js`, `impressum.html`, `datenschutz.html` und den statischen Seiten (`buch.html`, `ueber.html`, `geschichten`, `sitemap.xml`, `llms.txt`, `assets/img/buch`, `assets/css/buch.css`) als „FTP-Upload nötig: ja“, die übrigen als „Hinweis: weitere öffentliche Dateien geändert“. In beiden Fällen zusätzlich das Paket aus `output/ftp` nach [docs/DOMAINFACTORY-DEPLOYMENT.md](DOMAINFACTORY-DEPLOYMENT.md#ftp-paket-hochladen) hochladen.
+Schritt 3 meldet Änderungen an `index.html`, `assets/js`, `assets/css`, `impressum.html`, `datenschutz.html` und den statischen Seiten (`werkstatt.html`, `buch.html`, `ueber.html`, `geschichten`, `sitemap.xml`, `llms.txt`, `assets/img/buch`) als „FTP-Upload nötig: ja“, die übrigen als „Hinweis: weitere öffentliche Dateien geändert“. In beiden Fällen zusätzlich das Paket aus `output/ftp` nach [docs/DOMAINFACTORY-DEPLOYMENT.md](DOMAINFACTORY-DEPLOYMENT.md#ftp-paket-hochladen) hochladen.
 
 ### Hinweiskarte auf der Startseite
 
