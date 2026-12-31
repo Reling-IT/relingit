@@ -80,12 +80,12 @@ Zuerst Admin-Bereich, dann FTP. Das weicht wegen der Hinweiskarte bewusst von de
 - [ ] 7. FTP in der Reihenfolge A bis F, versteckte Dateien anzeigen (`.htaccess`). `UPLOAD-MANIFEST.txt` nicht hochladen
 - [ ] 8. `docs/vorlagen/robots.txt` in den Stamm der Domain laden (`https://berndmarnau.de/robots.txt`, eine Ebene über `relingit`; nicht im Paket)
 
-## Nach dem Upload
+## Nach dem Upload (Upload am 29.12.2026 durch den Product Owner von Hand)
 
-- [ ] 9. `./scripts/publish-release.ps1 -NurPruefen` mit Exit 0, Ausgabe mit Zeitstempel im R09-Bericht
-- [ ] 10. `./scripts/pruefe-podcast-live.ps1` mit Exit 0
-- [ ] 11. R122 Phase B: 64 der 65 Dateien per HTTPS gegen `UPLOAD-MANIFEST.txt` (Text ohne Unterschied der Zeilenenden). `.htaccess` ist per HTTPS gesperrt (403) und wird an der Wirkung geprüft: `llms.txt` und `sitemap.xml` mit `charset=utf-8`, `story/current/fahrt-zum-kunden.html` mit `X-Robots-Tag: noindex`, Startseite 200
-- [ ] 12. `robots.txt` im Stamm liefert 200 und nennt die Sitemap; `buch.html` enthält „Kaffeeecke“
+- [x] 9. `./scripts/publish-release.ps1 -NurPruefen` mit Exit 0, Ausgabe mit Zeitstempel im R09-Bericht **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
+- [x] 10. `./scripts/pruefe-podcast-live.ps1` mit Exit 0 **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
+- [x] 11. R122 Phase B: 64 der 65 Dateien per HTTPS gegen `UPLOAD-MANIFEST.txt` (Text ohne Unterschied der Zeilenenden). `.htaccess` ist per HTTPS gesperrt (403) und wird an der Wirkung geprüft: `llms.txt` und `sitemap.xml` mit `charset=utf-8`, `story/current/fahrt-zum-kunden.html` mit `X-Robots-Tag: noindex`, Startseite 200 **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
+- [x] 12. `robots.txt` im Stamm liefert 200 und nennt die Sitemap; `buch.html` enthält „Kaffeeecke“ **Bestanden am 31.12.2026** (`reports/R09-NACHPRUEFUNG-v1.43.md`).
 - [ ] 13. Sichtung im privaten Fenster mit hartem Neuladen: Startseite, Hinweiskarte („Jetzt lesen“ führt zu „Der Antrag“, Karte lässt sich schließen), Trailer nach Klick, drei Podcastfolgen, PDF mit 96 Seiten, `ueber.html`, eine Seite unter `geschichten/`, `datenschutz.html`
 - [ ] 14. Erst wenn 9 bis 13 bestanden sind und kein Rückfall mehr nötig ist: die vier alten MP3 auf dem Server löschen (`ki-als-beifahrer-im-it-systemhaus.mp3`, `vom-logbuch-zum-ki-ticketsystem.mp3`, `warum-ki-nicht-lenken-darf.mp3`, `roman-als-ki-blaupause.mp3`). Danach `./scripts/pruefe-podcast-live.ps1` noch einmal mit Exit 0. Das spätere Löschen weicht bewusst von `docs/PODCAST.md` ab, weil ein Rückfall auf v1.40 die alten Folgen braucht. Gesichert im Release `podcast-2026-10`. Entscheidung und Ausführung: Product Owner
 - [ ] 15. Tag v1.43 auf edd4db3 (nur mit Freigabe)
