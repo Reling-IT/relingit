@@ -29,6 +29,8 @@ Einrichtung, Layoutprüfung und Stolpersteine stehen in [docs/PDF-ERZEUGEN.md](P
 
 Erwartetes Ergebnis: In `source/` liegen genau die neue HTML-Datei und die dazu passende PDF.
 
+Alternativ übernimmt Schritt 3 das Rendern und die Layoutprüfung mit dem Schalter `-PdfErzeugen`; dann entfällt der Befehl oben.
+
 ## 3. Bauen und prüfen
 
 ```powershell
@@ -74,6 +76,20 @@ Diese Werte werden in Schritt 5 gebraucht. Bricht das Skript mit einer roten Feh
 
 Der Vergleich für Handout und FTP läuft standardmäßig gegen den letzten Commit, der `story/current/fahrt-zum-kunden.html` geändert hat. Ein anderer Stand lässt sich mit `-VergleichMit <Commit oder Tag>` angeben.
 
+**PDF gleich mit erzeugen (abschaltbar, Voreinstellung aus):** Ohne Schalter verwendet das Skript die vorhandene PDF aus `source/`. Mit `-PdfErzeugen` rendert es sie vorher neu aus der HTML-Quelle:
+
+```powershell
+./scripts/publish-release.ps1 -PdfErzeugen -PdfPython <Pfad zum Python der Renderumgebung>
+```
+
+- Statt `-PdfPython` kann die Umgebungsvariable `RELINGIT_PDF_PYTHON` gesetzt sein. Fehlt beides, nimmt das Skript das gefundene Python 3. Ein relativer Pfad gilt ab dem Projektordner.
+- Jeder Lauf mit dem Schalter erzeugt wegen des Renderstands eine neue PDF-Datei. Ist die PDF schon gesichtet, ohne den Schalter bauen.
+- Gerendert wird in einen temporären Ordner. Dort laufen `verify_layout.py`, der Vergleich der Seitenzahl mit der PDF und die Prüfung der PDF-Version. Erst wenn alle Eingangsprüfungen bestanden sind, ersetzt das Skript `source/Die-Fahrt-zum-Kunden.pdf` und danach `story/current`.
+- Hat die neue PDF bei gleicher Fassung eine andere Seitenzahl als der letzte Release-Stand in `assets/js/app.js`, gibt das Skript einen `HINWEIS` aus und läuft weiter. Eine falsche Angabe mit `-PageCount` bleibt ein Fehler.
+- Bei jedem Fehler davor bleiben `source` und `story/current` unverändert. Der temporäre Ordner bleibt dann zur Ansicht liegen; sein Pfad steht in der Ausgabe.
+- Fehlt Python, ein Python-Paket, der Browser oder Poppler, bricht das Skript mit einer Meldung ab. Es installiert nichts (Einrichtung: [docs/PDF-ERZEUGEN.md](PDF-ERZEUGEN.md)).
+- `-NurPruefen` bleibt rein lesend und hat Vorrang, auch zusammen mit `-PdfErzeugen`.
+
 ## 4. Per Branch und Pull Request veröffentlichen
 
 ```powershell
@@ -114,7 +130,7 @@ Je Veröffentlichung:
 - `fassung` auf die neue Version setzen (z. B. `"v1.44"`). Wer die Karte geschlossen hat, sieht sie dann wieder.
 - `neu` (Teil, Geschichten, Sprungziel in `lesen.html`) und `demnaechst` (Teil, ungefährer Zeitpunkt, keine festen Daten) anpassen.
 - Weil sich `assets/js/app.js` ändert, gilt der FTP-Fall. Die Datei erst hochladen, wenn die neue Fassung über den Admin-Bereich veröffentlicht ist; sonst kündigt die Karte Geschichten an, die live noch fehlen.
-- `scripts/ci-check.ps1` prüft das Sprungziel der Karte und meldet einen Hinweis, wenn `fassung` nicht zur Version passt.
+- `scripts/ci-check.ps1` prüft das Sprungziel der Karte und meldet einen Hinweis, wenn `fassung` nicht zur Version passt. `link` steht im Abschnitt `neu` in der Form `link: "lesen.html#<Abschnitt>"` (auch einfache Anführungszeichen, kein Leerzeichen vor dem Doppelpunkt); fehlt es oder weicht es ab, ist das ein Fehler. Ein Fehler ist auch ein Sprungziel mit anderer Groß- und Kleinschreibung oder ein Block, der nicht als `const neuigkeiten = {` … `};` über mehrere Zeilen lesbar ist.
 
 Gespeichert wird nur nach dem Schließen ein Merker im `localStorage` des Browsers: Schlüssel `relingit-hinweis-gesehen`, Wert die Fassungskennung. Weitere Speicherzugriffe für die Karte sind nicht vorgesehen; jede Erweiterung braucht eine Anpassung der Datenschutzerklärung (Abschnitt 5).
 
