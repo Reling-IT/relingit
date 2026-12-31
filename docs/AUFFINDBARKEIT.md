@@ -18,7 +18,7 @@ Stand 19.12.2026. Entscheidung des Product Owners (19.12.2026): Das Buch soll be
 | `geschichten/<kennung>.html` | eine Seite je Geschichte, Kasten oder Anhang (stabile Adresse) |
 | `assets/css/buch.css` | Gestaltung der Buchfassung für diese Seiten |
 | `assets/img/buch/*` | Bilder aus der Buchfassung, Name = Prüfsumme |
-| `sitemap.xml` | Liste aller Adressen für Suchmaschinen |
+| `sitemap.xml` | Liste aller Adressen für Suchmaschinen mit Änderungsdatum je Seite |
 | `llms.txt` | Einstieg für KI-Assistenten und andere Projekte (Format nach llmstxt.org), mit Website- und Repository-Adressen |
 | `geschichten/kennungen.txt` | vergebene Kennungen, nicht auf den Webspace |
 
@@ -46,6 +46,9 @@ Cloud-Sitzungen erreichen berndmarnau.de nicht immer. Sie lesen dieselben Dateie
 
 - Neu erzeugen: `python scripts/web/build_static_pages.py` (unter Windows auch `py -3 …`).
 - `scripts/publish-release.ps1` erzeugt die Seiten nach dem Kopieren der neuen Buchfassung automatisch und meldet sie als „FTP-Upload nötig“: Die statischen Seiten kommen nur per FTP auf den Webspace und veralten sonst gegenüber der Fassung in Supabase.
+- Änderungsdatum (`lastmod`) in `sitemap.xml`: Eine erzeugte Seite behält ihr bisheriges Datum, solange ihr Inhalt gleich ist. Versionsnummer, Datum, Kopf, Navigation, Fuß und `buch.css` zählen nicht. Geänderte und neue Seiten erhalten das Buchdatum; bei einer Korrektur ohne neues Buchdatum gilt das Tagesdatum. Alle nicht erzeugten Adressen (Startseite, PDF, Handout) tragen immer das Buchdatum.
+  - Vergleichsstand sind die vorhandenen Seiten und die vorhandene `sitemap.xml`. Deshalb im Arbeitsklon erzeugen und alles zusammen einchecken. Fehlt `sitemap.xml` oder ist sie beschädigt, zuerst aus Git wiederherstellen; sonst erhalten alle Seiten ohne Meldung das Buchdatum. Nach Probeläufen mit einem Entwurf die erzeugten Dateien vor dem endgültigen Lauf auf den eingecheckten Stand zurücksetzen.
+  - `--pruefen` erkennt ungültige Daten, aber kein zu altes. Bei einem Merge-Konflikt `sitemap.xml` und alle erzeugten Seiten vom selben Zweig nehmen und danach neu erzeugen.
 - `scripts/ci-check.ps1` prüft mit `--pruefen`, dass alle Dateien zur Buchfassung passen; `tests/statische-seiten.Tests.ps1` prüft Kennungen, Beschreibungen und Sitemap.
 - `scripts/build-upload.ps1` nimmt die Seiten ins FTP-Paket auf (ohne `kennungen.txt` und `teaser.json`).
 

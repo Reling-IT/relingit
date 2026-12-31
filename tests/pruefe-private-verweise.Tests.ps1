@@ -18,10 +18,20 @@ Describe "pruefe-private-verweise.ps1" {
             & git -C $p commit -q --allow-empty -m $Name
             return $p
         }
+        # Das Skript überspringt Kennungen, die nur aus Ziffern bestehen; der Test schlug dann zufällig fehl.
+        # Leere Commits anlegen, bis die ersten sieben Zeichen sicher einen Buchstaben a bis f enthalten.
+        function ShaMitBuchstabe([string]$Repo) {
+            foreach ($versuch in 1..50) {
+                $sha = (& git -C $Repo rev-parse HEAD).Trim()
+                if ($sha.Substring(0, 7) -match "[a-f]") { return $sha }
+                & git -C $Repo commit -q --allow-empty -m "Versuch $versuch"
+            }
+            throw "Nach 50 Versuchen keine Commit-Kennung mit Buchstaben a bis f in den ersten sieben Zeichen."
+        }
         $script:Privat = NeuesRepo "privat"
         $script:Oeffentlich = NeuesRepo "oeffentlich"
-        $script:Sha = (& git -C $script:Privat rev-parse HEAD).Trim()
-        $script:ShaOeff = (& git -C $script:Oeffentlich rev-parse HEAD).Trim()
+        $script:Sha = ShaMitBuchstabe $script:Privat
+        $script:ShaOeff = ShaMitBuchstabe $script:Oeffentlich
         $script:Arbeit = NeuesRepo "arbeit"
         function Lauf([hashtable]$Argumente) {
             $aus = & $script:Skript @Argumente 2>&1 3>$null

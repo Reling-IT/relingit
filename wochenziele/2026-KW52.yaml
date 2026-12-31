@@ -70,9 +70,20 @@ aenderungen:
       kein Upload, keine Änderung an P1.
     grund: Die Zeit bis zum Upload am 28.12. für P2 nutzen
     entscheidung: Product Owner im Chat, 21.12.2026
-rueckblick:                       # füllt der nächste Wochenstart
-  bewertung: ''
-  belege: []
-  beitrag_zum_ziel: ''
-  bewertet_am: ''
-  bewertet_im: ''
+rueckblick:                       # gefüllt vom Wochenstart KW 53
+  bewertung: erreicht
+  belege:
+    - "PR #121 (statische Seiten) und PR #123 (Korrekturen aus dem Prüfbericht) zusammengeführt, Build-Commit edd4db3"
+    - "Paket v1.43 mit drei Podcastfolgen aus edd4db3 neu gebaut und geprüft (SHA-256 5871730D…C78F)"
+    - "Sichtung 40 von 40 mit Anhören, 135 von 135 Tests grün, G8 erteilt am 22.12.2026 (Kommentar in PR #123)"
+    - "PR #134 Upload-Checkliste v1.43 auf ops/reports (b2c8c02)"
+    - "PR #132 und PR #133 Vorrat Feiertage auf main, bestätigt am 22.12.2026"
+    - "ops/reports, reports/TAGESBERICHT-2026-12-26.md: seit edd4db3 keine Paketdatei auf main geändert"
+  beitrag_zum_ziel: >-
+    M-1 war am 22.12.2026 upload-bereit, einen Tag vor der Frist aus der Planänderung vom
+    21.12. Upload, Live-Prüfung und Tag v1.43 folgen als Wochenziel KW 53. Die
+    Übergabenotiz (PR #103) ist noch offen und folgt nach dem Upload. Transkripte der
+    neuen Folgen (N3-K2) sind auf später verschoben (Product Owner, 26.12.2026).
+    Nebenarbeit P2: Arbeitsfassungen v1.44 und v1.45 liegen intern vor.
+  bewertet_am: 2026-12-28
+  bewertet_im: Wochenstart KW 53 (Chat)
