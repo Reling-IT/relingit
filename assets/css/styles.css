@@ -84,14 +84,19 @@ footer {
 }
 
 .site-header nav a {
-  color: var(--muted);
-  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 1rem;
   text-decoration: none;
 }
 
 .site-header nav a:hover,
-.site-header nav a:focus {
-  color: var(--ink);
+.site-header nav a:focus,
+.site-header nav a[aria-current="page"] {
+  color: var(--cyan);
 }
 
 .button {
@@ -157,17 +162,16 @@ h2 {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
-  min-height: 680px;
-  padding: 76px 28px 80px;
-  gap: 70px;
+  padding: 64px 28px;
+  gap: 64px;
 }
 
 .hero h1 {
-  margin: 24px 0 34px;
+  margin: 0 0 24px;
   font-family: Georgia, serif;
-  font-size: clamp(4.2rem, 9vw, 7.8rem);
-  letter-spacing: -0.065em;
-  line-height: 0.82;
+  font-size: clamp(3.4rem, 7.2vw, 5.6rem);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
 
 .lede {
@@ -180,7 +184,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin: 36px 0 18px;
+  margin: 28px 0 18px;
 }
 
 .meta {
@@ -190,11 +194,11 @@ h2 {
 
 .hero-art {
   position: relative;
-  height: 520px;
+  height: 420px;
   overflow: hidden;
   border: 1px solid var(--line);
   background: linear-gradient(#24647e, #123b4e 68%);
-  clip-path: polygon(7% 0, 100% 0, 100% 93%, 0 100%, 0 8%);
+  border-radius: 6px;
 }
 
 .moon {
@@ -274,10 +278,92 @@ h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 75%;
 }
 
 .navis { left: 18%; color: var(--cyan); }
 .lumen { right: 16%; color: var(--gold); }
+
+/* ---------- Einstieg: vier Kästen wie die Menüpunkte ---------- */
+.einstieg {
+  margin: 0 28px;
+  padding: 8px 0 72px;
+}
+
+.einstieg h2 {
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.1;
+}
+
+.kaesten {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kasten {
+  padding: 24px 24px 12px;
+  border-radius: 6px;
+  background: var(--panel);
+  scroll-margin-top: 16px;
+}
+
+.kasten h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  line-height: 1.15;
+}
+
+.kasten svg {
+  flex: none;
+  fill: none;
+  stroke: var(--gold);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.kasten p {
+  margin: 12px 0 16px;
+  color: #cbd6dd;
+}
+
+.kasten ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kasten li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  border-top: 1px solid #38697f;
+}
+
+.kasten li a {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  text-decoration: none;
+}
+
+.kasten li a::after {
+  color: var(--cyan);
+  content: "→";
+  content: "→" / ""; /* Pfeil wird nicht vorgelesen */
+}
+
+.kasten li a[download]::after { content: "↓"; content: "↓" / ""; }
+.kasten li:first-child a { color: var(--cyan); font-weight: 700; }
+.kasten li a:hover { color: var(--cyan); }
 
 /* ---------- Editorial content ---------- */
 .story,
@@ -781,14 +867,13 @@ footer nav { text-align: right; }
 @media (max-width: 800px) {
   /* Menüpunkte unter dem Seitentitel, umbrechend; Tippfläche mindestens 44 × 44 px. */
   .site-header { flex-wrap: wrap; height: auto; }
-  .site-header .brand { min-height: 72px; }
-  .site-header nav { flex-wrap: wrap; flex-basis: 100%; gap: 0 18px; padding-bottom: 8px; }
-  .site-header nav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
-  .site-header nav a[aria-current="page"] { color: var(--ink); }
-  .hero { grid-template-columns: 1fr; padding-top: 52px; }
-  .hero h1 { font-size: clamp(4rem, 20vw, 6rem); }
-  /* Quadratisch wie der Trailer (1080 × 1080), damit er auf dem Handy nicht beschnitten wird. */
-  .hero-art { height: auto; aspect-ratio: 1; }
+  .site-header .brand { min-height: 60px; }
+  .site-header nav { flex-wrap: wrap; flex-basis: 100%; gap: 0 14px; justify-content: space-between; max-width: 420px; padding-bottom: 4px; }
+  .hero { grid-template-columns: 1fr; padding: 32px 28px 40px; gap: 28px; }
+  .hero h1 { font-size: clamp(2.7rem, 13.5vw, 5rem); }
+  /* Flacher Ausschnitt, damit die Kästen darunter schnell zu sehen sind. */
+  .hero-art { height: clamp(190px, 45vw, 340px); }
+  .kaesten { grid-template-columns: minmax(0, 1fr); }
   .story,
   .trailer,
   .podcast,
@@ -809,8 +894,8 @@ footer nav { text-align: right; }
 @media (max-width: 520px) {
   .podcast,
   .trailer { padding-top: 64px; }
-  /* Im kleinen quadratischen Hero die Signale höher setzen, sonst überdecken sie das Auto. */
-  .signal { top: 40%; }
+  /* Im flachen Hero die Signale höher setzen, sonst überdecken sie das Auto. */
+  .signal { top: 12%; }
   .audio-card { padding: 18px; }
   .audio-links { align-items: flex-start; flex-direction: column; gap: 4px; }
   .viewer-header { align-items: stretch; flex-direction: column; }
@@ -833,6 +918,8 @@ footer nav { text-align: right; }
   h2,
   .podcast-faq h2 { font-size: 1.85rem; overflow-wrap: anywhere; }
   .ai-note h2 { font-size: 1.4rem; }
+  .site-header nav { gap: 0 8px; }
+  .site-header nav a { font-size: 0.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

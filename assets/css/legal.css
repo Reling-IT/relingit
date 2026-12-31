@@ -81,11 +81,11 @@ main.legal {
   color: var(--ink);
 }
 
-/* Unter 360 px scrollt nur die Tabelle, nicht die Seite; per Tastatur erreichbar
+/* Bis 480 px scrollt nur die Tabelle, nicht die Seite; per Tastatur erreichbar
    über tabindex="0" am Bereich (WCAG 2.2, 1.4.10 und 2.1.1). */
 .tabellenbereich { margin: 18px 0; }
 
-@media (max-width: 359.98px) {
+@media (max-width: 480px) {
   .tabellenbereich { overflow-x: auto; }
 }
 
