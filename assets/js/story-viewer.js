@@ -365,6 +365,7 @@ function enableExternalStoryLinks() {
 
   storyDocument.querySelectorAll("a[href]").forEach((link) => {
     if (link.getAttribute("href").startsWith("#")) return;
+    if (!URL.canParse(link.href, document.baseURI)) return;
     const url = new URL(link.href, document.baseURI);
     if (!["http:", "https:"].includes(url.protocol) || url.origin === window.location.origin) return;
 
@@ -464,6 +465,8 @@ chapterSelect.addEventListener("change", () => {
 chapterSelect.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && pendingFocusTarget) {
     event.preventDefault();
+    // Erneut springen: Der Leser kann inzwischen weitergescrollt haben.
+    jumpTo(pendingFocusTarget.target);
     focusTarget(pendingFocusTarget.target);
   }
   pendingFocusTarget = null;

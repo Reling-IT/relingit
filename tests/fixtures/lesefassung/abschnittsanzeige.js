@@ -59,14 +59,22 @@ function starten(datei, hash = "") {
     },
   }));
   const link = knoten({ getAttribute: () => "#kap-d" });
-  const verweise = Object.fromEntries(["https://n8n.io/", "http://localhost/ueber.html", "mailto:a@example.org"]
+  const verweise = Object.fromEntries(["http://", "https://n8n.io/", "http://localhost/ueber.html", "mailto:a@example.org"]
     .map((href) => [href, knoten({ href, getAttribute: () => href })]));
   const buchDokument = {
     documentElement: { style: {} },
     body: fokusziel("body"),
     querySelector: (s) => (s === "h1" ? titelseite : null),
     querySelectorAll: (s) => (s === "h2" ? kapitel : s === 'a[href^="#"]' ? [link] : s === "a[href]" ? [link, ...Object.values(verweise)] : []),
-    getElementById: (id) => kapitel.find((k) => k.id === id) ?? null,
+    // Wie im Buch: Bei „C“ trägt der Abschnitt die id, die Überschrift steht darin.
+    getElementById: (id) => {
+      const k = kapitel.find((eintrag) => eintrag.id === id);
+      if (id !== "kap-c") return k ?? null;
+      return Object.assign(fokusziel("abschnitt-c"), {
+        matches: () => false, querySelector: () => k,
+        getBoundingClientRect: k.getBoundingClientRect, scrollIntoView: k.scrollIntoView,
+      });
+    },
   };
 
   const elemente = {};
@@ -196,6 +204,15 @@ const FAELLE = {
     fahren(v, "kap-b");
     v.taste("Enter");
     assert.equal(v.fokus.length, 1, "Eingabetaste ohne neue Wahl ändert nichts");
+    v.taste("ArrowUp");
+    v.waehlen("kap-a");
+    fahren(v, "kap-a");
+    v.scrollen(4000);
+    v.zeigt("kap-d", "nach dem Weiterscrollen");
+    v.taste("Enter");
+    assert.equal(v.fokus.at(-1).name, "kap-a", "Fokus auf dem gewählten Kapitel");
+    assert.equal(v.buch.ziel, 1000, "Eingabetaste bringt das gewählte Kapitel wieder in den Blick");
+    fahren(v, "kap-a");
     v.taste("ArrowDown", { altKey: true });
     v.taste("ArrowDown");
     v.taste("Enter");
