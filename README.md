@@ -2,6 +2,15 @@
 
 Landingpage, Online-Lesefassung und Workshop-Handout zur fortlaufenden Kurzgeschichte von Bernd Marnau.
 
+**Worum es geht:** Frei erfundene Kurzgeschichten über Reling IT, ein fiktives kleines IT-Systemhaus, in dem zwei KI-Assistenten (Navis und Lumen) mitarbeiten, aber nie entscheiden. Geschrieben als Begleitmaterial für Workshops zu KI im Arbeitsalltag; ein zweiter Teil zeigt die reale Technik dahinter.
+
+**Zum Lesen und Verweisen** (Website [berndmarnau.de/relingit](https://berndmarnau.de/relingit/), dieselben Dateien hier im Repository):
+
+- [`ueber.html`](ueber.html): Über das Buch, mit Einordnung, Figuren, Aufbau, Film und Podcast
+- [`buch.html`](buch.html): die ganze Geschichte als einfache Seite
+- [`geschichten/`](geschichten/index.html): jede Geschichte einzeln unter fester Adresse `geschichten/<kennung>.html`
+- [`llms.txt`](llms.txt): Einstieg für KI-Assistenten und andere Projekte
+
 Die öffentliche Landingpage wird manuell per FTP bei DomainFactory gehostet. GitHub dient als Quellcode-Repository und CI-Plattform, führt aber kein Deployment aus. Supabase übernimmt Leserfeedback, Versionsmetadaten sowie die jeweils aktuelle HTML- und PDF-Fassung.
 
 ## Projektstruktur
@@ -13,13 +22,14 @@ Die öffentliche Landingpage wird manuell per FTP bei DomainFactory gehostet. Gi
 - `assets/js`: öffentliche Logik, PDF-Ansicht, Administration und Supabase-Konfiguration
 - `archive`: ausschließlich lokales Archiv für nicht mehr aktive Dateien
 - `story/current`: aktuell veröffentlichte lokale Rückfallfassung; entspricht dem Supabase-Pfad `story/current`
+- `buch.html`, `geschichten/`, `sitemap.xml`: statische, für Suchmaschinen und KI lesbare Fassung mit einer stabilen Adresse je Geschichte, erzeugt von `scripts/web/build_static_pages.py` (siehe [docs/AUFFINDBARKEIT.md](docs/AUFFINDBARKEIT.md))
 - `docs`: redaktionelle, Supabase- und FTP-Anleitungen; Repo-Struktur und Release-Ablauf als Diagramme in [docs/ABLAUF.md](docs/ABLAUF.md); Tagesstart für KI-Sitzungen in [docs/TAGESSTART.md](docs/TAGESSTART.md); Vorlage für Rückmeldungen aus dem Workshop in [docs/WORKSHOP-FEEDBACK.md](docs/WORKSHOP-FEEDBACK.md)
 - `docs/vorlagen`: Kapitel-Vorlage und Einbau-Checkliste für neue Geschichten
-- `scripts`: lokale und CI-Prüfungen, Freigabeprüfung (`freigabe-pruefen.ps1`) und lokale Vorschau (`vorschau.ps1`), siehe [docs/FREIGABE.md](docs/FREIGABE.md); Aufräumprüfung für Worktrees und Branches (`aufraeumen-pruefen.ps1`, nur lesend, siehe [docs/ABLAUF.md](docs/ABLAUF.md#aufräumen-prüfen-worktrees-und-branches-scriptsaufraeumen-pruefenps1))
+- `scripts`: lokale und CI-Prüfungen, Freigabeprüfung (`freigabe-pruefen.ps1`) und lokale Vorschau (`vorschau.ps1`), siehe [docs/FREIGABE.md](docs/FREIGABE.md); Aufräumprüfung für Worktrees und Branches (`aufraeumen-pruefen.ps1`, nur lesend, siehe [docs/ABLAUF.md](docs/ABLAUF.md#aufräumen-prüfen-worktrees-und-branches-scriptsaufraeumen-pruefenps1)); Merge-Prüfung für einen freigegebenen Head (`merge-pruefen.ps1`, nur lesend, siehe [docs/ABLAUF.md](docs/ABLAUF.md#merge-prüfen-head-ci-und-zusammenführbarkeit-scriptsmerge-pruefenps1-auftrag-r79))
 - `scripts/pdf`: freiwillige Werkzeuge zum Erzeugen und Prüfen der PDF (siehe [docs/PDF-ERZEUGEN.md](docs/PDF-ERZEUGEN.md))
 - `source`: ursprüngliche Quelldateien, die nicht veröffentlicht werden
 - `supabase`: Datenbank, RLS, Edge Function und Sicherheitsprüfungen
-- `tests`: Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1`, `pruefe-paket.ps1` und `pruefe-private-verweise.ps1`
+- `tests`: Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1`, `pruefe-paket.ps1`, `pruefe-private-verweise.ps1` und `merge-pruefen.ps1`
 - Projektstamm: öffentlich aufrufbare Seiten mit `.htaccess`, README, Lizenz, Wartungsskript, `CLAUDE.md` (Hinweise und Sitzungsroutine für KI-Sitzungen) sowie `.gitignore` und `.gitattributes`
 
 Inhalte unter `archive/` werden nicht zu GitHub übertragen und dürfen nicht auf den DomainFactory-Webspace kopiert werden. Die genaue Ablageregel steht in `archive/README.md`.
@@ -61,7 +71,7 @@ Diese Werkzeuge sind freiwillig und keine Voraussetzung für `ci-check.ps1`.
 `publish-release.ps1` braucht dagegen `pdfinfo` und `pdftotext` aus Poppler
 (Einrichtung: [docs/PDF-ERZEUGEN.md](docs/PDF-ERZEUGEN.md), Schritt 4).
 
-Die Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1`, `pruefe-paket.ps1` und `pruefe-private-verweise.ps1` laufen im Projektordner mit `Invoke-Pester -Path tests` (Zielversion Pester 5, läuft auch mit dem in Windows mitgelieferten Pester 3.4; die PDF-Tests brauchen `pdftotext`). Die CI führt sie bei jedem Lauf mit Pester 5 und `pdftotext` aus poppler-utils aus; ein roter Test macht die CI rot. Sie nutzen nur kleine Fixtures unter `tests/fixtures` in einem temporären Mini-Projekt.
+Die Pester-Tests für `ci-check.ps1`, `publish-release.ps1`, `build-upload.ps1`, `freigabe-pruefen.ps1`, `sichtung-auswerten.ps1`, `vorschau.ps1`, `aufraeumen-pruefen.ps1`, `live-pruefen.ps1`, `ordner-hash.ps1`, `pruefe-paket.ps1`, `pruefe-private-verweise.ps1` und `merge-pruefen.ps1` laufen im Projektordner mit `Invoke-Pester -Path tests` (Zielversion Pester 5, läuft auch mit dem in Windows mitgelieferten Pester 3.4; die PDF-Tests brauchen `pdftotext`). Die CI führt sie bei jedem Lauf mit Pester 5 und `pdftotext` aus poppler-utils aus; ein roter Test macht die CI rot. Sie nutzen nur kleine Fixtures unter `tests/fixtures` in einem temporären Mini-Projekt.
 
 ### Veröffentlichung über Supabase
 
@@ -88,12 +98,12 @@ enthaltene Nutzdatei bytegenau mit ihrer aktuellen Quelle verglichen. Ein
 bereits vorhandenes Paket wird nicht überschrieben;
 für eine weitere Ausgabe kann beispielsweise `-Suffix r2` verwendet werden.
 Für Textkorrekturen ohne neue Podcast-Folgen baut `./scripts/build-upload.ps1 -OhneAudio`
-ein Paket ohne die rund 74 MB MP3 (Name endet auf `-ohne-audio`, Live-MP3 beim
+ein Paket ohne die Podcast-MP3 (Name endet auf `-ohne-audio`, Live-MP3 beim
 Upload nicht löschen). Ohne den Schalter müssen die MP3 lokal vorliegen und zu
 `assets/audio/SHA256SUMS.txt` passen. Die Live-MP3 lassen sich ohne Download mit
 `./scripts/pruefe-podcast-live.ps1` prüfen (HTTP HEAD, siehe `docs/PODCAST.md`).
 
-Supabase ersetzt die Dateien unter stabilen Adressen und aktualisiert die Versionsangaben. Das Handout liegt dauerhaft unter `workshop-handout.html` und `workshop-handout.pdf`. Für eine neue Fortsetzung ist deshalb kein DomainFactory-Upload nötig. Per FTP zu DomainFactory gehen nur geänderte Dateien, die nicht über den Admin-Bereich laufen (siehe [Neue Version veröffentlichen](#neue-version-veröffentlichen)).
+Supabase ersetzt die Dateien unter stabilen Adressen und aktualisiert die Versionsangaben. Das Handout liegt dauerhaft unter `workshop-handout.html` und `workshop-handout.pdf`. Seit den statischen Seiten (`buch.html`, `ueber.html`, `geschichten/`, `llms.txt`, `sitemap.xml`, siehe [docs/AUFFINDBARKEIT.md](docs/AUFFINDBARKEIT.md)) braucht jede neue Buchfassung zusätzlich einen DomainFactory-Upload, sonst zeigen diese Seiten den alten Stand. Per FTP zu DomainFactory gehen nur geänderte Dateien, die nicht über den Admin-Bereich laufen (siehe [Neue Version veröffentlichen](#neue-version-veröffentlichen)).
 
 ## Rückmeldungen mit Supabase
 

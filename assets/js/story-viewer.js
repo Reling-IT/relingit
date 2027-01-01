@@ -34,9 +34,13 @@ const loadedStatusText = frame.dataset.statusText || "";
 const minimumZoom = 0.7;
 const maximumZoom = 1.6;
 const zoomStep = 0.1;
+const jumpIdleTime = 300;
 
 let zoomLevel = 1;
 let storyChapters = [];
+let jumpTimer = 0;
+let browsingByKey = false;
+let pendingFocusTarget = null;
 
 function hasSupabaseConfig() {
   return Boolean(
@@ -195,7 +199,8 @@ function applyZoom() {
   zoomResetButton.setAttribute("aria-label", `${zoomPercent} – Originalgröße wiederherstellen`);
   zoomOutButton.disabled = zoomLevel <= minimumZoom;
   zoomInButton.disabled = zoomLevel >= maximumZoom;
-  updateCurrentSection();
+  // Waehrend eines Sprungs bleibt das Ziel stehen, endJump() rechnet neu.
+  if (!jumpTimer) updateCurrentSection();
 }
 
 function changeZoom(change) {
@@ -206,11 +211,11 @@ function changeZoom(change) {
   applyZoom();
 }
 
-function updateCurrentSection() {
+function updateCurrentSection(scrollTop = frame.contentWindow?.scrollY) {
   const storyWindow = frame.contentWindow;
   if (!storyWindow || storyChapters.length === 0) return;
 
-  const readingLine = storyWindow.scrollY + 140;
+  const readingLine = scrollTop + 140;
   let currentIndex = -1;
 
   storyChapters.forEach((chapter, index) => {
@@ -221,14 +226,74 @@ function updateCurrentSection() {
 
   if (currentIndex < 0) {
     chapterSelect.value = "__top";
-    currentSectionNode.textContent = "Anfang";
+    showCurrentSection("Anfang");
     return;
   }
 
   const current = storyChapters[currentIndex];
   chapterSelect.value = current.id;
-  currentSectionNode.textContent =
-    `Abschnitt ${currentIndex + 1} von ${storyChapters.length}: ${current.title}`;
+  showCurrentSection(
+    `Abschnitt ${currentIndex + 1} von ${storyChapters.length}: ${current.title}`,
+  );
+}
+
+/** Gleicher Text wird nicht neu gesetzt, sonst wiederholt ihn die Sprachausgabe. */
+function showCurrentSection(text) {
+  if (currentSectionNode.textContent !== text) currentSectionNode.textContent = text;
+}
+
+/**
+ * Weicher Sprung zu einem Ziel (null = Anfang). Die Anzeige nennt sofort den
+ * Abschnitt am Ziel. Die Scroll-Ereignisse unterwegs aendern sie nicht, sonst
+ * stuenden dort nacheinander der alte und alle ueberfahrenen Abschnitte (R82).
+ */
+function jumpTo(target) {
+  const storyWindow = frame.contentWindow;
+  const targetTop = target
+    ? target.getBoundingClientRect().top + storyWindow.scrollY
+    : 0;
+
+  waitForJumpEnd();
+  updateCurrentSection(targetTop);
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  else storyWindow.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/**
+ * Setzt den Tastaturfokus auf die Ueberschrift am Ziel (null = Anfang), damit
+ * Tab dort weitergeht. tabindex="-1" nimmt sie nicht in die Tab-Reihenfolge auf
+ * und verschwindet beim Verlassen. preventScroll laesst den weichen Sprung laufen.
+ */
+function focusTarget(target) {
+  const storyDocument = frame.contentDocument;
+  const headings = "h1, h2, h3, h4, h5, h6";
+  let node = storyDocument.querySelector("h1") ??
+    storyDocument.querySelector(".cover-toc") ?? storyDocument.body;
+  if (target) node = target.matches(headings) ? target : target.querySelector(headings) ?? target;
+
+  if (node.tabIndex < 0 && !node.hasAttribute("tabindex")) {
+    node.setAttribute("tabindex", "-1");
+    node.addEventListener("blur", () => node.removeAttribute("tabindex"), { once: true });
+  }
+  node.focus({ preventScroll: true });
+}
+
+/** Der Sprung gilt als beendet, wenn eine Weile kein Scroll-Ereignis kam. */
+function waitForJumpEnd() {
+  window.clearTimeout(jumpTimer);
+  jumpTimer = window.setTimeout(endJump, jumpIdleTime);
+}
+
+function endJump() {
+  if (!jumpTimer) return;
+  window.clearTimeout(jumpTimer);
+  jumpTimer = 0;
+  updateCurrentSection();
+}
+
+function handleStoryScroll() {
+  if (jumpTimer) waitForJumpEnd();
+  else updateCurrentSection();
 }
 
 function buildChapterNavigation() {
@@ -252,8 +317,12 @@ function buildChapterNavigation() {
   });
   chapterSelect.disabled = storyChapters.length === 0;
 
-  storyWindow.addEventListener("scroll", updateCurrentSection, {
+  storyWindow.addEventListener("scroll", handleStoryScroll, {
     passive: true,
+  });
+  // Greift der Leser waehrend eines Sprungs ein, gilt wieder die Leseposition.
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) => {
+    storyWindow.addEventListener(type, endJump, { passive: true });
   });
   updateCurrentSection();
 }
@@ -280,7 +349,33 @@ function enableInternalStoryLinks() {
       }
 
       event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      jumpTo(target);
+      focusTarget(target);
+    });
+  });
+}
+
+/**
+ * Fremde Seiten darf der Rahmen nicht laden (frame-src), und seine Sandbox
+ * erlaubt keine neuen Fenster. Deshalb oeffnet die aeussere Seite den neuen Tab.
+ */
+function enableExternalStoryLinks() {
+  const storyDocument = frame.contentDocument;
+  if (!storyDocument) return;
+
+  storyDocument.querySelectorAll("a[href]").forEach((link) => {
+    if (link.getAttribute("href").startsWith("#")) return;
+    let url;
+    try {
+      url = new URL(link.href, document.baseURI);
+    } catch {
+      return;
+    }
+    if (!["http:", "https:"].includes(url.protocol) || url.origin === window.location.origin) return;
+
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.open(url.href, "_blank", "noopener");
     });
   });
 }
@@ -351,6 +446,7 @@ loadStory();
 frame.addEventListener("load", () => {
   buildChapterNavigation();
   enableInternalStoryLinks();
+  enableExternalStoryLinks();
   applyZoom();
   scrollToLocationHash();
 });
@@ -359,14 +455,35 @@ chapterSelect.addEventListener("change", () => {
   const storyWindow = frame.contentWindow;
   if (!storyDocument || !storyWindow) return;
 
-  if (chapterSelect.value === "__top") {
-    storyWindow.scrollTo({ top: 0, behavior: "smooth" });
-    return;
-  }
+  const target = chapterSelect.value === "__top"
+    ? null
+    : storyDocument.getElementById(chapterSelect.value);
+  if (target === null && chapterSelect.value !== "__top") return;
 
-  storyDocument
-    .getElementById(chapterSelect.value)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  jumpTo(target);
+  if (browsingByKey) pendingFocusTarget = { target };
+  else focusTarget(target);
+});
+// Bei geschlossener Liste waehlt jede Pfeiltaste sofort das naechste Kapitel.
+// Dabei bleibt der Fokus in der Liste; erst die Eingabetaste setzt ihn ins Buch.
+chapterSelect.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && pendingFocusTarget) {
+    event.preventDefault();
+    // Erneut springen: Der Leser kann inzwischen weitergescrollt haben.
+    jumpTo(pendingFocusTarget.target);
+    focusTarget(pendingFocusTarget.target);
+  }
+  pendingFocusTarget = null;
+  browsingByKey = !event.altKey && (
+    /^(Arrow|Page|Home$|End$)/.test(event.key) ||
+    (event.key.length === 1 && event.key !== " ")
+  );
+});
+["pointerdown", "blur"].forEach((type) => {
+  chapterSelect.addEventListener(type, () => {
+    browsingByKey = false;
+    pendingFocusTarget = null;
+  });
 });
 zoomOutButton.addEventListener("click", () => changeZoom(-zoomStep));
 zoomInButton.addEventListener("click", () => changeZoom(zoomStep));

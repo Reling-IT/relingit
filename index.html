@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Die Fahrt zum Kunden – eine fortlaufende Geschichte aus dem Alltag des Systemhauses Reling IT.">
-  <title>Die Fahrt zum Kunden | Reling IT</title>
+  <meta name="description" content="Frei erfundene Kurzgeschichten über ein kleines IT-Systemhaus, in dem zwei KI-Assistenten mitarbeiten, aber nie entscheiden. Workshopmaterial zu KI im Arbeitsalltag, von Bernd Marnau.">
+  <title>Die Fahrt zum Kunden – Kurzgeschichten über KI im Arbeitsalltag | Reling IT</title>
+  <link rel="canonical" href="https://berndmarnau.de/relingit/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Die Fahrt zum Kunden – Kurzgeschichten über KI im Arbeitsalltag">
+  <meta property="og:description" content="Mira fährt zu einem Kunden, und zwei KI-Assistenten fahren mit: Navis bereitet vor, Lumen fragt nach, entscheiden darf nur sie. Frei erfundene Kurzgeschichten über ein fiktives IT-Systemhaus, als Workshopmaterial zu KI im Arbeitsalltag.">
+  <meta property="og:url" content="https://berndmarnau.de/relingit/">
+  <meta property="og:locale" content="de_DE">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/supabase-config.js"></script>
@@ -17,26 +23,22 @@
       <span>Reling IT <small>/ Geschichte</small></span>
     </a>
     <nav aria-label="Hauptnavigation">
-      <a href="#geschichte">Über die Geschichte</a>
-      <a href="#trailer">Trailer</a>
-      <a href="#podcast">Podcast</a>
-      <a href="#feedback">Rückmeldung</a>
+      <a href="#lesen">Lesen</a>
+      <a href="#hoeren">Hören</a>
+      <a href="werkstatt.html">Werkstatt</a>
+      <a href="#mitmachen">Mitmachen</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="kicker">Fortlaufende Kurzgeschichte · Version <span data-version></span></p>
         <h1 id="title">Die Fahrt<br> zum Kunden</h1>
         <p class="lede">Was passiert, wenn ein Systemhaus seine KI nicht als Abkürzung versteht, sondern als neue Kollegin mit klaren Grenzen?</p>
         <div class="actions">
-          <a class="button primary" id="read-link" href="lesen.html">Im Browser lesen</a>
-          <a class="button secondary" href="pdf.html">PDF ansehen</a>
-          <a class="text-link" href="anhang.html">Anhang</a>
-          <a class="text-link" id="pdf-link" href="story/current/geschichte.pdf" download>PDF herunterladen</a>
+          <a class="button primary" id="read-link" href="lesen.html">Jetzt lesen</a>
         </div>
-        <p class="meta"><span data-page-count>94</span> Seiten · Bernd Marnau · aktualisiert am <time data-date></time></p>
+        <p class="meta">Version <span data-version></span> · <span data-page-count>96</span> Seiten · Bernd Marnau · aktualisiert am <time data-date></time></p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="moon"></div>
@@ -51,6 +53,48 @@
       </div>
     </section>
 
+    <!-- Einstieg: vier Kästen, gleich benannt wie die Menüpunkte. Neue Inhalte bekommen
+         hier eine Zeile, keinen eigenen Menüpunkt (docs/NEUE-GESCHICHTE.md). -->
+    <section class="einstieg" aria-labelledby="einstieg-titel">
+      <h2 id="einstieg-titel">Womit möchten Sie anfangen?</h2>
+      <div class="kaesten">
+        <section class="kasten" id="lesen" aria-labelledby="lesen-titel">
+          <h3 id="lesen-titel"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2z"/><path d="M12 6v14"/></svg>Lesen</h3>
+          <p>Kurzgeschichten aus einem kleinen IT-Systemhaus, am Stück oder einzeln.</p>
+          <ul>
+            <li><a href="lesen.html">Im Browser lesen</a></li>
+            <li><a href="geschichten/index.html">Einzelne Geschichten</a></li>
+            <li><a href="pdf.html">Als PDF ansehen</a><a href="story/current/geschichte.pdf" id="pdf-link" download>PDF herunterladen</a></li>
+            <li><a href="anhang.html">Anhang</a></li>
+          </ul>
+        </section>
+        <section class="kasten" id="hoeren" aria-labelledby="hoeren-titel">
+          <h3 id="hoeren-titel"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1z"/><path d="M20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg>Hören und sehen</h3>
+          <p>Für unterwegs: der Podcast in drei Folgen oder der Film in 72 Sekunden.</p>
+          <ul>
+            <li><a href="#podcast">Podcast anhören</a></li>
+            <li><a href="#trailer">Trailer ansehen</a></li>
+          </ul>
+        </section>
+        <section class="kasten" id="einblick" aria-labelledby="einblick-titel">
+          <h3 id="einblick-titel"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/></svg>Werkstatt</h3>
+          <p>Wie eine Geschichte entsteht: Die KI schlägt vor, der Autor entscheidet.</p>
+          <ul>
+            <li><a href="werkstatt.html">Blick in die Werkstatt</a></li>
+            <li><a href="ueber.html">Über das Buch</a></li>
+          </ul>
+        </section>
+        <section class="kasten" id="mitmachen" aria-labelledby="mitmachen-titel">
+          <h3 id="mitmachen-titel"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>Mitmachen</h3>
+          <p>Nehmen Sie das Thema mit in Ihr Team oder geben Sie eine Rückmeldung.</p>
+          <ul>
+            <li><a href="#handout">Workshop-Handout</a></li>
+            <li><a href="#feedback">Rückmeldung geben</a></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
     <section class="story" id="geschichte">
       <div>
         <p class="section-label">Worum es geht</p>
@@ -58,8 +102,9 @@
       </div>
       <div class="story-copy">
         <p>Mira ist unterwegs zu einem Kunden. Während die Landstraße vorbeizieht, helfen <img class="figure-mark" src="assets/img/avatare/navis.svg" alt="" width="24" height="24">Navis und <img class="figure-mark" src="assets/img/avatare/lumen.svg" alt="" width="24" height="24">Lumen bei der Vorbereitung – aber sie entscheiden nicht für sie.</p>
+        <p>Kurz gesagt: frei erfundene Kurzgeschichten von Bernd Marnau über Reling IT, ein fiktives kleines IT-Systemhaus, in dem zwei KI-Assistenten mitarbeiten, aber nie entscheiden. Geschrieben als Begleitmaterial für Workshops zu KI im Arbeitsalltag. <a class="text-link" href="ueber.html">Mehr über das Buch</a></p>
         <p>Die frei erfundene Geschichte verbindet den Alltag eines kleinen Systemhauses mit dem realen Entwurf einer verantwortungsvollen KI-Zentrale. Erzählung, Architektur und offene Fragen stehen bewusst nebeneinander.</p>
-        <p>Die Fahrt selbst beginnt nach ein paar Szenen aus dem Systemhaus. Wer gleich mitfahren will: <a class="text-link" href="lesen.html#kap-aufbruch">direkt zum Kapitel „Aufbruch“</a>.</p>
+        <p>Die Fahrt selbst beginnt nach ein paar Szenen aus dem Systemhaus. Wer gleich mitfahren will: <a class="text-link" href="lesen.html#kap-aufbruch">direkt zum Kapitel „Aufbruch“</a>. Die ganze Geschichte gibt es auch als <a class="text-link" href="buch.html">einfache Webseite</a>.</p>
       </div>
     </section>
 
@@ -104,59 +149,51 @@
     <section class="podcast" id="podcast" aria-labelledby="podcast-title">
       <figure class="podcast-visual">
         <img src="assets/img/reling-it-podcast-cover.png" alt="Podcast-Cover Reling IT – Die Fahrt zum Kunden: Blick aus einem digital erweiterten Fahrzeug auf eine nächtliche Straße">
-        <figcaption>Podcast-Reihe · 4 Folgen</figcaption>
+        <figcaption>Podcast-Reihe · 3 Folgen · Stand v1.43</figcaption>
       </figure>
       <div class="podcast-content">
         <p class="section-label">Die Geschichte zum Hören</p>
-        <h2 id="podcast-title">Vier Perspektiven. Eine klare Haltung.</h2>
-        <p class="podcast-intro">Die vier Audio-Zusammenfassungen vertiefen zentrale Gedanken der Geschichte: Verantwortung, Datenhoheit und die Frage, wie künstliche Intelligenz im Systemhaus unterstützen kann, ohne selbst das Steuer zu übernehmen.</p>
+        <h2 id="podcast-title">Drei Folgen. Eine klare Haltung.</h2>
+        <p class="podcast-intro">Die drei Audio-Zusammenfassungen begleiten Mira Solken, Nora Yildiz und die KI-Agenten Navis und Lumen durch den Alltag bei Reling IT: von der KI als Beifahrerin über veraltete Daten bis zum Notfallhandbuch und der Übung ohne KI.</p>
         <div class="episode-list">
           <article class="audio-card">
             <div class="audio-heading">
               <span class="episode-number">01</span>
-              <div><strong>KI als Beifahrer im IT-Systemhaus</strong><span>11 Minuten 44 Sekunden</span></div>
+              <div><strong>Echte KI-Praxis statt Hollywood-Hype</strong><span>18 Minuten 08 Sekunden</span></div>
             </div>
+            <p class="episode-summary">Mira Solken fährt zur Baumann Elektrotechnik GmbH und lässt sich unterwegs von Navis und Lumen vorbereiten. Am Konferenztisch entstehen sechs Entwürfe für Arbeitspakete; angelegt wird nur, was Mira und der Kunde freigeben: Navis navigiert, Mira steuert.</p>
             <audio controls preload="metadata">
-              <source src="assets/audio/ki-als-beifahrer-im-it-systemhaus.mp3" type="audio/mpeg">
+              <source src="assets/audio/v1-43-01-ki-praxis-statt-hype.mp3" type="audio/mpeg">
               Ihr Browser kann diese Audiodatei nicht abspielen.
             </audio>
-            <div class="audio-links"><a class="text-link" href="assets/audio/ki-als-beifahrer-im-it-systemhaus.mp3" download>Folge herunterladen</a><span>MP3 · 11,3 MB</span></div>
+            <div class="audio-links"><a class="text-link" href="assets/audio/v1-43-01-ki-praxis-statt-hype.mp3" download>Folge herunterladen</a><span>MP3 · 17,4 MB</span></div>
           </article>
           <article class="audio-card">
             <div class="audio-heading">
               <span class="episode-number">02</span>
-              <div><strong>Vom manuellen Logbuch zum KI-gestützten Ticketsystem</strong><span>19 Minuten 23 Sekunden</span></div>
+              <div><strong>Ein vergessener Klick zerstört den KI-Kontext</strong><span>14 Minuten 03 Sekunden</span></div>
             </div>
+            <p class="episode-summary">Bei Dornbach Fensterbau ist der Switch längst getauscht, nur hat niemand den Eintrag veröffentlicht. Warum Navis trotzdem richtig lag, wie Navis am Sysingboard und Lumen über den Hub getrennt arbeiten und welche Rolle die zehn Standards spielen.</p>
             <audio controls preload="metadata">
-              <source src="assets/audio/vom-logbuch-zum-ki-ticketsystem.mp3" type="audio/mpeg">
+              <source src="assets/audio/v1-43-02-vergessener-klick.mp3" type="audio/mpeg">
               Ihr Browser kann diese Audiodatei nicht abspielen.
             </audio>
-            <div class="audio-links"><a class="text-link" href="assets/audio/vom-logbuch-zum-ki-ticketsystem.mp3" download>Folge herunterladen</a><span>MP3 · 18,6 MB</span></div>
+            <div class="audio-links"><a class="text-link" href="assets/audio/v1-43-02-vergessener-klick.mp3" download>Folge herunterladen</a><span>MP3 · 13,5 MB</span></div>
           </article>
           <article class="audio-card">
             <div class="audio-heading">
               <span class="episode-number">03</span>
-              <div><strong>Warum KI im Systemhaus nicht lenken darf</strong><span>23 Minuten 10 Sekunden</span></div>
+              <div><strong>Die gefährliche Illusion grüner IT-Haken</strong><span>14 Minuten 21 Sekunden</span></div>
             </div>
+            <p class="episode-summary">Ein Prüfer fragt nach dem Notfallhandbuch, Nora Yildiz macht es zu ihrem Abschlussprojekt. Mit Kilian Marks probt sie an einem Samstag die Rücksicherung statt grüner Haken, danach übt das Team am Tisch: Geräte mit dem Bildschirm nach unten, ohne Navis und Lumen.</p>
             <audio controls preload="metadata">
-              <source src="assets/audio/warum-ki-nicht-lenken-darf.mp3" type="audio/mpeg">
+              <source src="assets/audio/v1-43-03-gruene-haken.mp3" type="audio/mpeg">
               Ihr Browser kann diese Audiodatei nicht abspielen.
             </audio>
-            <div class="audio-links"><a class="text-link" href="assets/audio/warum-ki-nicht-lenken-darf.mp3" download>Folge herunterladen</a><span>MP3 · 22,2 MB</span></div>
-          </article>
-          <article class="audio-card">
-            <div class="audio-heading">
-              <span class="episode-number">04</span>
-              <div><strong>Ein Roman als Blaupause für verantwortungsvolle KI</strong><span>23 Minuten 02 Sekunden</span></div>
-            </div>
-            <audio controls preload="metadata">
-              <source src="assets/audio/roman-als-ki-blaupause.mp3" type="audio/mpeg">
-              Ihr Browser kann diese Audiodatei nicht abspielen.
-            </audio>
-            <div class="audio-links"><a class="text-link" href="assets/audio/roman-als-ki-blaupause.mp3" download>Folge herunterladen</a><span>MP3 · 22,1 MB</span></div>
+            <div class="audio-links"><a class="text-link" href="assets/audio/v1-43-03-gruene-haken.mp3" download>Folge herunterladen</a><span>MP3 · 13,8 MB</span></div>
           </article>
         </div>
-        <p class="source-note"><strong>Quelle und Transparenz:</strong> Die Reihe wurde auf Grundlage von „Die Fahrt zum Kunden“ mit <span lang="en">Google NotebookLM</span> erstellt. Stimmen und Audio-Zusammenfassungen sind KI-generiert. Inhaltlich verantwortlich und redaktionell geprüft: Dipl.-Ing. Bernd Marnau.</p>
+        <p class="source-note"><strong>Quelle und Transparenz:</strong> Die Reihe wurde auf Grundlage von „Die Fahrt zum Kunden“ (Version 1.43) mit <span lang="en">Google Gemini Notebook</span> (früher NotebookLM) erstellt. Stimmen und Audio-Zusammenfassungen sind KI-generiert. Inhaltlich verantwortlich und redaktionell geprüft: Dipl.-Ing. Bernd Marnau.</p>
       </div>
     </section>
 
@@ -168,15 +205,19 @@
       <div class="faq-list">
         <details>
           <summary>Wer spricht im Podcast?</summary>
-          <p>Die beiden Stimmen wurden mit Google NotebookLM erzeugt. Sie führen als KI-generierte Moderation durch die Themen der Geschichte; es handelt sich nicht um Aufnahmen des Autors oder realer Figuren.</p>
+          <p>Die beiden Stimmen wurden mit Google Gemini Notebook (früher NotebookLM) erzeugt. Sie führen als KI-generierte Moderation durch die Themen der Geschichte; es handelt sich nicht um Aufnahmen des Autors oder realer Figuren.</p>
         </details>
         <details>
           <summary>Wie realistisch sind die Szenarien?</summary>
           <p>Die Geschichte greift typische Herausforderungen kleiner IT-Dienstleister auf – etwa Zeitdruck nach Einsätzen, lückenhafte Dokumentation und die Datenhoheit beim Kunden. Handlung, Personen und Unternehmen sind dennoch fiktional.</p>
         </details>
         <details>
+          <summary>Wer kommt in den Folgen vor?</summary>
+          <p>Mira Solken aus der Kundenberatung, die Auszubildende Nora Yildiz, ihr Ausbilder Kilian Marks und Inhaberin Petra Reling. Dazu die KI-Agenten Navis, der mit dem Sysingboard arbeitet, und Lumen, die über den Hub die Report-Familie liest. Alle Personen sind frei erfunden.</p>
+        </details>
+        <details>
           <summary>Trifft die KI eigenständige Entscheidungen?</summary>
-          <p>Nein. KI unterstützt bei Kontext, Struktur und Entwürfen. Freigaben, Systemänderungen und Kundenkommunikation bleiben in menschlicher Verantwortung.</p>
+          <p>Nein. Navis und Lumen lesen, fassen zusammen und schreiben Entwürfe. Ein neuer Eintrag im Sysingboard entsteht nur nach ausdrücklicher Freigabe durch einen Menschen; Freigaben, Systemänderungen und Kundenkommunikation bleiben in menschlicher Verantwortung.</p>
         </details>
         <details>
           <summary>Wo finde ich die vollständige Geschichte?</summary>
@@ -205,6 +246,20 @@
       <article><span>01</span><h3>Menschen</h3><p>Verantwortung bleibt sichtbar – auch wenn Software Vorschläge macht.</p></article>
       <article><span>02</span><h3>Technik</h3><p>Navis, Lumen, Sysingboard und Reports werden verständlich eingeordnet.</p></article>
       <article><span>03</span><h3>Fortsetzung</h3><p>Jede neue Fassung ersetzt die vorherige und führt die Geschichte weiter.</p></article>
+    </section>
+
+    <!-- Blick in die Werkstatt (werkstatt.html): wie eine Geschichte entsteht. -->
+    <section class="companion" id="werkstatt" aria-labelledby="werkstatt-title">
+      <div>
+        <p class="section-label">Aus der Werkstatt</p>
+        <h2 id="werkstatt-title">Wie eine Geschichte entsteht.</h2>
+      </div>
+      <div class="companion-copy">
+        <p>Von der Idee über den Entwurf mit KI und eine unabhängige Prüfung bis zur Freigabe: In sechs Schritten zeigt die Werkstatt, wie hier gearbeitet wird. Die KI schlägt vor, der Autor entscheidet.</p>
+        <div class="actions">
+          <a class="button secondary" href="werkstatt.html">Blick in die Werkstatt</a>
+        </div>
+      </div>
     </section>
 
     <section class="feedback" id="feedback" aria-labelledby="feedback-title">

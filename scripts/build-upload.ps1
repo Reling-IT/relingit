@@ -1,6 +1,6 @@
 param(
     [string]$Suffix = "",
-    # Baut ein Paket ohne die vier Podcast-MP3 (z. B. für Textkorrekturen).
+    # Baut ein Paket ohne die drei Podcast-MP3 (z. B. für Textkorrekturen).
     # Die MP3 werden dann weder verlangt noch in ZIP und Manifest aufgenommen;
     # beim Upload bleiben die Live-MP3 unverändert. Der Paketname erhält den
     # Zusatz "-ohne-audio".
@@ -41,37 +41,10 @@ if ((Test-Path -LiteralPath $packageDirectory) -or (Test-Path -LiteralPath $zipP
     throw "Paket existiert bereits: $packageName. Bitte einen anderen -Suffix angeben."
 }
 
-$publicFiles = @(
-    ".htaccess", "admin.html", "datenschutz.html", "handout-pdf.html",
-    "handout.html", "impressum.html", "index.html", "lesen.html", "pdf.html",
-    # Anhang-Seite (R07, R46): Viewer, der den Anhang aus der Buchfassung herausschneidet.
-    "anhang.html",
-    "assets/css/legal.css", "assets/css/styles.css",
-    # Webschriften der Geschichte (R27); lesen.html und story/current laden sie von hier.
-    "assets/fonts/Fraunces-Variable.woff2", "assets/fonts/WorkSans-Regular.woff2",
-    "assets/fonts/WorkSans-Italic.woff2", "assets/fonts/WorkSans-Bold.woff2",
-    "assets/fonts/IBMPlexMono-Regular.woff2", "assets/fonts/IBMPlexMono-Italic.woff2",
-    "assets/fonts/IBMPlexMono-Medium.woff2",
-    "assets/fonts/Fraunces-OFL.txt", "assets/fonts/WorkSans-OFL.txt",
-    "assets/fonts/IBMPlexMono-OFL.txt", "assets/fonts/HERKUNFT.txt",
-    "assets/audio/ki-als-beifahrer-im-it-systemhaus.mp3",
-    "assets/audio/vom-logbuch-zum-ki-ticketsystem.mp3",
-    "assets/audio/warum-ki-nicht-lenken-darf.mp3",
-    "assets/audio/roman-als-ki-blaupause.mp3",
-    "assets/img/favicon.png", "assets/img/reling-it-logo.svg",
-    "assets/img/reling-it-podcast-cover.png",
-    # Trailer im Hero der Startseite mit Standbild (docs/TRAILER.md).
-    "assets/img/trailer-poster.jpg", "assets/video/fahrt-zum-kunden-trailer.mp4",
-    # Dezember-Trailer mit Player und Standbild (docs/TRAILER.md).
-    "assets/img/trailer-dezember-2026-poster.jpg", "assets/video/reling-it-dezember-2026-trailer.mp4",
-    # Bildmarken von Navis und Lumen auf der Startseite (R11); Ancora bleibt draußen.
-    "assets/img/avatare/navis.svg", "assets/img/avatare/lumen.svg",
-    "assets/js/admin.js", "assets/js/app.js", "assets/js/handout-viewer.js",
-    "assets/js/pdf-viewer.js", "assets/js/story-viewer.js",
-    "assets/js/supabase-config.js",
-    "story/current/fahrt-zum-kunden.html", "story/current/geschichte.pdf",
-    "story/current/workshop-handout.html", "story/current/workshop-handout.pdf"
-)
+# Dateiliste aus scripts/gemeinsam.ps1 (gemeinsam mit vorschau.ps1), samt der
+# erzeugten statischen Seiten (docs/AUFFINDBARKEIT.md).
+. (Join-Path $PSScriptRoot "gemeinsam.ps1")
+$publicFiles = @(Get-PaketDateien -Projekt $projectRoot)
 
 # Die MP3 liegen nicht im Repository (docs/PODCAST.md). Mit -OhneAudio werden sie
 # aus der Paketliste genommen; alle weiteren Prüfungen gelten dann für die

@@ -13,8 +13,8 @@ Eingabe:
     -NurBauen    Baut nur die Kopie, gibt den Pfad aus und startet keinen Server.
 
 Ablauf und Ausgabe:
-    1. Kopiert die öffentlichen Dateien (Liste $publicFiles aus
-       scripts/build-upload.ps1) in einen neuen Ordner unter dem
+    1. Kopiert die öffentlichen Dateien (Get-PaketDateien aus
+       scripts/gemeinsam.ps1, dieselbe Liste wie im FTP-Paket) in einen neuen Ordner unter dem
        Temp-Verzeichnis des Benutzers, außerhalb des Repositorys. Fehlende
        Dateien (z. B. die Podcast-MP3, die nicht im Repository liegen) werden
        mit Hinweis übersprungen; nur ohne index.html bricht das Skript ab.
@@ -38,18 +38,12 @@ $ErrorActionPreference = "Stop"
 if (-not $Projekt) { $Projekt = Split-Path -Parent $PSScriptRoot }
 $Projekt = (Resolve-Path -LiteralPath $Projekt).Path
 
-# Dateiliste aus build-upload.ps1 lesen (keine zweite Liste pflegen).
-$buildSkript = Join-Path $Projekt "scripts/build-upload.ps1"
-if (-not (Test-Path -LiteralPath $buildSkript)) { throw "scripts/build-upload.ps1 fehlt; die Dateiliste wird von dort gelesen." }
-$ast = [System.Management.Automation.Language.Parser]::ParseFile($buildSkript, [ref]$null, [ref]$null)
-$zuweisung = $ast.FindAll({
-    param($knoten)
-    $knoten -is [System.Management.Automation.Language.AssignmentStatementAst] -and
-    $knoten.Left.Extent.Text -eq '$publicFiles'
-}, $true) | Select-Object -First 1
-if (-not $zuweisung) { throw "Liste `$publicFiles in scripts/build-upload.ps1 nicht gefunden." }
-$dateien = @($zuweisung.Right.FindAll({ param($k) $k -is [System.Management.Automation.Language.StringConstantExpressionAst] }, $true) | ForEach-Object Value)
-if ($dateien.Count -eq 0) { throw "Liste `$publicFiles in scripts/build-upload.ps1 ist leer." }
+# Dateiliste aus scripts/gemeinsam.ps1, dieselbe wie im FTP-Paket (build-upload.ps1).
+$gemeinsam = Join-Path $Projekt "scripts/gemeinsam.ps1"
+if (-not (Test-Path -LiteralPath $gemeinsam)) { throw "scripts/gemeinsam.ps1 fehlt; die Dateiliste wird von dort gelesen." }
+. $gemeinsam
+$dateien = @(Get-PaketDateien -Projekt $Projekt)
+if ($dateien.Count -eq 0) { throw "Dateiliste aus scripts/gemeinsam.ps1 ist leer." }
 
 # Zielordner im Temp-Verzeichnis, sicher außerhalb des Projekts.
 $tempBasis = [System.IO.Path]::GetTempPath()

@@ -20,7 +20,6 @@ let accessToken = sessionStorage.getItem(tokenStorageKey) || "";
 let factorId = "";
 let challengeId = "";
 let enrollmentPending = false;
-let mfaQrObjectUrl = "";
 const recoveryParameters = new URLSearchParams(window.location.hash.slice(1));
 let recoveryToken = recoveryParameters.get("access_token") || "";
 
@@ -129,18 +128,13 @@ async function createChallenge(id) {
 }
 
 function showMfaQrCode(qrCode) {
-  if (mfaQrObjectUrl) URL.revokeObjectURL(mfaQrObjectUrl);
-  mfaQrObjectUrl = "";
-
   // GoTrue liefert den QR-Code je nach Version als SVG-Text oder als Bild-URL.
-  // SVG-Text wird ohne HTML-Injektion in eine lokale, kurzlebige Bild-URL gewandelt.
+  // SVG-Text wird ohne HTML-Injektion in eine data:-Adresse gewandelt. Eine
+  // blob:-Adresse sperrt die Content-Security-Policy (.htaccess: img-src 'self' data:).
   // Supabase kann vor dem <svg>-Element zusätzlich eine XML-Deklaration
   // (<?xml ...?>) mitsenden. Beide Formen sind SVG-Text.
   if (qrCode.trimStart().startsWith("<")) {
-    mfaQrObjectUrl = URL.createObjectURL(
-      new Blob([qrCode], { type: "image/svg+xml" }),
-    );
-    mfaQr.src = mfaQrObjectUrl;
+    mfaQr.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrCode)}`;
     return;
   }
 

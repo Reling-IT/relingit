@@ -4,9 +4,11 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
 $failures = [System.Collections.Generic.List[string]]::new()
 
+. (Join-Path $PSScriptRoot "gemeinsam.ps1")
+
 # Diese Dateien bilden die minimale veröffentlichungsfähige Website.
 $requiredFiles = @(
-    ".htaccess", "index.html", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "impressum.html", "datenschutz.html",
+    ".htaccess", "index.html", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "impressum.html", "datenschutz.html", "werkstatt.html",
     "story/current/fahrt-zum-kunden.html", "story/current/geschichte.pdf", "story/current/workshop-handout.html", "story/current/workshop-handout.pdf",
     "assets/img/reling-it-logo.svg", "assets/img/favicon.png",
     "assets/css/styles.css", "assets/css/legal.css",
@@ -40,8 +42,13 @@ if ($adminText -notmatch '/factors/.+/challenge' -or $adminText -notmatch '/fact
 if ($adminText -notmatch 'authRequest\("/user"\)' -or $adminText -match 'const factors = await authRequest\("/factors"\)') {
     $failures.Add("Adminbereich liest MFA-Faktoren nicht über den unterstützten Benutzer-Endpunkt")
 }
-if ($adminText -notmatch 'new Blob\(\[qrCode\].+image/svg\+xml') {
+if ($adminText -notmatch 'data:image/svg\+xml[^`]*\$\{encodeURIComponent\(qrCode\)\}') {
     $failures.Add("Adminbereich kann den von Supabase gelieferten SVG-QR-Code nicht sicher anzeigen")
+}
+# Die Content-Security-Policy in .htaccess erlaubt Bilder nur von 'self' und
+# data:. Ein QR-Code als blob:-Adresse bliebe im Browser leer.
+if ($adminText -match 'createObjectURL') {
+    $failures.Add("Adminbereich zeigt Bilder über eine blob:-Adresse an, die die Content-Security-Policy sperrt")
 }
 if ($adminText -notmatch 'trimStart\(\)\.startsWith\("<"\)') {
     $failures.Add("Adminbereich erkennt keinen SVG-QR-Code mit XML-Deklaration")
@@ -393,7 +400,7 @@ foreach ($file in $publicMarkupFiles) {
     }
 }
 
-# Podcast: Die vier MP3 liegen bewusst nicht im Repository (Größe, siehe
+# Podcast: Die drei MP3 liegen bewusst nicht im Repository (Größe, siehe
 # docs/PODCAST.md und .gitignore). Sie werden nur lokal vor dem Paketbau
 # abgelegt. Fehlen sie, ist das hier kein Fehler, weil GitHub Actions sie nie
 # besitzt; build-upload.ps1 bricht in diesem Fall ab (außer mit -OhneAudio).
@@ -402,10 +409,9 @@ foreach ($file in $publicMarkupFiles) {
 # build-upload.ps1. Die Ausnahme in der Verweisprüfung unten gilt nur für genau
 # die fehlenden MP3 und nur in index.html.
 $podcastAudioFiles = @(
-    "assets/audio/ki-als-beifahrer-im-it-systemhaus.mp3",
-    "assets/audio/vom-logbuch-zum-ki-ticketsystem.mp3",
-    "assets/audio/warum-ki-nicht-lenken-darf.mp3",
-    "assets/audio/roman-als-ki-blaupause.mp3"
+    "assets/audio/v1-43-01-ki-praxis-statt-hype.mp3",
+    "assets/audio/v1-43-02-vergessener-klick.mp3",
+    "assets/audio/v1-43-03-gruene-haken.mp3"
 )
 $podcastCoverFile = "assets/img/reling-it-podcast-cover.png"
 $podcastExternalFiles = @($podcastAudioFiles) + $podcastCoverFile
@@ -415,7 +421,7 @@ if (-not (Test-Path -LiteralPath $podcastCoverFile -PathType Leaf)) {
     $podcastMissing += $podcastCoverFile
 }
 
-# assets/audio/SHA256SUMS.txt ist versioniert und muss genau die vier MP3 mit
+# assets/audio/SHA256SUMS.txt ist versioniert und muss genau die drei MP3 mit
 # Prüfsumme und Größe in Byte nennen (Format siehe Datei). Diese Prüfung läuft
 # auch in CI ohne MP3.
 $podcastSumsFile = "assets/audio/SHA256SUMS.txt"
@@ -464,9 +470,86 @@ foreach ($podcastFile in $podcastExternalFiles) {
         }
     }
 }
-# Die sichtbare Quellenangabe bleibt Pflicht, auch ohne Audiodateien.
-if ($landingText -notmatch 'Google NotebookLM' -or $landingText -notmatch 'KI-generiert') {
-    $failures.Add("Podcast enthält keine sichtbare Google-NotebookLM- und KI-Quellenangabe")
+# Jede in index.html eingebundene MP3 muss in SHA256SUMS.txt stehen. So bleibt
+# keine Folge einer früheren Reihe verlinkt, nachdem sie ersetzt wurde.
+$podcastListedNames = @($podcastAudioFiles | ForEach-Object { Split-Path -Leaf $_ })
+foreach ($audioRef in @([regex]::Matches($landingText, 'assets/audio/(?<name>[^"''\s<>]+\.mp3)') | ForEach-Object { $_.Groups['name'].Value } | Sort-Object -Unique)) {
+    if ($audioRef -notin $podcastListedNames) {
+        $failures.Add("index.html verweist auf eine MP3, die nicht zur aktuellen Reihe gehört: assets/audio/$audioRef")
+    }
+}
+
+# Podcast-Abschnitt (#podcast): eine Karte je Folge, mit Dauer und mit der
+# Größe in Dezimal-MB aus SHA256SUMS.txt; die Bildunterschrift nennt die Anzahl.
+if ($landingText -match 'id="podcast"') {
+    $podcastCards = @([regex]::Matches($landingText, '(?s)<article class="audio-card">(?<inhalt>.*?)</article>'))
+    if ($podcastCards.Count -ne $podcastListedNames.Count) {
+        $failures.Add("Podcast-Abschnitt hat $($podcastCards.Count) Karte(n), SHA256SUMS.txt nennt $($podcastListedNames.Count) MP3")
+    }
+    $deDe = [System.Globalization.CultureInfo]::GetCultureInfo('de-DE')
+    foreach ($card in $podcastCards) {
+        $cardText = $card.Groups['inhalt'].Value
+        $cardFile = [regex]::Match($cardText, 'src="assets/audio/(?<name>[^"]+\.mp3)"').Groups['name'].Value
+        if (-not $cardFile) { $failures.Add("Podcast-Karte ohne MP3-Quelle in index.html"); continue }
+        if ($cardText -notmatch "href=""assets/audio/$([regex]::Escape($cardFile))"" download") {
+            $failures.Add("Podcast-Karte ${cardFile}: Download-Link fehlt oder zeigt auf eine andere Datei")
+        }
+        if ($cardText -notmatch '<span>\d{1,2} Minuten \d{2} Sekunden</span>') {
+            $failures.Add("Podcast-Karte ${cardFile}: Dauer im Format '<m> Minuten <ss> Sekunden' fehlt")
+        }
+        if ($podcastSizes.ContainsKey($cardFile)) {
+            $sollMb = ([math]::Round($podcastSizes[$cardFile] / 1e6, 1, [System.MidpointRounding]::AwayFromZero)).ToString('0.0', $deDe)
+            if ($cardText -notmatch "MP3 · $([regex]::Escape($sollMb)) MB") {
+                $failures.Add("Podcast-Karte ${cardFile}: Größe muss 'MP3 · $sollMb MB' lauten (aus ${podcastSumsFile})")
+            }
+        }
+    }
+    $folgenMatch = [regex]::Match($landingText, 'Podcast-Reihe · (?<anzahl>\d+) Folgen')
+    if ($folgenMatch.Success -and [int]$folgenMatch.Groups['anzahl'].Value -ne $podcastListedNames.Count) {
+        $failures.Add("Bildunterschrift nennt $($folgenMatch.Groups['anzahl'].Value) Folgen, SHA256SUMS.txt $($podcastListedNames.Count)")
+    }
+}
+
+# Begriff aus der Vorlage des Podcast-Werkzeugs, der auf der Seite falsch wäre
+# (die Geschichte nennt sich Kurzgeschichten).
+foreach ($falsch in @('Digitalgeschichte')) {
+    if ($landingText -match [regex]::Escape($falsch)) { $failures.Add("index.html enthält den Begriff '$falsch'") }
+}
+
+# Platzhalter wie {{DAUER_1}} oder {{MB_1}} (Einbau neuer Folgen vor Lieferung
+# der MP3) dürfen nicht veröffentlicht werden.
+foreach ($platzhalter in [regex]::Matches($landingText, '\{\{[A-Z0-9_]+\}\}')) {
+    $failures.Add("Platzhalter in index.html noch nicht ersetzt: $($platzhalter.Value)")
+}
+# Die sichtbare Quellenangabe bleibt Pflicht, auch ohne Audiodateien. Name des
+# Werkzeugs seit v1.45 (Entscheidung Product Owner 27.12.2026, docs/PODCAST.md);
+# der alte Name steht nur noch im Zusatz „früher NotebookLM“.
+$landingOhneTags = $landingText -replace '<[^>]+>', ''
+if ($landingOhneTags -notmatch 'Google Gemini Notebook \(früher NotebookLM\)' -or $landingOhneTags -notmatch 'KI-generiert') {
+    $failures.Add("Podcast enthält keine sichtbare Quellenangabe 'Google Gemini Notebook (früher NotebookLM)' und 'KI-generiert'")
+}
+if ($landingOhneTags -match '(?<!früher )NotebookLM') {
+    $failures.Add("index.html nennt den alten Namen NotebookLM ohne den Zusatz 'früher'")
+}
+
+# Statische, maschinenlesbare Seiten (buch.html, geschichten/, sitemap.xml;
+# Befund 19.12.2026, docs/AUFFINDBARKEIT.md): Sie müssen zur Buchfassung in
+# story/current passen, und keine veröffentlichte Kennung darf entfallen.
+# Ohne Generator (Mini-Projekte der Tests) wird die Prüfung übersprungen;
+# tests/statische-seiten.Tests.ps1 verlangt ihn im echten Projekt.
+$staticPagesScript = "scripts/web/build_static_pages.py"
+if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
+    $python = Get-Python3Aufruf
+    if (-not $python) {
+        $failures.Add("Python 3 fehlt: $staticPagesScript kann buch.html und geschichten/ nicht prüfen")
+    } else {
+        $staticOutput = & $python.Befehl @($python.Vorab) -I $staticPagesScript --pruefen --root $projectRoot 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            $failures.Add("Statische Seiten: $(($staticOutput | ForEach-Object { "$_" }) -join ' | ')")
+        } else {
+            Write-Host "$staticOutput"
+        }
+    }
 }
 
 # Prüft lokale Verweise und doppelte IDs in sämtlichen HTML-Dateien des Repos.
@@ -493,7 +576,8 @@ foreach ($htmlFile in $htmlFiles) {
         $cleanReference = ($reference -split '[?#]')[0]
         if ([string]::IsNullOrWhiteSpace($cleanReference)) { continue }
         # Nur die bekannten, bewusst nicht versionierten Podcast-Dateien (siehe oben).
-        if ($relativeHtmlPath -eq "index.html" -and $cleanReference -in $podcastMissing) { continue }
+        # ueber.html (statische Seiten, docs/AUFFINDBARKEIT.md) verlinkt dieselben Folgen.
+        if ($relativeHtmlPath -in @("index.html", "ueber.html") -and $cleanReference -in $podcastMissing) { continue }
         $resolved = Join-Path -Path $htmlFile.DirectoryName -ChildPath $cleanReference
         if (-not (Test-Path -LiteralPath $resolved)) {
             $failures.Add("Fehlender lokaler Verweis in ${relativeHtmlPath}: $reference")
@@ -517,21 +601,51 @@ foreach ($jump in [regex]::Matches($indexText, 'href\s*=\s*["'']lesen\.html#([^"
 # Ihr Sprungziel muss in der Buchfassung existieren. Weicht ihre Fassungskennung
 # von der Version ab, nur ein Hinweis: Die Karte wird je Veröffentlichung von Hand
 # gepflegt (Entscheidung Product Owner 11.12.2026).
-$hinweisBlock = [regex]::Match($appText, 'const\s+neuigkeiten\s*=\s*\{[\s\S]*?\n\};')
+# Die Startseite liest nur neuigkeiten.neu.link. Damit Kommentare und Texte nicht als
+# link: zählen, entstehen zwei gleich lange Fassungen: $appOhneKommentare (Kommentare
+# geleert) für die Werte und $appMaske (zusätzlich Zeichenketten geleert) für die Suche.
+$jsTeile = '(?<text>"(?:\\.|[^"\\\r\n])*"|''(?:\\.|[^''\\\r\n])*''|`(?:\\[\s\S]|[^`\\])*`)|//[^\r\n]*|/\*[\s\S]*?\*/'
+$appOhneKommentare = [regex]::Replace($appText, $jsTeile, { param($teil) if ($teil.Groups['text'].Success) { $teil.Value } else { $teil.Value -replace '[^\r\n]', ' ' } })
+$appMaske = [regex]::Replace($appOhneKommentare, $jsTeile, { param($teil) $teil.Value -replace '[^\r\n]', '_' })
+$hinweisBlock = [regex]::Match($appMaske, 'const\s+neuigkeiten\s*=\s*\{(?<inhalt>[\s\S]*?)\n\};')
 if ($hinweisBlock.Success) {
-    foreach ($jump in [regex]::Matches($hinweisBlock.Value, 'link:\s*["'']lesen\.html#([^"'']+)["'']')) {
-        $jumpTarget = $jump.Groups[1].Value
-        if ($jumpTarget -notin $storyIds) {
+    # Abschnitt neu auf oberster Ebene des Blocks (Klammern gezählt), Unterobjekte darin geleert.
+    $hinweisInhalt = $hinweisBlock.Groups['inhalt']
+    $hinweisNeu = [regex]::Match($hinweisInhalt.Value, '^(?:[^{}]|(?<auf>\{)|(?<-auf>\}))*?(?(auf)(?!))(?<=(?:^|,)\s*)neu\s*:\s*\{(?<neu>(?:[^{}]|(?<tief>\{)|(?<-tief>\}))*)(?(tief)(?!))\}').Groups['neu']
+    $neuMaske = $hinweisNeu.Value
+    while ($neuMaske -match '\{[^{}]*\}') { $neuMaske = [regex]::Replace($neuMaske, '\{[^{}]*\}', { param($teil) '_' * $teil.Length }) }
+    $hinweisLinks = [regex]::Matches($neuMaske, '(?<=(?:^|,)\s*)link(?<leer>\s*):(?<wert>[^,]*)')
+    if ($hinweisLinks.Count -eq 0) {
+        $failures.Add("Hinweiskarte in assets/js/app.js: link: fehlt im Abschnitt neu oder ist anders geschrieben (erwartet: link: `"lesen.html#<Abschnitt>`")")
+    }
+    foreach ($jump in $hinweisLinks) {
+        if ($jump.Groups['leer'].Length -gt 0) {
+            $failures.Add("Hinweiskarte in assets/js/app.js: link: hat Leerzeichen vor dem Doppelpunkt")
+        }
+        $wertStart = $hinweisInhalt.Index + $hinweisNeu.Index + $jump.Groups['wert'].Index
+        $linkWert = $appOhneKommentare.Substring($wertStart, $jump.Groups['wert'].Length).Trim()
+        if ($linkWert -notmatch '^(?:"(?<ziel>[^"]*)"|''(?<ziel>[^'']*)'')$') {
+            $failures.Add("Hinweiskarte in assets/js/app.js: link: steht nicht in Anführungszeichen: $linkWert")
+            continue
+        }
+        $linkZiel = $Matches['ziel']
+        if ($linkZiel -cnotmatch '^lesen\.html#(?<abschnitt>.+)$') {
+            $failures.Add("Hinweiskarte in assets/js/app.js: link: verweist nicht auf lesen.html#<Abschnitt>: $linkZiel")
+            continue
+        }
+        $jumpTarget = $Matches['abschnitt']
+        # IDs unterscheiden im Browser Groß- und Kleinschreibung.
+        if ($jumpTarget -cnotin $storyIds) {
             $failures.Add("Sprungmarke der Hinweiskarte in assets/js/app.js ohne Ziel in story/current/fahrt-zum-kunden.html: lesen.html#$jumpTarget")
         }
     }
-    $hinweisFassung = [regex]::Match($hinweisBlock.Value, 'fassung:\s*["''](?<fassung>[^"'']+)["'']')
+    $hinweisFassung = [regex]::Match($appOhneKommentare.Substring($hinweisBlock.Index, $hinweisBlock.Length), 'fassung:\s*["''](?<fassung>[^"'']+)["'']')
     if ($hinweisFassung.Success -and $appRelease.Success -and
         $hinweisFassung.Groups['fassung'].Value -ne "v$($appRelease.Groups['version'].Value)") {
         Write-Host "Hinweis: Hinweiskarte in assets/js/app.js hat Fassung $($hinweisFassung.Groups['fassung'].Value), die Version ist $($appRelease.Groups['version'].Value). Inhalt und fassung pflegen (docs/NEUE-GESCHICHTE.md, Hinweiskarte)."
     }
 } elseif ($appText -match '\bneuigkeiten\b') {
-    Write-Host "Hinweis: Block 'const neuigkeiten = { ... };' in assets/js/app.js nicht lesbar; Sprungziel und Fassung der Hinweiskarte ungeprüft."
+    $failures.Add("Hinweiskarte in assets/js/app.js: Block 'const neuigkeiten = { ... };' nicht lesbar, Sprungziel und Fassung sind ungeprüft")
 }
 
 # Eine schnelle Signaturprüfung erkennt beschädigte oder falsch benannte PDFs.

@@ -27,6 +27,7 @@ FTP ist nötig, wenn sich Startseite, JavaScript, Impressum, Datenschutz oder we
 ## Nach dem Upload
 
 - [ ] 1. FTP-Paket hochgeladen (falls nötig)
+- [ ] 1a. Nur bei neuer Podcast-Reihe: Live-MP3, die nicht mehr in `assets/audio/SHA256SUMS.txt` stehen, auf dem Server gelöscht (erst nach Sicherung im GitHub-Release), danach `./scripts/pruefe-podcast-live.ps1` mit Exit 0
 - [ ] 2. Admin-Bereich: Eintrag `story_release` (Version, Datum, Seitenzahl wie oben)
 - [ ] 3. Admin-Bereich: Dateien in `story/current` (Buchfassung HTML und PDF, Handout nur bei Änderung als Paar)
 - [ ] 4. `./scripts/publish-release.ps1 -NurPruefen` mit Exit 0, Ausgabe mit Zeitstempel im R09-Bericht

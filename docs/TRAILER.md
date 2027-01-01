@@ -15,11 +15,11 @@ Erzeugt am 15.11.2026 mit Blender 5.3.0 (EEVEE) in einer KI-Sitzung. Die Szene i
 ## Einbindung
 
 - `index.html`: `<video class="hero-video" aria-hidden="true" muted loop playsinline>` in `.hero-art`, über der gezeichneten Grafik. Lädt weder Video noch Standbild, bleibt die Grafik sichtbar. Das Video ist rein dekorativ und für Hilfstechnik ausgeblendet (auch `.hero-art` trägt `aria-hidden`).
-- `assets/css/styles.css`: Auf dem Desktop ist `.hero-art` 520 px hoch, das Video füllt die Fläche mit `object-fit: cover`. Unter 800 px Breite ist `.hero-art` quadratisch (`height: auto; aspect-ratio: 1`), so wird der quadratische Trailer auf dem Handy nicht oben und unten beschnitten (vorher feste 380 px Höhe). Unter 520 px Breite stehen die Signale Navis und Lumen der Rückfallgrafik bei 40 % statt 57 % Höhe, damit sie im kleineren Quadrat das Auto nicht überdecken.
+- `assets/css/styles.css`: Auf dem Desktop ist `.hero-art` 420 px hoch, das Video füllt die Fläche mit `object-fit: cover` und `object-position: 50% 75%`. Bis 800 px Breite ist `.hero-art` ein flacher Ausschnitt (`height: clamp(190px, 45vw, 340px)`), damit die Kästen „Womit möchten Sie anfangen?“ früher zu sehen sind; der quadratische Trailer wird dort oben und unten bewusst beschnitten. Bis 520 px Breite stehen die Signale Navis und Lumen der Rückfallgrafik bei 12 % Höhe, damit sie im flachen Ausschnitt das Auto nicht überdecken.
 - `assets/js/app.js`: startet das Video, außer das System meldet `prefers-reduced-motion: reduce`. Ohne JavaScript bleibt das Standbild stehen.
-- `scripts/build-upload.ps1`: Video und Standbild stehen in `$publicFiles` und gehen mit dem FTP-Paket auf den Webspace.
+- `scripts/gemeinsam.ps1`: Video und Standbild stehen in der Paketliste `Get-PaketDateien`, die `scripts/build-upload.ps1` nutzt; sie gehen mit dem FTP-Paket auf den Webspace.
 - Die Content-Security-Policy in `.htaccess` braucht keine Änderung (`default-src 'self'` gilt auch für Medien).
-- `scripts/vorschau.ps1` liest die Dateiliste aus `build-upload.ps1`; die lokale Vorschau zeigt den Trailer also mit.
+- `scripts/vorschau.ps1` nutzt dieselbe Paketliste (`Get-PaketDateien` in `scripts/gemeinsam.ps1`); die lokale Vorschau zeigt den Trailer also mit.
 - `scripts/publish-release.ps1` meldet Änderungen unter `assets/video` als „Hinweis: weitere öffentliche Dateien geändert“.
 
 ## Hochladen
@@ -87,10 +87,10 @@ SSIM gegenüber dem Original 0,993; die Texttafeln sind im Standbildvergleich gl
 
 - `index.html`: `<video controls playsinline preload="none" poster=…>` im Abschnitt `.trailer`. Kein Autoplay, kein `muted`-Start, keine Schleife: Der Film lädt erst, wenn der Besucher auf Start drückt; vorher lädt nur das Standbild (rund 85 kB). Das Video liegt auf dem eigenen Webspace, es gibt keinen Fremddienst und keine Cookies, die Datenschutzerklärung braucht keine Änderung.
 - Barrierefreiheit: Der Ton ist nur Musik. Alle Texttafeln stehen zum Nachlesen in `<details class="trailer-text">` neben dem Player (abgeschrieben aus Standbildern im Abstand von 2 Sekunden). Untertitel sind deshalb nicht nötig.
-- Navigation: Link „Trailer“ in der Hauptnavigation.
+- Navigation: Zeile „Trailer ansehen“ im Kasten „Hören und sehen“ (`#hoeren`); kein eigener Menüpunkt.
 - `assets/css/styles.css`: Regeln `.trailer`, `.trailer-copy`, `.trailer-text`, `.trailer-player`; unter 800 px eine Spalte.
 - `assets/js/app.js`: keine Änderung; der Autostart gilt nur für `.hero-video`.
-- `scripts/build-upload.ps1` und `tests/TestHelfer.ps1`: Video und Standbild stehen in `$publicFiles` bzw. in der Platzhalterliste.
+- `scripts/gemeinsam.ps1` und `tests/TestHelfer.ps1`: Video und Standbild stehen in der Paketliste `Get-PaketDateien` bzw. in der Platzhalterliste.
 
 ## Hochladen
 

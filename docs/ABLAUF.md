@@ -56,7 +56,7 @@ flowchart TD
     O["Bernd/Owner<br/>FTP-Upload des Pakets aus output/ftp<br/>von Hand nach DomainFactory"]
     P["Bernd/Owner<br/>Live-Prüfung der öffentlichen<br/>Landingpage im privaten Browserfenster"]
     R{"Erzähltext geändert?"}
-    S["Bernd/Owner<br/>Podcast mit Google NotebookLM<br/>neu erzeugen"]
+    S["Bernd/Owner<br/>Podcast mit Google Gemini Notebook<br/>(früher NotebookLM)<br/>neu erzeugen"]
     Z(["fertig"])
 
     A --> B --> Q --> C --> D --> E --> F --> G --> H --> I --> J --> T --> K --> L --> M --> N
@@ -106,6 +106,29 @@ Nach einem Merge zeigt `./scripts/aufraeumen-pruefen.ps1` nur lesend als Tabelle
 
 Aufruf: `./scripts/aufraeumen-pruefen.ps1` (Tabelle) oder `./scripts/aufraeumen-pruefen.ps1 -Markdown` (für Berichte); `-Basis` wählt einen anderen Vergleichsstand. Grundlage sind die Prüfungen aus dem Aufräumbericht R44 (`ops/reports`, `reports/R44-BERICHT.md`). Tests: `tests/aufraeumen-pruefen.Tests.ps1`.
 
+## Merge prüfen: Head, CI und Zusammenführbarkeit (scripts/merge-pruefen.ps1, Auftrag R79)
+
+Vor einem Merge prüft `scripts/merge-pruefen.ps1` nur lesend, ob der Pull Request noch genau dem freigegebenen Head entspricht. Grundlage sind die Merge-Regeln in [CLAUDE.md](../CLAUDE.md) › Maßgebliche Regeln. Voraussetzung: PowerShell 7, `gh` angemeldet.
+
+```powershell
+./scripts/merge-pruefen.ps1 -PullRequest <Nummer> -Head <freigegebener Head-SHA, 40 Zeichen>
+```
+
+| Zeile | Prüfung |
+|---|---|
+| Head | aktueller Head gleich freigegebenem Head; jeder andere Head braucht eine neue Freigabe |
+| Änderungszeilen | nur bei geändertem Head: hinzugefügte und entfernte Zeilen beider Stände gegen den Zielzweig, ohne Zeilennummern und Kontext. Nur Information: Auch gleiche Zeilen nach einem Nachziehen von `main` ersetzen keine Freigabe. |
+| CI | Check-Runs und Commit-Status genau am aktuellen Head; jede Pflichtprüfung des Zielzweigs muss erfolgreich sein. Fehlende, laufende und abgebrochene Prüfungen gelten nicht als grün. |
+| Zusammenführbarkeit | offen, kein Entwurf, ohne Konflikt, nicht blockiert und nicht hinter dem Zielzweig („hinter dem Zielzweig“ meldet GitHub nur bei strengem Branchschutz) |
+
+- Das Skript führt keinen Merge aus und ist keine Freigabe. Ob der Product Owner den Head freigegeben hat und ob die Tore in [FREIGABE.md](FREIGABE.md) bestanden sind, prüft es nicht. Passt alles, nennt es den Befehl mit `--match-head-commit` als Text.
+- Alle Daten kommen über `gh api --method GET`; Git wird nicht aufgerufen, ein `git fetch` ist nicht nötig.
+- Exit-Code: 0 alles passt, 1 mindestens eine Prüfung passt nicht oder ist unklar, 2 Abbruch ohne Ergebnis (ungültige Eingabe, `gh` fehlt, Netz- oder Rechtefehler, Push während der Prüfung).
+- Ein abgebrochener Lauf am selben Head zählt auch dann als Mangel, wenn ein zweiter Lauf erfolgreich war; dann den abgebrochenen Lauf auf GitHub neu starten.
+- Pull Requests auf `ops/reports` haben keine CI. Das Skript endet dort mit Exit 1, weil fehlende Prüfungen nicht als grün gelten. Ändert der Pull Request nur Dateien unter `reports/`, gilt die Ausnahme in [CLAUDE.md](../CLAUDE.md) › Maßgebliche Regeln: Die Zeile „CI“ und Exit 1 sind dann erwartet, Head und Zusammenführbarkeit müssen trotzdem passen.
+- Eine freiwillige Prüfung, die am Head noch gar nicht angelegt ist, kann das Skript nicht sehen. Pflichtprüfungen des Zielzweigs meldet es auch dann als fehlend.
+- Tests: `tests/merge-pruefen.Tests.ps1` (ohne Netz, Antworten von `gh` als Testdaten).
+
 ## Belegtabelle
 
 ### Verzeichniskarte
@@ -113,7 +136,7 @@ Aufruf: `./scripts/aufraeumen-pruefen.ps1` (Tabelle) oder `./scripts/aufraeumen-
 | Aussage | Quelle (Datei › Abschnitt oder „Suchbegriff“) |
 |---|---|
 | Projektstamm enthält die öffentlich aufrufbaren Seiten, README, Lizenz und Wartungsskript | README.md › Projektstruktur |
-| Liste der öffentlichen Seiten im Projektstamm | scripts/build-upload.ps1 „$publicFiles“; scripts/ci-check.ps1 „Diese Dateien bilden die minimale veröffentlichungsfähige Website“ |
+| Liste der öffentlichen Seiten im Projektstamm | scripts/gemeinsam.ps1 „Get-PaketDateien“ (genutzt von build-upload.ps1 und vorschau.ps1); scripts/ci-check.ps1 „Diese Dateien bilden die minimale veröffentlichungsfähige Website“ |
 | `source` enthält die ursprünglichen Quelldateien, die nicht veröffentlicht werden | README.md › Projektstruktur |
 | Dateinamen in `source` sind fest vorgegeben | README.md › Empfohlener lokaler Ablauf, Punkte 1 und 2; scripts/publish-release.ps1 „$sourceHtml“, „$sourcePdf“ |
 | `story/current` ist die lokale Rückfallfassung und entspricht dem Supabase-Pfad | README.md › Projektstruktur |
@@ -165,7 +188,7 @@ Aufruf: `./scripts/aufraeumen-pruefen.ps1` (Tabelle) oder `./scripts/aufraeumen-
 | L: Reihenfolge erst Pull Request, dann Admin-Bereich | docs/NEUE-GESCHICHTE.md › 4. und 5. |
 | M: Supabase ersetzt Dateien unter stabilen Adressen und aktualisiert Versionsangaben | README.md › Veröffentlichung über Supabase (letzter Absatz) |
 | N: FTP-Regel: alle geänderten Dateien, die nicht über den Admin-Bereich gehen | docs/NEUE-GESCHICHTE.md › FTP-Fall; docs/DOMAINFACTORY-DEPLOYMENT.md › Neue Fortsetzung veröffentlichen |
-| N: `publish-release.ps1` meldet `index.html`, `assets/js`, `impressum.html`, `datenschutz.html` als „FTP-Upload nötig: ja“, weitere öffentliche Dateien als „Hinweis“ | scripts/publish-release.ps1 „FTP-relevant laut Entscheidung q15“, „Weitere öffentliche Dateien“ |
+| N: `publish-release.ps1` meldet `index.html`, `assets/js`, `impressum.html`, `datenschutz.html`, die statischen Seiten und `assets/css` als „FTP-Upload nötig: ja“, weitere öffentliche Dateien als „Hinweis“ | scripts/publish-release.ps1 „FTP-relevant laut Entscheidung q15“, „Weitere öffentliche Dateien“ |
 | O: FTP-Upload erfolgt manuell zu DomainFactory | README.md (Einleitung); docs/DOMAINFACTORY-DEPLOYMENT.md (Einleitung) |
 | O: Paket liegt in `output/ftp`, Upload von Hand | docs/DOMAINFACTORY-DEPLOYMENT.md › FTP-Paket hochladen; scripts/publish-release.ps1 „Upload erfolgt von Hand“ |
 | P: Nach dem Veröffentlichen die öffentliche Landingpage prüfen, im privaten Browserfenster | docs/NEUE-GESCHICHTE.md › 5. Über den Admin-Bereich hochladen; docs/DOMAINFACTORY-DEPLOYMENT.md › Vor dem FTP-Upload |

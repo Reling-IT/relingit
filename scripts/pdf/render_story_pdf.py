@@ -36,7 +36,7 @@ PROFILE = {
         "meta": {
             "/Title": "Die Fahrt zum Kunden - Navis & Lumen",
             "/Author": "Bernd Marnau",
-            "/Subject": "Frei erfundene Kurzgeschichte - Vorbereitungsmaterial Workshop " + ANLASS,
+            "/Subject": "Frei erfundene Kurzgeschichten aus dem Systemhaus Reling IT - begonnen als Vorbereitungsmaterial fuer den Workshop " + ANLASS,
             "/Keywords": "Navis, Lumen, KI-Zentrale, KI-Strategie, Sysingboard, Report-Familie",
             "/Creator": "Bernd Marnau mit KI-gestuetzter Ausarbeitung (Claude, Anthropic)",
         },

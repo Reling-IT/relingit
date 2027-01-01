@@ -18,7 +18,7 @@ $script:FixtureRoot = Join-Path $PSScriptRoot "fixtures"
 
 # Pflichtdateien aus ci-check.ps1, deren Inhalt dort nicht geprüft wird.
 $script:Platzhalter = @(
-    ".htaccess", "pdf.html", "handout.html", "handout-pdf.html", "impressum.html", "datenschutz.html",
+    ".htaccess", "pdf.html", "handout.html", "handout-pdf.html", "impressum.html", "datenschutz.html", "werkstatt.html",
     "story/current/workshop-handout.html",
     "assets/img/reling-it-logo.svg", "assets/img/favicon.png",
     "assets/css/styles.css", "assets/css/legal.css",
@@ -65,7 +65,7 @@ function New-MiniProjekt {
     if (Test-Path -LiteralPath $Ziel) { Remove-Item -LiteralPath $Ziel -Recurse -Force }
     New-Item -ItemType Directory -Path (Join-Path $Ziel "scripts") -Force | Out-Null
 
-    foreach ($skript in @("ci-check.ps1", "publish-release.ps1", "build-upload.ps1")) {
+    foreach ($skript in @("ci-check.ps1", "publish-release.ps1", "build-upload.ps1", "gemeinsam.ps1")) {
         Copy-Item -LiteralPath (Join-Path $script:RepoRoot "scripts/$skript") -Destination (Join-Path $Ziel "scripts/$skript")
     }
 
@@ -102,10 +102,10 @@ function New-MiniProjekt {
     return $Ziel
 }
 
-# Die vier MP3-Namen aus scripts/ci-check.ps1 und scripts/build-upload.ps1.
+# Die drei MP3-Namen aus scripts/ci-check.ps1 und scripts/build-upload.ps1.
 $script:PodcastMp3 = @(
-    "ki-als-beifahrer-im-it-systemhaus.mp3", "vom-logbuch-zum-ki-ticketsystem.mp3",
-    "warum-ki-nicht-lenken-darf.mp3", "roman-als-ki-blaupause.mp3"
+    "v1-43-01-ki-praxis-statt-hype.mp3", "v1-43-02-vergessener-klick.mp3",
+    "v1-43-03-gruene-haken.mp3"
 )
 
 # Legt kleine Ersatz-MP3 (ID3-Kennung) im Mini-Projekt an. Mit

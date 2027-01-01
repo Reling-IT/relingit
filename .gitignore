@@ -18,5 +18,5 @@ ideen/
 *.p12
 supabase/.temp/
 
-# Podcast-MP3 (rund 74 MB) bleiben außerhalb von Git, siehe docs/PODCAST.md.
+# Podcast-MP3 (mehrere Dutzend MB) bleiben außerhalb von Git, siehe docs/PODCAST.md.
 assets/audio/*.mp3

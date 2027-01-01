@@ -19,6 +19,8 @@
 # N<n>-K1 … (n = Reihenfolge unter nebenziele), Meilensteine M-1, M-2 …. Kennungen werden nie neu
 # vergeben; ein gestrichenes Kriterium behält seine Kennung mit Vermerk gestrichen. Wochenziele
 # (wochenziele/JJJJ-KWnn.yaml) nennen die Kennung im Feld zielbezug.kennung.
+# Zusammenfassung als Bild: „Zielbild Reling IT 2027“ (intern, nicht öffentlich). Es setzt keine
+# Termine; maßgeblich ist diese Datei. Ändert sich hier ein Termin, wird das Zielbild nachgezogen.
 
 zielrahmen:
   stand: 2026-12-14
@@ -113,7 +115,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: '2026-12-22'  # Richttermin, Puffer bis spätestens 2027-01-31; Entscheidung Product Owner 14.12.2026 (Übergabenotiz am 22.12.; Upload bis 21.12., sonst P1 ab KW 2 2027 als Richtwert); vorher 2026-12-23 (Entscheidung Product Owner 14.12.2026, Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2026-12-20 (Entscheidung Product Owner 08.12.2026)
+      termin: '2026-12-28'  # Richttermin (Upload, live bis 31.12.2026), Puffer bis spätestens 2027-01-31; Entscheidung Product Owner 21.12.2026 (Wochenziele KW 52/53); vorher 2026-12-22, Entscheidung Product Owner 14.12.2026 (Übergabenotiz am 22.12.; Upload bis 21.12., sonst P1 ab KW 2 2027 als Richtwert); vorher 2026-12-23 (Entscheidung Product Owner 14.12.2026, Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2026-12-20 (Entscheidung Product Owner 08.12.2026)
       fest: ''
     - kennung: M-2
       name: Zweite Veröffentlichung nach v1.40 (P2)
@@ -125,7 +127,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: '2027-02-14'  # Richttermin, erst nach P1; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2027-01-17 (Entscheidung Product Owner 08.12.2026)
+      termin: '2027-02-14'  # Obergrenze; angestrebt ohne Druck Anfang Januar 2027 (v1.44 ab 22.12., v1.45 in KW 53 fertig schreiben), Entscheidung Product Owner im Chat 21.12.2026. Richttermin, erst nach P1; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2027-01-17 (Entscheidung Product Owner 08.12.2026)
       fest: ''
     - kennung: M-3
       name: Dritte Veröffentlichung nach v1.40 (P3)
@@ -153,15 +155,17 @@ zielrahmen:
       fest: ''
   ideen_fuer_die_zukunft:
     # Vormerkung ohne Umsetzung und ohne Termin; kein Ziel und kein Kriterium.
-    - name: Notfall- und ISMS-Handbuch im Buch (2027)
+    - name: Vertiefung Notfall- und ISMS-Handbuch im Buch (2027)
       inhalt: >-
-        Das Thema Notfall- und ISMS-Handbuch kommt in einer späteren Fassung nach
-        v1.40 ins Buch. Dazu den Planungstext zu Idee 20, Abschnitt 9, nachziehen
-        und in einer späteren Episode oder Anhang-Box die Alarmierungs- und
-        Stabsübung als Bedingung der Freigabe nennen. NIS2 als möglichen Bezug
-        prüfen (indirekt über Kunden in der Lieferkette).
-      umsetzung: frühestens 2027, nicht in P1 bis P4 eingeplant
-      herkunft: 'Hinweis von Meta vom 11.12.2026; Vormerkung bestätigt durch den Product Owner am 12.12.2026'
+        Die Grundzüge sind seit P1 (Nora I, v1.43) im Buch: die Kapitel „Der Antrag“,
+        „Zurückspielen“ und „Die Übung“ sowie die Anhang-Boxen „Notfallhandbuch“,
+        „ISMS in Grundzügen“ und „Projektarbeit in Zahlen“. Vorgemerkt bleibt die
+        Vertiefung: den Planungstext zu Idee 20, Abschnitt 9, nachziehen und in einer
+        späteren Episode oder Anhang-Box die Alarmierungs- und Stabsübung als
+        Bedingung der Freigabe nennen. NIS2 als möglichen Bezug prüfen (indirekt über
+        Kunden in der Lieferkette).
+      umsetzung: Vertiefung frühestens 2027, nicht in P1 bis P4 eingeplant; Grundzüge mit P1
+      herkunft: 'Hinweis von Meta vom 11.12.2026; Vormerkung bestätigt durch den Product Owner am 12.12.2026; Grundzüge bewusst in P1, Entscheidung Product Owner 19.12.2026 (Prüfbericht Meta zu v1.43)'
   nichtziele: []
   messung:
     rhythmus: Tagesabschluss kurz (eine Zeile Ziel-Stand), Meilenstein ausführlich

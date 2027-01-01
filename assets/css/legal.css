@@ -59,7 +59,9 @@ main.legal {
 
 .mfa-qr {
   display: block;
-  width: min(260px, 100%);
+  /* Der Code hat samt Rand rund 85 Module: 340 px Bildfläche ergeben etwa 4 px je Modul. */
+  box-sizing: border-box;
+  width: min(364px, 100%);
   margin: 20px 0;
   padding: 12px;
   background: #fff;
@@ -70,4 +72,45 @@ main.legal {
   margin: 12px 0 24px;
   overflow-wrap: anywhere;
   color: var(--ink);
+}
+
+/* Seite „Aus der Werkstatt“ (werkstatt.html): Tabelle, Fragen und Einstieg. */
+.werkstatt .lede {
+  margin: -20px 0 10px;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+/* Bis 480 px scrollt nur die Tabelle, nicht die Seite; per Tastatur erreichbar
+   über tabindex="0" am Bereich (WCAG 2.2, 1.4.10 und 2.1.1). */
+.tabellenbereich { margin: 18px 0; }
+
+@media (max-width: 480px) {
+  .tabellenbereich { overflow-x: auto; }
+}
+
+.tabellenbereich:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.werkstatt table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.werkstatt th,
+.werkstatt td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  color: var(--muted);
+}
+
+.werkstatt th { color: var(--ink); }
+
+.werkstatt h3 {
+  margin: 26px 0 6px;
+  font-size: 1.15rem;
 }
