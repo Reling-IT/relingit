@@ -5,6 +5,7 @@ Set-Location -LiteralPath $projectRoot
 $failures = [System.Collections.Generic.List[string]]::new()
 
 . (Join-Path $PSScriptRoot "gemeinsam.ps1")
+. (Join-Path $PSScriptRoot "anhang-auswerten.ps1")
 
 # Diese Dateien bilden die minimale veröffentlichungsfähige Website.
 $requiredFiles = @(
@@ -351,6 +352,20 @@ foreach ($finding in (Test-StoryCompleteness $sourceStoryText "source/fahrt-zum-
 }
 foreach ($finding in (Test-AppendixAnchors $sourceStoryText "source/fahrt-zum-kunden.html")) {
     $failures.Add("Anhang: $finding")
+}
+
+# Anhang, Website und Systemlandschaft gegen eine gemeinsame Faktenliste
+# (docs/ANHANG-PRUEFUNG.md). Bekannte Abweichungen sind bis zur genannten Version
+# nur ein Hinweis, ab dieser Version ein Fehler. Fehlt die Liste, ist das ein Fehler.
+$anhangFaktenDatei = "docs/anhang-fakten.json"
+if (-not (Test-Path -LiteralPath $anhangFaktenDatei -PathType Leaf)) {
+    $failures.Add("Faktenliste für den Anhang fehlt: $anhangFaktenDatei")
+} elseif ($storyVersionMatch.Success) {
+    $anhangFakten = Get-Content -Raw -Encoding utf8 -LiteralPath $anhangFaktenDatei | ConvertFrom-Json
+    $anhangErgebnis = Test-AnhangProjekt $projectRoot $anhangFakten $storyVersionMatch.Groups['version'].Value.Trim()
+    $anhangErgebnis.Hinweise | ForEach-Object { Write-Host "Hinweis: Anhang: $_" }
+    $anhangErgebnis.Fehler | ForEach-Object { $failures.Add("Anhang: $_") }
+    Write-Host "Anhang gegen Faktenliste geprüft: $($anhangErgebnis.Seiten) Dateien, $(@($anhangErgebnis.Fehler).Count) Fehler, $(@($anhangErgebnis.Hinweise).Count) bekannte Abweichung(en)."
 }
 
 # Die freigegebene Rückfallfassung darf niemals hinter dem eindeutigen Eingang

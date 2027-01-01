@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "zweck": "Eine Quelle für die Angaben, in denen Anhang, Buchtext, Website und Systemlandschaft übereinstimmen müssen. Pflege: docs/ANHANG-PRUEFUNG.md. Öffentlich: nur Angaben, die auch im Buch stehen.",
+  "standards": {
+    "abschnitt": "kap-sieben-standards",
+    "abgeglichen_am": "2027-01-01",
+    "abgeglichen_fuer_version": "1.43",
+    "liste": [
+      {
+        "kuerzel": "ADG",
+        "name": "AI Development Governance",
+        "reifegrad": "verbindlich"
+      },
+      {
+        "kuerzel": "AQGS",
+        "name": "Application Quality Gate Standard",
+        "reifegrad": "entwurf"
+      },
+      {
+        "kuerzel": "TDF",
+        "name": "Technical Documentation Framework",
+        "reifegrad": "entwurf"
+      },
+      {
+        "kuerzel": "SEC",
+        "name": "Security-Standard",
+        "reifegrad": "entwurf"
+      },
+      {
+        "kuerzel": "DSG",
+        "name": "DSGVO-Compliance",
+        "reifegrad": "entwurf"
+      },
+      {
+        "kuerzel": "AI",
+        "name": "AI-Act-Compliance",
+        "reifegrad": "entwurf"
+      },
+      {
+        "kuerzel": "LIB",
+        "name": "Bibliothek",
+        "reifegrad": "entwurf"
+      },
+      {
+        "kuerzel": "IAM",
+        "name": "Identity and RBAC",
+        "reifegrad": "entwurf"
+      },
+      {
+        "kuerzel": "REST",
+        "name": "Resilience and Recovery",
+        "reifegrad": "entwurf"
+      },
+      {
+        "kuerzel": "AGT",
+        "name": "KI-Agenten in Apps",
+        "reifegrad": "entwurf"
+      }
+    ]
+  },
+  "fachreports": [
+    "ireport",
+    "qreport",
+    "nreport",
+    "sreport"
+  ],
+  "verbotene_aussagen": [
+    {
+      "id": "standards-alle-entwurf",
+      "muster": "(?i)\\bzehn\\s+(?:\\p{L}+\\s+){0,4}Entw[uü]rf",
+      "ausser": "",
+      "richtig": "ADG ist verbindlich, nur die übrigen neun sind Entwürfe"
+    },
+    {
+      "id": "audit-extractor",
+      "muster": "(?i)Audit-?\\s?Extra[ck]tor",
+      "ausser": "(?i)\\b(ohne|kein\\w*|nicht mehr|eingestellt)\\b",
+      "richtig": "Der Audit-Extractor gehört nicht zur Report-Familie"
+    },
+    {
+      "id": "report-cloud",
+      "muster": "(?i)cloudbasiert|(Report-Familie|areport)\\b.*\\b(in der Cloud|Azure|SharePoint)\\b",
+      "ausser": "(?i)\\b(nicht|nichts|nie|kein\\w*|ohne|statt|weder)\\b",
+      "richtig": "Die Report-Familie läuft im lokalen Netz"
+    },
+    {
+      "id": "areport-verdichtet",
+      "muster": "(?i)\\b(areport|Hub)\\b.*\\bverdichtet\\b|\\bverdichtet\\b.*\\b(areport|Hub)\\b",
+      "ausser": "(?i)\\b(nicht|nichts|nie|kein\\w*|ohne|statt|weder)\\b",
+      "richtig": "areport prüft und führt zusammen, verdichtet aber nichts"
+    },
+    {
+      "id": "lumen-nur-hub",
+      "muster": "(?i)(ausschließlich|nur) (beim|den) Hub\\b",
+      "ausser": "(?i)\\b(Reportdaten|Ablage)\\b",
+      "richtig": "Lumen liest über den Hub und die freigegebene Ablage"
+    },
+    {
+      "id": "lumen-legt-an",
+      "muster": "(?i)\\bLumen\\b.*\\b(erstellt|schreibt|legt)\\b.*\\b(Berichte?|Maßnahmen?)\\b",
+      "ausser": "(?i)\\b(nicht|nichts|nie|kein\\w*|ohne|statt|weder)\\b",
+      "richtig": "Lumen liest und erklärt nur"
+    },
+    {
+      "id": "navis-risiken",
+      "muster": "(?i)\\bNavis\\b.*\\b(bewertet|schätzt|priorisiert)\\b.*\\bRisik",
+      "ausser": "(?i)\\b(nicht|nichts|nie|kein\\w*|ohne|statt|wede|Mockup|Handout)\\b",
+      "richtig": "Navis bewertet keine Risiken"
+    },
+    {
+      "id": "zielbild-erreicht",
+      "muster": "(?i)Zielbild:?\\s+erreicht",
+      "ausser": "(?i)\\b(Dasselbe gilt|nicht|kein\\w*)\\b",
+      "richtig": "Das Zielbild ist ein Ziel, kein erreichter Stand"
+    },
+    {
+      "id": "avkk-bedeutung",
+      "muster": "(?i)AVKK.*wer welche Aufgabe",
+      "ausser": "",
+      "richtig": "AVKK steht für Aufgabe, Verantwortung, Kompetenzen, Konsequenzen"
+    }
+  ],
+  "pflichtaussagen": [
+    {
+      "id": "standards-reifegrad",
+      "abschnitt": "kap-sieben-standards",
+      "muster": "AI Development Governance gilt als verbindliches Basismodell.*neun.*Entw[uü]rf",
+      "richtig": "ADG ist verbindliches Basismodell, die übrigen neun sind Entwürfe"
+    },
+    {
+      "id": "fachreports-namen",
+      "abschnitt": "kap-infos",
+      "muster": "vier spezialisierte Fachreports:.*ireport.*qreport.*nreport.*sreport",
+      "richtig": "die vier Fachreports mit Namen"
+    },
+    {
+      "id": "einordnung-architektur",
+      "abschnitt": "kap-reportfamilie-architektur",
+      "muster": "ältere Arbeitsstände",
+      "richtig": "Hinweis, dass beide Skizzen ältere Arbeitsstände sind"
+    },
+    {
+      "id": "einordnung-architektur-stand",
+      "abschnitt": "kap-reportfamilie-architektur",
+      "muster": "Audit-Extractor",
+      "richtig": "Einordnung, worin die Skizzen vom heutigen Stand abweichen"
+    },
+    {
+      "id": "einordnung-handout",
+      "abschnitt": "kap-handout",
+      "muster": "Zur Einordnung",
+      "richtig": "Einordnung des älteren Handouts"
+    },
+    {
+      "id": "einordnung-mockup",
+      "abschnitt": "kap-sysingboard-architektur",
+      "muster": "Zur Einordnung",
+      "richtig": "Einordnung des Mockups"
+    }
+  ],
+  "bilder": [
+    {
+      "abschnitt": "kap-handout",
+      "titel": "Handout Agentenprojekt 2025",
+      "sha256": "61052b94c13256fcbc9f3ab1f0d5e7f893c348589ba3d2f6469d459b3d996045",
+      "stand": "älterer Stand, Einordnung im Text nötig"
+    },
+    {
+      "abschnitt": "kap-sysingboard-architektur",
+      "titel": "Mockup Sysing-Dashboard",
+      "sha256": "310198a8e6317bdd71fe9059db02ba4703e1a2d5066a6bbf4401cb7c3fa0fbac",
+      "stand": "Mockup, Einordnung im Text nötig"
+    },
+    {
+      "abschnitt": "kap-reportfamilie-architektur",
+      "titel": "Report-Familie, gemeinsame Plattform",
+      "sha256": "bc9049140f3ed18d7eac741868c202621e9b076467fcc290098c21bb63298b36",
+      "stand": "älterer Stand, Einordnung im Text nötig"
+    },
+    {
+      "abschnitt": "kap-reportfamilie-architektur",
+      "titel": "Report-Familie, Zielbild",
+      "sha256": "f70167071fe90716be4d6dec1c3b0cf59039837bbb053ea051d9379e247a1a19",
+      "stand": "älterer Stand, Einordnung im Text nötig"
+    },
+    {
+      "abschnitt": "kap-avkk-quelle",
+      "titel": "ZAVKK-Modell",
+      "sha256": "9a1f582e53b3f2b4209a6eff2b13eb5615f59853621ed5b4ec17a8152cf18301",
+      "stand": "passt zum Text"
+    }
+  ],
+  "urteil": [
+    {
+      "titel": "Anhang: Bilder gegen Text",
+      "pruefpunkt": "jedes Bild im Anhang angesehen; es passt zum Text, oder der Text daneben sagt, worin es veraltet ist"
+    },
+    {
+      "titel": "Anhang: gleiche Aussagen",
+      "pruefpunkt": "Buch, anhang.html und Systemlandschaft (soweit vorhanden) sagen dasselbe über Navis, Lumen, Hub, Fachreports und Standards; neue Angaben stehen in docs/anhang-fakten.json"
+    }
+  ],
+  "bekannte_abweichungen": [
+    {
+      "pruefung": "standards-anzahl",
+      "ort": "anhang.html",
+      "offen_bis": "1.45",
+      "grund": "Seitenbeschreibung nennt noch neun Standards"
+    },
+    {
+      "pruefung": "lumen-nur-hub",
+      "ort": "*",
+      "offen_bis": "1.45",
+      "grund": "Älterer Satz in kap-infos, Wortlaut noch offen"
+    },
+    {
+      "pruefung": "einordnung-architektur-stand",
+      "ort": "*",
+      "offen_bis": "1.45",
+      "grund": "Einordnung wird mit v1.45 ergänzt"
+    },
+    {
+      "pruefung": "einordnung-handout",
+      "ort": "*",
+      "offen_bis": "1.45",
+      "grund": "Einordnung wird mit v1.45 ergänzt"
+    },
+    {
+      "pruefung": "einordnung-mockup",
+      "ort": "*",
+      "offen_bis": "1.45",
+      "grund": "Einordnung wird mit v1.45 ergänzt"
+    }
+  ]
+}
