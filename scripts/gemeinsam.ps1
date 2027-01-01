@@ -15,6 +15,55 @@ function Get-Python3Aufruf {
     return $null
 }
 
+# Sucht den Vermerk „Arbeitsfassung“ dort, wo er den Stand des Buchs angibt: auf
+# dem Deckblatt (div.cover-meta, p.cover-whatsnew) und in der letzten Zeile der
+# Versionshistorie. Buchtext, ältere Zeilen und HTML-Kommentare zählen nicht. In
+# der Historie zählt nur der Vermerk selbst (am Anfang des Eintrags oder als
+# „Arbeitsfassung, nicht veröffentlicht“), nicht eine Erwähnung wie in der Zeile
+# zu v1.43: „Vermerk ‚Arbeitsfassung‘ für die Veröffentlichung entfernt“.
+# Gibt je Treffer Zeile und Ort zurück. Einzige Regel für build-upload.ps1 und
+# publish-release.ps1; ci-check.ps1 prüft sie bewusst nicht, damit Arbeitsstände
+# prüfbar bleiben.
+function Get-ArbeitsfassungFundstellen {
+    param([Parameter(Mandatory)][string]$Pfad)
+    $html = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $Pfad).ProviderPath)
+    # Kommentare gleich lang leeren, damit die Zeilennummern stimmen.
+    $html = [regex]::Replace($html, '(?s)<!--.*?-->', { param($m) $m.Value -replace '[^\r\n]', ' ' })
+    $wortMuster = '(?i)\bArbeitsfassung\b'
+    $stellen = @()
+    foreach ($bereich in @(
+        @{ Ort = "Deckblatt"; Muster = '(?s)<div\s+class="cover-meta">.*?</div>' },
+        @{ Ort = "Deckblatt, Kasten Neu in"; Muster = '(?s)<p\s+class="cover-whatsnew">.*?</p>' }
+    )) {
+        foreach ($treffer in [regex]::Matches($html, $bereich.Muster)) { $stellen += @{ Ort = $bereich.Ort; Start = $treffer.Index; Text = $treffer.Value; Muster = $wortMuster } }
+    }
+    $zeilen = [regex]::Matches($html, '(?s)<tr>\s*<td>(?<v>\d+\.\d+)</td>\s*<td>\d{2}\.\d{2}\.\d{4}</td>.*?</tr>')
+    if ($zeilen.Count -gt 0) {
+        $letzte = $zeilen[$zeilen.Count - 1]
+        $stellen += @{ Ort = "Versionshistorie, Zeile $($letzte.Groups['v'].Value)"; Start = $letzte.Index; Text = $letzte.Value; Muster = '(?i)(?<=<td>\s*)Arbeitsfassung\b|\bArbeitsfassung,\s+nicht\s+veröffentlicht' }
+    }
+    foreach ($stelle in $stellen) {
+        foreach ($wort in [regex]::Matches($stelle.Text, $stelle.Muster)) {
+            $zeile = ([regex]::Matches($html.Substring(0, $stelle.Start + $wort.Index), '\n')).Count + 1
+            [pscustomobject]@{ Zeile = $zeile; Ort = $stelle.Ort }
+        }
+    }
+}
+
+# Bricht bei einer Arbeitsfassung ab; mit -Erlaubt nur Warnung. Gibt zurück, ob
+# das Buch eine Arbeitsfassung ist.
+function Test-Arbeitsfassung {
+    param([Parameter(Mandatory)][string]$Pfad, [switch]$Erlaubt)
+    $fundstellen = @(Get-ArbeitsfassungFundstellen -Pfad $Pfad)
+    if ($fundstellen.Count -eq 0) { return $false }
+    $liste = ($fundstellen | ForEach-Object { "${Pfad}:$($_.Zeile) ($($_.Ort))" }) -join '; '
+    if (-not $Erlaubt) {
+        throw "Paket abgebrochen, das Buch ist noch eine Arbeitsfassung: $liste. Vermerk mit der endgültigen Fassung entfernen; nur für Probeläufe -ArbeitsfassungErlaubt."
+    }
+    Write-Warning "PROBEPAKET, NICHT HOCHLADEN: Das Buch ist noch eine Arbeitsfassung: $liste."
+    return $true
+}
+
 # Einzige Liste der öffentlichen Dateien für FTP-Paket (build-upload.ps1) und
 # lokale Vorschau (vorschau.ps1). Die von scripts/web/build_static_pages.py
 # erzeugten Seiten kommen dazu, sobald buch.html vorhanden ist

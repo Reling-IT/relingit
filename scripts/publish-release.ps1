@@ -11,6 +11,9 @@ param(
     # Wird an build-upload.ps1 weitergegeben: Paket ohne Podcast-MP3, z. B. für
     # Textkorrekturen. Die Live-MP3 bleiben beim Upload unverändert.
     [switch]$OhneAudio,
+    # Nur für Probeläufe, wird an build-upload.ps1 weitergegeben: Paket trotz
+    # des Vermerks „Arbeitsfassung“ im Buch.
+    [switch]$ArbeitsfassungErlaubt,
     # Nur lesende Live-Prüfung nach dem Upload (R87): story_release, Speicher
     # story/current und Webspace gegen den lokalen Stand. Ändert nichts und
     # startet keine Veröffentlichung. Siehe scripts/live-pruefen.ps1.
@@ -80,6 +83,9 @@ if ($latestHistory.Groups['version'].Value -ne $version) {
 if ($latestHistory.Groups['date'].Value -ne $dateMatch.Groups['date'].Value) {
     throw "Deckblatt-Datum und Datum des letzten Historieneintrags widersprechen sich."
 }
+# Vor allen Änderungen prüfen: build-upload.ps1 bricht sonst erst ab, wenn
+# story/current schon ersetzt ist. Die Regel steht in scripts/gemeinsam.ps1.
+$null = Test-Arbeitsfassung -Pfad $sourceHtml -Erlaubt:$ArbeitsfassungErlaubt
 if ($html -match 'fonts\.(?:googleapis|gstatic)\.com') {
     throw "Die neue HTML-Datei enthält einen externen Google-Fonts-Aufruf."
 }
@@ -362,7 +368,7 @@ if ($oldPackages.Count -gt 0) {
 # Nur melden (R49): nichts löschen, nichts verschieben.
 Write-FtpPaketAufbewahrung (Get-FtpPaketAufbewahrung -ArchivOrdner (Join-Path $projectRoot "archive/ftp-packages"))
 
-& "$PSScriptRoot/build-upload.ps1" -Suffix $Suffix -OhneAudio:$OhneAudio
+& "$PSScriptRoot/build-upload.ps1" -Suffix $Suffix -OhneAudio:$OhneAudio -ArbeitsfassungErlaubt:$ArbeitsfassungErlaubt
 
 Write-Host "OK: Version $version vom $displayDate mit $PageCount Seiten veröffentlicht und paketiert."
 
