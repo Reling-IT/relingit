@@ -116,6 +116,7 @@
           <div class="station s2 z2" id="f-mira"><img src="assets/img/landschaft/auto.svg" alt="" width="160" height="140"><span>Mira</span></div>
           <i class="pfad links z1 quer" id="p-tausch"></i>
           <i class="pfad ab s0 l1 bruch" id="p-bruch"></i>
+          <b class="nachricht getauscht" id="haengt">getauscht</b>
           <b class="riss">nicht veröffentlicht</b>
           <i class="pfad rechts z2 a" id="p-lesen"></i>
           <i class="pfad rechts z2 b" id="p-sagen"></i>
@@ -124,11 +125,11 @@
       </div>
       <div class="schritte" id="schritte">
         <ol>
-          <li data-aktiv="dornbach reiner p-tausch" data-marken="dornbach:getauscht board:offen">
+          <li data-aktiv="dornbach reiner p-tausch" data-reise="getauscht f-dornbach f-reiner" data-marken="dornbach:getauscht reiner:getauscht board:offen">
             <h3>Dienstag: Reiner tauscht den Switch</h3>
             <p>Bei Dornbach Fensterbau hängt das neue Gerät im Rack, beschriftet in Reiners Handschrift. Im Sysingboard steht der Punkt noch als offen.</p>
           </li>
-          <li data-aktiv="reiner p-bruch" data-bruch data-marken="dornbach:getauscht reiner:getauscht board:offen">
+          <li data-aktiv="reiner p-bruch" data-bruch data-reise="getauscht f-reiner p-bruch" data-marken="dornbach:getauscht reiner:getauscht board:offen">
             <h3>Dienstag, im Auto: Hier reißt der Weg</h3>
             <p>Reiner trägt den Tausch gleich auf dem Laptop ein. Auf „An Team veröffentlichen“ drückt er nicht. Bei ihm steht es richtig, sonst sieht es niemand.</p>
           </li>
@@ -136,15 +137,15 @@
             <h3>Donnerstag: Das Sysingboard meldet sich</h3>
             <p>Seit heute steht am Projekt „Veröffentlichungsstand prüfen“. Das Board merkt, dass der Stand alt ist. Was fehlt, kann es nicht wissen. Eine Vertretung ist nicht zugeordnet.</p>
           </li>
-          <li data-aktiv="board navis mira p-lesen p-sagen" data-bruch data-marken="dornbach:getauscht reiner:getauscht board:offen navis:offen mira:offen">
+          <li data-aktiv="board navis mira p-lesen p-sagen" data-bruch data-reise="offen f-board f-navis f-mira" data-marken="dornbach:getauscht reiner:getauscht board:offen navis:offen mira:offen">
             <h3>Freitag, kurz nach sieben: Navis liest vor</h3>
             <p>Ein offener Punkt, der Switch. Zuletzt veröffentlicht vor neun Tagen. Beides stimmt, und Navis sagt beides. Dann ruft Insa an, und der Satz mit den neun Tagen geht unter.</p>
           </li>
-          <li data-aktiv="dornbach mira p-vorort" data-bruch data-marken="dornbach:getauscht reiner:getauscht board:offen navis:offen mira:getauscht">
+          <li data-aktiv="dornbach mira p-vorort" data-bruch data-reise="getauscht f-dornbach f-mira" data-marken="dornbach:getauscht reiner:getauscht board:offen navis:offen mira:getauscht">
             <h3>Halb neun: Mira steht mit dem Karton im Flur</h3>
             <p>„Der Switch? Den hat Reiner am Dienstag getauscht“, sagt Jonas Hellwig von der Haustechnik. Die richtige Nachricht kommt an, nur nicht über das System.</p>
           </li>
-          <li data-aktiv="reiner board p-bruch" data-marken="dornbach:getauscht reiner:getauscht board:getauscht mira:getauscht">
+          <li data-aktiv="reiner board p-bruch" data-reise="getauscht p-bruch f-board" data-marken="dornbach:getauscht reiner:getauscht board:getauscht mira:getauscht">
             <h3>Freitagabend: Das Board stimmt wieder</h3>
             <p>Der getauschte Switch ist jetzt für alle zu sehen. Die Vertretung bleibt leer. „Das ist keine Reiner-Frage“, schreibt Petra, „das ist eine Haus-Frage.“</p>
           </li>

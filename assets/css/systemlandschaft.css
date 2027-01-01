@@ -27,6 +27,7 @@
 
 /* Szene: drei Stationsspalten mit Wegen dazwischen, auch auf dem Telefon. */
 .szene {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 3fr);
   align-items: center;
@@ -77,21 +78,24 @@ a.station:hover > span { background: #245f79; }
 .station.gewaehlt > span, .station.aktiv > span { background: var(--gold); color: var(--paper-ink); }
 a.station:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; }
 
-/* Nachricht, die an dieser Station gerade bekannt ist. */
-.station em {
-  position: absolute;
-  top: 4px;
-  right: 50%;
+/* Nachricht: fest an der Station, wo sie bekannt ist, oder unterwegs (.reist). */
+.station em,
+.nachricht {
   padding: 3px 9px;
   border-radius: 12px;
   background: #fff;
   color: #7a3b00;
   font-size: 0.85rem;
   font-style: normal;
-  transform: translateX(50%);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.station em.getauscht { background: #0b5d4f; color: #fff; }
+.station em { position: absolute; top: 4px; right: 50%; transform: translateX(50%); }
+#haengt { z-index: 1; grid-area: 2 / 1; }
+.nachricht.reist { position: absolute; z-index: 2; top: 0; left: 0; box-shadow: 0 0 0 4px rgb(241 184 84 / 85%); }
+.station em.getauscht,
+.nachricht.getauscht { background: #0b5d4f; color: #fff; }
 
 /* Wege: Strich und Spitze, Richtung = Weg der Information. */
 .pfad {
@@ -134,12 +138,13 @@ a.station:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; 
 .riss {
   grid-area: 2 / 2 / 3 / 5;
   justify-self: start;
-  margin-left: -32%;
+  margin-left: -4%;
   padding: 3px 10px;
   border-radius: 6px;
   background: #a3211b;
   color: #fff;
   font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 .legende { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 16px 0 6px; padding: 0; list-style: none; }
@@ -172,6 +177,8 @@ a.station:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; 
 .tasten { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .tasten .button { min-height: 46px; }
 .tasten .button:disabled { visibility: hidden; }
+.abspielen { position: absolute; z-index: 3; top: 10px; left: 50%; min-height: 44px; padding: 0 16px; border: 2px solid #fff; border-radius: 6px; background: var(--night); color: #fff; font: inherit; font-weight: 700; cursor: pointer; transform: translateX(-50%); }
+.abspielen:hover { background: #245f79; }
 .weiterlesen { margin: 16px 0 0; }
 .einordnung { margin-top: 64px; }
 .nachweis { color: #cbd6dd; font-size: 0.95rem; }
@@ -183,13 +190,15 @@ a.station:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; 
 @media (max-width: 560px) {
   .landschaft { padding: 32px 16px 56px; }
   .szene { padding: 16px 8px 18px; background-position: 4% center; }
+  #buehne { padding-top: 44px; }
+  .abspielen { top: 6px; }
   .station { font-size: 0.86rem; }
   .station img { height: 76px; }
   .station.agent img { height: 62px; margin: 7px 0; }
   .station > span { padding: 4px 5px; }
-  .station em { font-size: 0.78rem; }
+  .station em, .nachricht { font-size: 0.78rem; }
   .pfad.ab, .pfad.auf { height: 38px; }
-  .riss { margin-left: -20%; }
+  .riss { margin-left: 0; font-size: 0.84rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -22,7 +22,7 @@ Describe "freigabe-pruefen.ps1" {
                 Copy-Item -LiteralPath (Join-Path $script:RepoRoot "scripts/$skript") -Destination (Join-Path $projekt "scripts/$skript")
             }
             # Platzhalter-JS aus dem Helfer sind kein gültiges JavaScript; für node --check ersetzen.
-            foreach ($js in @("pdf-viewer.js", "story-viewer.js", "handout-viewer.js", "supabase-config.js")) {
+            foreach ($js in @("pdf-viewer.js", "story-viewer.js", "handout-viewer.js", "supabase-config.js", "systemlandschaft.js")) {
                 Write-Utf8Datei (Join-Path $projekt "assets/js/$js") "// Platzhalter für Tests`n"
             }
             Write-Utf8Datei (Join-Path $projekt ".gitignore") "reports/`noutput/`n"
