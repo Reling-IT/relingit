@@ -227,9 +227,10 @@ function Get-OhneCache([string]$Url, [string]$Ziel, [hashtable]$Kopf = @{}) {
     }
 }
 
-# Erkennt die Prüfseite des Hosters am Seitentitel; sie kommt mit Status 200.
+# Erkennt die Prüfseite des Hosters (Regel in scripts/gemeinsam.ps1).
 function Test-HosterPruefseite([string]$Pfad) {
-    return [System.IO.File]::ReadAllText($Pfad) -match '<title>\s*One moment, please'
+    $bytes = [System.IO.File]::ReadAllBytes($Pfad)
+    return Test-HosterPruefseiteBytes $bytes
 }
 
 # Lädt eine Datei vom Webspace, gedrosselt. Eine Prüfseite des Hosters gilt nach

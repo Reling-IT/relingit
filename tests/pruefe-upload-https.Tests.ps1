@@ -13,8 +13,9 @@ Describe "pruefe-upload-https.ps1" {
         function ConvertTo-Bytes([string]$Text) { return , (New-Object System.Text.UTF8Encoding($false)).GetBytes($Text) }
 
         # Webserver: Live.Dateien Pfad -> Bytes, Live.Koepfe Pfad -> Kopfzeilen;
-        # .htaccess 403, alles andere 404.
-        $script:Live = [hashtable]::Synchronized(@{ Dateien = @{}; Koepfe = @{}; Abrufe = [System.Collections.ArrayList]::Synchronized((New-Object System.Collections.ArrayList)) })
+        # .htaccess 403, Live.Umleitung Pfad -> Ziel (302), alles andere 404. Die Abrufe
+        # PruefseiteAb bis PruefseiteBis (ab 1 gezählt) bekommen die Prüfseite des Hosters.
+        $script:Live = [hashtable]::Synchronized(@{ Dateien = @{}; Koepfe = @{}; Umleitung = @{}; PruefseiteAb = 0; PruefseiteBis = 0; Abrufe = [System.Collections.ArrayList]::Synchronized((New-Object System.Collections.ArrayList)) })
         $probe = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
         $probe.Start(); $port = $probe.LocalEndpoint.Port; $probe.Stop()
         $script:Basis = "http://127.0.0.1:$port/relingit"
@@ -30,7 +31,17 @@ Describe "pruefe-upload-https.ps1" {
                 try {
                     $pfad = [uri]::UnescapeDataString($kontext.Request.Url.AbsolutePath) -replace '^/relingit/', ''
                     $null = $Live.Abrufe.Add("$($kontext.Request.HttpMethod) $pfad")
-                    if ($pfad -eq '.htaccess') { $antwort.StatusCode = 403 }
+                    $nr = $Live.Abrufe.Count
+                    if ($Live.PruefseiteAb -gt 0 -and $nr -ge $Live.PruefseiteAb -and $nr -le $Live.PruefseiteBis) {
+                        # Status 200 mit genau den Kopfzeilen, auf die -Wirkung achtet.
+                        $antwort.AddHeader("X-Robots-Tag", "noindex")
+                        $antwort.ContentType = "text/html; charset=utf-8"
+                        [byte[]]$bytes = [System.Text.Encoding]::UTF8.GetBytes("<html><head><title>One moment, please...</title></head></html>")
+                        $antwort.ContentLength64 = $bytes.Length
+                        $antwort.OutputStream.Write($bytes, 0, $bytes.Length)
+                    }
+                    elseif ($Live.Umleitung.ContainsKey($pfad)) { $antwort.Redirect("/relingit/$($Live.Umleitung[$pfad])") }
+                    elseif ($pfad -eq '.htaccess') { $antwort.StatusCode = 403 }
                     elseif (-not $Live.Dateien.ContainsKey($pfad)) { $antwort.StatusCode = 404 }
                     else {
                         if ($Live.Koepfe.ContainsKey($pfad)) { foreach ($k in $Live.Koepfe[$pfad].Keys) { $antwort.AddHeader($k, $Live.Koepfe[$pfad][$k]) } }
@@ -46,19 +57,21 @@ Describe "pruefe-upload-https.ps1" {
         # Vergleichsstand v1.00 in einem kleinen Git-Repository (Blobs mit LF).
         $script:Projekt = Join-Path $TestDrive "projekt"
         New-Item -ItemType Directory -Path $script:Projekt -Force | Out-Null
+        Write-Utf8Datei (Join-Path $script:Projekt ".gitignore") "*.mp3`n"
         Write-Utf8Datei (Join-Path $script:Projekt ".htaccess") "Options -Indexes`n"
+        Write-Utf8Datei (Join-Path $script:Projekt "übersicht.html") "<p>Umlaut im Namen</p>`n"
         Write-Utf8Datei (Join-Path $script:Projekt "index.html") "<p>alt</p>`n"
         Write-Utf8Datei (Join-Path $script:Projekt "gleich.html") "<p>bleibt ä</p>`nZeile 2`n"
         Write-Utf8Datei (Join-Path $script:Projekt "assets/js/app.js") "const fallbackRelease = {`n  version: `"1.00`",`n  date: `"5. September 2026`",`n  pageCount: 64,`n};`n"
         [System.IO.File]::WriteAllBytes((Join-Path $script:Projekt "logo.png"), [byte[]](137, 80, 13, 10, 0, 255))
-        $git = @("-C", $script:Projekt, "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "core.autocrlf=false", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false")
+        $script:Git = @("-C", $script:Projekt, "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "-c", "core.autocrlf=false", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false")
         foreach ($befehl in @(@("init", "-q"), @("add", "-A"), @("commit", "-q", "-m", "Stand"), @("tag", "v1.00"))) {
-            & git @git @befehl 2>&1 | Out-Null
+            & git @script:Git @befehl 2>&1 | Out-Null
             if ($LASTEXITCODE -ne 0) { throw "git $($befehl -join ' ') fehlgeschlagen" }
         }
 
         # Inhalt des Pakets: Text mit CRLF wie aus einem Windows-Arbeitsbaum.
-        # Gegenüber v1.00: index.html und app.js geändert, neu/bild.png und folge.mp3 neu.
+        # Gegenüber v1.00: index.html und app.js geändert, neu/bild.png neu, folge.mp3 nicht in Git.
         function New-Inhalt {
             return [ordered]@{
                 ".htaccess"        = ConvertTo-Bytes "Options -Indexes`r`n# neu`r`n"
@@ -89,7 +102,19 @@ Describe "pruefe-upload-https.ps1" {
             foreach ($name in $Inhalt.Keys) { $dateien[$name] = $Inhalt[$name] }
             $script:Live.Dateien = $dateien
             $script:Live.Koepfe = @{}
+            $script:Live.Umleitung = @{}
+            $script:Live.PruefseiteAb = 0
+            $script:Live.PruefseiteBis = 0
             $script:Live.Abrufe.Clear()
+        }
+        # Seiten und Kopfzeilen, die -Wirkung erwartet.
+        function Add-Wirkung {
+            foreach ($name in @("", "llms.txt", "sitemap.xml", "story/current/fahrt-zum-kunden.html")) { $script:Live.Dateien[$name] = ConvertTo-Bytes "x" }
+            $script:Live.Koepfe = @{
+                "llms.txt"    = @{ "Content-Type" = "text/plain; charset=UTF-8" }
+                "sitemap.xml" = @{ "Content-Type" = "application/xml; charset=utf-8" }
+                "story/current/fahrt-zum-kunden.html" = @{ "X-Robots-Tag" = "noindex" }
+            }
         }
 
         # Start mit -File, damit Exit-Code 2 unverändert ankommt (-Command liefert nur 0/1).
@@ -133,7 +158,7 @@ Describe "pruefe-upload-https.ps1" {
         $script:Live.Dateien["index.html"] = ConvertTo-Bytes "<p>neu ö</p>`nZeile 2`n"
         $e = Invoke-Pruefung (New-Paket $inhalt)
         Assert-Lauf $e 0 "assets/js/app.js=GLEICH;folge.mp3=GLEICH;index.html=GLEICH;neu/bild.png=GLEICH"
-        Assert-Enthaelt $e 'gegenüber v1\.00: 2 neu, 2 geändert'
+        Assert-Enthaelt $e 'gegenüber v1\.00: 1 neu, 2 geändert, 1 nicht in Git geführt'
         Assert-Enthaelt $e '4 Dateien; 2 weitere im Paket nicht geprüft'
         Assert-Enthaelt $e 'Ergebnis: OK, 4 von 4 gleich'
         # Nur GET, jede Datei einmal; Manifest, .htaccess und Unverändertes nie.
@@ -227,12 +252,7 @@ Describe "pruefe-upload-https.ps1" {
         $inhalt = New-Inhalt
         Set-Live $inhalt
         $zip = New-Paket $inhalt
-        foreach ($name in @("", "llms.txt", "sitemap.xml", "story/current/fahrt-zum-kunden.html")) { $script:Live.Dateien[$name] = ConvertTo-Bytes "x" }
-        $script:Live.Koepfe = @{
-            "llms.txt"    = @{ "Content-Type" = "text/plain; charset=UTF-8" }
-            "sitemap.xml" = @{ "Content-Type" = "application/xml; charset=utf-8" }
-            "story/current/fahrt-zum-kunden.html" = @{ "X-Robots-Tag" = "noindex" }
-        }
+        Add-Wirkung
         $e = Invoke-Pruefung $zip @("-Vergleichsstand", "v1.00", "-Wirkung")
         if ($e.ExitCode -ne 0) { throw "Erwartet Exit 0, erhalten $($e.ExitCode).`n$($e.Ausgabe)" }
         Assert-Enthaelt $e 'Wirkung der \.htaccess: OK'
@@ -242,10 +262,119 @@ Describe "pruefe-upload-https.ps1" {
         $e = Invoke-Pruefung $zip @("-Vergleichsstand", "v1.00", "-Wirkung")
         if ($e.ExitCode -ne 1) { throw "Erwartet Exit 1, erhalten $($e.ExitCode).`n$($e.Ausgabe)" }
         Assert-Enthaelt $e 'Wirkung der \.htaccess: 1 Abweichung'
+
+        Add-Wirkung
+        $script:Live.Dateien.Remove("")
+        $e = Invoke-Pruefung $zip @("-Vergleichsstand", "v1.00", "-Wirkung")
+        if ($e.ExitCode -ne 1) { throw "Startseite fehlt: erwartet Exit 1, erhalten $($e.ExitCode).`n$($e.Ausgabe)" }
+        Assert-Enthaelt $e 'Startseite \| HTTP 200 \| HTTP 404 \| ABWEICHUNG'
+        Assert-Enthaelt $e 'Wirkung der \.htaccess: 1 Abweichung'
+    }
+
+    It "Prüfseite des Hosters: einmal wiederholen, danach weiter, Exit 0" {
+        $inhalt = New-Inhalt
+        Set-Live $inhalt
+        $script:Live.PruefseiteAb = 2; $script:Live.PruefseiteBis = 2
+        $e = Invoke-Pruefung (New-Paket $inhalt) @("-Vergleichsstand", "v1.00", "-PruefseitePauseMs", "0")
+        Assert-Lauf $e 0 "assets/js/app.js=GLEICH;folge.mp3=GLEICH;index.html=GLEICH;neu/bild.png=GLEICH"
+        if ($script:Live.Abrufe.Count -ne 5) { throw "Abrufe: $($script:Live.Abrufe -join ', ')" }
+    }
+
+    It "Prüfseite des Hosters bleibt: nicht abrufbar statt Abweichung, keine weiteren Abrufe, Exit 1" {
+        $inhalt = New-Inhalt
+        Set-Live $inhalt
+        Add-Wirkung
+        $script:Live.PruefseiteAb = 2; $script:Live.PruefseiteBis = 99
+        $e = Invoke-Pruefung (New-Paket $inhalt) @("-Vergleichsstand", "v1.00", "-Wirkung", "-PruefseitePauseMs", "0")
+        $gesperrt = "NICHT ABRUFBAR (Prüfseite)"
+        Assert-Lauf $e 1 "assets/js/app.js=$gesperrt;folge.mp3=$gesperrt;index.html=GLEICH;neu/bild.png=$gesperrt"
+        if ($script:Live.Abrufe.Count -ne 3) { throw "Abrufe: $($script:Live.Abrufe -join ', ')" }
+        Assert-Enthaelt $e 'Wirkung der \.htaccess: 5 Abweichung'
+        Assert-Enthaelt $e 'keine Aussage über den Inhalt'
+    }
+
+    It "Prüfseite bei den Wirkungspunkten zählt nie als erfüllt, auch nicht mit noindex und charset" {
+        $inhalt = New-Inhalt
+        $zip = New-Paket $inhalt
+        # Vier Dateien, dann llms.txt (5), sitemap.xml (6), fahrt-zum-kunden.html (7), Startseite (8), .htaccess (9).
+        foreach ($fall in @(@(5, 5), @(7, 3), @(8, 2), @(9, 1))) {
+            Set-Live $inhalt
+            Add-Wirkung
+            $script:Live.PruefseiteAb = $fall[0]; $script:Live.PruefseiteBis = 99
+            $e = Invoke-Pruefung $zip @("-Vergleichsstand", "v1.00", "-Wirkung", "-PruefseitePauseMs", "0")
+            if ($e.ExitCode -ne 1) { throw "Prüfseite ab Abruf $($fall[0]): erwartet Exit 1, erhalten $($e.ExitCode).`n$($e.Ausgabe)" }
+            Assert-Enthaelt $e "Wirkung der \.htaccess: $($fall[1]) Abweichung"
+            $punkte = [regex]::Matches($e.Ausgabe, '\| NICHT ABRUFBAR \(Prüfseite\) \|').Count
+            if ($punkte -ne $fall[1]) { throw "Prüfseite ab Abruf $($fall[0]): $punkte Punkte statt $($fall[1]).`n$($e.Ausgabe)" }
+            if ($script:Live.Abrufe.Count -ne $fall[0] + 1) { throw "Abrufe: $($script:Live.Abrufe -join ', ')" }
+        }
+    }
+
+    It "neuer statt alter Tag: nur nicht in Git geführte Dateien übrig, Exit 2 ohne Abruf" {
+        $inhalt = New-Inhalt
+        Set-Live $inhalt
+        $zip = New-Paket $inhalt
+        # v1.01 entspricht dem Paket, nur die MP3 fehlt dort wie im echten Repository.
+        foreach ($name in $inhalt.Keys) {
+            $ziel = Join-Path $script:Projekt $name
+            New-Item -ItemType Directory -Path (Split-Path -Parent $ziel) -Force | Out-Null
+            [System.IO.File]::WriteAllBytes($ziel, $inhalt[$name])
+        }
+        foreach ($befehl in @(@("-c", "core.autocrlf=input", "add", "-A"), @("commit", "-q", "-m", "Neu"), @("tag", "v1.01"), @("reset", "-q", "--hard", "v1.00"))) {
+            & git @script:Git @befehl 2>&1 | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw "git $($befehl -join ' ') fehlgeschlagen" }
+        }
+        Assert-Abbruch (Invoke-Pruefung $zip @("-Vergleichsstand", "v1.01")) 'Falscher Vergleichsstand\?.*-Liste'
+        # Ein reiner Audio-Upload geht über die feste Liste.
+        $liste = Join-Path $TestDrive "audio.txt"
+        Write-Utf8Datei $liste "folge.mp3`n"
+        Assert-Lauf (Invoke-Pruefung $zip @("-Liste", $liste)) 0 "folge.mp3=GLEICH"
+    }
+
+    It "nennt in der Schlusszeile Dateien, die nur ohne Rückfallwerte gleich sind; story/current ist ausgenommen" {
+        $inhalt = New-Inhalt
+        $inhalt["story/current/fahrt-zum-kunden.html"] = ConvertTo-Bytes "<script>version: `"1.01`"</script>`r`n"
+        Set-Live $inhalt
+        $script:Live.Dateien["assets/js/app.js"] = ConvertTo-Bytes ([System.IO.File]::ReadAllText((Join-Path $script:Projekt "assets/js/app.js")))
+        $zip = New-Paket $inhalt
+        $e = Invoke-Pruefung $zip
+        Assert-Lauf $e 0 "assets/js/app.js=GLEICH OHNE RÜCKFALLWERTE;folge.mp3=GLEICH;index.html=GLEICH;neu/bild.png=GLEICH;story/current/fahrt-zum-kunden.html=GLEICH"
+        Assert-Enthaelt $e '(?m)^- Ergebnis: OK, 5 von 5 gleich, davon 1 nur ohne Rückfallwerte gleich: `assets/js/app\.js`, Upload dieser Dateien prüfen$'
+
+        $script:Live.Dateien["story/current/fahrt-zum-kunden.html"] = ConvertTo-Bytes "<script>version: `"1.00`"</script>`n"
+        $e = Invoke-Pruefung $zip
+        Assert-Lauf $e 1 "assets/js/app.js=GLEICH OHNE RÜCKFALLWERTE;folge.mp3=GLEICH;index.html=GLEICH;neu/bild.png=GLEICH;story/current/fahrt-zum-kunden.html=ABWEICHUNG"
+    }
+
+    It "erkennt unveränderte Dateien mit Umlaut im Namen und zeigt Umleitungen an" {
+        $inhalt = New-Inhalt
+        $inhalt["übersicht.html"] = ConvertTo-Bytes "<p>Umlaut im Namen</p>`r`n"
+        Set-Live $inhalt
+        $script:Live.Umleitung["index.html"] = "anders.html"
+        $script:Live.Dateien["anders.html"] = $inhalt["index.html"]
+        $e = Invoke-Pruefung (New-Paket $inhalt)
+        Assert-Lauf $e 0 "assets/js/app.js=GLEICH;folge.mp3=GLEICH;index.html=GLEICH;neu/bild.png=GLEICH"
+        Assert-Enthaelt $e '\| 200, umgeleitet nach http://127\.0\.0\.1:\d+/relingit/anders\.html \| GLEICH'
+    }
+
+    It "ungültige Parameter: Exit 2 statt einer Abweichung" {
+        $inhalt = New-Inhalt
+        Set-Live $inhalt
+        $zip = New-Paket $inhalt
+        Assert-Abbruch (Invoke-Pruefung $zip @("-Alle", "-Vergleichstand", "v1.00")) 'Unbekannte Angabe: -Vergleichstand v1\.00'
+        Assert-Abbruch (Invoke-Pruefung "" @("-Alle")) 'ZIP fehlt'
+        Assert-Abbruch (Invoke-Pruefung $zip @("-Alle", "-PruefseitePauseMs", "-5")) 'Pausen'
+    }
+
+    It "ruft in der Voreinstellung nicht schneller ab als live-pruefen.ps1" {
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($script:Skript, [ref]$null, [ref]$null)
+        $pause = ($ast.ParamBlock.Parameters | Where-Object { $_.Name.VariablePath.UserPath -eq "PauseMs" }).DefaultValue.Value
+        $live = [regex]::Match([System.IO.File]::ReadAllText((Join-Path $script:RepoRoot "scripts/live-pruefen.ps1")), '\$script:AbrufPauseMs = (\d+)').Groups[1].Value
+        if ("$pause" -ne $live) { throw "Pause $pause ms, live-pruefen.ps1 $live ms" }
     }
 
     It "hat die Vergleichsregeln nur einmal, in gemeinsam.ps1" {
-        foreach ($name in @("ConvertTo-LfBytes", "ConvertTo-ReleaseNeutralBytes", "Get-BytesHash")) {
+        foreach ($name in @("ConvertTo-LfBytes", "ConvertTo-ReleaseNeutralBytes", "Get-BytesHash", "Test-HosterPruefseiteBytes")) {
             $orte = @(Get-ChildItem -LiteralPath (Join-Path $script:RepoRoot "scripts") -Filter "*.ps1" -File |
                 Where-Object { [System.IO.File]::ReadAllText($_.FullName) -match "(?m)^\s*function\s+$name\b" } | ForEach-Object Name)
             if (($orte -join ",") -ne "gemeinsam.ps1") { throw "$name steht in: $($orte -join ', ')" }

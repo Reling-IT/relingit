@@ -108,3 +108,11 @@ function Get-BytesHash {
     finally { $sha.Dispose() }
     return [pscustomobject]@{ Hash = $hash; Groesse = $Bytes.Length }
 }
+
+# Erkennt die Prüfseite des Hosters am Seitentitel; sie kommt mit Status 200 statt des
+# Inhalts. StreamReader bestimmt die Zeichenkodierung wie [System.IO.File]::ReadAllText.
+function Test-HosterPruefseiteBytes([byte[]]$Bytes) {
+    if ($null -eq $Bytes -or $Bytes.Length -eq 0) { return $false }
+    $leser = [System.IO.StreamReader]::new([System.IO.MemoryStream]::new($Bytes))
+    try { return $leser.ReadToEnd() -match '<title>\s*One moment, please' } finally { $leser.Dispose() }
+}
