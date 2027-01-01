@@ -229,6 +229,7 @@ let danach = null; // was nach dem Schließen folgt, zum Beispiel der Sprung in 
 if (imVerlauf()) history.replaceState(null, ''); // neu geladen, während das Fenster offen war
 const abgeschlossen = () => { const f = danach; danach = null; f?.(); };
 const titel = d => d.querySelector('main.landschaft') ? 'Systemlandschaft' : d.querySelector('main h2')?.textContent.trim();
+const decodiert = t => { try { return decodeURIComponent(t); } catch { return t; } };
 function eingerichtet(f) { // nach jedem Laden: ohne Kopf und Fuß der Webseite; false, wenn nicht die erwartete Seite kam
   try {
     const w = f.contentWindow, d = f.contentDocument; if (!d.querySelector('main')) return false;
@@ -239,10 +240,10 @@ function eingerichtet(f) { // nach jedem Laden: ohne Kopf und Fuß der Webseite;
       const l = e.target.closest('a[href]'); if (!l || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const g = l.pathname.match(/\/geschichten\/([\w-]+)\.html$/), selbst = l.origin === location.origin, k = g ? wo(g[1]) : -1;
       if (k >= 0 && (selbst || l.hostname === 'berndmarnau.de')) { e.preventDefault(); if (k !== ort.k) danach = () => zu(g[1]); fenster.close(); } // Geschichten im Ringbuch
-      else if (selbst && (g || l.pathname === w.location.pathname)) { e.preventDefault(); w.location.replace(l.href); } // Anhang und Landschaft im Fenster
+      else if (selbst && (g || l.pathname === w.location.pathname)) { e.preventDefault(); hinweis.querySelector('a').href = l.href; w.location.replace(l.href); } // Anhang und Landschaft im Fenster
       else { l.target = '_blank'; l.rel = 'noopener'; } // alles andere in einem neuen Tab
     });
-    if (w.location.hash) d.querySelector(w.location.hash)?.scrollIntoView();
+    d.getElementById(decodiert(w.location.hash.slice(1)))?.scrollIntoView();
     return true;
   } catch { return false; } // kein Netz: der Browser zeigt seine eigene Fehlerseite
 }
