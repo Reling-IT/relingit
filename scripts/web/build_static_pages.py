@@ -580,7 +580,7 @@ def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
              f"- [Alle Geschichten einzeln]({BASE_URL}geschichten/index.html): Übersicht mit Kurztext ([Repository]({raw}geschichten/index.html))",
              f"- [PDF]({BASE_URL}story/current/geschichte.pdf): Buchfassung zum Herunterladen",
              f"- [Aus der Werkstatt]({BASE_URL}werkstatt.html): Wie eine Geschichte entsteht, von der Idee über den Entwurf mit KI und die Prüfung bis zur Freigabe durch den Autor ([Repository]({raw}werkstatt.html))",
-             f"- [Systemlandschaft]({BASE_URL}systemlandschaft.html): Wer weiß was bei Reling IT, was läuft heute und was ist bis Ende 2027 geplant; dazu der Weg einer Nachricht aus „Die veralteten Daten“ in sechs Schritten ([Repository]({raw}systemlandschaft.html))",
+             f"- [Systemlandschaft]({BASE_URL}systemlandschaft.html): Wer weiß was bei Reling IT, was läuft heute und was ist geplant; dazu der Weg einer Nachricht aus „Die veralteten Daten“ in sechs Schritten ([Repository]({raw}systemlandschaft.html))",
              ""]
     for kind in ("geschichte", "bezug", "anhang"):
         items = [u for u in units if u.kind == kind]
