@@ -68,7 +68,7 @@
     {
       "id": "standards-alle-entwurf",
       "muster": "(?i)\\bzehn\\s+(?:\\p{L}+\\s+){0,4}Entw[uü]rf",
-      "ausser": "",
+      "ausser": "(?i)\\bneun\\b",
       "richtig": "ADG ist verbindlich, nur die übrigen neun sind Entwürfe"
     },
     {
@@ -116,7 +116,7 @@
     {
       "id": "avkk-bedeutung",
       "muster": "(?i)AVKK.*wer welche Aufgabe",
-      "ausser": "",
+      "ausser": "(?i)Konsequenzen",
       "richtig": "AVKK steht für Aufgabe, Verantwortung, Kompetenzen, Konsequenzen"
     }
   ],

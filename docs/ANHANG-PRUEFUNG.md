@@ -23,7 +23,7 @@ flowchart LR
 | `fachreports` | Anzahl auf allen Seiten |
 | `verbotene_aussagen` | Ein Satz, auf den `muster` passt und `ausser` nicht, ist ein Fehler |
 | `pflichtaussagen` | `muster` muss im genannten Abschnitt des Buchs stehen |
-| `bilder` | SHA-256 jedes Bilds im Anhang; ein neues oder geändertes Bild fällt auf, bis es angesehen und eingetragen ist |
+| `bilder` | SHA-256 und Abschnitt jedes Bilds im Anhang, auch direkt eingebetteter SVG-Grafiken; ein neues, vertauschtes oder geändertes Bild fällt auf, bis es angesehen und eingetragen ist |
 | `urteil` | Punkte für die Sichtungsliste (Tor G5) |
 | `bekannte_abweichungen` | Geduldet bis unterhalb von `offen_bis`, ab dieser Version ein Fehler |
 
@@ -45,6 +45,10 @@ flowchart LR
 3. Weicht die Übersicht ab: Faktenliste und Text anpassen. Passt sie: `abgeglichen_am` und `abgeglichen_fuer_version` setzen.
 4. Gemeldete Abweichungen beheben und ihren Eintrag in `bekannte_abweichungen` löschen. `offen_bis` nur mit Entscheidung des Product Owners verschieben.
 5. Neue oder geänderte Bilder ansehen und mit SHA-256 eintragen.
-6. `./scripts/freigabe-pruefen.ps1` ausführen. Die Übersicht wird unter `../uebersicht` gesucht, sonst mit `-Standards <Pfad>` angeben.
+6. Freigabeprüfung mit demselben Pfad ausführen. Ohne `-Standards` wird nur unter `../uebersicht` gesucht; liegt die Übersicht woanders, bleibt G1 offen. Der Pfad gehört deshalb in jeden Auftrag zum Paketbau.
 
-Die Faktenliste ist öffentlich. Sie enthält nur Angaben, die auch im Buch stehen, keine internen Dateinamen, Stände oder Verweise.
+   ```powershell
+   ./scripts/freigabe-pruefen.ps1 -Standards <Pfad>\uebersicht\data\standards.yaml
+   ```
+
+Die Faktenliste ist öffentlich. Sie enthält nur Angaben, die im Buch stehen oder für die nächste Fassung freigegeben sind, keine internen Dateinamen, Stände oder Verweise.

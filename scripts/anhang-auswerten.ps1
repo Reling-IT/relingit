@@ -73,8 +73,9 @@ function Test-AnhangAussagen([string]$Html, [string]$Ort, $Fakten) {
                     New-AnhangBefund "standards-anzahl" $Ort "nennt $wert Standards, richtig sind $($standards.Count): $kurz"
                 }
             }
-            # "KÜRZEL – Name" am Satzanfang muss zur Faktenliste passen.
-            $m = [regex]::Match($satz, '^(?<k>[A-Z]{2,5})\s*[–:-]\s*(?<n>\p{L}.*)$')
+            # "KÜRZEL – Name" am Satzanfang muss zur Faktenliste passen. Ein Bindestrich zählt nur
+            # mit Leerzeichen als Trenner, sonst ist es ein Wort wie "REST-Schnittstellen".
+            $m = [regex]::Match($satz, '^(?<k>[A-Z]{2,5})(?:\s*[–:]\s*|\s+-\s+)(?<n>\p{L}.*)$')
             if ($m.Success) {
                 $standard = $standards | Where-Object kuerzel -ceq $m.Groups['k'].Value | Select-Object -First 1
                 if ($standard -and -not $m.Groups['n'].Value.StartsWith($standard.name, [System.StringComparison]::OrdinalIgnoreCase)) {
@@ -104,7 +105,7 @@ function Test-AnhangBuch([string]$Html, [string]$Ort, $Fakten, [string]$Version)
     $standards = @($Fakten.standards.liste)
     if ($standards.Count -gt 0) {
         $abschnitt = Get-AnhangAbschnitt $Html $Fakten.standards.abschnitt
-        $gefunden = @(Get-AnhangSaetze $abschnitt | ForEach-Object { [regex]::Match($_, '^(?<k>[A-Z]{2,5})\s*[–-]\s*\p{L}') } |
+        $gefunden = @(Get-AnhangSaetze $abschnitt | ForEach-Object { [regex]::Match($_, '^(?<k>[A-Z]{2,5})(?:\s*–\s*|\s+-\s+)\p{L}') } |
             Where-Object Success | ForEach-Object { $_.Groups['k'].Value })
         foreach ($k in $standards.kuerzel) {
             if ($k -cnotin $gefunden) { New-AnhangBefund "standards-liste" $Ort "Standard $k fehlt in #$($Fakten.standards.abschnitt)" }
@@ -123,21 +124,25 @@ function Test-AnhangBuch([string]$Html, [string]$Ort, $Fakten, [string]$Version)
         if ($text -notmatch $regel.muster) { New-AnhangBefund $regel.id $Ort "in #$($regel.abschnitt) fehlt: $($regel.richtig)" }
     }
     # Bilder kann kein Skript verstehen. Es merkt aber, wenn ein Bild neu, geändert oder weg ist.
+    # Verglichen werden Inhalt und Abschnitt, auch bei direkt eingebetteten SVG-Grafiken.
     $bilder = @($Fakten.bilder)
     $imBuch = @()
     $sha = [System.Security.Cryptography.SHA256]::Create()
     try {
-        foreach ($block in [regex]::Matches($Html, '<section\s+class="appendix"[^>]*>[\s\S]*?</section>')) {
+        foreach ($block in [regex]::Matches($Html, '<section\s[^>]*?class="[^"]*\bappendix\b[^"]*"[^>]*>[\s\S]*?</section>')) {
             $id = [regex]::Match($block.Value, '\sid="(?<id>kap-[^"]+)"').Groups['id'].Value
-            foreach ($m in [regex]::Matches($block.Value, '<img\s[^>]*?src="(?:data:image/[a-z+]+;base64,(?<b64>[^"]+)|(?<datei>[^"]+))"')) {
-                if (-not $m.Groups['b64'].Success) {
+            foreach ($m in [regex]::Matches($block.Value, '<img\s[^>]*?src="(?:data:image/[a-z+]+;base64,(?<b64>[^"]+)|(?<datei>[^"]+))"|(?<svg><svg\b[\s\S]*?</svg>)')) {
+                if ($m.Groups['datei'].Success) {
                     New-AnhangBefund "bild-ungeprueft" $Ort "Bild in #$id ist nicht eingebettet ($($m.Groups['datei'].Value)) und kann nicht verglichen werden"
                     continue
                 }
-                $hash = ([System.BitConverter]::ToString($sha.ComputeHash([System.Convert]::FromBase64String($m.Groups['b64'].Value))) -replace '-', '').ToLowerInvariant()
+                $inhalt = if ($m.Groups['svg'].Success) { [System.Text.Encoding]::UTF8.GetBytes($m.Groups['svg'].Value.Replace("`r`n", "`n")) } else { [System.Convert]::FromBase64String($m.Groups['b64'].Value) }
+                $hash = ([System.BitConverter]::ToString($sha.ComputeHash([byte[]]$inhalt)) -replace '-', '').ToLowerInvariant()
                 $imBuch += $hash
                 if ($hash -notin $bilder.sha256) {
                     New-AnhangBefund "bild-ungeprueft" $Ort "Bild in #$id ist neu oder geändert (SHA-256 $hash): gegen den Text ansehen, dann in die Faktenliste eintragen"
+                } elseif ($id -notin @($bilder | Where-Object sha256 -eq $hash).abschnitt) {
+                    New-AnhangBefund "bild-ungeprueft" $Ort "Bild in #$id gehört laut Faktenliste zu #$(@($bilder | Where-Object sha256 -eq $hash).abschnitt -join ', #'): vertauscht oder verschoben"
                 }
             }
         }

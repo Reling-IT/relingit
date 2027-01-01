@@ -38,6 +38,8 @@ Describe "Anhang gegen Faktenliste" {
         @{ satz = "Lumen erstellt Berichte und Maßnahmen."; soll = "lumen-legt-an" }
         @{ satz = "Navis bewertet die Risiken."; soll = "navis-risiken" }
         @{ satz = "Zielbild: erreicht"; soll = "zielbild-erreicht" }
+        @{ satz = "SEC - Secure Coding"; soll = "standards-name" }
+        @{ satz = "AVKK zeigt, wer welche Aufgabe hat."; soll = "avkk-bedeutung" }
     ) {
         param($satz, $soll)
         Assert-Gleich (Get-Schluessel (Test-AnhangAussagen "<p>$satz</p>" "x.html" $script:Fakten)) $soll
@@ -54,6 +56,11 @@ Describe "Anhang gegen Faktenliste" {
         @{ satz = "Im Mockup setzt Navis Prioritäten und schätzt Risiken ein." }
         @{ satz = "Navis schreibt nicht, bewertet keine Risiken." }
         @{ satz = "Navis bewertet weder Risiken noch Termine." }
+        @{ satz = "REST-Schnittstellen liefern die Daten." }
+        @{ satz = "ADG-Regeln gelten für jede Sitzung." }
+        @{ satz = "Neun der zehn Standards sind Entwürfe." }
+        @{ satz = "Von den zehn Standards sind neun Entwürfe." }
+        @{ satz = "AVKK steht für Aufgabe, Verantwortung, Kompetenzen, Konsequenzen und zeigt, wer welche Aufgabe hat." }
     ) {
         param($satz)
         Assert-Gleich (Get-Schluessel (Test-AnhangAussagen "<p>$satz</p>" "x.html" $script:Fakten)) ""
@@ -72,6 +79,26 @@ Describe "Anhang gegen Faktenliste" {
         $neu = $neu.Replace('<span class="term">SEC ', '<span class="term">Sicherheit ')
         $befunde = Get-Schluessel (Test-AnhangBuch $neu "buch" $script:Fakten $script:BuchVersion)
         foreach ($soll in @("bild-ungeprueft", "bild-fehlt", "standards-liste")) { if ($befunde -notmatch $soll) { throw "$soll fehlt: $befunde" } }
+    }
+
+    It "meldet vertauschte Bilder, SVG-Grafiken und Abschnitte mit id vor class" {
+        $b64 = [Convert]::ToBase64String([byte[]](1, 2, 3))
+        $svg = "<svg><path d='M0 0'/></svg>"
+        $hash = { param([byte[]]$b) [Convert]::ToHexString([System.Security.Cryptography.SHA256]::HashData($b)).ToLowerInvariant() }
+        $fakten = [pscustomobject]@{ standards = [pscustomobject]@{ liste = @() }; pflichtaussagen = @(); bilder = @(
+                [pscustomobject]@{ abschnitt = "kap-a"; titel = "A"; sha256 = (& $hash ([byte[]](1, 2, 3))) }
+                [pscustomobject]@{ abschnitt = "kap-b"; titel = "B"; sha256 = (& $hash ([System.Text.Encoding]::UTF8.GetBytes($svg))) }) }
+        $seite = { param($a, $b) "<section id=`"kap-a`" class=`"appendix`">$a</section><section class=`"appendix`" id=`"kap-b`">$b</section>" }
+        $bild = "<img src=`"data:image/png;base64,$b64`">"
+        Assert-Gleich (Get-Schluessel (Test-AnhangBuch (& $seite $bild $svg) "b" $fakten "1.0")) ""
+        Assert-Gleich @(Test-AnhangBuch (& $seite $svg $bild) "b" $fakten "1.0").Count 2
+        Assert-Gleich (Get-Schluessel (Test-AnhangBuch (& $seite $bild "$svg<svg></svg>") "b" $fakten "1.0")) "bild-ungeprueft"
+    }
+
+    It "liest im Abschnitt der Standards zusammengesetzte Wörter nicht als Kürzel" {
+        $neu = $script:Buch -replace '(?s)(<section class="appendix" id="kap-sieben-standards">.*?)(</section>)', '$1<p>KI-Agenten folgen ihnen.</p>$2'
+        if ($neu -ceq $script:Buch) { throw "Satz nicht eingefügt" }
+        if ((Get-Schluessel (Test-AnhangBuch $neu "buch" $script:Fakten $script:BuchVersion)) -match "standards-liste") { throw "KI-Agenten gilt als Kürzel" }
     }
 
     It "verlangt für eine höhere Version einen neuen Abgleich der Standards" {

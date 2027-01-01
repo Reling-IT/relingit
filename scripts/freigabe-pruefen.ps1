@@ -266,7 +266,11 @@ if (-not $anhangFakten) {
 } else {
     . (Join-Path $PSScriptRoot "anhang-auswerten.ps1")
     $abweichung = @(Test-AnhangStandards (Get-Content -Raw -Encoding utf8 -LiteralPath $Standards) $anhangFakten | ForEach-Object Text)
-    $quellStand = if ($gitVorhanden) { (Invoke-Befehl "git" @("-C", (Split-Path -Parent $Standards), "log", "-1", "--format=%h vom %cs")).Ausgabe | Select-Object -First 1 } else { "unbekannt" }
+    $quellStand = "unbekannt, keine Git-Arbeitskopie"
+    if ($gitVorhanden) {
+        $quellLog = Invoke-Befehl "git" @("-C", (Split-Path -Parent $Standards), "log", "-1", "--format=%h vom %cs")
+        if ($quellLog.ExitCode -eq 0) { $quellStand = $quellLog.Ausgabe | Select-Object -First 1 }
+    }
     if ($abweichung.Count -gt 0) {
         Add-Pruefung "G1" "Standards im Anhang" "nicht bestanden" ($abweichung -join "; ")
     } else {
