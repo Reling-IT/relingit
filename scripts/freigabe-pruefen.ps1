@@ -28,6 +28,10 @@ Eingabe:
                     in G6 nicht zutreffend. Ein ZIP wird mit
                     scripts/pruefe-paket.ps1 gegen UPLOAD-MANIFEST.txt geprüft
                     (G6); SHA-256 und Zahl der Einträge stehen im Bericht.
+    -Standards      Übersicht der Standards-Familie (data/standards.yaml) aus der
+                    lokalen Arbeitskopie. Standard: ../uebersicht neben dem
+                    Projektordner. Fehlt sie, bleibt G1 offen, denn die CI kann
+                    diese privaten Repositories nicht lesen (docs/ANHANG-PRUEFUNG.md).
     -OhnePester     Pester-Tests nicht ausführen (G1 dann offen).
     -OhneGh         Pull-Request-Stand nicht mit gh abfragen (Teile von G2
                     und G7 dann offen).
@@ -50,6 +54,7 @@ param(
     [string]$AusgabeOrdner = "",
     [string]$AudioOrdner = "",
     [string]$Paket = "",
+    [string]$Standards = "",
     [switch]$OhnePester,
     [switch]$OhneGh
 )
@@ -244,6 +249,32 @@ if (-not (Test-Path -LiteralPath $ciCheck)) {
     } else {
         $fehlerZeilen = ($ci.Ausgabe | Where-Object { $_ -and $_ -notlike "Hinweis:*" } | Select-Object -First 3) -join "; "
         Add-Pruefung "G1" "ci-check.ps1" "nicht bestanden" "Exit $($ci.ExitCode); $fehlerZeilen"
+    }
+}
+
+# Faktenliste des Anhangs gegen die Standards-Familie. Den Rest des Anhangs prüft ci-check.ps1.
+$anhangFakten = $null
+$anhangFaktenPfad = Join-Path $Projekt "docs/anhang-fakten.json"
+if (Test-Path -LiteralPath $anhangFaktenPfad) { $anhangFakten = Get-Content -Raw -Encoding utf8 -LiteralPath $anhangFaktenPfad | ConvertFrom-Json }
+if (-not $Standards) { $Standards = Join-Path (Split-Path -Parent $Projekt) "uebersicht/data/standards.yaml" }
+if (-not $anhangFakten) {
+    Add-Pruefung "G1" "Standards im Anhang" "nicht bestanden" "docs/anhang-fakten.json fehlt"
+} elseif (@($anhangFakten.standards.liste).Count -eq 0) {
+    Add-Pruefung "G1" "Standards im Anhang" "nicht zutreffend" "Faktenliste nennt keine Standards"
+} elseif (-not (Test-Path -LiteralPath $Standards -PathType Leaf)) {
+    Add-Pruefung "G1" "Standards im Anhang" "offen" "Übersicht der Standards nicht gefunden: $Standards (Schalter -Standards)"
+} else {
+    . (Join-Path $PSScriptRoot "anhang-auswerten.ps1")
+    $abweichung = @(Test-AnhangStandards (Get-Content -Raw -Encoding utf8 -LiteralPath $Standards) $anhangFakten | ForEach-Object Text)
+    $quellStand = "unbekannt, keine Git-Arbeitskopie"
+    if ($gitVorhanden) {
+        $quellLog = Invoke-Befehl "git" @("-C", (Split-Path -Parent $Standards), "log", "-1", "--format=%h vom %cs")
+        if ($quellLog.ExitCode -eq 0) { $quellStand = $quellLog.Ausgabe | Select-Object -First 1 }
+    }
+    if ($abweichung.Count -gt 0) {
+        Add-Pruefung "G1" "Standards im Anhang" "nicht bestanden" ($abweichung -join "; ")
+    } else {
+        Add-Pruefung "G1" "Standards im Anhang" "bestanden" "$(@($anhangFakten.standards.liste).Count) Standards gleich der Übersicht (Stand $quellStand; vorher git pull)"
     }
 }
 
@@ -492,6 +523,8 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
     foreach ($folge in $erwartet.Keys) {
         $inhalt += , @("Podcast-Folge", "$folge (SHA-256 $($erwartet[$folge].Substring(0, 8).ToLowerInvariant())…) ganz angehört; unveränderte Folge (gleiche SHA-256): frühere Sichtung genügt, Version in die Bemerkung")
     }
+    # Was am Anhang Urteil braucht, steht als "urteil" in docs/anhang-fakten.json.
+    foreach ($punkt in @($anhangFakten.urteil | Where-Object { $_ })) { $inhalt += , @($punkt.titel, $punkt.pruefpunkt) }
     $zeilen = [System.Collections.Generic.List[string]]::new()
     $zeilen.Add("# Sichtungsliste v$Version")
     $zeilen.Add("")
@@ -573,6 +606,10 @@ foreach ($tor in @("G3", "G4", "G5")) {
         $sperrgruende += "$tor Sichtung unvollständig ($($s.Nein) Nein, $($s.Leer) leer$unlesbarText)"
     }
 }
+# Auch eine von Hand vorbereitete Sichtungsliste muss die Punkte zum Anhang enthalten.
+$sichtungText = Get-Content -Raw -Encoding utf8 -LiteralPath $sichtungPfad
+$anhangFehlt = @($anhangFakten.urteil | Where-Object { $_ -and $sichtungText -notmatch "(?m)^\|?.*\|\s*G5\s*\|.*$([regex]::Escape($_.titel))" } | ForEach-Object titel)
+if ($anhangFehlt.Count -gt 0) { $sperrgruende += "Sichtungsliste ohne Punkt (Tor G5): $($anhangFehlt -join ', ')" }
 if ($torUnbekannt.Count -gt 0) { $sperrgruende += "Sichtungsliste: Tor nicht erkannt bei $($torUnbekannt -join ', ')" }
 # R68: "nicht zutreffend" für G2 und G7 auf main öffnet G8 nie. Freigegeben wird
 # auf dem Feature-Branch vor dem Merge; ein Lauf auf main ist nur ein Nachweis.

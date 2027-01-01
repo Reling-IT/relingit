@@ -25,6 +25,7 @@ tore:
       - "scripts/ci-check.ps1 endet ohne Fehler"
       - "node --check für alle Dateien unter assets/js"
       - "Pester-Tests unter tests/ ohne Fehlschlag (Invoke-Pester -Path tests)"
+      - "Standards in docs/anhang-fakten.json gleich der Standards-Übersicht (nur lokal, -Standards; ohne Übersicht offen; docs/ANHANG-PRUEFUNG.md)"
     nachweis: "Befehl und Ergebnis im Freigabebericht"
   - id: G2
     name: Kommentare
@@ -65,6 +66,7 @@ tore:
     pruefungen:
       - "Neue Szene vollständig gelesen"
       - "Deckblatt, Hinweis Neu in vX.YY und Versionshistorie inhaltlich stimmig"
+      - "Anhang: Bilder gegen Text und gleiche Aussagen in Buch, Website und Systemlandschaft (Punkte aus docs/anhang-fakten.json; fehlt einer in der Liste, bleibt G8 gesperrt)"
       - "Jede Podcast-Folge ganz angehört; bei gleicher SHA-256 genügt die frühere Sichtung (docs/FREIGABE.md, Abschnitt Sichtung)"
     nachweis: "reports/SICHTUNG-v{version}.md, Abschnitt Inhalt, alle Punkte Ja"
   - id: G6
