@@ -46,6 +46,25 @@ select cron.schedule(
   $$delete from public.feedback_rate_limits where created_at < now() - interval '24 hours'$$
 );
 
+-- Rückmeldungen nach zwölf Monaten löschen (Zusage in datenschutz.html, Abschnitt 3).
+do $$
+declare
+  existing_job bigint;
+begin
+  select jobid into existing_job
+  from cron.job
+  where jobname = 'purge-reader-feedback';
+  if existing_job is not null then
+    perform cron.unschedule(existing_job);
+  end if;
+end;
+$$;
+select cron.schedule(
+  'purge-reader-feedback',
+  '27 3 * * *',
+  $$delete from public.reader_feedback where created_at < now() - interval '12 months'$$
+);
+
 create or replace function public.submit_reader_feedback(
   p_client_hash text,
   p_category text,
