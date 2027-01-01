@@ -1,4 +1,4 @@
-stand: 2026-12-26T14:27+01:00
+stand: 2027-01-01T06:49+01:00
 repo: Reling-IT/relingit
 quelle_queue: 'origin/ops/queue 71cfb3d (Stand 16.11. 06:10, Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert), vorher e94d7c5, vorher 103c0f6, vorher 25506ea, vorher 75c5d53, vorher 750ce73, 02cbacf (Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert); vorher origin/ops/queue 59aac02; vorher origin/ops/queue ab9e873 (vorher 3a99d68, a071da7, f355790, 0f77f9f) (Planer Claude, Cloud-Sitzung, Co-Authored-By und Claude-Session-Link; Commit nicht signiert)'
 hinweis_queue: 'Commit 08ec617 ("x", Konto claude, Signatur verifiziert) traegt weder Co-Authored-By noch Claude-Session-Link. Inhalt unauffaellig und deckungsgleich mit dem Owner-Auftrag vom 06.11.2026; ausgefuehrt auf ausdrueckliche Anweisung des Owners, als Abweichung gemeldet.'
@@ -633,6 +633,7 @@ auftraege:
     status: in_arbeit
     hinweis: 'Stand 22.12.2026: Paket v1.43 aus main edd4db3 (SHA-256 5871730D, pruefe-paket Exit 0), Checkliste reports/UPLOAD-CHECKLISTE-v1.43.md (PR #130, #134); Sichtung 40 von 40, freigabe-pruefen Exit 0, G8 durch den Product Owner am 22.12.2026 per Kommentar in PR #123; main 176fa52 aendert gegenueber edd4db3 keine Paketdatei. Upload Mo 28.12.2026, Puffer bis 31.01.2027. Offen: Upload, Live-Pruefung (R122 Phase B), Tag v1.43 auf edd4db3 (Checkliste Punkte 2 bis 15). Das Paket 92667C01 (f7baa7f) und seine Freigabe (R123) sind seit der Planaenderung vom 18.12. ueberholt. Stand 17.12.2026 und frueher (alles ueberholt): Paket v1.43 aus main f7baa7f neu gebaut (Dezember-Trailer #100; SHA-256 92667C01, pruefe-paket Exit 0, Pester 113/113), Checkliste nachgezogen (#102, #105), Kammerseiten bestaetigt, Sichtung durch den Product Owner ohne Befunde; main d9a7002 aendert gegenueber f7baa7f keine Paketdatei. Upload Mo 21.12., live Di 22.12., Tag v1.43 auf f7baa7f. Stand 14.12.2026: Planaenderung (PR #93): Kammerseiten 18.12., Upload, Live-Pruefung und Tag in KW 52, Richttermin P1 22.12.2026 (Upload 21.12.; sonst ab KW 2 2027 als Richtwert, Puffer bis 31.01.2027; Entscheidung Product Owner 14.12.2026); Paket und Checkliste auf a74dd7d weiter gueltig. Stand 11.12.2026: Upload-Paket v1.43 aus main a74dd7d gebaut (SHA-256 0F7AE0D1, pruefe-paket Exit 0), Checkliste reports/UPLOAD-CHECKLISTE-v1.43.md (1981a0f); Hinweiskarte der Startseite mit #83 und #85 gemergt, FTP-Upload noetig. Offen: Kammerseiten am 15./16.12. neu abrufen, Upload durch den Product Owner am 17.12., Live-Pruefung, Tag v1.43 auf a74dd7d'
     hinweis_2026_12_26: 'main ea65e47 aendert gegenueber edd4db3 keine Paketdatei; Paket 5871730D weiter gueltig, Upload Mo 28.12.2026'
+    hinweis_2027_01_01: 'v1.43 online seit 29.12.2026 (Upload durch den Product Owner), Live-Pruefung bestanden (#154, 2a22e74), Tag v1.43 auf edd4db3 am 31.12.2026. Offen: Aufraeumen auf dem Webspace (Checkliste Schritt 14), Abnahme M-1 durch den Product Owner'
   - id: R118
     status: erledigt
     ende: 2026-12-17
@@ -690,8 +691,10 @@ auftraege:
     pr: https://github.com/Reling-IT/relingit/pull/63
     hinweis: 'PR #63 gemergt am 02.12.2026 (Merge-Commit 7d766b4, laut GitHub); Status am 04.12.2026 nachgezogen (R112-BERICHT.md)'
   - id: R122
-    status: bereit
+    status: erledigt
+    ende: 2026-12-31
     hinweis: 'Stand 22.12.2026 (laut Sitzung vom 22.12.2026, Bericht folgt im Tagesbericht): Rueckfallweg v1.40 vor dem Upload nachgeprueft (Sicherung 10 von 10, live-pruefen Exit 0); Pruefskript fuer Phase B lokal erprobt (64 von 64 in der Gegenprobe), Aufnahme ins Repository nach dem Upload (Entscheidung Product Owner 22.12.2026). Phase A erledigt 18.12.2026 (reports/RUECKFALL-v1.40.md, PR #115, 3cd405c): 10 Live-Dateien gleich Tag v1.40, live-pruefen Exit 0. Phase B nach dem Upload auf Zuruf des Product Owners, gegen das Manifest des neuen Pakets (Planaenderung 18.12.: Podcastfolgen in v1.43, PR #117 und #118).'
+    hinweis_2027_01_01: 'Phase B bestanden am 31.12.2026: 64 von 64 Dateien gleich (reports/R09-NACHPRUEFUNG-v1.43.md, #154)'
   - id: R123
     status: erledigt
     ende: 2026-12-18
@@ -721,13 +724,17 @@ auftraege:
     pr: https://github.com/Reling-IT/relingit/pull/146
     hinweis: 'gemergt nach Freigabe des Product Owners im Chat (5a35141); scripts/merge-pruefen.ps1 auf main; Bericht im TAGESBERICHT-2026-12-26.md'
   - id: R81
-    status: in_arbeit
+    status: erledigt
+    ende: 2026-12-31
     pr: https://github.com/Reling-IT/relingit/pull/140
     hinweis: 'Entwurf A bestaetigt (Product Owner, 26.12.2026), im Entwurf #140 umgesetzt; Merge nach dem Upload v1.43'
+    hinweis_2027_01_01: '#140 (3784056) und #159 (b6765fe) gemergt nach Freigabe des Product Owners'
   - id: R82
-    status: in_arbeit
+    status: erledigt
+    ende: 2026-12-31
     branch: lesefassung-abschnittsanzeige
     hinweis: 'Behebung fertig (Head f1e2b84), Zweitpruefung ohne Muss und Soll; PR nach dem Upload v1.43 (Paketdateien)'
+    hinweis_2027_01_01: '#157 (af86104) gemergt nach Freigabe des Product Owners'
   - id: R83
     status: geplant
     hinweis: 'nachgetragen am 22.12.2026 aus queue/INDEX.yaml (ops/queue 854c47f): Hinweis an bmarnau-standards/uebersicht: dort noch sieben Standards (Buch nennt neun)'
@@ -827,6 +834,8 @@ planung_v140:
   lage_fuer_planer: 'reports/BERICHT-FUER-PLANER-2026-11-16.md (07:20, ersetzt LAGE-FUER-PLANER-2026-11-16.md)'
   pilot_nachtrag: 'Entscheidung Product Owner 16.11.: Zeile Entscheidung in docs/PILOT.md als Commit in #40, erst nach Sichtung von #40'
 leerlauf_ende:
+  - zeit: 2027-01-01T06:49+01:00
+    hinweis: 'Planung KW 1 bis KW 8 als Vorschlag (wochenziele/2027-KW01.yaml bis 2027-KW08.yaml, Zweig planung-kw01-kw08); offene PRs auf main: #109; #103 ohne Zusammenfuehren geschlossen; v1.45 (P2 Unterwegs) wartet auf die Handy-App, Upload-Termin wird am 03.01.2027 festgelegt'
   - zeit: 2026-12-26T13:48+01:00
     hinweis: 'Tagesabschluss 26.12.; #141 bis #151 nach Einzelfreigabe gemergt; wartet auf den Upload v1.43 am 28.12.: #103, #109, #140 und zwei fertige Zweige. Tagesbericht reports/TAGESBERICHT-2026-12-26.md'
   - zeit: 2026-12-14T07:50+01:00
