@@ -83,7 +83,7 @@ bleiben. Den Wiederherstellungszugang zur Authenticator-App sicher verwahren.
 3. Mit Supabase Vertrags- und Übermittlungsgrundlagen prüfen und, soweit erforderlich, einen Auftragsverarbeitungsvertrag abschließen.
 4. Prüfen, dass der Löschauftrag `purge-reader-feedback` aus `supabase/setup.sql` aktiv ist (täglich, löscht Rückmeldungen nach zwölf Monaten).
 5. Vor dem Livegang die Texte fachanwaltlich oder durch einen Datenschutzbeauftragten prüfen lassen.
-6. Für DomainFactory den Vertrag zur Auftragsverarbeitung prüfen bzw. abschließen. Apache- und Error-Logs werden im cPanel-Webhosting grundsätzlich nach 14 Tagen gelöscht. Für die standardmäßig aktiven Werkzeuge AWStats und Webalizer ebenfalls eine automatische Löschung der Rohdaten und Statistiken nach 14 Tagen einrichten.
+6. Für DomainFactory den Vertrag zur Auftragsverarbeitung prüfen bzw. abschließen. In cPanel die Löschung oder Abschaltung der Zugriffsprotokolle sowie der Statistiken von AWStats und Webalizer einrichten, weil `datenschutz.html` ihre Löschung zusagt.
 
 ## F. Cookies
 

@@ -27,9 +27,13 @@ begin
     raise exception 'automatic rate-limit cleanup job is missing';
   end if;
   if not exists (
-    select 1 from cron.job where jobname = 'purge-reader-feedback'
+    select 1 from cron.job
+    where jobname = 'purge-reader-feedback'
+      and active
+      and schedule = '27 3 * * *'
+      and command = $job$delete from public.reader_feedback where created_at < now() - interval '12 months'$job$
   ) then
-    raise exception 'automatic reader feedback cleanup job is missing';
+    raise exception 'automatic reader feedback cleanup job is missing, inactive or changed';
   end if;
 end;
 $$;
