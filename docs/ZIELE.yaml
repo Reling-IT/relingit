@@ -13,7 +13,8 @@
 # schon für P3). Wird G-K2 nicht rechtzeitig vor P4 abgenommen, verschiebt sich P4.
 # Wochenbelegung KW 1 bis KW 8 2027 (Vorschlag der KI, 01.01.2027): wochenziele/2027-KW01.yaml bis
 # 2027-KW08.yaml. Nachgezogen am 01.01.2027: Name und Stand P2, Nachweis N2-K1; nach
-# Entscheidung des Product Owners vom 01.01.2027: P1 und N1-K2 erfuellt, N3-K1 neu gefasst, Umfang P3, G-K2 vor P4.
+# Entscheidung des Product Owners vom 01.01.2027: P1 und N1-K2 erfuellt, N3-K1 neu gefasst, Umfang P3, G-K2 vor P4,
+# G-K1b als Kriterium N2-K4.
 # Freigabe-Fassung (Entscheidung Product Owner 11.12.2026): jedes Kriterium hat einen Beleg oder
 # eine Abnahme und einen Richttermin (termin am Kriterium ist eine Projekterweiterung wie stand und
 # nachweis). Der Zielrahmen gilt mit dem Merge nach Freigabe des Product Owners je Head.
@@ -97,7 +98,13 @@ zielrahmen:
           beleg: Abnahmevermerk G-K2
           abnahme: Product Owner (G-K2)
           termin: '2027-02-14'  # Ziel, spätestens 2027-03-25 (Entscheidung Product Owner 01.01.2027): gut zwei Wochen vor P4 am 2027-04-11 und vor den Osterfeiertagen. G-K2 ist seit 01.01.2027 Bedingung für P4, nicht für P3; vorher 2027-02-14 als zwei Wochen vor P3 (Entscheidung Product Owner 11.12.2026)
-          # G-K1b (Abnahme Sprint S2) ist für KW 4 2027 vorgeschlagen; als eigenes Kriterium erst nach Entscheidung des Product Owners.
+        - kennung: N2-K4
+          kriterium: Sprint S2 (Lumen-Panel mit Fixtures) ist vom Product Owner über Gate G-K1b abgenommen.
+          beleg: Testfragen-Lauf, Browserlauf, Zweitprüfung, Abnahmevermerk
+          abnahme: Product Owner (G-K1b)
+          stand: offen
+          herkunft: Entscheidung Product Owner 01.01.2027
+          termin: '2027-01-31'  # Entscheidung Product Owner 01.01.2027; liegt zeitlich vor G-K2 (N2-K3)
     - name: Barrierefreiheit Podcast
       nutzen: Zu jeder Podcast-Folge gibt es eine Textfassung (WCAG 1.2.1).
       kriterien:

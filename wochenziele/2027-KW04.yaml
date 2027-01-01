@@ -17,11 +17,11 @@ abnahme: >-
   Abrufdatum im internen Repository; Transkripte zu Nora I redaktionell geprüft
   (Terminvorschlag).
 zielbezug:
-  kennung: N2-K3
-  text: Gate G-K2 ist vom Product Owner abgenommen
-  fundstelle: docs/ZIELE.yaml, zielrahmen.nebenziele[1].kriterien[2]
+  kennung: N2-K4
+  text: Sprint S2 ist vom Product Owner über Gate G-K1b abgenommen
+  fundstelle: docs/ZIELE.yaml, zielrahmen.nebenziele[1].kriterien[3]
   commit: 4add546
-  weitere: [M-3, N3-K1, N3-K2]
+  weitere: [N2-K3, M-3, N3-K1, N3-K2]
 arbeit:
   - was: 'S2 Zweitprüfung, Abnahme vorbereiten'
     wer: KI

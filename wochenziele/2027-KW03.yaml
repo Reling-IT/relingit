@@ -21,7 +21,7 @@ zielbezug:
   text: Dritte Veröffentlichung nach v1.40 (P3)
   fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[2]
   commit: 4add546
-  weitere: [N2-K3]
+  weitere: [N2-K3, N2-K4]
 arbeit:
   - was: 'Geschichte einbauen, Zweitprüfung'
     wer: KI
