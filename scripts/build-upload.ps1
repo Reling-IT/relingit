@@ -18,7 +18,8 @@ Set-Location -LiteralPath $projectRoot
 # Eine Arbeitsfassung wird nicht paketiert (Befund S2 aus dem Probelauf v1.45).
 . (Join-Path $PSScriptRoot "gemeinsam.ps1")
 $istArbeitsfassung = Test-Arbeitsfassung -Pfad "story/current/fahrt-zum-kunden.html" -Erlaubt:$ArbeitsfassungErlaubt
-if (Test-ArbeitsfassungPdf -Pfad "story/current/geschichte.pdf" -Erlaubt:$ArbeitsfassungErlaubt) { $istArbeitsfassung = $true }
+$pdfVermerk = Test-ArbeitsfassungPdf -Pfad "story/current/geschichte.pdf" -Erlaubt:$ArbeitsfassungErlaubt
+if ($pdfVermerk) { $istArbeitsfassung = $true }
 
 # Ohne erfolgreiche Qualitäts- und Metadatenprüfung wird kein Paket gebaut.
 & "$PSScriptRoot/ci-check.ps1"
@@ -115,6 +116,7 @@ $manifestLines = @(
     "Erstellt: $([datetime]::Now.ToString('yyyy-MM-dd HH:mm:ss zzz'))"
 )
 if ($istArbeitsfassung) { $manifestLines += "Arbeitsfassung: Probepaket, nicht hochladen." }
+if ($null -eq $pdfVermerk) { $manifestLines += "PDF-Deckblatt: nicht lesbar, Vermerk Arbeitsfassung nicht geprüft." }
 if ($OhneAudio) {
     $manifestLines += "Ohne Audio: Die Podcast-MP3 sind nicht enthalten, die Live-Dateien unter assets/audio bleiben unverändert."
 }
@@ -166,5 +168,6 @@ $zipHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash
 Write-Host "OK: geprüftes Upload-Paket erstellt: $zipPath"
 Write-Host "OK: $($publicFiles.Count) aktuelle Quelldateien bytegenau im ZIP bestätigt."
 if ($istArbeitsfassung) { Write-Warning "PROBEPAKET, NICHT HOCHLADEN (Arbeitsfassung)." }
+if ($null -eq $pdfVermerk) { Write-Warning "PDF-Deckblatt nicht geprüft: Tor G6 bleibt damit offen. pdftotext (Poppler) bereitstellen und das Paket neu bauen." }
 if ($OhneAudio) { Write-Host "Hinweis: Paket ohne Podcast-MP3 (-OhneAudio). Beim Upload die Live-MP3 nicht löschen." }
 Write-Host "SHA-256 des ZIP: $zipHash"

@@ -26,9 +26,8 @@ function ConvertTo-Lesetext([string]$Html) {
 # Sucht den Vermerk „Arbeitsfassung“ dort, wo er den Stand des Buchs angibt: auf
 # dem Deckblatt (section.cover, sonst div.cover-meta; p.cover-whatsnew) und in der letzten Zeile der
 # Versionshistorie. Buchtext, ältere Zeilen und HTML-Kommentare zählen nicht. In
-# der Historie zählt nur der Vermerk selbst: am Anfang des Eintrags oder als
-# „Arbeitsfassung, nicht veröffentlicht“, aber nicht in Anführungszeichen wie in
-# der Zeile zu v1.43 („Vermerk ‚Arbeitsfassung‘ … entfernt“). Im Zweifel bricht
+# der Historie zählt jede Nennung, außer in Anführungszeichen wie in der Zeile
+# zu v1.43 („Vermerk ‚Arbeitsfassung‘ … entfernt“). Im Zweifel bricht
 # die Regel lieber laut ab. Gibt je Stelle Zeile und Ort zurück. Einzige Regel
 # für build-upload.ps1 und publish-release.ps1; ci-check.ps1 prüft sie bewusst
 # nicht, damit Arbeitsstände prüfbar bleiben.
@@ -51,7 +50,7 @@ function Get-ArbeitsfassungFundstellen {
         $letzte = $zeilen[$zeilen.Count - 1]
         # U+201E, U+201A und " vor dem Wort: Erwähnung in Anführungszeichen.
         $stellen += @{ Ort = "Versionshistorie, Zeile $($letzte.Groups['v'].Value)"; Start = $letzte.Groups['t'].Index; Text = $letzte.Groups['t'].Value
-            Muster = '(?i)^(?:Interne )?Arbeitsfassung\b|(?<![\u201E\u201A"])\bArbeitsfassung\b ?[,(.:\u2013-]? ?\(?nicht veröffentlicht' }
+            Muster = '(?i)(?<![\u201E\u201A"])\bArbeitsfassung\b' }
     }
     foreach ($stelle in $stellen) {
         if ((ConvertTo-Lesetext $stelle.Text) -notmatch $stelle.Muster) { continue }
@@ -81,7 +80,8 @@ function Test-Arbeitsfassung {
 
 # Prüft das Deckblatt der PDF: Die Versionsnummer bleibt beim Fertigstellen
 # gleich, eine nicht neu erzeugte PDF fiele sonst nicht auf. Ohne lesbare Seite
-# (pdftotext fehlt) gibt es nur einen Hinweis.
+# (pdftotext fehlt) gibt es eine Warnung und $null statt $false; build-upload.ps1
+# vermerkt das im Manifest, freigabe-pruefen.ps1 lässt G6 dann offen.
 function Test-ArbeitsfassungPdf {
     param([Parameter(Mandatory)][string]$Pfad, [string]$Anzeige = $Pfad, [switch]$Erlaubt)
     $pdfToText = Get-Command pdftotext -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -97,7 +97,7 @@ function Test-ArbeitsfassungPdf {
     }
     if ($exit -ne 0) {
         Write-Warning "Deckblatt von $Anzeige nicht lesbar (pdftotext fehlt oder meldet einen Fehler). Bitte von Hand prüfen, dass dort nicht 'Arbeitsfassung' steht."
-        return $false
+        return $null
     }
     if (($text -replace '\u00AD', '') -notmatch '(?i)\bArbeitsfassung\b') { return $false }
     Write-ArbeitsfassungMeldung -Liste "$Anzeige, Seite 1 (Deckblatt der PDF)" -Erlaubt:$Erlaubt

@@ -324,6 +324,7 @@ if ($paketPfad -and (Test-Path -LiteralPath $paketPfad -PathType Container)) {
 $paketName = if ($paketPfad) { Split-Path -Leaf $paketPfad } else { "" }
 $paketOhneAudio = $false
 $paketArbeitsfassung = $false
+$paketPdfUngeprueft = $false
 $paketMp3 = @()
 if ($paketPfad) {
     # Inhalt lesen: Dateiliste und UPLOAD-MANIFEST.txt, aus ZIP oder Ordner.
@@ -350,6 +351,8 @@ if ($paketPfad) {
     $paketOhneAudio = ($paketName -match '-ohne-audio(\.zip)?$') -or ($manifest -match '(?m)^Ohne Audio:')
     # Probepaket aus build-upload.ps1 -ArbeitsfassungErlaubt: nie freigeben.
     $paketArbeitsfassung = ($paketName -match '-arbeitsfassung(-|\.zip$|$)') -or ($manifest -match '(?m)^Arbeitsfassung:')
+    # build-upload.ps1 konnte das Deckblatt der PDF nicht lesen.
+    $paketPdfUngeprueft = $manifest -match '(?m)^PDF-Deckblatt:'
 }
 
 # Upload-Paket gegen UPLOAD-MANIFEST.txt (R68): scripts/pruefe-paket.ps1 liest das ZIP
@@ -372,6 +375,8 @@ if (-not $paketPfad) {
     $paketKennung = "$paketName, SHA-256 $zipHash, $eintraegeZahl Einträge"
     if ($paketArbeitsfassung) {
         Add-Pruefung "G6" "Upload-Paket gegen Manifest" "nicht bestanden" "${paketKennung}; Probepaket einer Arbeitsfassung, nicht hochladen$paketOrdnerHinweis"
+    } elseif ($pp.ExitCode -eq 0 -and $paketPdfUngeprueft) {
+        Add-Pruefung "G6" "Upload-Paket gegen Manifest" "offen" "${paketKennung}; Deckblatt der PDF beim Bauen nicht lesbar, Vermerk 'Arbeitsfassung' ungeprüft; mit pdftotext neu bauen$paketOrdnerHinweis"
     } elseif ($pp.ExitCode -eq 0) {
         Add-Pruefung "G6" "Upload-Paket gegen Manifest" "bestanden" "${paketKennung}; jede Datei gleich UPLOAD-MANIFEST.txt (pruefe-paket.ps1 Exit 0)$paketOrdnerHinweis"
     } else {

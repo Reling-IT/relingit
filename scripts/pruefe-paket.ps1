@@ -14,7 +14,8 @@ Nur lesend:
 
 Manifest (Format aus build-upload.ps1):
     Kopfzeilen "Version: ...", "Veröffentlichungsdatum: ...", "Erstellt: ...",
-    optional "Arbeitsfassung: ..." (Probepaket, nicht hochladen) und
+    optional "Arbeitsfassung: ..." (Probepaket, nicht hochladen),
+    "PDF-Deckblatt: ..." (Vermerk nicht geprüft) und
     "Ohne Audio: ...", danach je Nutzdatei eine Zeile
     "<SHA-256 groß>  <Pfad mit />". UPLOAD-MANIFEST.txt selbst steht nicht
     im Manifest.
@@ -149,7 +150,7 @@ if ($eintraege.Contains($manifestName)) {
             $soll[$treffer.Groups['name'].Value.Trim().Replace('\', '/')] = $treffer.Groups['hash'].Value.ToUpperInvariant()
             continue
         }
-        $kopfTreffer = [regex]::Match($zeile, '^(?<feld>Version|Veröffentlichungsdatum|Erstellt|Arbeitsfassung|Ohne Audio): (?<wert>.+)$')
+        $kopfTreffer = [regex]::Match($zeile, '^(?<feld>Version|Veröffentlichungsdatum|Erstellt|Arbeitsfassung|PDF-Deckblatt|Ohne Audio): (?<wert>.+)$')
         if ($kopfTreffer.Success) { $kopf[$kopfTreffer.Groups['feld'].Value] = $kopfTreffer.Groups['wert'].Value.Trim() }
     }
     if ($soll.Count -eq 0) { $abweichungen.Add("$manifestName enthält keine Prüfsummen") }

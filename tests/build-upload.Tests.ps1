@@ -88,6 +88,8 @@ Describe "Paketbau bei einer Arbeitsfassung" {
         @{ Fall = "Kasten Neu in"; Kennung = "neu"; Alt = "</span>Testfassung."; Neu = "</span>Arbeitsfassung: neue Kapitel."; Ort = "Deckblatt, Kasten" },
         @{ Fall = "aktuelle Zeile der Historie"; Kennung = "historie"; Alt = "<td>Zweite Testfassung</td>"; Neu = "<td>Arbeitsfassung, nicht veröffentlicht.</td>"; Ort = "Versionshistorie, Zeile 1\.02" },
         @{ Fall = "Vermerk mitten in der aktuellen Zeile"; Kennung = "mitten"; Alt = "<td>Zweite Testfassung</td>"; Neu = "<td>Zweite Testfassung (Arbeitsfassung, nicht veröffentlicht).</td>"; Ort = "Versionshistorie, Zeile 1\.02" },
+        @{ Fall = "Vermerk in Klammern am Ende"; Kennung = "klammer"; Alt = "<td>Zweite Testfassung</td>"; Neu = "<td>Zweite Testfassung (Arbeitsfassung).</td>"; Ort = "Versionshistorie, Zeile 1\.02" },
+        @{ Fall = "andere Wortstellung"; Kennung = "stellung"; Alt = "<td>Zweite Testfassung</td>"; Neu = "<td>Nicht veröffentlichte Arbeitsfassung.</td>"; Ort = "Versionshistorie, Zeile 1\.02" },
         @{ Fall = "Deckblatt außerhalb von cover-meta, mit Trennstelle"; Kennung = "trennstelle"; Alt = "</div></section>"; Neu = "</div><p>Arbeits&shy;fassung</p></section>"; Ort = "Deckblatt" },
         @{ Fall = "Historie mit Auszeichnung und Entities"; Kennung = "auszeichnung"; Alt = "<td>Zweite Testfassung</td>"; Neu = "<td class=`"x`">Neu. <strong>Arbeitsfassung</strong>, nicht&nbsp;ver&ouml;ffentlicht.</td>"; Ort = "Versionshistorie, Zeile 1\.02" }
     ) {
@@ -163,6 +165,15 @@ Describe "Paketbau bei einer Arbeitsfassung" {
 
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript $Skript -Argumente @("-OhneAudio", "-ArbeitsfassungErlaubt")
         Assert-Enthaelt $ergebnis "OK: geprüftes Upload-Paket erstellt: .*-arbeitsfassung-ohne-audio\.zip"
+    }
+
+    It "vermerkt im Manifest, wenn das Deckblatt der PDF nicht lesbar ist" {
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-unlesbar"
+        foreach ($relativ in @("source/Die-Fahrt-zum-Kunden.pdf", "story/current/geschichte.pdf")) { Write-Utf8Datei (Join-Path $projekt $relativ) "%PDF-1.4 unlesbar`n" }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1" -Argumente @("-OhneAudio")
+        Assert-Erfolg $ergebnis "PDF-Deckblatt nicht geprüft: Tor G6 bleibt damit offen"
+        $manifest = Get-ChildItem -LiteralPath (Join-Path $projekt "output/ftp") -Recurse -Filter "UPLOAD-MANIFEST.txt" | Get-Content -Raw -Encoding utf8
+        if ($manifest -notmatch '(?m)^PDF-Deckblatt: nicht lesbar') { throw "Manifest ohne Hinweis 'PDF-Deckblatt:'.`n$manifest" }
     }
 }
 
