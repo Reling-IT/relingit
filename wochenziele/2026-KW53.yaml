@@ -67,6 +67,7 @@ rueckblick:                       # Entwurf der KI vom 01.01.2027; der Wochensta
   belege:
     - "Upload v1.43 am Di 29.12.2026 durch den Product Owner (geplant Mo 28.12.), reports/UPLOAD-CHECKLISTE-v1.43.md auf ops/reports"
     - "PR #154 Live-Prüfung v1.43 bestanden am 31.12.2026 (ops/reports 2a22e74)"
+    - "Sichtung live am 31.12.2026 durch den Product Owner bestätigt (Startseite, PDF, Lesefassung, eine Einzelseite, Podcast); übrige Punkte aus Checkliste Schritt 13 nicht einzeln abgefragt"
     - "Tag v1.43 auf edd4db3, gesetzt am 31.12.2026"
     - "PR #140, #155 bis #160: Website-Punkte für v1.45 auf main (4beda6d)"
   beitrag_zum_ziel: >-

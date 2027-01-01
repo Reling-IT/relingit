@@ -14,7 +14,8 @@ wochenziel: >-
   geprüft und der Betriebsweg (R119) ist entscheidungsreif.
 abnahme: >-
   Prüfbericht S3 ohne Muss-Befund; Entscheidungsvorlage R119 beim Product Owner; am Mo
-  01.02. ist geprüft, ob P3 bis 28.02. hält, und getrennt davon, ob G-K2 bis 14.02. erreichbar ist.
+  01.02. ist geprüft, ob P3 bis 28.02. hält, und getrennt davon, ob G-K2 bis 14.02. erreichbar ist;
+  Transkripte zu Nora I online und verlinkt (Terminvorschlag, Frist N3-K1: 14.02.).
 zielbezug:
   kennung: N2-K3
   text: Gate G-K2 ist vom Product Owner abgenommen
@@ -22,16 +23,23 @@ zielbezug:
   commit: 4add546
   weitere: [M-3, M-4, N3-K1, N3-K2]
 arbeit:
-  - 'S3 Sicherheits- und Datenschutzprüfung'
-  - 'R119 Entscheidungsvorlage'
-  - 'P3: Texte nach Zweitprüfung nachziehen'
-  - 'Transkripte auf die Website bringen (kleiner Upload), falls entschieden'
+  - was: 'S3 Sicherheits- und Datenschutzprüfung'
+    wer: KI
+  - was: 'R119 Entscheidungsvorlage'
+    wer: KI
+  - was: 'R119 entscheiden'
+    wer: Product Owner
+  - was: 'P3: Texte nach Zweitprüfung nachziehen'
+    wer: KI
+  - was: 'Transkripte verlinken (KI) und auf die Website bringen (Product Owner, kleiner Upload)'
+    wer: KI, Product Owner
 aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 3
-  ki_sitzungen: 4                 # Anzahl, keine Stunden
+  ki_sitzungen: 4                 # Anzahl; eine Sitzung ist ein zusammenhängender Arbeitsauftrag, die Dauer ist nicht gemessen
   product_owner_wofuer: 'Wochenstart mit Terminprüfung P3 1; R119 lesen und entscheiden 1; Wortlaut Anhang-Boxen 0,5; kleiner Upload 0,5'
 abhaengig_von:
-  - 'G-K1b abgenommen (KW 4)'
+  - 'Zeit des Product Owners ab Februar: Neuschätzung in KW 4'
+  - 'G-K1b abgenommen (KW 4), ohne Puffer; der 14.02. für G-K2 ist deshalb unsicher'
   - 'Voraussetzungen außerhalb des Projekts (R119): Dauer nicht herleitbar'
 bewusst_nicht:
   - 'Verträge oder Konten durch eine KI-Sitzung'

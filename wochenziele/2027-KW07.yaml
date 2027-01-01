@@ -22,12 +22,16 @@ zielbezug:
   commit: 4add546
   weitere: [K-1, N3-K2]
 arbeit:
-  - 'Übertragung, Paketbau, Prüflauf, Sichtungsliste, Upload-Checkliste'
+  - was: 'Übertragung, Paketbau, Prüflauf, Sichtungsliste, Upload-Checkliste'
+    wer: KI
+  - was: 'Freigaben je Head, Sichtung und G8'
+    wer: Product Owner
 aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 3
-  ki_sitzungen: 3                 # Anzahl, keine Stunden
+  ki_sitzungen: 3                 # Anzahl; eine Sitzung ist ein zusammenhängender Arbeitsauftrag, die Dauer ist nicht gemessen
   product_owner_wofuer: 'Wochenstart 0,5; Freigaben 0,5; Sichtung und G8 2'
 abhaengig_von:
+  - 'Zeit des Product Owners ab Februar: Neuschätzung in KW 4'
   - 'Arbeitsfassung P3 vollständig und geprüft (KW 6); G-K2 ist keine Bedingung (Entscheidung Product Owner 01.01.2027)'
   - 'Podcast zu P3 nicht entschieden; mit Podcast kommen Anhören und Transkript dazu (N3-K2)'
 bewusst_nicht:

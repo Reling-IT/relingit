@@ -23,13 +23,18 @@ zielbezug:
   commit: 4add546
   weitere: [K-1, M-4, N2-K3]
 arbeit:
-  - 'Upload, Live-Prüfung, Tag'
-  - 'Plan KW 9 bis KW 16 (P4, Richttermin 11.04.2027, setzt G-K2 bis spätestens 25.03. voraus), Platz für Hörfassungen und Ringbuch prüfen'
+  - was: 'Upload, Sichtung live'
+    wer: Product Owner
+  - was: 'Live-Prüfung; Tag nach Freigabe'
+    wer: KI
+  - was: 'Plan KW 9 bis KW 16 (P4, Richttermin 11.04.2027, setzt G-K2 bis spätestens 25.03. voraus), Platz für Hörfassungen und Ringbuch prüfen'
+    wer: KI, Product Owner
 aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 3.5
-  ki_sitzungen: 2                 # Anzahl, keine Stunden
+  ki_sitzungen: 2                 # Anzahl; eine Sitzung ist ein zusammenhängender Arbeitsauftrag, die Dauer ist nicht gemessen
   product_owner_wofuer: 'Wochenstart 0,5; Upload 1; Sichtung live und Tag 0,5; Rückblick und Plan 1,5'
 abhaengig_von:
+  - 'Zeit des Product Owners ab Februar: Neuschätzung in KW 4'
   - 'G8 für P3 (KW 7)'
 bewusst_nicht:
   - 'Hörfassungen: Entscheidung über Termine am Mo 01.03.2027, weil P3 Vorrang hat'

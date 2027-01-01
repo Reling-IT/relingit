@@ -15,7 +15,7 @@ wochenziel: >-
 abnahme: >-
   Upload nach Checkliste (Vorschlag Di 12.01.), Live-Prüfung ohne Abweichung, Tag auf dem
   Build-Commit, M-2 dem Product Owner zur Abnahme vorgelegt; Umfang von S2 im Chat
-  entschieden.
+  entschieden; Lauf der Demo mit echtem Modell belegt und zu N2-K1 vorgelegt.
 zielbezug:
   kennung: M-2
   text: Zweite Veröffentlichung nach v1.40 (P2)
@@ -23,14 +23,21 @@ zielbezug:
   commit: 4add546
   weitere: [K-1, M-3, N2-K1, N2-K3]
 arbeit:
-  - 'Upload, Live-Prüfung, Tag v1.45, Aufräumen auf dem Webspace'
-  - 'P3: die neue Geschichte entwerfen (intern)'
-  - 'S2 planen (Auftrag R97)'
-  - 'N2-K1: Lauf der Demo auf der Plattform nachholen, bisher nur als Seitenlogik belegt (R101)'
-  - 'R119 Betriebsweg: offene Voraussetzungen für G-K2 auflisten'
+  - was: 'Upload mit Kopie in den Domain-Ordner, Sichtung live, Aufräumen auf dem Webspace'
+    wer: Product Owner
+  - was: 'Live-Prüfung; Tag v1.45 nach Freigabe'
+    wer: KI
+  - was: 'P3: die neue Geschichte entwerfen (intern)'
+    wer: KI, Product Owner
+  - was: 'S2 planen (Auftrag R97)'
+    wer: KI
+  - was: 'N2-K1: Lauf der Demo mit echtem Modell auf der Plattform nachholen (R101)'
+    wer: KI, Product Owner
+  - was: 'R119 Betriebsweg: offene Voraussetzungen für G-K2 auflisten'
+    wer: KI, Product Owner
 aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 4
-  ki_sitzungen: 4                 # Anzahl, keine Stunden
+  ki_sitzungen: 4                 # Anzahl; eine Sitzung ist ein zusammenhängender Arbeitsauftrag, die Dauer ist nicht gemessen
   product_owner_wofuer: 'Wochenstart 0,5; Upload mit Kopie in den Domain-Ordner 1; Sichtung live und Tag 0,5; Umfang S2 und Entwurf der Geschichte 1; Plattformlauf der Demo 0,5; Voraussetzungen G-K2 0,5'
 abhaengig_von:
   - 'Upload-Termin von P2: Entscheidung des Product Owners am So 03.01.2027; Di 12.01. ist ein Vorschlag der KI; Ausweichtermin Di 19.01., Obergrenze So 14.02.'

@@ -23,12 +23,19 @@ zielbezug:
   commit: 4add546
   weitere: [N2-K3]
 arbeit:
-  - 'Geschichte einbauen, Zweitprüfung'
-  - 'S2 bauen, Testfragen und Browserlauf'
-  - 'Druckvorlage für das Ringbuch beginnen (ohne Kennung im Zielrahmen, nachrangig)'
+  - was: 'Geschichte einbauen, Zweitprüfung'
+    wer: KI
+  - was: 'Wortlaut der Geschichte freigeben'
+    wer: Product Owner
+  - was: 'S2 bauen, Testfragen und Browserlauf'
+    wer: KI
+  - was: 'Voraussetzungen für G-K2 klären (R119)'
+    wer: Product Owner
+  - was: 'Druckvorlage für das Ringbuch beginnen (ohne Kennung im Zielrahmen, nachrangig)'
+    wer: KI
 aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 3
-  ki_sitzungen: 5                 # Anzahl, keine Stunden
+  ki_sitzungen: 5                 # Anzahl; eine Sitzung ist ein zusammenhängender Arbeitsauftrag, die Dauer ist nicht gemessen
   product_owner_wofuer: 'Wochenstart und Rückblick acht Wochen 1; Wortlaut der Geschichte 1; Voraussetzungen G-K2 (R119) 1'
 abhaengig_von:
   - 'P2 live (KW 2)'

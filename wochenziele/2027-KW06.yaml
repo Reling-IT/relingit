@@ -25,13 +25,20 @@ zielbezug:
   commit: 4add546
   weitere: [N2-K3, M-2, M-4, N3-K1]
 arbeit:
-  - 'P3: Arbeitsfassung vollständig, Zweitprüfung, Layoutprüfung'
-  - 'Abnahme G-K2 vorbereiten und begleiten'
+  - was: 'P3: Arbeitsfassung vollständig, Zweitprüfung, Layoutprüfung'
+    wer: KI
+  - was: 'Buchtext P3 lesen und freigeben'
+    wer: Product Owner
+  - was: 'Abnahme G-K2 vorbereiten'
+    wer: KI
+  - was: 'Abnahme G-K2'
+    wer: Product Owner
 aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 3.5
-  ki_sitzungen: 3                 # Anzahl, keine Stunden
+  ki_sitzungen: 3                 # Anzahl; eine Sitzung ist ein zusammenhängender Arbeitsauftrag, die Dauer ist nicht gemessen
   product_owner_wofuer: 'Wochenstart 0,5; Abnahme G-K2 2; Buchtext P3 lesen und freigeben 1'
 abhaengig_von:
+  - 'Zeit des Product Owners ab Februar: Neuschätzung in KW 4'
   - 'Geschichte und Anhang-Boxen (KW 3 bis KW 5)'
   - 'für G-K2: S3 und R119 (KW 5)'
 bewusst_nicht:

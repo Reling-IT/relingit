@@ -14,8 +14,8 @@ wochenziel: >-
   P3 sind entworfen.
 abnahme: >-
   Abnahmevermerk G-K1b des Product Owners; Entwürfe der Anhang-Boxen mit Quellen und
-  Abrufdatum im internen Repository; Transkripte zu Nora I redaktionell geprüft, falls am
-  04.01. so entschieden.
+  Abrufdatum im internen Repository; Transkripte zu Nora I redaktionell geprüft
+  (Terminvorschlag).
 zielbezug:
   kennung: N2-K3
   text: Gate G-K2 ist vom Product Owner abgenommen
@@ -23,17 +23,28 @@ zielbezug:
   commit: 4add546
   weitere: [M-3, N3-K1, N3-K2]
 arbeit:
-  - 'S2 Zweitprüfung und Abnahme vorbereiten'
-  - 'Anhang-Boxen P3 entwerfen'
-  - 'Transkripte der drei Folgen zu Nora I (46:32 Minuten Ton) aufbereiten'
-  - 'Probedruck Ringbuch'
+  - was: 'S2 Zweitprüfung, Abnahme vorbereiten'
+    wer: KI
+  - was: 'Abnahme G-K1b'
+    wer: Product Owner
+  - was: 'Anhang-Boxen P3 entwerfen'
+    wer: KI
+  - was: 'Transkripte der drei Folgen zu Nora I (46:32 Minuten Ton) exportieren und gegen den Ton prüfen'
+    wer: Product Owner
+  - was: 'Transkripte aufbereiten und einbauen'
+    wer: KI
+  - was: 'Zeit des Product Owners ab Februar neu schätzen'
+    wer: KI, Product Owner
+  - was: 'Probedruck Ringbuch'
+    wer: Product Owner
 aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 4
-  ki_sitzungen: 4                 # Anzahl, keine Stunden
+  ki_sitzungen: 4                 # Anzahl; eine Sitzung ist ein zusammenhängender Arbeitsauftrag, die Dauer ist nicht gemessen
   product_owner_wofuer: 'Wochenstart 0,5; Abnahme G-K1b 1; Transkripte gegen den Ton prüfen 1,5; Transkript-Export 0,5; Probedruck 0,5'
 abhaengig_von:
   - 'S2 gebaut (KW 3)'
-  - 'Transkripte: Entscheidung am Wochenstart Mo 04.01.2027; ohne sie sinkt die Zeit des Product Owners auf 2 Stunden'
+  - 'Transkripte: Den Termin legt der Product Owner am Mo 04.01.2027 fest; in einer Woche ohne sie sinkt seine Zeit auf 2 Stunden'
+  - 'Kein Puffer zwischen G-K1b und S3 in KW 5; rückt G-K1b, ist G-K2 am 14.02. nicht zu halten (spätestens 25.03.)'
 bewusst_nicht:
   - 'Upload'
   - 'Hörfassungen'

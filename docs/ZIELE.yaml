@@ -97,7 +97,7 @@ zielrahmen:
           beleg: Abnahmevermerk G-K2
           abnahme: Product Owner (G-K2)
           termin: '2027-02-14'  # Ziel, spätestens 2027-03-25 (Entscheidung Product Owner 01.01.2027): gut zwei Wochen vor P4 am 2027-04-11 und vor den Osterfeiertagen. G-K2 ist seit 01.01.2027 Bedingung für P4, nicht für P3; vorher 2027-02-14 als zwei Wochen vor P3 (Entscheidung Product Owner 11.12.2026)
-          # G-K1b kommt als weiteres Kriterium dazu, sobald es geplant ist.
+          # G-K1b (Abnahme Sprint S2) ist für KW 4 2027 vorgeschlagen; als eigenes Kriterium erst nach Entscheidung des Product Owners.
     - name: Barrierefreiheit Podcast
       nutzen: Zu jeder Podcast-Folge gibt es eine Textfassung (WCAG 1.2.1).
       kriterien:
@@ -124,8 +124,11 @@ zielrahmen:
       stand: erfuellt
       nachweis: >-
         v1.43 live seit 29.12.2026; G8 am 22.12.2026 (Kommentar in PR #123); Live-Prüfung bestanden am
-        31.12.2026 (PR #154, reports/R09-NACHPRUEFUNG-v1.43.md auf ops/reports); Tag v1.43 auf edd4db3
-        am 31.12.2026; abgenommen am 01.01.2027 durch den Product Owner
+        31.12.2026 (PR #154, reports/R09-NACHPRUEFUNG-v1.43.md auf ops/reports);
+        Sichtung am 31.12.2026 durch den Product
+        Owner bestätigt für Startseite, PDF, Lesefassung, eine Einzelseite und Podcast; nicht einzeln
+        abgefragt: Hinweiskarte, Trailer, ueber.html, datenschutz.html (Checkliste Schritt 13);
+        Tag v1.43 auf edd4db3 am 31.12.2026; abgenommen am 01.01.2027 durch den Product Owner
       kriterien:
         - kriterium: >-
             Die erste Veröffentlichung nach v1.40 (P1 aus Auftrag R107) ist live,
