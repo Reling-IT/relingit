@@ -539,8 +539,15 @@ foreach ($platzhalter in [regex]::Matches($landingText, '\{\{[A-Z0-9_]+\}\}')) {
 # Die sichtbare Quellenangabe bleibt Pflicht, auch ohne Audiodateien. Name des
 # Werkzeugs seit v1.45 (Entscheidung Product Owner 27.12.2026, docs/PODCAST.md);
 # der alte Name steht nur noch im Zusatz „früher NotebookLM“.
+# Geprüft wird die Angabe selbst (p.source-note im Abschnitt #podcast), nicht
+# irgendeine Nennung auf der Seite, zum Beispiel in den Fragen zum Podcast.
 $landingOhneTags = $landingText -replace '<[^>]+>', ''
-if ($landingOhneTags -notmatch 'Google Gemini Notebook \(früher NotebookLM\)' -or $landingOhneTags -notmatch 'KI-generiert') {
+# Auskommentiertes zählt nicht als sichtbar.
+$landingSichtbar = [regex]::Replace($landingText, '(?s)<!--.*?-->', '')
+$podcastAbschnitt = [regex]::Match($landingSichtbar, '(?s)<section\b[^>]*\bid="podcast".*?</section>')
+$quellenBereich = if ($podcastAbschnitt.Success) { $podcastAbschnitt.Value } else { $landingSichtbar }
+$quellenAngaben = @([regex]::Matches($quellenBereich, '(?s)<p\b[^>]*\bclass="(?:[^"]*\s)?source-note(?:\s[^"]*)?"[^>]*>.*?</p>') | ForEach-Object { ($_.Value -replace '<[^>]+>', '') -replace '\s+', ' ' })
+if (@($quellenAngaben | Where-Object { $_ -match 'Google Gemini Notebook \(früher NotebookLM\)' -and $_ -match 'KI-generiert' }).Count -eq 0) {
     $failures.Add("Podcast enthält keine sichtbare Quellenangabe 'Google Gemini Notebook (früher NotebookLM)' und 'KI-generiert'")
 }
 if ($landingOhneTags -match '(?<!früher )NotebookLM') {

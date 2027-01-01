@@ -105,6 +105,12 @@ Upload nicht löschen). Ohne den Schalter müssen die MP3 lokal vorliegen und zu
 `assets/audio/SHA256SUMS.txt` passen. Die Live-MP3 lassen sich ohne Download mit
 `./scripts/pruefe-podcast-live.ps1` prüfen (HTTP HEAD, siehe `docs/PODCAST.md`).
 
+Steht auf dem Deckblatt (HTML oder PDF) oder in der letzten Zeile der Versionshistorie noch
+„Arbeitsfassung“, brechen `publish-release.ps1` und `build-upload.ps1` ab und
+nennen die Fundstelle. Nur für Probeläufe baut `-ArbeitsfassungErlaubt` trotzdem;
+Paketname (`-arbeitsfassung`) und Manifest kennzeichnen das Probepaket, es wird
+nicht hochgeladen.
+
 Supabase ersetzt die Dateien unter stabilen Adressen und aktualisiert die Versionsangaben. Das Handout liegt dauerhaft unter `workshop-handout.html` und `workshop-handout.pdf`. Seit den statischen Seiten (`buch.html`, `ueber.html`, `geschichten/`, `llms.txt`, `sitemap.xml`, siehe [docs/AUFFINDBARKEIT.md](docs/AUFFINDBARKEIT.md)) braucht jede neue Buchfassung zusätzlich einen DomainFactory-Upload, sonst zeigen diese Seiten den alten Stand. Per FTP zu DomainFactory gehen nur geänderte Dateien, die nicht über den Admin-Bereich laufen (siehe [Neue Version veröffentlichen](#neue-version-veröffentlichen)).
 
 ## Rückmeldungen mit Supabase

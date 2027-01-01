@@ -11,6 +11,9 @@ param(
     # Wird an build-upload.ps1 weitergegeben: Paket ohne Podcast-MP3, z. B. für
     # Textkorrekturen. Die Live-MP3 bleiben beim Upload unverändert.
     [switch]$OhneAudio,
+    # Nur für Probeläufe, wird an build-upload.ps1 weitergegeben: Paket trotz
+    # des Vermerks „Arbeitsfassung“ im Buch.
+    [switch]$ArbeitsfassungErlaubt,
     # Nur lesende Live-Prüfung nach dem Upload (R87): story_release, Speicher
     # story/current und Webspace gegen den lokalen Stand. Ändert nichts und
     # startet keine Veröffentlichung. Siehe scripts/live-pruefen.ps1.
@@ -80,6 +83,9 @@ if ($latestHistory.Groups['version'].Value -ne $version) {
 if ($latestHistory.Groups['date'].Value -ne $dateMatch.Groups['date'].Value) {
     throw "Deckblatt-Datum und Datum des letzten Historieneintrags widersprechen sich."
 }
+# Vor allen Änderungen prüfen: build-upload.ps1 bricht sonst erst ab, wenn
+# story/current schon ersetzt ist. Die Regel steht in scripts/gemeinsam.ps1.
+$istArbeitsfassung = Test-Arbeitsfassung -Pfad $sourceHtml -Erlaubt:$ArbeitsfassungErlaubt
 if ($html -match 'fonts\.(?:googleapis|gstatic)\.com') {
     throw "Die neue HTML-Datei enthält einen externen Google-Fonts-Aufruf."
 }
@@ -204,6 +210,9 @@ if ($pdfToTextCommand) {
 } else {
     throw "pdftotext fehlt (Poppler). Die PDF-Version kann nicht gegen das Deckblatt ($version) geprüft werden. Poppler installieren oder bewusst mit -OhnePdfVersionspruefung starten und die PDF von Hand prüfen."
 }
+
+# Auch die PDF darf den Vermerk nicht mehr tragen; die Versionsnummer allein zeigt das nicht.
+if (Test-ArbeitsfassungPdf -Pfad $neuePdf -Anzeige $sourcePdf -Erlaubt:$ArbeitsfassungErlaubt) { $istArbeitsfassung = $true }
 
 $culture = [System.Globalization.CultureInfo]::GetCultureInfo('de-DE')
 $releaseDate = [datetime]::ParseExact($dateMatch.Groups['date'].Value, 'dd.MM.yyyy', $culture)
@@ -375,9 +384,13 @@ if ($oldPackages.Count -gt 0) {
 # Nur melden (R49): nichts löschen, nichts verschieben.
 Write-FtpPaketAufbewahrung (Get-FtpPaketAufbewahrung -ArchivOrdner (Join-Path $projectRoot "archive/ftp-packages"))
 
-& "$PSScriptRoot/build-upload.ps1" -Suffix $Suffix -OhneAudio:$OhneAudio
+& "$PSScriptRoot/build-upload.ps1" -Suffix $Suffix -OhneAudio:$OhneAudio -ArbeitsfassungErlaubt:$ArbeitsfassungErlaubt
 
-Write-Host "OK: Version $version vom $displayDate mit $PageCount Seiten veröffentlicht und paketiert."
+if ($istArbeitsfassung) {
+    Write-Host "Probelauf fertig: Version $version mit $PageCount Seiten in story/current und als Probepaket, nicht zur Veröffentlichung."
+} else {
+    Write-Host "OK: Version $version vom $displayDate mit $PageCount Seiten veröffentlicht und paketiert."
+}
 
 # Übergabe an den Admin-Bereich. Seit der Entscheidung q15 (06.11.2026) ist
 # admin.html mit Supabase der Standardweg für neue Buchfassungen. FTP ist nur
@@ -418,6 +431,7 @@ function Get-ChangedPublicFiles([string]$baseline, [string[]]$paths) {
 
 Write-Host ""
 Write-Host "=== Übergabe an den Admin-Bereich (admin.html, Standardweg) ==="
+if ($istArbeitsfassung) { Write-Warning "PROBELAUF, nichts davon ausführen: Das Buch ist noch eine Arbeitsfassung." }
 Write-Host "Versionsnummer:    $version"
 Write-Host "Angezeigtes Datum: $displayDate"
 Write-Host "Seitenzahl:        $PageCount"
@@ -492,3 +506,4 @@ if ($LASTEXITCODE -ne 0) {
     Write-Warning "Sollwerte für die Upload-Checkliste nicht ableitbar (live-pruefen.ps1 Exit $LASTEXITCODE). Vor dem Upload klären."
     exit $LASTEXITCODE
 }
+if ($istArbeitsfassung) { Write-Warning "PROBELAUF, nichts davon ausführen: Paket nicht hochladen, Admin-Bereich nicht ändern." }
