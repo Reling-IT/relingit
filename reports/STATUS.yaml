@@ -612,8 +612,10 @@ auftraege:
     status: erledigt
     hinweis: 'bmarnau-standards/identity-rbac-standard #17 gemergt 29.11. (eb5dd63)'
   - id: R98
-    status: bereit
+    status: erledigt
+    ende: 2026-12-22
     hinweis: 'Start nur durch den Product Owner'
+    hinweis_2027_01_01: 'fertig als Entwurf im Standard-Repository; Uebernahme entscheidet die Standards-Sitzung (Status laut Entscheidung Product Owner 27.12.2026)'
   - id: R100
     status: erledigt
     hinweis: 'Bericht reports/R100-BERICHT.md (29.11.)'
