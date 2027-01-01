@@ -22,14 +22,22 @@ begin
     raise exception 'submit_reader_feedback is callable without the edge function';
   end if;
   if not exists (
-    select 1 from cron.job where jobname = 'purge-feedback-rate-limits'
+    select 1 from cron.job
+    where jobname = 'purge-feedback-rate-limits'
+      and active
+      and schedule = '17 * * * *'
+      and command = $job$delete from public.feedback_rate_limits where created_at < now() - interval '24 hours'$job$
   ) then
-    raise exception 'automatic rate-limit cleanup job is missing';
+    raise exception 'automatic rate-limit cleanup job is missing, inactive or changed';
   end if;
   if not exists (
-    select 1 from cron.job where jobname = 'purge-reader-feedback'
+    select 1 from cron.job
+    where jobname = 'purge-reader-feedback'
+      and active
+      and schedule = '27 3 * * *'
+      and command = $job$delete from public.reader_feedback where created_at < now() - interval '12 months'$job$
   ) then
-    raise exception 'automatic reader feedback cleanup job is missing';
+    raise exception 'automatic reader feedback cleanup job is missing, inactive or changed';
   end if;
 end;
 $$;
