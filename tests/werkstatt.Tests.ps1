@@ -76,10 +76,10 @@ Describe 'Seite Aus der Werkstatt (werkstatt.html)' {
         if ($css -notmatch '\.tabellenbereich:focus-visible\s*\{[^}]*outline:\s*3px solid') { throw 'legal.css: Tabellenbereich ohne sichtbaren Fokus.' }
     }
 
-    It 'verkleinert große Überschriften unter 360 px und verdeckt keinen Überlauf (WCAG 1.4.10)' {
+    It 'verkleinert große Überschriften unter 390 px und verdeckt keinen Überlauf (WCAG 1.4.10)' {
         $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'assets/css/styles.css') -Encoding utf8
-        if ($css -notmatch '@media \(max-width: 359\.98px\)\s*\{\s*h2,[^}]*font-size:\s*1\.85rem;[^}]*overflow-wrap:\s*anywhere') { throw 'styles.css ohne Umbruchregel für Überschriften unter 360 px.' }
-        if ($css -notmatch '\.podcast-faq h2 \{[^}]*\}\s*\.ai-note h2 \{ font-size: 1\.4rem; \}') { throw 'styles.css: Überschrift im KI-Hinweis bricht unter 360 px mitten im Wort.' }
+        if ($css -notmatch '@media \(max-width: 389\.98px\)\s*\{\s*h2,[^}]*font-size:\s*1\.85rem;[^}]*overflow-wrap:\s*anywhere') { throw 'styles.css ohne Umbruchregel für Überschriften unter 390 px.' }
+        if ($css -notmatch '\.podcast-faq h2 \{[^}]*\}\s*\.ai-note h2 \{ font-size: 1\.4rem; \}') { throw 'styles.css: Überschrift im KI-Hinweis bricht unter 390 px mitten im Wort.' }
         foreach ($datei in @('styles.css', 'legal.css', 'buch.css')) {
             $inhalt = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot "assets/css/$datei") -Encoding utf8
             if ($inhalt -match '(?m)(^|[\s,}])(html|body)\s*(,[^{}]*)?\{[^}]*overflow(-x)?:\s*(hidden|clip)') { throw "$datei verdeckt den Überlauf mit overflow auf html oder body." }

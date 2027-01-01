@@ -915,8 +915,9 @@ footer nav { text-align: right; }
 }
 
 /* Umbruch bis 320 px (WCAG 2.2, 1.4.10): Lange Wörter wie „Entscheidungen.“ passen
-   sonst nicht in die Spalte und schieben die Seite zur Seite. */
-@media (max-width: 359.98px) {
+   sonst nicht in die Spalte und schieben die Seite zur Seite. Bis knapp 390 px, weil das
+   Wort mit breiten Ersatzschriften auch bei 360 px nicht passt. */
+@media (max-width: 389.98px) {
   h2,
   .podcast-faq h2 { font-size: 1.85rem; overflow-wrap: anywhere; }
   .ai-note h2 { font-size: 1.4rem; }
