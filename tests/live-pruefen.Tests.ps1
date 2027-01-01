@@ -188,6 +188,40 @@ Describe "live-pruefen.ps1" {
         if ($zeilen.Count -ne 3 -or @($zeilen | Where-Object { $_ -notmatch 'NICHT ABRUFBAR$' }).Count -ne 0) { throw "Alle fehlen: $($zeilen -join ';')" }
     }
 
+    It "wertet die Prüfseite des Hosters nicht als Inhalt: einmal wiederholen, dann Webspace nicht weiter abrufen" {
+        $projekt = New-SollProjekt (Join-Path $TestDrive "pruefseite")
+        $soll = Get-ReleaseSoll -Projekt $projekt
+        $script:AbrufPauseMs = 0; $script:PruefseitePauseMs = 0
+        $script:Projektordner = $projekt; $script:WebAbrufe = 0; $script:PruefseitenBis = 0
+        # Ersatz für den Netzabruf, nur in diesem Test: die ersten Abrufe liefern die Prüfseite.
+        function Get-OhneCache([string]$Url, [string]$Ziel, [hashtable]$Kopf = @{}) {
+            $treffer = [regex]::Match($Url, '^https://beispiel\.invalid/(index\.html|assets/js/app\.js)\?nc=')
+            if (-not $treffer.Success) { return $null }
+            $script:WebAbrufe++
+            if ($script:WebAbrufe -le $script:PruefseitenBis) { [System.IO.File]::WriteAllText($Ziel, "<html><head><title>One moment, please...</title></head></html>") }
+            else { Copy-Item -LiteralPath (Join-Path $script:Projektordner $treffer.Groups[1].Value) -Destination $Ziel -Force }
+            return $Ziel
+        }
+        function Get-Webergebnis {
+            $script:WebAbrufe = 0
+            $ist = Get-LiveIst -Soll $soll -Supabase ([pscustomobject]@{ Url = "https://supabase.invalid"; Schluessel = "x" }) -SiteUrl "https://beispiel.invalid" 3>$null
+            return (@(Compare-LiveStand -Soll $soll -Ist $ist | Where-Object Pruefpunkt -like "Webspace *" | ForEach-Object Ergebnis) -join ",")
+        }
+
+        $script:PruefseitenBis = 1
+        $ergebnis = Get-Webergebnis
+        if ($ergebnis -ne "OK,OK" -or $script:WebAbrufe -ne 3) { throw "Einmal Prüfseite: $ergebnis, $($script:WebAbrufe) Abrufe" }
+
+        $script:PruefseitenBis = 99
+        $ergebnis = Get-Webergebnis
+        if ($ergebnis -ne "NICHT ABRUFBAR,NICHT ABRUFBAR" -or $script:WebAbrufe -ne 2) { throw "Dauerhaft Prüfseite: $ergebnis, $($script:WebAbrufe) Abrufe" }
+
+        # Ein neuer Lauf beginnt wieder ohne Sperre.
+        $script:PruefseitenBis = 0
+        $ergebnis = Get-Webergebnis
+        if ($ergebnis -ne "OK,OK" -or $script:WebAbrufe -ne 2) { throw "Ohne Prüfseite: $ergebnis, $($script:WebAbrufe) Abrufe" }
+    }
+
     It "bricht ab, wenn buch.html vorhanden ist, aber keine Einzelseiten" {
         $projekt = New-SollProjekt (Join-Path $TestDrive "ohne-einzelseiten")
         Write-Utf8Datei (Join-Path $projekt "buch.html") "<p>Buch</p>`n"
