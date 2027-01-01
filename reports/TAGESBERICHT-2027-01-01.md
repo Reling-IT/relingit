@@ -17,6 +17,7 @@ protokoll: Tagesabschluss
 - **Zielbezug der Sitzung:** M-2 (P2, v1.45), N1-K2 (Verlässliche Freigabe), N3-K2 (Transkripte).
 - **Technische Schulden:** neu: `live-pruefen.ps1` prüft nur drei von sechs Dateien des Ringbuchs. Bekannt: `admin.html` läuft bei 320 px seitlich über.
 - **Nächstes Arbeitspaket (So 03.01.2027, etwa 2 Stunden), Vorschlag:** 1. Buchtext, Datum, Systemlandschaft und Upload-Tag einzeln entscheiden. 2. #167 freigeben, danach #170 angleichen und freigeben. 3. Entscheidungen einbauen, PDF neu erzeugen, Zweitprüfung. Abnahme: alle Textfragen beantwortet, #167 und #170 auf `main`, neuer Buchstand zweitgeprüft. Es geht dem Paket für Mo 04.01. in `queue/INDEX.yaml` voraus; der Nachtrag in der Warteschlange folgt, sobald ein Platz frei ist.
+- **Nachtrag Stunden:** 2 Stunden am 01.01.2027 (Angabe des Product Owners im Chat). Der Eintrag in `docs/PILOT.md` folgt, sobald ein Platz für einen Änderungsvorschlag frei ist.
 - **Vorschläge und Ideen (Claude):** Live-Prüfung nach v1.45 auf alle neuen Dateien erweitern. Das Upload-Prüfskript soll bei einem Probepaket warnen. Transkripte als eigene Seite je Folge, verlinkt unter dem Player.
 
 ```yaml
@@ -51,10 +52,9 @@ tagesabschluss_bericht:
     - 'PR 167 zusammenfuehren? (Empfehlung ja, am Head b0a14bc)'
     - 'Textfragen, Datum, Systemlandschaft und Upload-Tag fuer v1.45 (am 03.01.2027)'
     - 'Lokale gemergte Zweige und Worktrees loeschen? (Annahme: bleiben liegen)'
-    - 'Stunden des Product Owners am 01.01.2027'
   zielbezug: 'M-2 P2 Unterwegs (v1.45), N1-K2 Verlaessliche Freigabe, N3-K2 Transkripte'
   technische_schulden: 'live-pruefen.ps1 prueft drei von sechs Ringbuch-Dateien; admin.html bei 320 px'
-  stunden_product_owner: offen
+  stunden_product_owner: 2
   arbeitspaket: 'dieser Bericht, Abschnitt Naechstes Arbeitspaket; Nachtrag in queue/INDEX.yaml folgt'
   protokoll: reports/TAGESBERICHT-2027-01-01.md auf ops/reports
 ```
