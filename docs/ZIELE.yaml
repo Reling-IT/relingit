@@ -96,7 +96,7 @@ zielrahmen:
             (siehe Meilenstein P4).
           beleg: Abnahmevermerk G-K2
           abnahme: Product Owner (G-K2)
-          termin: '2027-02-14'  # Entscheidung Product Owner 11.12.2026, damals zwei Wochen vor P3. Seit 01.01.2027 ist G-K2 Bedingung für P4, nicht für P3; ob der Termin bleibt, ist offen (Vorschlag der KI: 14.02. als Ziel behalten, spätestens 2027-03-25, das sind wie bisher gut zwei Wochen vor der abhängigen Veröffentlichung, hier P4 am 2027-04-11, und vor den Osterfeiertagen)
+          termin: '2027-02-14'  # Ziel, spätestens 2027-03-25 (Entscheidung Product Owner 01.01.2027): gut zwei Wochen vor P4 am 2027-04-11 und vor den Osterfeiertagen. G-K2 ist seit 01.01.2027 Bedingung für P4, nicht für P3; vorher 2027-02-14 als zwei Wochen vor P3 (Entscheidung Product Owner 11.12.2026)
           # G-K1b kommt als weiteres Kriterium dazu, sobald es geplant ist.
     - name: Barrierefreiheit Podcast
       nutzen: Zu jeder Podcast-Folge gibt es eine Textfassung (WCAG 1.2.1).

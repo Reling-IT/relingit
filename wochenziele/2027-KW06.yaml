@@ -16,8 +16,8 @@ abnahme: >-
   Zweitprüfung und Layoutprüfung von P3 ohne Muss-Befund, Buchtext durch den Product Owner
   freigegeben; Abnahmevermerk G-K2 oder Liste der fehlenden Voraussetzungen. Zugleich letzter
   Tag für P2 (Obergrenze M-2) und für die Transkripte (N3-K1). Wird G-K2 nicht abgenommen,
-  bleibt P3 davon unberührt; G-K2 muss vor P4 abgenommen sein, den neuen Termin nennt der
-  Product Owner am Mo 15.02.
+  bleibt P3 davon unberührt; spätester Tag für G-K2 ist Do 25.03.2027 (Entscheidung
+  Product Owner 01.01.2027).
 zielbezug:
   kennung: M-3
   text: Dritte Veröffentlichung nach v1.40 (P3)
