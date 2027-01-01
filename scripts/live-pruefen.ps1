@@ -111,6 +111,7 @@ function Get-ReleaseSoll {
     # Statische Seiten (docs/AUFFINDBARKEIT.md) kommen nur per FTP; sie müssen nach
     # jeder neuen Buchfassung ebenfalls live dem lokalen Stand entsprechen.
     $webspaceListe = @($script:WebspaceDateien) + @(@("buch.html", "ueber.html", "werkstatt.html", "systemlandschaft.html", "llms.txt", "sitemap.xml",
+            "assets/js/systemlandschaft.js", "assets/css/systemlandschaft.css",
             "ringbuch/index.html", "ringbuch/ringbuch.js", "ringbuch/ringbuch.css") |
         Where-Object { Test-Path -LiteralPath (Join-Path $Projekt $_) -PathType Leaf })
     $webspace = foreach ($pfad in $webspaceListe) {

@@ -131,7 +131,7 @@ a.station:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; 
 .pfad.geplant::before { background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 12px); }
 .pfad.auf.geplant::before { background: repeating-linear-gradient(currentColor 0 7px, transparent 7px 12px); }
 
-.hervor .pfad:not(.aktiv, .bruch) { opacity: 0.45; }
+.hervor .pfad:not(.aktiv, .bruch) { opacity: 0.7; }
 .pfad.bruch { color: #a3211b; }
 .pfad.bruch::before { background: linear-gradient(currentColor 0 30%, transparent 30% 62%, currentColor 62%); }
 
@@ -179,6 +179,7 @@ a.station:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; 
 .tasten .button:disabled { visibility: hidden; }
 .abspielen { position: absolute; z-index: 3; top: 10px; left: 50%; min-height: 44px; padding: 0 16px; border: 2px solid #fff; border-radius: 6px; background: var(--night); color: #fff; font: inherit; font-weight: 700; cursor: pointer; transform: translateX(-50%); }
 .abspielen:hover { background: #245f79; }
+.abspielen:focus-visible { outline: 4px solid var(--paper-ink); outline-offset: 2px; }
 .weiterlesen { margin: 16px 0 0; }
 .einordnung { margin-top: 64px; }
 .nachweis { color: #cbd6dd; font-size: 0.95rem; }
@@ -202,6 +203,7 @@ a.station:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; 
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pfad.aktiv { animation: puls 1.1s ease-in-out infinite alternate; }
+  /* Vier Wechsel, unter fünf Sekunden: endet von selbst (WCAG 2.2.2). */
+  .pfad.aktiv { animation: puls 1.1s ease-in-out 4 alternate; }
   @keyframes puls { from { opacity: 1; } to { opacity: 0.5; } }
 }

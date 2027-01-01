@@ -54,6 +54,7 @@ const LESEZEIT = 5000; // ms je Schritt beim Abspielen, nach der Bewegung
 let stelle = 0;
 let lauf = 0; // zählt jeden Schrittwechsel; ältere Bewegungen brechen daran ab
 let spielt = false;
+let spiel = 0; // zählt jedes Abspielen und Anhalten, damit nie zwei Abläufe zugleich laufen
 let wecker = 0;
 
 function taste(text, klasse, tun) {
@@ -65,7 +66,12 @@ function taste(text, klasse, tun) {
   return knopf;
 }
 
-const zurueck = taste("Zurück", "button secondary", () => { anhalten(); zeigen(stelle - 1); });
+const zurueck = taste("Zurück", "button secondary", () => {
+  anhalten();
+  zeigen(stelle - 1);
+  // Auf Schritt 1 verschwindet die Taste, der Fokus geht auf "Weiter".
+  if (stelle === 0) weiter.focus({ preventScroll: true });
+});
 const weiter = taste("Weiter", "button", () => { anhalten(); zeigen(stelle + 1); });
 const abspielen = taste("Abspielen", "abspielen", () => (spielt ? anhalten() : starten()));
 const zaehler = document.createElement("span");
@@ -73,20 +79,32 @@ const tasten = document.createElement("div");
 tasten.className = "tasten";
 tasten.append(zurueck, zaehler, weiter);
 
+/** Beendet eine laufende Bewegung: Die Nachricht ist sofort am Ziel. */
+function ankommen() {
+  lauf += 1;
+  for (const bote of buehne.querySelectorAll(".reist")) bote.remove();
+  for (const marke of buehne.querySelectorAll("em")) marke.hidden = false;
+  haengt.hidden = riss.hidden;
+}
+
 function anhalten() {
   spielt = false;
+  spiel += 1;
   clearTimeout(wecker);
+  ankommen();
   abspielen.textContent = "Abspielen";
 }
 
-async function starten() {
+function starten() {
   spielt = true;
+  spiel += 1;
+  const dieses = spiel;
   abspielen.textContent = "Pause";
   // Am Ende oder am Anfang läuft die Geschichte von vorn, sonst geht es weiter.
   let naechste = stelle === liste.length - 1 ? 0 : stelle + (stelle > 0);
   const schritt = async () => {
     await zeigen(naechste);
-    if (!spielt) return;
+    if (dieses !== spiel) return;
     if (naechste === liste.length - 1) return anhalten();
     naechste += 1;
     wecker = setTimeout(schritt, LESEZEIT);
