@@ -81,9 +81,9 @@ bleiben. Den Wiederherstellungszugang zur Authenticator-App sicher verwahren.
 1. In `impressum.html` alle orange markierten Platzhalter ersetzen.
 2. In `datenschutz.html` Verantwortlichen, Hosting-Anbieter, Supabase-Region und Löschfrist ergänzen.
 3. Mit Supabase Vertrags- und Übermittlungsgrundlagen prüfen und, soweit erforderlich, einen Auftragsverarbeitungsvertrag abschließen.
-4. Prüfen, dass der Löschauftrag `purge-reader-feedback` aus `supabase/setup.sql` aktiv ist (täglich, löscht Rückmeldungen nach zwölf Monaten).
+4. Prüfen, dass der Löschauftrag `purge-reader-feedback` aus `supabase/setup.sql` aktiv ist (täglich, löscht Rückmeldungen nach zwölf Monaten). Das prüft `supabase/tests/security-checks.sql`, siehe „Sicherheitsprüfung“ in Abschnitt H.
 5. Vor dem Livegang die Texte fachanwaltlich oder durch einen Datenschutzbeauftragten prüfen lassen.
-6. Für DomainFactory den Vertrag zur Auftragsverarbeitung prüfen bzw. abschließen. In cPanel die Löschung oder Abschaltung der Zugriffsprotokolle sowie der Statistiken von AWStats und Webalizer einrichten, weil `datenschutz.html` ihre Löschung zusagt.
+6. Für DomainFactory den Vertrag zur Auftragsverarbeitung prüfen bzw. abschließen. In cPanel die Löschung oder Abschaltung der Zugriffs- und Fehlerprotokolle sowie der Statistiken von AWStats und Webalizer einrichten, weil `datenschutz.html` ihre Löschung zusagt.
 
 ## F. Cookies
 
