@@ -41,43 +41,15 @@ $script:UserAgent = "relingit-live-pruefen/1.0"
 # Pause zwischen den Abrufen der Einzelseiten, damit der Webspace nicht drosselt.
 $script:AbrufPauseMs = 200
 
-# Bytes mit LF statt CRLF. ISO-8859-1 bildet jedes Byte 1:1 auf ein Zeichen ab,
-# daher bleibt der übrige Inhalt (auch UTF-8) unverändert.
-function ConvertTo-LfBytes([byte[]]$Bytes) {
-    $latin1 = [System.Text.Encoding]::GetEncoding(28591)
-    return $latin1.GetBytes($latin1.GetString($Bytes).Replace("`r`n", "`n"))
-}
-
-# Ersetzt die Rückfallwerte, die publish-release.ps1 bei jedem Release setzt,
-# durch X (gleiche Regeln wie ConvertTo-ReleaseNeutralLine dort). Ändert sich
-# nur die Buchfassung, ist ein FTP-Upload nicht nötig (q15); die Webspace-Dateien
-# dürfen dann in genau diesen Werten vom lokalen Stand abweichen.
-function ConvertTo-ReleaseNeutralBytes([byte[]]$Bytes) {
-    $latin1 = [System.Text.Encoding]::GetEncoding(28591)
-    $text = $latin1.GetString($Bytes)
-    $text = $text -replace '(version:\s*")[^"]*(")', '${1}X${2}'
-    $text = $text -replace '(date:\s*")[^"]*(")', '${1}X${2}'
-    $text = $text -replace '(pageCount:\s*)\d+', '${1}X'
-    $text = $text -replace '(data-page-count>)\d+(<)', '${1}X${2}'
-    $text = $text -replace '(id="story-release">)Version\s+[^<]+(<)', '${1}X${2}'
-    return $latin1.GetBytes($text)
-}
+. (Join-Path $PSScriptRoot "gemeinsam.ps1")
 
 # SHA-256 (klein geschrieben) und Größe einer Datei; Textdateien normalisiert,
 # mit -OhneRueckfallwerte zusätzlich ohne die Release-Rückfallwerte.
+# Die Regeln stehen in scripts/gemeinsam.ps1 (auch für pruefe-upload-https.ps1).
 function Get-InhaltsHash {
     param([Parameter(Mandatory)][string]$Pfad, [switch]$Text, [switch]$OhneRueckfallwerte)
     $bytes = [System.IO.File]::ReadAllBytes($Pfad)
-    # Leere Datei (z. B. nach abgebrochenem Upload): nichts zu normalisieren. PowerShell gäbe
-    # ein leeres Array als $null zurück, und der ganze Abgleich bräche ab.
-    if ($bytes.Length -gt 0) {
-        if ($Text -or $OhneRueckfallwerte) { $bytes = ConvertTo-LfBytes $bytes }
-        if ($OhneRueckfallwerte) { $bytes = ConvertTo-ReleaseNeutralBytes $bytes }
-    }
-    $sha = [System.Security.Cryptography.SHA256]::Create()
-    try { $hash = ([System.BitConverter]::ToString($sha.ComputeHash($bytes)) -replace '-', '').ToLowerInvariant() }
-    finally { $sha.Dispose() }
-    return [pscustomobject]@{ Hash = $hash; Groesse = $bytes.Length }
+    return Get-BytesHash -Bytes $bytes -Text:$Text -OhneRueckfallwerte:$OhneRueckfallwerte
 }
 
 # "16.11.2026" -> "16. November 2026" (wie publish-release.ps1).
