@@ -104,7 +104,7 @@ Describe "freigabe-pruefen.ps1" {
             $index = Join-Path $Projekt "index.html"
             $html = (Get-Content -Raw -Encoding utf8 -LiteralPath $index) -replace '</body>', "<section class=`"trailer`" id=`"trailer`"></section>`n</body>"
             Write-Utf8Datei $index $html
-            foreach ($seite in @("buch.html", "ueber.html", "werkstatt.html", "geschichten/index.html", "geschichten/a.html", "geschichten/b.html")) {
+            foreach ($seite in @("buch.html", "ueber.html", "werkstatt.html", "ringbuch/index.html", "geschichten/index.html", "geschichten/a.html", "geschichten/b.html")) {
                 Write-Utf8Datei (Join-Path $Projekt $seite) "Platzhalter für Tests`n"
             }
         }
@@ -342,6 +342,7 @@ Describe "freigabe-pruefen.ps1" {
             @("Über-Seite", "ueber.html: vollständig lesbar", $alle),
             @("Geschichten-Übersicht", "geschichten/index.html: vollständig lesbar", $alle),
             @("Werkstatt", "werkstatt.html: vollständig lesbar", $alle),
+            @("Ringbuch", "ringbuch/index.html: vollständig lesbar", $alle),
             @("Einzelseite 1", "eine Seite unter geschichten/", $alle),
             @("Einzelseite 2", "eine andere Seite unter geschichten/", @("1280 px"))
         )) {
@@ -362,9 +363,9 @@ Describe "freigabe-pruefen.ps1" {
             if ($g4.Count -ne 1 -or $g5.Count -ne 1) { throw "Punkte zu $mp3 fehlen oder doppelt:`n$sichtung" }
         }
 
-        # sichtung-auswerten.ps1 zählt die neue Liste vollständig: 18 feste, 19 weitere und 3 Folgen (G4), 6 G3, 5 G5.
+        # sichtung-auswerten.ps1 zählt die neue Liste vollständig: 18 feste, 22 weitere und 3 Folgen (G4), 6 G3, 5 G5.
         . (Join-Path $script:RepoRoot "scripts/sichtung-auswerten.ps1")
-        $soll = @{ G3 = 6; G4 = 40; G5 = 5 }
+        $soll = @{ G3 = 6; G4 = 43; G5 = 5 }
         $leer = Get-SichtungAuswertung @($sichtung -split "`n")
         Set-SichtungErgebnis $projekt "Ja"
         $ja = Get-SichtungAuswertung @((Get-Bericht $projekt "SICHTUNG-v1.02.md") -split "`n")
@@ -374,7 +375,7 @@ Describe "freigabe-pruefen.ps1" {
         }
         if ($leer.TorUnbekannt.Count -ne 0 -or $ja.TorUnbekannt.Count -ne 0) { throw "Punkte ohne erkanntes Tor." }
         $nummern = @([regex]::Matches($sichtung, '(?m)^\| (?<nr>[WPI]\d+) \|') | ForEach-Object { $_.Groups['nr'].Value })
-        if ($nummern.Count -ne 51 -or @($nummern | Select-Object -Unique).Count -ne 51) { throw "Nummern nicht vollständig oder doppelt: $($nummern -join ', ')" }
+        if ($nummern.Count -ne 54 -or @($nummern | Select-Object -Unique).Count -ne 54) { throw "Nummern nicht vollständig oder doppelt: $($nummern -join ', ')" }
     }
 
     It "lässt den Punkt eines Bereichs weg, der im Projekt fehlt" {

@@ -228,6 +228,15 @@ if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
     & $python.Befehl @($python.Vorab) -I $staticPagesScript --root $projectRoot --quelle $sourceHtml --nur-kennungen
     if ($LASTEXITCODE -ne 0) { throw "Neue Buchfassung passt nicht zu den veröffentlichten Kennungen (Exit $LASTEXITCODE). story/current bleibt unverändert." }
 }
+# Ringbuch für das Handy (docs/RINGBUCH.md): Jede Geschichte braucht ihre feste Nummer, auch das vor dem Überschreiben prüfen.
+$ringbuchScript = "scripts/web/build_ringbuch.py"
+$ringbuchPython = $null
+if (Test-Path -LiteralPath $ringbuchScript -PathType Leaf) {
+    $ringbuchPython = Get-Python3Aufruf
+    if (-not $ringbuchPython) { throw "Python 3 fehlt: $ringbuchScript kann das Ringbuch nicht erzeugen. story/current bleibt unverändert." }
+    & $ringbuchPython.Befehl @($ringbuchPython.Vorab) -I $ringbuchScript --root $projectRoot --quelle $sourceHtml --nur-quelle
+    if ($LASTEXITCODE -ne 0) { throw "Neue Buchfassung passt nicht zum Ringbuch (Exit $LASTEXITCODE, docs/RINGBUCH.md). story/current bleibt unverändert." }
+}
 
 # Erst nach allen Eingangsprüfungen werden die öffentlichen Dateien ersetzt.
 if ($PdfErzeugen) {
@@ -248,6 +257,10 @@ if ($PdfErzeugen) {
 if ($python) {
     & $python.Befehl @($python.Vorab) -I $staticPagesScript --root $projectRoot
     if ($LASTEXITCODE -ne 0) { throw "Statische Seiten konnten nicht erzeugt werden (Exit $LASTEXITCODE)." }
+}
+if ($ringbuchPython) {
+    & $ringbuchPython.Befehl @($ringbuchPython.Vorab) -I $ringbuchScript --root $projectRoot
+    if ($LASTEXITCODE -ne 0) { throw "Ringbuch konnte nicht erzeugt werden (Exit $LASTEXITCODE)." }
 }
 
 $appPath = "assets/js/app.js"
@@ -449,7 +462,7 @@ if (-not $gitCommand -or -not $baselineLabel) {
     # FTP-relevant laut Entscheidung q15.
     # Seit 19.12.2026 auch die statischen Seiten: Sie kommen nur per FTP auf den
     # Webspace und veralten sonst gegenüber der Fassung in Supabase.
-    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html", "werkstatt.html", "buch.html", "ueber.html", "geschichten", "sitemap.xml", "llms.txt", "assets/img/buch", "assets/css")
+    $ftpPaths = @("index.html", "assets/js", "impressum.html", "datenschutz.html", "werkstatt.html", "buch.html", "ueber.html", "geschichten", "ringbuch", "sitemap.xml", "llms.txt", "assets/img/buch", "assets/css")
     # Weitere öffentliche Dateien, die ebenfalls nur per FTP auf den Webspace kommen.
     $otherPublicPaths = @(".htaccess", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "assets/img", "assets/video")
 

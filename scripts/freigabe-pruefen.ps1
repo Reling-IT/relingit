@@ -460,7 +460,8 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
         @("Buch-Seite", "buch.html"),
         @("Über-Seite", "ueber.html"),
         @("Geschichten-Übersicht", "geschichten/index.html"),
-        @("Werkstatt", "werkstatt.html")
+        @("Werkstatt", "werkstatt.html"),
+        @("Ringbuch", "ringbuch/index.html")
     )) {
         if (Test-Path -LiteralPath (Join-Path $Projekt $statisch[1]) -PathType Leaf) {
             $seiten += , @($statisch[0], "$($statisch[1]): vollständig lesbar, Links führen ans Ziel")
