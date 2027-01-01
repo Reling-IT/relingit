@@ -38,8 +38,11 @@ $script:StoryDateien = @(
 )
 $script:WebspaceDateien = @("index.html", "assets/js/app.js")
 $script:UserAgent = "relingit-live-pruefen/1.0"
-# Pause zwischen den Abrufen der Einzelseiten, damit der Webspace nicht drosselt.
-$script:AbrufPauseMs = 200
+# Pause vor jedem Abruf vom Webspace: höchstens ein Abruf je Sekunde, sonst zeigt der
+# Hoster mit Status 200 eine Prüfseite ("One moment, please...") statt des Inhalts.
+$script:AbrufPauseMs = 1000
+# Kommt trotzdem eine Prüfseite: so lange warten und die Datei einmal wiederholen.
+$script:PruefseitePauseMs = 30000
 
 . (Join-Path $PSScriptRoot "gemeinsam.ps1")
 
@@ -224,6 +227,29 @@ function Get-OhneCache([string]$Url, [string]$Ziel, [hashtable]$Kopf = @{}) {
     }
 }
 
+# Erkennt die Prüfseite des Hosters am Seitentitel; sie kommt mit Status 200.
+function Test-HosterPruefseite([string]$Pfad) {
+    return [System.IO.File]::ReadAllText($Pfad) -match '<title>\s*One moment, please'
+}
+
+# Lädt eine Datei vom Webspace, gedrosselt. Eine Prüfseite des Hosters gilt nach
+# einer Wiederholung als nicht abrufbar ($null), nicht als abweichender Inhalt.
+# Danach ruft der Lauf nichts mehr vom Webspace ab: Weitere Abrufe verlängern die Sperre nur.
+$script:WebspaceGesperrt = $false
+function Get-VomWebspace([string]$Url, [string]$Ziel) {
+    if ($script:WebspaceGesperrt) { return $null }
+    foreach ($versuch in 1, 2) {
+        Start-Sleep -Milliseconds $(if ($versuch -eq 1) { $script:AbrufPauseMs } else { $script:PruefseitePauseMs })
+        $datei = Get-OhneCache $Url $Ziel
+        if (-not $datei) { return $null }
+        if (-not (Test-HosterPruefseite $datei)) { return $datei }
+        Write-Warning "Prüfseite des Hosters statt Inhalt: $Url (Versuch $versuch von 2)"
+    }
+    $script:WebspaceGesperrt = $true
+    Write-Warning "Der Hoster zeigt weiter seine Prüfseite; übrige Dateien vom Webspace werden nicht abgerufen. Das ist keine Aussage über den Inhalt der Live-Seite."
+    return $null
+}
+
 # Live-Stand lesen (nur GET, öffentlicher Schlüssel, ohne Cache).
 function Get-LiveIst {
     param([Parameter(Mandatory)]$Soll, [Parameter(Mandatory)]$Supabase, [Parameter(Mandatory)][string]$SiteUrl)
@@ -249,15 +275,15 @@ function Get-LiveIst {
             $ziel = Get-OhneCache "$($Supabase.Url)/storage/v1/object/public/story/current/$($sollDatei.Name)?nc=$nonce" (Join-Path $ordner "sb-$($sollDatei.Name)")
             if ($ziel) { $dateien[$sollDatei.Name] = (Get-InhaltsHash -Pfad $ziel -Text:$sollDatei.Text).Hash }
         }
+        $script:WebspaceGesperrt = $false
         $webspace = @{}
         foreach ($sollWeb in $Soll.Webspace) {
-            $ziel = Get-OhneCache "$($SiteUrl.TrimEnd('/'))/$($sollWeb.Pfad)?nc=$nonce" (Join-Path $ordner ("web-" + ($sollWeb.Pfad -replace '[/\\]', '_')))
+            $ziel = Get-VomWebspace "$($SiteUrl.TrimEnd('/'))/$($sollWeb.Pfad)?nc=$nonce" (Join-Path $ordner ("web-" + ($sollWeb.Pfad -replace '[/\\]', '_')))
             if ($ziel) { $webspace[$sollWeb.Pfad] = (Get-InhaltsHash -Pfad $ziel -OhneRueckfallwerte).Hash }
         }
         $einzelseiten = @{}
         foreach ($sollSeite in $Soll.Einzelseiten) {
-            Start-Sleep -Milliseconds $script:AbrufPauseMs
-            $ziel = Get-OhneCache "$($SiteUrl.TrimEnd('/'))/$($sollSeite.Pfad)?nc=$nonce" (Join-Path $ordner ("web-" + ($sollSeite.Pfad -replace '[/\\]', '_')))
+            $ziel = Get-VomWebspace "$($SiteUrl.TrimEnd('/'))/$($sollSeite.Pfad)?nc=$nonce" (Join-Path $ordner ("web-" + ($sollSeite.Pfad -replace '[/\\]', '_')))
             if ($ziel) { $einzelseiten[$sollSeite.Pfad] = (Get-InhaltsHash -Pfad $ziel -OhneRueckfallwerte).Hash }
         }
         return [pscustomobject]@{ Release = $release; Dateien = $dateien; Webspace = $webspace; Einzelseiten = $einzelseiten }
