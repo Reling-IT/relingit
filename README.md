@@ -27,6 +27,7 @@ Die öffentliche Landingpage wird manuell per FTP bei DomainFactory gehostet. Gi
 - `docs`: redaktionelle, Supabase- und FTP-Anleitungen; Repo-Struktur und Release-Ablauf als Diagramme in [docs/ABLAUF.md](docs/ABLAUF.md); Tagesstart für KI-Sitzungen in [docs/TAGESSTART.md](docs/TAGESSTART.md); Vorlage für Rückmeldungen aus dem Workshop in [docs/WORKSHOP-FEEDBACK.md](docs/WORKSHOP-FEEDBACK.md)
 - `docs/vorlagen`: Kapitel-Vorlage und Einbau-Checkliste für neue Geschichten
 - `scripts`: lokale und CI-Prüfungen, Freigabeprüfung (`freigabe-pruefen.ps1`) und lokale Vorschau (`vorschau.ps1`), siehe [docs/FREIGABE.md](docs/FREIGABE.md); Aufräumprüfung für Worktrees und Branches (`aufraeumen-pruefen.ps1`, nur lesend, siehe [docs/ABLAUF.md](docs/ABLAUF.md#aufräumen-prüfen-worktrees-und-branches-scriptsaufraeumen-pruefenps1)); Merge-Prüfung für einen freigegebenen Head (`merge-pruefen.ps1`, nur lesend, siehe [docs/ABLAUF.md](docs/ABLAUF.md#merge-prüfen-head-ci-und-zusammenführbarkeit-scriptsmerge-pruefenps1-auftrag-r79)); Prüfung nach dem FTP-Upload, je Datei per HTTPS gegen das Paket (`pruefe-upload-https.ps1`, nur lesend, siehe [docs/vorlagen/UPLOAD-CHECKLISTE.md](docs/vorlagen/UPLOAD-CHECKLISTE.md))
+- `docs/anhang-fakten.json`: Faktenliste für Anhang, Website und Systemlandschaft, geprüft in jeder Version (siehe [docs/ANHANG-PRUEFUNG.md](docs/ANHANG-PRUEFUNG.md))
 - `scripts/pdf`: freiwillige Werkzeuge zum Erzeugen und Prüfen der PDF (siehe [docs/PDF-ERZEUGEN.md](docs/PDF-ERZEUGEN.md))
 - `source`: ursprüngliche Quelldateien, die nicht veröffentlicht werden
 - `supabase`: Datenbank, RLS, Edge Function und Sicherheitsprüfungen
@@ -103,6 +104,12 @@ ein Paket ohne die Podcast-MP3 (Name endet auf `-ohne-audio`, Live-MP3 beim
 Upload nicht löschen). Ohne den Schalter müssen die MP3 lokal vorliegen und zu
 `assets/audio/SHA256SUMS.txt` passen. Die Live-MP3 lassen sich ohne Download mit
 `./scripts/pruefe-podcast-live.ps1` prüfen (HTTP HEAD, siehe `docs/PODCAST.md`).
+
+Steht auf dem Deckblatt (HTML oder PDF) oder in der letzten Zeile der Versionshistorie noch
+„Arbeitsfassung“, brechen `publish-release.ps1` und `build-upload.ps1` ab und
+nennen die Fundstelle. Nur für Probeläufe baut `-ArbeitsfassungErlaubt` trotzdem;
+Paketname (`-arbeitsfassung`) und Manifest kennzeichnen das Probepaket, es wird
+nicht hochgeladen.
 
 Supabase ersetzt die Dateien unter stabilen Adressen und aktualisiert die Versionsangaben. Das Handout liegt dauerhaft unter `workshop-handout.html` und `workshop-handout.pdf`. Seit den statischen Seiten (`buch.html`, `ueber.html`, `geschichten/`, `llms.txt`, `sitemap.xml`, siehe [docs/AUFFINDBARKEIT.md](docs/AUFFINDBARKEIT.md)) braucht jede neue Buchfassung zusätzlich einen DomainFactory-Upload, sonst zeigen diese Seiten den alten Stand. Per FTP zu DomainFactory gehen nur geänderte Dateien, die nicht über den Admin-Bereich laufen (siehe [Neue Version veröffentlichen](#neue-version-veröffentlichen)).
 

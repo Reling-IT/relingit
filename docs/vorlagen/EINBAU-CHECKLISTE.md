@@ -48,6 +48,7 @@ So stehen die Regeln im Buch (Stand v1.37):
 - [ ] **Keine Scores.** „Es gibt bewusst keine Gesamtampel und keinen Reifegrad-Score, der all das in eine einzige Zahl presst“ (Zeile 1876).
 - [ ] **Offen bleibt offen.** Offene Punkte werden nicht zu einem Ergebnis verdichtet. Was noch nicht geklärt ist, bleibt im Text ausdrücklich offen, zum Beispiel „Sechs bleibt offen, bis Ihre Rückmeldung da ist“ (Zeile 1309).
 - [ ] **Keine neue Fähigkeit:** Die neue Szene schreibt Navis oder Lumen keine Fähigkeit zu, die im Buch oder im realen Repo nicht belegt ist.
+- [ ] **Anhang geprüft:** `./scripts/anhang-pruefen.ps1 -Buch <neue HTML> -Standards <Übersicht>` ohne Fehler, derselbe Pfad auch bei `freigabe-pruefen.ps1`; Bilder im Anhang gegen den Text angesehen; neue Systeme, Standards oder Aufgaben stehen in `docs/anhang-fakten.json` ([ANHANG-PRUEFUNG.md](../ANHANG-PRUEFUNG.md)).
 
 ## 6. Abschluss
 

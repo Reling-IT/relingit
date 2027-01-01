@@ -38,7 +38,7 @@ Alternativ übernimmt Schritt 3 das Rendern und die Layoutprüfung mit dem Schal
 ./scripts/publish-release.ps1
 ```
 
-Das Skript prüft die Buchquelle (Version, Datum, Versionshistorie, Inhaltsverzeichnis, Personenliste, Deckblatt-Boxen), liest die Seitenzahl aus der PDF, prüft die Version auf dem PDF-Deckblatt gegen die HTML-Quelle, aktualisiert `story/current` und die Rückfallwerte, ruft `scripts/ci-check.ps1` auf und baut das FTP-Paket unter `output/ftp`.
+Das Skript prüft die Buchquelle (Version, Datum, Versionshistorie, Inhaltsverzeichnis, Personenliste, Deckblatt-Boxen), liest die Seitenzahl aus der PDF, prüft die Version auf dem PDF-Deckblatt gegen die HTML-Quelle, aktualisiert `story/current` und die Rückfallwerte, ruft `scripts/ci-check.ps1` auf und baut das FTP-Paket unter `output/ftp`. Trägt das Buch auf dem Deckblatt oder in der letzten Zeile der Versionshistorie noch den Vermerk „Arbeitsfassung“, bricht es vorher ab; nur für Probeläufe gibt es `-ArbeitsfassungErlaubt`.
 
 Erwartetes Ergebnis: Die Ausgabe endet mit
 
@@ -120,7 +120,7 @@ Wird gleichzeitig per FTP hochgeladen (FTP-Fall unten), ist der Admin-Bereich ei
 
 Über den Admin-Bereich gehen nur die Buchfassung (HTML und PDF), das Handout und die Versionsangaben. Alle anderen geänderten öffentlichen Dateien kommen nur per FTP live: `index.html`, `assets/js`, `assets/css`, `assets/fonts` (sobald vorhanden), `impressum.html`, `datenschutz.html` und weitere Seiten und Dateien, die nicht über den Admin-Bereich gehen (`lesen.html`, `anhang.html`, `pdf.html`, `handout.html`, `handout-pdf.html`, `admin.html`, `.htaccess`, `assets/img`, `assets/video`, `assets/audio`).
 
-Schritt 3 meldet Änderungen an `index.html`, `assets/js`, `assets/css`, `impressum.html`, `datenschutz.html` und den statischen Seiten (`werkstatt.html`, `buch.html`, `ueber.html`, `geschichten`, `ringbuch`, `sitemap.xml`, `llms.txt`, `assets/img/buch`) als „FTP-Upload nötig: ja“, die übrigen als „Hinweis: weitere öffentliche Dateien geändert“. In beiden Fällen zusätzlich das Paket aus `output/ftp` nach [docs/DOMAINFACTORY-DEPLOYMENT.md](DOMAINFACTORY-DEPLOYMENT.md#ftp-paket-hochladen) hochladen.
+Schritt 3 meldet Änderungen an `index.html`, `assets/js`, `assets/css`, `impressum.html`, `datenschutz.html` und den statischen Seiten (`werkstatt.html`, `systemlandschaft.html`, `buch.html`, `ueber.html`, `geschichten`, `ringbuch`, `sitemap.xml`, `llms.txt`, `assets/img/buch`) als „FTP-Upload nötig: ja“, die übrigen als „Hinweis: weitere öffentliche Dateien geändert“. In beiden Fällen zusätzlich das Paket aus `output/ftp` nach [docs/DOMAINFACTORY-DEPLOYMENT.md](DOMAINFACTORY-DEPLOYMENT.md#ftp-paket-hochladen) hochladen.
 
 ### Navigation und Kästen auf der Startseite
 

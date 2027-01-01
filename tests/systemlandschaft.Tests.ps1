@@ -44,7 +44,7 @@ Describe 'Systemlandschaft für Leser (systemlandschaft.html)' {
     }
 
     It 'kennzeichnet Ausblick und KI-Bild und nennt keine privaten Ablagen' {
-        foreach ($stelle in @('geplant bis Ende 2027', 'ein Ziel, keine Zusage', 'Das Hintergrundbild ist KI-generiert')) {
+        foreach ($stelle in @('<li class="geplant">geplant</li>', 'ein Ziel, keine Zusage', 'Das Hintergrundbild ist KI-generiert')) {
             if (-not $script:Seite.Contains($stelle)) { throw "systemlandschaft.html ohne: $stelle" }
         }
         # Die Adresse der Website enthält den Domainnamen; sie ist kein Personenname.
