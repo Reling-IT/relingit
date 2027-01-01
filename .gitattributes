@@ -23,3 +23,8 @@ assets/css/buch.css text eol=lf
 assets/img/buch/*.svg text eol=lf
 geschichten/* text eol=lf
 werkstatt.html text eol=lf
+# Ringbuch: Seite erzeugt scripts/web/build_ringbuch.py, die übrigen Dateien vergleicht live-pruefen.ps1.
+ringbuch/* text eol=lf
+ringbuch/*.png binary
+scripts/web/ringbuch/bilder/*.svg text eol=lf
+scripts/web/ringbuch/vorlage.html.txt text eol=lf
