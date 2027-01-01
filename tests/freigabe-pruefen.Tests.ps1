@@ -9,8 +9,8 @@ Describe "freigabe-pruefen.ps1" {
         . (Join-Path $PSScriptRoot "TestHelfer.ps1")
         $script:Basis = Join-Path $TestDrive "freigabe"
         # Punkte der Sichtungsliste im Mini-Projekt: 6 Seiten in 3 Breiten und 3 Podcast-Folgen (G4),
-        # 6 PDF (G3), 2 Inhalt und 3 Podcast-Folgen (G5). Legt der Testhelfer werkstatt.html an, kommen 3 dazu.
-        $script:G4Punkte = 21 + $(if ($script:Platzhalter -contains "werkstatt.html") { 3 } else { 0 })
+        # 6 PDF (G3), 2 Inhalt und 3 Podcast-Folgen (G5). Legt der Testhelfer werkstatt.html oder systemlandschaft.html an, kommen je 3 dazu.
+        $script:G4Punkte = 21 + $(if ($script:Platzhalter -contains "werkstatt.html") { 3 } else { 0 }) + $(if ($script:Platzhalter -contains "systemlandschaft.html") { 3 } else { 0 })
         $script:AllePunkte = $script:G4Punkte + 6 + 5
 
         # Mini-Projekt als Git-Repository auf einem gepushten Feature-Branch.
@@ -102,7 +102,7 @@ Describe "freigabe-pruefen.ps1" {
             $index = Join-Path $Projekt "index.html"
             $html = (Get-Content -Raw -Encoding utf8 -LiteralPath $index) -replace '</body>', "<section class=`"trailer`" id=`"trailer`"></section>`n</body>"
             Write-Utf8Datei $index $html
-            foreach ($seite in @("buch.html", "ueber.html", "werkstatt.html", "geschichten/index.html", "geschichten/a.html", "geschichten/b.html")) {
+            foreach ($seite in @("buch.html", "ueber.html", "werkstatt.html", "systemlandschaft.html", "geschichten/index.html", "geschichten/a.html", "geschichten/b.html")) {
                 Write-Utf8Datei (Join-Path $Projekt $seite) "Platzhalter für Tests`n"
             }
         }
@@ -340,6 +340,7 @@ Describe "freigabe-pruefen.ps1" {
             @("Über-Seite", "ueber.html: vollständig lesbar", $alle),
             @("Geschichten-Übersicht", "geschichten/index.html: vollständig lesbar", $alle),
             @("Werkstatt", "werkstatt.html: vollständig lesbar", $alle),
+            @("Systemlandschaft", "systemlandschaft.html: vollständig lesbar", $alle),
             @("Einzelseite 1", "eine Seite unter geschichten/", $alle),
             @("Einzelseite 2", "eine andere Seite unter geschichten/", @("1280 px"))
         )) {
@@ -360,9 +361,9 @@ Describe "freigabe-pruefen.ps1" {
             if ($g4.Count -ne 1 -or $g5.Count -ne 1) { throw "Punkte zu $mp3 fehlen oder doppelt:`n$sichtung" }
         }
 
-        # sichtung-auswerten.ps1 zählt die neue Liste vollständig: 18 feste, 19 weitere und 3 Folgen (G4), 6 G3, 5 G5.
+        # sichtung-auswerten.ps1 zählt die neue Liste vollständig: 18 feste, 22 weitere und 3 Folgen (G4), 6 G3, 5 G5.
         . (Join-Path $script:RepoRoot "scripts/sichtung-auswerten.ps1")
-        $soll = @{ G3 = 6; G4 = 40; G5 = 5 }
+        $soll = @{ G3 = 6; G4 = 43; G5 = 5 }
         $leer = Get-SichtungAuswertung @($sichtung -split "`n")
         Set-SichtungErgebnis $projekt "Ja"
         $ja = Get-SichtungAuswertung @((Get-Bericht $projekt "SICHTUNG-v1.02.md") -split "`n")
@@ -372,7 +373,7 @@ Describe "freigabe-pruefen.ps1" {
         }
         if ($leer.TorUnbekannt.Count -ne 0 -or $ja.TorUnbekannt.Count -ne 0) { throw "Punkte ohne erkanntes Tor." }
         $nummern = @([regex]::Matches($sichtung, '(?m)^\| (?<nr>[WPI]\d+) \|') | ForEach-Object { $_.Groups['nr'].Value })
-        if ($nummern.Count -ne 51 -or @($nummern | Select-Object -Unique).Count -ne 51) { throw "Nummern nicht vollständig oder doppelt: $($nummern -join ', ')" }
+        if ($nummern.Count -ne 54 -or @($nummern | Select-Object -Unique).Count -ne 54) { throw "Nummern nicht vollständig oder doppelt: $($nummern -join ', ')" }
     }
 
     It "lässt den Punkt eines Bereichs weg, der im Projekt fehlt" {
@@ -380,13 +381,13 @@ Describe "freigabe-pruefen.ps1" {
         # Übersicht und nur eine Einzelseite: Die Übersicht zählt nicht als Einzelseite, Einzelseite 2 entfällt.
         Write-Utf8Datei (Join-Path $projekt "geschichten/index.html") "Platzhalter für Tests`n"
         Write-Utf8Datei (Join-Path $projekt "geschichten/a.html") "Platzhalter für Tests`n"
-        foreach ($datei in @("werkstatt.html", "assets/audio/SHA256SUMS.txt")) {
+        foreach ($datei in @("werkstatt.html", "systemlandschaft.html", "assets/audio/SHA256SUMS.txt")) {
             $pfad = Join-Path $projekt $datei
             if (Test-Path -LiteralPath $pfad) { Remove-Item -LiteralPath $pfad }
         }
         [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
         $sichtung = Get-Bericht $projekt "SICHTUNG-v1.02.md"
-        foreach ($bereich in @("Trailer", "Buch-Seite", "Über-Seite", "Werkstatt", "Einzelseite 2", "Podcast-Folge")) {
+        foreach ($bereich in @("Trailer", "Buch-Seite", "Über-Seite", "Werkstatt", "Systemlandschaft", "Einzelseite 2", "Podcast-Folge")) {
             if (@(Get-Punkte $sichtung $bereich).Count -ne 0) { throw "$bereich steht trotz fehlender Datei in der Liste:`n$sichtung" }
         }
         foreach ($bereich in @("Geschichten-Übersicht", "Einzelseite 1")) {

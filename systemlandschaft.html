@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Die Systemlandschaft von Reling IT als Bild zum Antippen: Wer weiß was, was läuft heute, was ist bis Ende 2027 geplant? Dazu der Weg einer Nachricht aus der Geschichte „Die veralteten Daten“, Schritt für Schritt.">
+  <title>Systemlandschaft: Wer weiß was bei Reling IT? | Die Fahrt zum Kunden</title>
+  <link rel="canonical" href="https://berndmarnau.de/relingit/systemlandschaft.html">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/systemlandschaft.css">
+  <script src="assets/js/systemlandschaft.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Reling IT / Geschichte – zur Startseite">
+      <img src="assets/img/reling-it-logo.svg" alt="">
+      <span>Reling IT <small>/ Geschichte</small></span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <a href="index.html#lesen">Lesen</a>
+      <a href="index.html#hoeren">Hören</a>
+      <a href="werkstatt.html">Werkstatt</a>
+      <a href="index.html#mitmachen">Mitmachen</a>
+    </nav>
+  </header>
+
+  <main class="landschaft" id="top">
+    <p class="section-label">Anhang · Systemlandschaft</p>
+    <h1>Wer weiß was bei Reling IT?</h1>
+    <p class="einleitung">In den Geschichten antworten Navis und Lumen schon. Die Anwendungen dahinter gibt es wirklich, die Anbindung der beiden ist noch ein Ziel. Die Karte zeigt beides: was heute läuft und was bis Ende 2027 dazukommen soll.</p>
+
+    <section class="flaeche" aria-labelledby="karte-titel">
+      <div>
+        <h2 id="karte-titel">Die Landschaft</h2>
+        <p class="hinweis">Station antippen und nachlesen, woher sie ihr Wissen hat.</p>
+        <div class="szene karte" id="karte">
+          <a class="station s1 z1" href="#kunde"><img src="assets/img/landschaft/kunde.svg" alt="" width="248" height="188"><span>Kunde</span></a>
+          <a class="station s0 z2 agent" href="#navis"><img src="assets/img/avatare/navis.svg" alt="" width="120" height="120"><span>Navis</span></a>
+          <a class="station s1 z2" href="#team"><img src="assets/img/landschaft/haus.svg" alt="" width="248" height="188"><span>Team</span></a>
+          <a class="station s2 z2 agent" href="#lumen"><img src="assets/img/avatare/lumen.svg" alt="" width="120" height="120"><span>Lumen</span></a>
+          <a class="station s0 z3" href="#sysingboard"><img src="assets/img/landschaft/board.svg" alt="" width="160" height="140"><span>Sysingboard</span></a>
+          <a class="station s1 z3" href="#areport"><img src="assets/img/landschaft/berichte.svg" alt="" width="160" height="140"><span>areport</span></a>
+          <a class="station s2 z3" href="#hub"><img src="assets/img/landschaft/hub.svg" alt="" width="160" height="140"><span>Hub</span></a>
+          <i class="pfad ab beide s1 l1" data-weg="kunde team"></i>
+          <i class="pfad rechts geplant z2 a" data-weg="navis team"></i>
+          <i class="pfad links geplant z2 b" data-weg="lumen team"></i>
+          <i class="pfad auf geplant s0 l2" data-weg="sysingboard navis"></i>
+          <i class="pfad auf geplant s2 l2" data-weg="hub lumen"></i>
+          <i class="pfad rechts z3 b" data-weg="areport hub"></i>
+        </div>
+        <ul class="legende" aria-label="Bedeutung der Linien">
+          <li>läuft heute</li>
+          <li class="geplant">geplant bis Ende 2027</li>
+        </ul>
+        <p class="hinweis">Bis dahin liest das Team im Sysingboard und im Hub selbst nach.</p>
+      </div>
+
+      <div class="tafeln" id="tafeln">
+        <article id="kunde">
+          <h3>Kunde</h3>
+          <p>Dornbach Fensterbau und die anderen sind erfunden. Sie fragen, beauftragen und entscheiden. Was ein Kunde erzählt, landet nicht beim nächsten.</p>
+          <dl><dt>Bekommt vom Team</dt><dd>eine geprüfte Antwort und den nächsten Schritt</dd></dl>
+          <p><a href="geschichten/konferenztisch.html">Dazu „Am Konferenztisch“</a></p>
+        </article>
+        <article id="team">
+          <h3>Team</h3>
+          <p>Mira, Reiner, Nora und die anderen prüfen, was die Systeme liefern, und sprechen mit dem Kunden. Ein neuer Auftrag entsteht erst, wenn ein Mensch ihn bestätigt.</p>
+          <dl><dt>Liest heute</dt><dd>Sysingboard und Managementbericht</dd><dt>Soll künftig fragen</dt><dd>Navis nach Aufgaben, Lumen nach Berichten</dd></dl>
+          <p><a href="geschichten/freigabegrenze.html">Dazu „Die Freigabegrenze“</a></p>
+        </article>
+        <article id="navis">
+          <h3>Navis</h3>
+          <p class="stand">Anbindung geplant</p>
+          <p>Navis kennt die Aufgaben: Was ist offen, bis wann, wer vertritt wen? Gelesen wird nur das Sysingboard. Ist der Eintrag dort veraltet, ist es auch die Antwort.</p>
+          <dl><dt>Was Navis nicht darf</dt><dd>selbst einen Auftrag anlegen. Ein Vorschlag bleibt Entwurf, bis Mira sagt: „So anlegen.“</dd></dl>
+          <p><a href="#fluss-titel">Wie das ausgehen kann: Der Weg einer Nachricht</a></p>
+        </article>
+        <article id="lumen">
+          <h3>Lumen</h3>
+          <p class="stand">Anbindung geplant</p>
+          <p>Lumen erklärt die Berichte: Was ist belegt, woher kommt der Wert, was fehlt? Auch Lumen liest nur und bewertet nicht.</p>
+          <dl><dt>Liest</dt><dd>Reportdaten nur über den Hub, daneben nur die freigegebene Ablage</dd></dl>
+          <p><a href="geschichten/frage-an-lumen.html">Dazu „Eine Frage an Lumen“</a></p>
+        </article>
+        <article id="sysingboard">
+          <h3>Sysingboard</h3>
+          <p>Hier stehen Kunden, Projekte und Arbeitspakete, mit Zuständigkeit und Vertretung. Gearbeitet wird im Browser der einzelnen Person. Was sie veröffentlicht, liegt als Kopie auf dem Server und ist für alle Berechtigten sichtbar.</p>
+          <dl><dt>Ziel</dt><dd>eine vollständige Ablage auf dem Server, noch ohne Termin</dd></dl>
+          <p><a href="geschichten/datenstand.html">Mehr im Kapitel „Datenstand“</a></p>
+        </article>
+        <article id="areport">
+          <h3>areport und die vier Fachreports</h3>
+          <p>Vier Fachreports liefern zu: ireport für Infrastruktur, sreport für Sicherheitsbefunde, nreport für den Notfall, qreport für den BSI-Grundschutz. areport prüft die Daten und führt sie zusammen. Eine Gesamtnote gibt es nicht.</p>
+          <dl><dt>Gibt weiter an</dt><dd>den Hub</dd></dl>
+          <p><a href="geschichten/infos.html">Mehr in „Woher kommen die Infos“</a></p>
+        </article>
+        <article id="hub">
+          <h3>Hub</h3>
+          <p>Der Hub zeigt den geprüften Stand eines Kunden in einem Bericht. Daraus entsteht auch der Ausdruck, den Mira in der Tasche hat.</p>
+          <dl><dt>Bekommt von</dt><dd>areport, sonst von niemandem</dd></dl>
+          <p><a href="geschichten/reportfamilie-architektur.html">Mehr in „Die Report-Familie in echt“</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="flaeche fluss" id="fluss" aria-labelledby="fluss-titel">
+      <div>
+        <h2 id="fluss-titel">Der Weg einer Nachricht</h2>
+        <p class="hinweis">Ein getauschter Switch, vier Tage und eine Stelle, an der der Weg reißt. Aus der Geschichte „Die veralteten Daten“.</p>
+        <div class="szene" id="buehne">
+          <div class="station s0 z1" id="f-reiner"><img src="assets/img/landschaft/laptop.svg" alt="" width="160" height="140"><span>Reiners Laptop</span></div>
+          <div class="station s2 z1" id="f-dornbach"><img src="assets/img/landschaft/kunde.svg" alt="" width="248" height="188"><span>Dornbach</span></div>
+          <div class="station s0 z2" id="f-board"><img src="assets/img/landschaft/board.svg" alt="" width="160" height="140"><span>Sysingboard</span></div>
+          <div class="station s1 z2 agent" id="f-navis"><img src="assets/img/avatare/navis.svg" alt="" width="120" height="120"><span>Navis</span></div>
+          <div class="station s2 z2" id="f-mira"><img src="assets/img/landschaft/auto.svg" alt="" width="160" height="140"><span>Mira</span></div>
+          <i class="pfad links z1 quer" id="p-tausch"></i>
+          <i class="pfad ab s0 l1 bruch" id="p-bruch"></i>
+          <b class="riss">nicht veröffentlicht</b>
+          <i class="pfad rechts z2 a" id="p-lesen"></i>
+          <i class="pfad rechts z2 b" id="p-sagen"></i>
+          <i class="pfad ab s2 l1" id="p-vorort"></i>
+        </div>
+      </div>
+      <div class="schritte" id="schritte">
+        <ol>
+          <li data-aktiv="dornbach reiner p-tausch" data-marken="dornbach:getauscht board:offen">
+            <h3>Dienstag: Reiner tauscht den Switch</h3>
+            <p>Bei Dornbach Fensterbau hängt das neue Gerät im Rack, beschriftet in Reiners Handschrift. Im Sysingboard steht der Punkt noch als offen.</p>
+          </li>
+          <li data-aktiv="reiner p-bruch" data-bruch data-marken="dornbach:getauscht reiner:getauscht board:offen">
+            <h3>Dienstag, im Auto: Hier reißt der Weg</h3>
+            <p>Reiner trägt den Tausch gleich auf dem Laptop ein. Auf „An Team veröffentlichen“ drückt er nicht. Bei ihm steht es richtig, sonst sieht es niemand.</p>
+          </li>
+          <li data-aktiv="board" data-bruch data-marken="dornbach:getauscht reiner:getauscht board:offen">
+            <h3>Donnerstag: Das Sysingboard meldet sich</h3>
+            <p>Seit heute steht am Projekt „Veröffentlichungsstand prüfen“. Das Board merkt, dass der Stand alt ist. Was fehlt, kann es nicht wissen. Eine Vertretung ist nicht zugeordnet.</p>
+          </li>
+          <li data-aktiv="board navis mira p-lesen p-sagen" data-bruch data-marken="dornbach:getauscht reiner:getauscht board:offen navis:offen mira:offen">
+            <h3>Freitag, kurz nach sieben: Navis liest vor</h3>
+            <p>Ein offener Punkt, der Switch. Zuletzt veröffentlicht vor neun Tagen. Beides stimmt, und Navis sagt beides. Dann ruft Insa an, und der Satz mit den neun Tagen geht unter.</p>
+          </li>
+          <li data-aktiv="dornbach mira p-vorort" data-bruch data-marken="dornbach:getauscht reiner:getauscht board:offen navis:offen mira:getauscht">
+            <h3>Halb neun: Mira steht mit dem Karton im Flur</h3>
+            <p>„Der Switch? Den hat Reiner am Dienstag getauscht“, sagt Jonas Hellwig von der Haustechnik. Die richtige Nachricht kommt an, nur nicht über das System.</p>
+          </li>
+          <li data-aktiv="reiner board p-bruch" data-marken="dornbach:getauscht reiner:getauscht board:getauscht mira:getauscht">
+            <h3>Freitagabend: Das Board stimmt wieder</h3>
+            <p>Der getauschte Switch ist jetzt für alle zu sehen. Die Vertretung bleibt leer. „Das ist keine Reiner-Frage“, schreibt Petra, „das ist eine Haus-Frage.“</p>
+          </li>
+        </ol>
+        <p class="weiterlesen"><a href="geschichten/veraltete-daten.html">Die ganze Geschichte lesen</a></p>
+      </div>
+    </section>
+
+    <section class="einordnung" aria-labelledby="einordnung-titel">
+      <h2 id="einordnung-titel">Was echt ist und was nicht</h2>
+      <p>Das Systemhaus, seine Kunden und die Szenen sind erfunden. Sysingboard und Report-Familie sind reale Projekte. Der Ausblick auf Ende 2027 beschreibt ein Ziel, keine Zusage. Die Architekturbilder im Anhang sind ältere Arbeitsstände, diese Seite zeigt den aktuellen Plan.</p>
+      <p class="nachweis">Quelle und Transparenz: Das Hintergrundbild ist KI-generiert (ChatGPT). Die Stationsbilder sind mit KI-Unterstützung als Grafikcode entstanden.</p>
+      <p><a href="anhang.html">Zum Anhang</a> · <a href="lesen.html">Zur Geschichte</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Eine frei erfundene Geschichte aus dem möglichen Alltag von Reling IT.</p>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz &amp; Cookies</a> · <a href="https://github.com/Reling-IT/relingit">Quellcode</a></nav>
+  </footer>
+</body>
+</html>

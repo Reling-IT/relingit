@@ -8,10 +8,10 @@ $failures = [System.Collections.Generic.List[string]]::new()
 
 # Diese Dateien bilden die minimale veröffentlichungsfähige Website.
 $requiredFiles = @(
-    ".htaccess", "index.html", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "impressum.html", "datenschutz.html", "werkstatt.html",
+    ".htaccess", "index.html", "lesen.html", "anhang.html", "pdf.html", "handout.html", "handout-pdf.html", "admin.html", "impressum.html", "datenschutz.html", "werkstatt.html", "systemlandschaft.html",
     "story/current/fahrt-zum-kunden.html", "story/current/geschichte.pdf", "story/current/workshop-handout.html", "story/current/workshop-handout.pdf",
     "assets/img/reling-it-logo.svg", "assets/img/favicon.png",
-    "assets/css/styles.css", "assets/css/legal.css",
+    "assets/css/styles.css", "assets/css/legal.css", "assets/css/systemlandschaft.css", "assets/js/systemlandschaft.js",
     "assets/js/app.js", "assets/js/admin.js", "assets/js/pdf-viewer.js", "assets/js/story-viewer.js", "assets/js/handout-viewer.js",
     "assets/js/supabase-config.js", "supabase/setup.sql", "supabase/config.toml",
     "supabase/functions/submit-feedback/index.ts", "supabase/tests/security-checks.sql",
