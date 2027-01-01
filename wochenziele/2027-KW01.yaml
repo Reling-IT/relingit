@@ -1,0 +1,66 @@
+# Wochenziel einer ISO-Kalenderwoche. Eine Datei je Woche.
+# Format nach ADG-Vorschlag "Wochenziel verbindlich" (ai-development-governance #91, Entwurf,
+# Abschnitt 1.3); bis zur Übernahme gilt die Projektregel in CLAUDE.md, Abschnitt "Wochenziel".
+# Öffentliches Repository: nur Rollen (TP-09).
+# Vorschlag der KI vom 01.01.2027 (Planung KW 1 bis KW 8), nicht bestätigt. Termine sind Richtwerte;
+# jeder Wochenstart justiert neu. Projekterweiterung: Felder "arbeit" und "aufwand" (Schätzung der KI,
+# kein Eintrag für docs/PILOT.md; tatsächliche Stunden nennt nur der Product Owner).
+schema: adg-wochenziel/v1
+woche: 2027-KW01                  # 04.01. bis 10.01.2027
+projekt: Die Fahrt zum Kunden (Reling IT)
+status: vorgeschlagen
+wochenziel: >-
+  Bis Sonntag, 10.01.2027, ist P2 „Unterwegs“ (Fassung v1.45) upload-bereit: Handy-App,
+  Rechtsseiten und Buchfassung sind auf main, das Paket ist gebaut und geprüft, die Sichtung
+  hat keinen offenen Punkt, G8 ist erteilt.
+abnahme: >-
+  Alle Änderungsvorschläge zu v1.45 einzeln je Head freigegeben und zusammengeführt, CI auf
+  main grün; Paket aus main mit belegter Prüfsumme; Handy-App auf einem echten Handy ohne
+  Muss-Befund; Sichtungsliste ohne offenen Punkt; G8 als Kommentar mit Prüfsumme;
+  Upload-Checkliste v1.45 auf ops/reports, mit dem Schritt „Kopie in den Ordner der Domain“.
+zielbezug:
+  kennung: M-2
+  text: Zweite Veröffentlichung nach v1.40 (P2)
+  fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[1]
+  commit: 4add546
+  weitere: [K-1, N2-K1, N3-K1, N3-K2]
+arbeit:
+  - was: 'Handy-App: Befunde des Gerätetests beheben, eigener Änderungsvorschlag'
+    wer: KI
+  - was: 'Gerätetest der Handy-App auf einem echten Handy'
+    wer: Product Owner
+  - was: 'Rechtsseiten (#162, seit 01.01.2027 auf main) mit der Handy-App abgleichen, Wortlaut bestätigen'
+    wer: KI, Product Owner
+  - was: 'Hinweiskarte der Startseite auf v1.45 umstellen (assets/js/app.js); sie kündigt P2 noch unter dem früheren Namen „Fehler“ an'
+    wer: KI
+  - was: 'Buchfassung v1.45 übertragen, Zweitprüfung, Paketbau, Sichtungsliste, Upload-Checkliste'
+    wer: KI
+  - was: 'Sichtung und G8'
+    wer: Product Owner
+  - was: 'N2-K1: Teilbeleg zur Seitenlogik vorlegen; der Lauf mit echtem Modell folgt in KW 2'
+    wer: KI
+  - was: 'Termin der Transkripte zu Nora I festlegen (Wochenstart 04.01.); Vorschlag: geprüft bis 31.01., online in KW 5'
+    wer: Product Owner
+aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
+  product_owner_stunden: 6
+  ki_sitzungen: 5                 # Anzahl; eine Sitzung ist ein zusammenhängender Arbeitsauftrag, die Dauer ist nicht gemessen
+  product_owner_wofuer: 'Wochenstart 0,5; Gerätetest 1; Wortlaut Rechtsseiten und Buch 1,5; Freigaben je Änderungsvorschlag 1; Sichtung und G8 2'
+abhaengig_von:
+  - 'Upload-Termin von P2: Entscheidung des Product Owners am So 03.01.2027; Di 12.01. ist ein Vorschlag der KI'
+  - 'Grenze von drei offenen KI-Änderungsvorschlägen, am 01.01.2027 erreicht. Reihenfolge der Plätze: Rechtsseiten (#162, zusammengeführt), Handy-App (#165), Buchfassung v1.45; Planung und Berichte nur auf freien Plätzen'
+  - 'Engste Woche, die Stunden liegen an der Obergrenze. Bei Verzug: P2 upload-bereit bis So 17.01., Upload Di 19.01. S2 rückt um eine Woche. Rückt auch P3 um eine Woche, liegt sein Upload am Di 02.03. und damit nach dem Richttermin 28.02.; halten lässt er sich nur, wenn die Geschichte trotzdem in KW 3 fertig wird'
+bewusst_nicht:
+  - 'Upload vor G8'
+  - 'Arbeit an S2 und P3 vor P2 upload-bereit'
+  - 'Hörfassungen'
+grund_keines: ''
+vorgeschlagen_am: 2027-01-01
+bestaetigt_am: ''
+protokoll: ''
+aenderungen: []
+rueckblick:
+  bewertung: ''
+  belege: []
+  beitrag_zum_ziel: ''
+  bewertet_am: ''
+  bewertet_im: ''

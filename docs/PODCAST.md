@@ -85,7 +85,8 @@ genannten Einbindungspfade kopieren.
   `SHA256SUMS.txt`. Immer Pflicht: das Cover (PNG-Kennung), eine
   `SHA256SUMS.txt` mit Prüfsumme und Größe für genau die MP3 der Reihe, die
   Einbindung aller MP3 und des Covers in `index.html` und die sichtbare
-  Quellenangabe „Google Gemini Notebook (früher NotebookLM)“ und „KI-generiert“.
+  Quellenangabe „Google Gemini Notebook (früher NotebookLM)“ und „KI-generiert“
+  (`p.source-note` im Abschnitt `#podcast`; eine Nennung an anderer Stelle zählt nicht).
   Der alte Name darf in `index.html` nur im Zusatz „früher NotebookLM“ stehen.
 - `scripts/ci-check.ps1`, Abschnitt `#podcast` (seit v1.43): je MP3 aus
   `SHA256SUMS.txt` genau eine Karte mit Dauer („<m> Minuten <ss> Sekunden“),

@@ -5,6 +5,7 @@ Set-Location -LiteralPath $projectRoot
 $failures = [System.Collections.Generic.List[string]]::new()
 
 . (Join-Path $PSScriptRoot "gemeinsam.ps1")
+. (Join-Path $PSScriptRoot "anhang-auswerten.ps1")
 
 # Diese Dateien bilden die minimale veröffentlichungsfähige Website.
 $requiredFiles = @(
@@ -353,6 +354,20 @@ foreach ($finding in (Test-AppendixAnchors $sourceStoryText "source/fahrt-zum-ku
     $failures.Add("Anhang: $finding")
 }
 
+# Anhang, Website und Systemlandschaft gegen eine gemeinsame Faktenliste
+# (docs/ANHANG-PRUEFUNG.md). Bekannte Abweichungen sind bis zur genannten Version
+# nur ein Hinweis, ab dieser Version ein Fehler. Fehlt die Liste, ist das ein Fehler.
+$anhangFaktenDatei = "docs/anhang-fakten.json"
+if (-not (Test-Path -LiteralPath $anhangFaktenDatei -PathType Leaf)) {
+    $failures.Add("Faktenliste für den Anhang fehlt: $anhangFaktenDatei")
+} elseif ($storyVersionMatch.Success) {
+    $anhangFakten = Get-Content -Raw -Encoding utf8 -LiteralPath $anhangFaktenDatei | ConvertFrom-Json
+    $anhangErgebnis = Test-AnhangProjekt $projectRoot $anhangFakten $storyVersionMatch.Groups['version'].Value.Trim()
+    $anhangErgebnis.Hinweise | ForEach-Object { Write-Host "Hinweis: Anhang: $_" }
+    $anhangErgebnis.Fehler | ForEach-Object { $failures.Add("Anhang: $_") }
+    Write-Host "Anhang gegen Faktenliste geprüft: $($anhangErgebnis.Seiten) Dateien, $(@($anhangErgebnis.Fehler).Count) Fehler, $(@($anhangErgebnis.Hinweise).Count) bekannte Abweichung(en)."
+}
+
 # Die freigegebene Rückfallfassung darf niemals hinter dem eindeutigen Eingang
 # unter source zurückbleiben. HTML und PDF müssen bytegenau identisch sein.
 foreach ($pair in @(
@@ -524,8 +539,15 @@ foreach ($platzhalter in [regex]::Matches($landingText, '\{\{[A-Z0-9_]+\}\}')) {
 # Die sichtbare Quellenangabe bleibt Pflicht, auch ohne Audiodateien. Name des
 # Werkzeugs seit v1.45 (Entscheidung Product Owner 27.12.2026, docs/PODCAST.md);
 # der alte Name steht nur noch im Zusatz „früher NotebookLM“.
+# Geprüft wird die Angabe selbst (p.source-note im Abschnitt #podcast), nicht
+# irgendeine Nennung auf der Seite, zum Beispiel in den Fragen zum Podcast.
 $landingOhneTags = $landingText -replace '<[^>]+>', ''
-if ($landingOhneTags -notmatch 'Google Gemini Notebook \(früher NotebookLM\)' -or $landingOhneTags -notmatch 'KI-generiert') {
+# Auskommentiertes zählt nicht als sichtbar.
+$landingSichtbar = [regex]::Replace($landingText, '(?s)<!--.*?-->', '')
+$podcastAbschnitt = [regex]::Match($landingSichtbar, '(?s)<section\b[^>]*\bid="podcast".*?</section>')
+$quellenBereich = if ($podcastAbschnitt.Success) { $podcastAbschnitt.Value } else { $landingSichtbar }
+$quellenAngaben = @([regex]::Matches($quellenBereich, '(?s)<p\b[^>]*\bclass="(?:[^"]*\s)?source-note(?:\s[^"]*)?"[^>]*>.*?</p>') | ForEach-Object { ($_.Value -replace '<[^>]+>', '') -replace '\s+', ' ' })
+if (@($quellenAngaben | Where-Object { $_ -match 'Google Gemini Notebook \(früher NotebookLM\)' -and $_ -match 'KI-generiert' }).Count -eq 0) {
     $failures.Add("Podcast enthält keine sichtbare Quellenangabe 'Google Gemini Notebook (früher NotebookLM)' und 'KI-generiert'")
 }
 if ($landingOhneTags -match '(?<!früher )NotebookLM') {
@@ -548,6 +570,24 @@ if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
             $failures.Add("Statische Seiten: $(($staticOutput | ForEach-Object { "$_" }) -join ' | ')")
         } else {
             Write-Host "$staticOutput"
+        }
+    }
+}
+
+# Ringbuch für das Handy (ringbuch/index.html, docs/RINGBUCH.md): muss zur Buchfassung
+# in story/current passen. Ohne Generator (Mini-Projekte der Tests) entfällt die Prüfung;
+# tests/ringbuch.Tests.ps1 verlangt ihn im echten Projekt.
+$ringbuchScript = "scripts/web/build_ringbuch.py"
+if (Test-Path -LiteralPath $ringbuchScript -PathType Leaf) {
+    $python = Get-Python3Aufruf
+    if (-not $python) {
+        $failures.Add("Python 3 fehlt: $ringbuchScript kann ringbuch/index.html nicht prüfen")
+    } else {
+        $ringbuchOutput = & $python.Befehl @($python.Vorab) -I $ringbuchScript --pruefen --root $projectRoot 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            $failures.Add("Ringbuch: $(($ringbuchOutput | ForEach-Object { "$_" }) -join ' | ')")
+        } else {
+            $ringbuchOutput | ForEach-Object { Write-Host "$_" }
         }
     }
 }
