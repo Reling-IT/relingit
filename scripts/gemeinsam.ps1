@@ -65,6 +65,11 @@ function Get-PaketDateien {
                 ForEach-Object { "$ordner/$($_.Name)" })
         }
     }
+    # Ringbuch zum Umblättern für das Handy (docs/RINGBUCH.md): der ganze Ordner.
+    if (Test-Path -LiteralPath (Join-Path $Projekt "ringbuch/index.html") -PathType Leaf) {
+        $dateien += @(Get-ChildItem -LiteralPath (Join-Path $Projekt "ringbuch") -File |
+            Sort-Object Name | ForEach-Object { "ringbuch/$($_.Name)" })
+    }
     return $dateien
 }
 
