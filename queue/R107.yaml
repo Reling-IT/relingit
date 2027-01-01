@@ -3,7 +3,7 @@ titel: 'Naechste Buchfassung nach v1.40: Idee 20, Arbeitsfassungen v1.41 bis v1.
 art: code-pr
 gate: ja
 abhaengig_von: []
-status: in_arbeit
+status: erledigt
 stand: '2026-12-08 07:35'
 planer: Claude (Planer-Session)
 ziel: 'Neuer Abschnitt in Teil 1 der Buchquelle mit drei Episoden um die Auszubildende (Arbeitstitel: Der Antrag, Zurueckspielen, Die Uebung) und zugehoerige Boxen im Anhang. Die Texte liefert der Product Owner als freigegebene Entwuerfe; Claude Code baut nur ein.'

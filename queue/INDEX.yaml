@@ -1,4 +1,4 @@
-stand: 2026-12-26 13:51
+stand: 2027-01-01 08:05
 planer: Claude (Planer-Session)
 repo: Reling-IT/relingit
 mindestbestand_bereit: 1
@@ -336,6 +336,7 @@ auftraege:
   abhaengig_von:
   - R31
   - R35
+  hinweis_2027_01_01: 'Gilt nur noch fuer Folgen, die online sind (Entscheidung Product Owner 01.01.2027), derzeit die drei Folgen zu Nora I; die vier alten Folgen entfallen. Offen ist nur der Termin: Festlegung am 04.01.2027, Vorschlag geprueft bis 31.01.2027, Frist N3-K1 14.02.2027.'
 - id: R43
   titel: 'Qualitaetssicherung vor jeder Freigabe: FREIGABE.md, freigabe.yaml, freigabe-pruefen.ps1, lokale Vorschau und Sichtungsliste'
   art: code-pr
@@ -602,16 +603,17 @@ auftraege:
   titel: Menue fuer Handys unter 800 px (Planung)
   art: planung
   gate: nein
-  status: in_arbeit
+  status: erledigt
   abhaengig_von: []
-  pr: 'Reling-IT/relingit#140 (Entwurf, Head c2d8ae0)'
+  pr: 'Reling-IT/relingit#140 (gemergt, 3784056), danach #159 (gemergt, b6765fe)'
   hinweis_2026_12_26: 'Entwurf A fuer das Handy-Menue bestaetigt (Product Owner, 26.12.2026); Merge erst nach dem Upload v1.43.'
 - id: R82
   titel: 'Lesefassung: Anzeige unter dem Inhaltsverzeichnis zeigt nach einem Sprung kurz den Abschnitt davor'
   art: planung
   gate: nein
-  status: in_arbeit
+  status: erledigt
   abhaengig_von: []
+  pr: 'Reling-IT/relingit#157 (gemergt, af86104)'
   hinweis_2026_12_26: 'Behebung auf Branch lesefassung-abschnittsanzeige (Head f1e2b84), Zweitpruefung ohne Muss und Soll; PR nach dem Upload v1.43, weil lesen.html, anhang.html und story-viewer.js Paketdateien sind.'
 - id: R83
   titel: 'Hinweis an bmarnau-standards/uebersicht: dort noch sieben Standards (Buch nennt neun)'
@@ -707,8 +709,9 @@ auftraege:
   titel: Erfahrungsblatt Navis/Lumen im Standard KI-Agenten in Apps (Draft-PR, nur Doku)
   art: code-pr
   gate: ja
-  status: bereit
+  status: erledigt
   abhaengig_von: []
+  hinweis_2027_01_01: 'Fertig seit 22.12.2026 als Entwurf im Standard-Repository; die Uebernahme entscheidet die Standards-Sitzung. Status erledigt laut Entscheidung Product Owner vom 27.12.2026.'
 - id: R99
   titel: Plan Navis/Lumen und Lernjournal in Git ablegen (privates Repository, Draft-PR)
   art: code-pr
@@ -764,8 +767,9 @@ auftraege:
   titel: 'Naechste Buchfassung nach v1.40: Idee 20, Arbeitsfassungen v1.41 bis v1.43 im privaten Repository (Draft-PR dort); ins oeffentliche Repository erst die freigegebene Veroeffentlichung P1'
   art: code-pr
   gate: ja
-  status: in_arbeit
+  status: erledigt
   abhaengig_von: []
+  hinweis_2027_01_01: 'P1 (v1.43) ist seit 29.12.2026 live, geprueft und getaggt, M-1 abgenommen am 01.01.2027. Rest: Aufraeumen auf dem Webspace (Schritt 14) und Suchmaschine (Schritt 16), im Arbeitspaket vom 04.01.2027.'
 - id: R108
   titel: 'Buchindex aus der Buchquelle: Buchtext fuer die Agenten per Skript erzeugen, Abschnitte mit Ankern, Index mit Stichwoertern (Draft-PR, vor Veroeffentlichung P1)'
   art: code-pr
@@ -863,10 +867,12 @@ auftraege:
   titel: 'P1: Rueckfallpaket v1.40 vor dem Upload und erweiterte Live-Pruefung aller Upload-Dateien danach'
   art: lesen
   gate: ja
-  status: bereit
+  status: erledigt
   abhaengig_von: []
   faellig: '2026-12-28'
   hinweis: 'Auswahl Product Owner 17.12.2026 (Empfehlungen E2/E3). Phase A erledigt (18.12.), Phase B direkt nach dem Upload am 28.12. auf Zuruf.'
+  pr: 'Reling-IT/relingit#154 (gemergt, 2a22e74)'
+  hinweis_2026_12_31: 'Phase B bestanden am 31.12.2026: 64 von 64 Dateien gleich, Bericht reports/R09-NACHPRUEFUNG-v1.43.md.'
 - id: R123
   titel: 'P1: Freigabenachweis fuer das Paket 92667C01 (Stand f7baa7f, mit Dezember-Trailer) vervollstaendigen'
   art: lesen
@@ -918,3 +924,13 @@ nachtraege:
   text: 'Entscheidungen Product Owner im Chat, 26.12.2026, zu v1.45: Upload Mo 04.01.2027 als Ziel, keine Zusage; Transkripte der drei Podcastfolgen spaeter (N3-K2 bleibt offen); Podcastfolgen unveraendert; Handy-Menue Entwurf A; kurze Sichtungsliste mit 33 Punkten genuegt, einmalige Ausnahme von G4 nur fuer v1.45; Versionstabelle bis etwa 480 px enger. Offen: Tag v1.43 auf edd4db3 (Empfehlung, Frage am 28.12. nach der Live-Pruefung).'
 - datum: '2026-12-26'
   text: 'Arbeitspaket Mo 28.12.2026 (ca. 2 Stunden, ersetzt das Paket im Nachtrag vom 21.12.2026), fuehrend hier. Ziel: P1 v1.43 live, geprueft und getaggt. Zielbezug: M-1, Wochenziel 2026-KW53. Bloecke: (1, 10 min) Tagesstart, git fetch, Paket gegen main, Pruefsumme 5871730DF214E86BA9FD2432C9A989D2C901A0DFE8EAF77CD15FEC49CC05C78F; (2, 40 min) Upload durch den Product Owner nach reports/UPLOAD-CHECKLISTE-v1.43.md, Admin-Bereich vor FTP; (3, 30 min) Checkliste Schritte 9 bis 13 mit R122 Phase B: publish-release.ps1 -NurPruefen (prueft jetzt auch alle Einzelseiten, braucht PowerShell 7.4 oder neuer), pruefe-podcast-live.ps1, lokales Pruefskript pruefe-upload-https.ps1 (nicht im Repository) mit 64 von 64 und der Wirkung der .htaccess, robots.txt und "Kaffeeecke" in buch.html, Sichtung im privaten Fenster durch den Product Owner; (4, 15 min) Checkliste und STATUS nachziehen, Tag v1.43 nach eigener Freigabe; (5, 25 min) erst nach Live-Pruefung und Tag: PR 140 auf main nachziehen, CI und Zweitpruefung, Freigabefrage. PR 140 aendert Paketdateien; danach den Live-Stand v1.43 nur noch gegen einen Worktree des Tags pruefen (live-pruefen.ps1 -Projekt). Offen sind schon 103, 109 und 140: nach dem Merge von 140 ist ein Platz frei, dann zuerst schmale-bildschirme, lesefassung-abschnittsanzeige erst nach dem Merge von 103 oder 109. Rest und Paket v1.45 in der naechsten Sitzung. Abnahme: Checkliste Schritte 9 bis 13 bestanden, Tag v1.43 gesetzt. Vorbedingungen: G8 liegt vor (Kommentar in PR 123); Zeit und Zugaenge des Product Owners. Risiken: Abweichung nach FTP (dann Rueckfall nach reports/RUECKFALL-v1.40.md, Entscheidung Product Owner); Zwischenspeicher (nach fuenf Minuten wiederholen); ab dem Upload gilt wieder die Grenze von drei offenen PRs. R29, R98 und R122 bleiben bereit.'
+- datum: '2027-01-01'
+  text: 'Planung KW 1 bis KW 8 (KI-Sitzung, Vorschlag, nicht bestaetigt): v1.43 ist seit 29.12.2026 online, Live-Pruefung bestanden (#154), Tag v1.43 auf edd4db3 am 31.12.2026. Damit ist das Arbeitspaket Mo 28.12.2026 erledigt bis auf die Aufraeumschritte auf dem Webspace (Checkliste Schritt 14, am 01.01.2027 noch offen) und die Anmeldung bei der Suchmaschine (Schritt 16, Stand hier nicht belegt). R81, R82, R98, R107 und R122 erledigt. Zusammengefuehrt seit 26.12.: #109, #140 und #152 bis #162; #103 ohne Zusammenfuehren geschlossen (Entscheidung Product Owner 01.01.2027).'
+- datum: '2027-01-01'
+  text: 'Entscheidungen Product Owner 30. und 31.12.2026: v1.45 wartet auf die Handy-App, das Upload-Ziel 04.01.2027 entfaellt; der Termin wird am So 03.01.2027 festgelegt, Obergrenze 14.02.2027. P2 heisst Unterwegs (vorher Fehler). Vorschlag der KI fuer den Upload: Di 12.01.2027, Ausweichtermin Di 19.01.2027.'
+- datum: '2027-01-01'
+  text: 'Entscheidungen Product Owner 01.01.2027 zur Planung (Entscheidungskarten im Projektchat, 06:53 bis 06:56 Uhr MEZ): P1 (M-1) erreicht und N1-K2 abgenommen; N3-K1 gilt nur fuer Folgen, die online sind; P3 ist eine neue Geschichte mit zwei Anhang-Boxen; Gate G-K2 ist Bedingung erst fuer P4, nicht mehr fuer P3; 3 bis 6 Stunden je Woche als Planungsannahme fuer KW 1 bis KW 8. Aeltere Angaben in R107 und R110 (P3 erst nach G-K2) sind damit ueberholt. Offen: Upload-Termin v1.45 (03.01.), Transkripte (04.01.). Termin von G-K2: 14.02.2027 bleibt Ziel, spaetestens 25.03.2027 (Entscheidung Product Owner 01.01.2027, 07:42 Uhr MEZ). Gate G-K1b (Abnahme S2) ist eigenes Kriterium N2-K4 mit Termin 31.01.2027 (Entscheidung Product Owner 01.01.2027, 07:54 Uhr MEZ).'
+- datum: '2027-01-01'
+  text: 'Wochenbelegung KW 1 bis KW 8 2027 (04.01. bis 28.02.2027): fuehrend sind die Dateien wochenziele/2027-KW01.yaml bis 2027-KW08.yaml im Aenderungsvorschlag planung-kw01-kw08, Status vorgeschlagen; hier nur die Zuordnung der Auftraege. KW 1: v1.45 upload-bereit. KW 2: Upload P2; R97 (Planung S2), Nachtrag zu R101 (Lauf der Demo auf der Plattform), R119 Voraussetzungen auflisten. KW 3: S2 bauen, Geschichte P3. KW 4: Abnahme S2; R42 (Terminvorschlag, Festlegung am 04.01.), online in KW 5. KW 5: S3, Entscheidungsvorlage R119. KW 6: Arbeitsfassung P3 vollstaendig, Gate G-K2 zur Abnahme vorgelegt. KW 7: P3 upload-bereit. KW 8: Upload P3. Fuer S2, S3 und P3 gibt es noch keine eigenen Auftraege; sie werden nach der Bestaetigung angelegt. Statuswerte dieser Auftraege bleiben unveraendert.'
+- datum: '2027-01-01'
+  text: 'Arbeitspaket Mo 04.01.2027 (ersetzt das Paket im Nachtrag vom 26.12.2026), Vorschlag. Ziel: Wochenziel 2027-KW01 bestaetigt, naechster Aenderungsvorschlag zu v1.45 freigegeben. Zielbezug: M-2. Bloecke: (1) Tagesstart, git fetch, Wochenziel KW 1 bestaetigen, Rueckblick KW 53; (2) Termin der Transkripte der drei Folgen festlegen; (3) Handy-App: Befunde des Geraetetests, Aenderungsvorschlag; (4) Rechtsseiten (#162 gemergt) mit der Handy-App abgleichen; (5) Aufraeumen auf dem Webspace, Rest aus R107 (Checkliste v1.43 Schritte 14 und 16). Abnahme: Bestaetigung im Chat, je Aenderungsvorschlag Ja mit Head. Vorbedingung: Upload-Termin am 03.01. festgelegt. Risiko: Grenze von drei offenen Vorschlaegen.'
