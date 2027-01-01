@@ -118,6 +118,8 @@ function Get-PaketDateien {
         "anhang.html",
         # Blick in die Werkstatt: wie eine Geschichte entsteht (Menüpunkt und Teaser auf index.html).
         "werkstatt.html",
+        # Systemlandschaft für Leser (Link auf anhang.html); ihre Bilder kommen unten als Ordner dazu.
+        "systemlandschaft.html", "assets/css/systemlandschaft.css", "assets/js/systemlandschaft.js",
         "assets/css/legal.css", "assets/css/styles.css",
         # Webschriften der Geschichte (R27); lesen.html und story/current laden sie von hier.
         "assets/fonts/Fraunces-Variable.woff2", "assets/fonts/WorkSans-Regular.woff2",
@@ -145,7 +147,7 @@ function Get-PaketDateien {
     )
     if (Test-Path -LiteralPath (Join-Path $Projekt "buch.html") -PathType Leaf) {
         $dateien += @("buch.html", "ueber.html", "sitemap.xml", "llms.txt", "assets/css/buch.css")
-        foreach ($ordner in @("geschichten", "assets/img/buch")) {
+        foreach ($ordner in @("geschichten", "assets/img/buch", "assets/img/landschaft")) {
             $pfad = Join-Path $Projekt $ordner
             if (-not (Test-Path -LiteralPath $pfad -PathType Container)) { continue }
             $dateien += @(Get-ChildItem -LiteralPath $pfad -File |

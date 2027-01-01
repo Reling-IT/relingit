@@ -1,0 +1,209 @@
+/* Systemlandschaft für Leser (systemlandschaft.html). Farben aus styles.css. */
+.landschaft { padding: 56px 28px 80px; }
+
+.landschaft h1 {
+  max-width: 16em;
+  margin: 0 0 20px;
+  font-family: Georgia, serif;
+  font-size: clamp(2.3rem, 6vw, 4.2rem);
+  line-height: 1.05;
+}
+
+.landschaft h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.5vw, 2.4rem); scroll-margin-top: 16px; }
+.landschaft h3 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 1.5rem; line-height: 1.2; }
+.landschaft p { max-width: 42em; }
+.tafeln a, .schritte a, .einordnung a { color: var(--cyan); }
+.einleitung { margin: 0 0 40px; color: #cbd6dd; font-size: 1.15rem; }
+.hinweis { margin: 0 0 16px; color: #cbd6dd; }
+
+.flaeche {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px;
+}
+
+.fluss { margin-top: 72px; }
+
+/* Szene: drei Stationsspalten mit Wegen dazwischen, auch auf dem Telefon. */
+.szene {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 3fr) minmax(0, 1fr) minmax(0, 3fr);
+  align-items: center;
+  justify-items: center;
+  padding: 22px 20px 26px;
+  border-radius: 6px;
+  background: #bfe4ed url("../img/landschaft/bucht.webp") left center / cover;
+  color: var(--paper-ink);
+}
+
+.s0 { grid-column: 1; }
+.s1 { grid-column: 3; }
+.s2 { grid-column: 5; }
+.z1 { grid-row: 1; }
+.z2 { grid-row: 3; }
+.z3 { grid-row: 5; }
+.l1 { grid-row: 2; }
+.l2 { grid-row: 4; }
+.a { grid-column: 2; }
+.b { grid-column: 4; }
+.quer { grid-column: 2 / 5; }
+
+.station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.station img { width: auto; max-width: 100%; height: 108px; object-fit: contain; filter: drop-shadow(0 5px 5px rgb(18 59 78 / 35%)); }
+.station.agent img { height: 88px; margin: 10px 0; }
+
+.station > span {
+  margin-top: -8px;
+  padding: 5px 12px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: var(--night);
+}
+
+a.station:hover > span { background: #245f79; }
+.station.gewaehlt > span, .station.aktiv > span { background: var(--gold); color: var(--paper-ink); }
+a.station:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; }
+
+/* Nachricht: fest an der Station, wo sie bekannt ist, oder unterwegs (.reist). */
+.station em,
+.nachricht {
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: #fff;
+  color: #7a3b00;
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.station em { position: absolute; top: 4px; right: 50%; transform: translateX(50%); }
+#haengt { z-index: 1; grid-area: 2 / 1; }
+.nachricht.reist { position: absolute; z-index: 2; top: 0; left: 0; box-shadow: 0 0 0 4px rgb(241 184 84 / 85%); }
+.station em.getauscht,
+.nachricht.getauscht { background: #0b5d4f; color: #fff; }
+
+/* Wege: Strich und Spitze, Richtung = Weg der Information. */
+.pfad {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  color: var(--night);
+}
+
+.pfad.ab, .pfad.auf { width: 16px; height: 46px; }
+
+.pfad::before { position: absolute; content: ""; inset: 6px 10px 6px 0; background: currentColor; }
+.pfad::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: "";
+}
+
+.pfad.links { transform: scaleX(-1); }
+.pfad.ab::before, .pfad.auf::before { inset: 0 6px 10px; }
+.pfad.ab::after, .pfad.auf::after { top: auto; bottom: 0; width: 16px; height: 14px; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.pfad.auf { transform: scaleY(-1); }
+.pfad.beide::before {
+  inset: 0;
+  clip-path: polygon(50% 0, 100% 14px, 62% 14px, 62% 80%, 38% 80%, 38% 14px, 0 14px);
+}
+
+.pfad.geplant::before { background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 12px); }
+.pfad.auf.geplant::before { background: repeating-linear-gradient(currentColor 0 7px, transparent 7px 12px); }
+
+.hervor .pfad:not(.aktiv, .bruch) { opacity: 0.7; }
+.pfad.bruch { color: #a3211b; }
+.pfad.bruch::before { background: linear-gradient(currentColor 0 30%, transparent 30% 62%, currentColor 62%); }
+
+.riss {
+  grid-area: 2 / 2 / 3 / 5;
+  justify-self: start;
+  margin-left: -4%;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #a3211b;
+  color: #fff;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.legende { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 16px 0 6px; padding: 0; list-style: none; }
+.legende li::before {
+  display: inline-block;
+  width: 34px;
+  margin-right: 10px;
+  border-top: 4px solid #cbd6dd;
+  content: "";
+  vertical-align: middle;
+}
+.legende .geplant::before { border-top-style: dashed; }
+
+.tafeln, .schritte { align-self: center; }
+.tafeln article, .schritte li { padding: 24px; border-radius: 6px; background: var(--panel); scroll-margin-top: 16px; }
+.tafeln article + article, .schritte li + li { margin-top: 20px; }
+.einzeln article, .einzeln li { margin-top: 0 !important; }
+.tafeln h3:focus { outline: none; }
+.tafeln p:last-child { margin-bottom: 0; }
+.tafeln dt { margin-top: 10px; color: #cbd6dd; }
+.tafeln dd { margin: 0; font-weight: 700; }
+.stand { margin: 0 0 10px; color: var(--gold); font-weight: 700; }
+
+.schritte ol { margin: 0; padding: 0; list-style: none; }
+.schritte li p { margin-bottom: 0; }
+/* Alle Schritte liegen übereinander, damit beim Blättern nichts springt. */
+.schritte.einzeln ol { display: grid; }
+.schritte.einzeln li { grid-area: 1 / 1; }
+.schritte.einzeln li:not(.jetzt) { visibility: hidden; }
+.tasten { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.tasten .button { min-height: 46px; }
+.tasten .button:disabled { visibility: hidden; }
+.abspielen { position: absolute; z-index: 3; top: 10px; left: 50%; min-height: 44px; padding: 0 16px; border: 2px solid #fff; border-radius: 6px; background: var(--night); color: #fff; font: inherit; font-weight: 700; cursor: pointer; transform: translateX(-50%); }
+.abspielen:hover { background: #245f79; }
+.abspielen:focus-visible { outline: 4px solid var(--paper-ink); outline-offset: 2px; }
+.weiterlesen { margin: 16px 0 0; }
+.einordnung { margin-top: 64px; }
+.nachweis { color: #cbd6dd; font-size: 0.95rem; }
+
+@media (max-width: 860px) {
+  .flaeche { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+
+@media (max-width: 560px) {
+  .landschaft { padding: 32px 16px 56px; }
+  .szene { padding: 16px 8px 18px; background-position: 4% center; }
+  #buehne { padding-top: 44px; }
+  .abspielen { top: 6px; }
+  .station { font-size: 0.86rem; }
+  .station img { height: 76px; }
+  .station.agent img { height: 62px; margin: 7px 0; }
+  .station > span { padding: 4px 5px; }
+  .station em, .nachricht { font-size: 0.78rem; }
+  .pfad.ab, .pfad.auf { height: 38px; }
+  .riss { margin-left: 0; font-size: 0.84rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Vier Wechsel, unter fünf Sekunden: endet von selbst (WCAG 2.2.2). */
+  .pfad.aktiv { animation: puls 1.1s ease-in-out 4 alternate; }
+  @keyframes puls { from { opacity: 1; } to { opacity: 0.5; } }
+}

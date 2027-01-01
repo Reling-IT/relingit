@@ -21,6 +21,7 @@ Folgende Dateien und Ordner in das Zielverzeichnis der Domain kopieren:
 - `impressum.html`
 - `datenschutz.html`
 - `werkstatt.html` (Seite „Aus der Werkstatt“, ab v1.45)
+- `systemlandschaft.html` (Systemlandschaft für Leser, ab v1.45)
 - `buch.html`, `ueber.html`, `sitemap.xml`, `llms.txt` und der Ordner `geschichten` ohne `kennungen.txt` und `teaser.json` (statische Seiten für Suchmaschinen, siehe [AUFFINDBARKEIT.md](AUFFINDBARKEIT.md))
 - den vollständigen Ordner `ringbuch` (Ringbuch für das Handy, ab v1.45, siehe [RINGBUCH.md](RINGBUCH.md))
 

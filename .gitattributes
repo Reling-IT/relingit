@@ -6,6 +6,7 @@
 # Trailer und Standbild der Startseite (docs/TRAILER.md).
 *.mp4 binary
 *.jpg binary
+*.webp binary
 assets/fonts/*-OFL.txt -text -whitespace
 
 # Prüfsummendatei für sha256sum -c: immer LF.

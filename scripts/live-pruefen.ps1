@@ -5,7 +5,7 @@
 #   - Supabase-Tabelle story_release (id=current): Version, Datum, Seitenzahl
 #   - Supabase-Speicher story/current: die vier Dateien (SHA-256)
 #   - Webspace: index.html und assets/js/app.js gegen den lokalen Stand, dazu
-#     buch.html, ueber.html, werkstatt.html, llms.txt, sitemap.xml und das Ringbuch
+#     buch.html, ueber.html, werkstatt.html, systemlandschaft.html, llms.txt, sitemap.xml und das Ringbuch
 #     (Seite, Skript, Gestaltung unter ringbuch/), sofern lokal vorhanden
 #
 # Gelesen wird mit dem öffentlichen Schlüssel aus assets/js/supabase-config.js,
@@ -110,7 +110,8 @@ function Get-ReleaseSoll {
     }
     # Statische Seiten (docs/AUFFINDBARKEIT.md) kommen nur per FTP; sie müssen nach
     # jeder neuen Buchfassung ebenfalls live dem lokalen Stand entsprechen.
-    $webspaceListe = @($script:WebspaceDateien) + @(@("buch.html", "ueber.html", "werkstatt.html", "llms.txt", "sitemap.xml",
+    $webspaceListe = @($script:WebspaceDateien) + @(@("buch.html", "ueber.html", "werkstatt.html", "systemlandschaft.html", "llms.txt", "sitemap.xml",
+            "assets/js/systemlandschaft.js", "assets/css/systemlandschaft.css",
             "ringbuch/index.html", "ringbuch/ringbuch.js", "ringbuch/ringbuch.css") |
         Where-Object { Test-Path -LiteralPath (Join-Path $Projekt $_) -PathType Leaf })
     $webspace = foreach ($pfad in $webspaceListe) {
