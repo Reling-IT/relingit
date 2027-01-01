@@ -1,5 +1,6 @@
-# Gemeinsame Funktionen für ci-check.ps1, publish-release.ps1, build-upload.ps1
-# und vorschau.ps1. Wird per Dot-Sourcing geladen und führt selbst nichts aus.
+# Gemeinsame Funktionen für ci-check.ps1, publish-release.ps1, build-upload.ps1,
+# vorschau.ps1, live-pruefen.ps1 und pruefe-upload-https.ps1. Wird per
+# Dot-Sourcing geladen und führt selbst nichts aus.
 
 # Findet ein lauffähiges Python 3 (python3, python oder py -3). Gibt Befehl und
 # Vorab-Argumente zurück oder $null. Der Windows-Store-Platzhalter "python"
@@ -72,4 +73,53 @@ function Get-PaketDateien {
             Sort-Object Name | ForEach-Object { "ringbuch/$($_.Name)" })
     }
     return $dateien
+}
+
+# --- Vergleich mit dem Live-Stand (live-pruefen.ps1, pruefe-upload-https.ps1) ---
+
+# Bytes mit LF statt CRLF. ISO-8859-1 bildet jedes Byte 1:1 auf ein Zeichen ab,
+# daher bleibt der übrige Inhalt (auch UTF-8) unverändert.
+function ConvertTo-LfBytes([byte[]]$Bytes) {
+    $latin1 = [System.Text.Encoding]::GetEncoding(28591)
+    return $latin1.GetBytes($latin1.GetString($Bytes).Replace("`r`n", "`n"))
+}
+
+# Ersetzt die Rückfallwerte, die publish-release.ps1 bei jedem Release setzt,
+# durch X (gleiche Regeln wie ConvertTo-ReleaseNeutralLine dort). Ändert sich
+# nur die Buchfassung, ist ein FTP-Upload nicht nötig (q15); die Webspace-Dateien
+# dürfen dann in genau diesen Werten vom lokalen Stand abweichen.
+function ConvertTo-ReleaseNeutralBytes([byte[]]$Bytes) {
+    $latin1 = [System.Text.Encoding]::GetEncoding(28591)
+    $text = $latin1.GetString($Bytes)
+    $text = $text -replace '(version:\s*")[^"]*(")', '${1}X${2}'
+    $text = $text -replace '(date:\s*")[^"]*(")', '${1}X${2}'
+    $text = $text -replace '(pageCount:\s*)\d+', '${1}X'
+    $text = $text -replace '(data-page-count>)\d+(<)', '${1}X${2}'
+    $text = $text -replace '(id="story-release">)Version\s+[^<]+(<)', '${1}X${2}'
+    return $latin1.GetBytes($text)
+}
+
+# SHA-256 (klein geschrieben) und Größe von Bytes: mit -Text nach Normalisierung
+# der Zeilenenden, mit -OhneRueckfallwerte zusätzlich ohne die Release-Rückfallwerte.
+function Get-BytesHash {
+    param([byte[]]$Bytes, [switch]$Text, [switch]$OhneRueckfallwerte)
+    if ($null -eq $Bytes) { $Bytes = [byte[]]::new(0) }
+    # Leere Datei (z. B. nach abgebrochenem Upload): nichts zu normalisieren. PowerShell gäbe
+    # ein leeres Array als $null zurück, und der ganze Abgleich bräche ab.
+    if ($Bytes.Length -gt 0) {
+        if ($Text -or $OhneRueckfallwerte) { $Bytes = ConvertTo-LfBytes $Bytes }
+        if ($OhneRueckfallwerte) { $Bytes = ConvertTo-ReleaseNeutralBytes $Bytes }
+    }
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try { $hash = ([System.BitConverter]::ToString($sha.ComputeHash($Bytes)) -replace '-', '').ToLowerInvariant() }
+    finally { $sha.Dispose() }
+    return [pscustomobject]@{ Hash = $hash; Groesse = $Bytes.Length }
+}
+
+# Erkennt die Prüfseite des Hosters am Seitentitel; sie kommt mit Status 200 statt des
+# Inhalts. StreamReader bestimmt die Zeichenkodierung wie [System.IO.File]::ReadAllText.
+function Test-HosterPruefseiteBytes([byte[]]$Bytes) {
+    if ($null -eq $Bytes -or $Bytes.Length -eq 0) { return $false }
+    $leser = [System.IO.StreamReader]::new([System.IO.MemoryStream]::new($Bytes))
+    try { return $leser.ReadToEnd() -match '<title>\s*One moment, please' } finally { $leser.Dispose() }
 }
