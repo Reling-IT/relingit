@@ -85,7 +85,7 @@ Bernd trägt in `reports/SICHTUNG-vX.YY.md` je Prüfpunkt **Ja** oder **Nein** e
 
 Beim Anlegen nimmt das Skript neben den festen Punkten (W01 bis W18, P01 bis P06, I01 und I02) weitere Bereiche auf, soweit sie im geprüften Stand vorhanden sind; fehlt ein Bereich, entfällt sein Punkt:
 
-- Trailer (Abschnitt `trailer` in `index.html`), `buch.html`, `ueber.html`, `geschichten/index.html`, `werkstatt.html` und eine Einzelseite unter `geschichten/`: je in 390, 768 und 1280 px. Eine zweite Einzelseite nur in 1280 px.
+- Trailer (Abschnitt `trailer` in `index.html`), `buch.html`, `ueber.html`, `geschichten/index.html`, `werkstatt.html`, `ringbuch/index.html` und eine Einzelseite unter `geschichten/`: je in 390, 768 und 1280 px. Eine zweite Einzelseite nur in 1280 px.
 - Jede Podcast-Folge aus `assets/audio/SHA256SUMS.txt`: Player, Download und Quellenangabe (G4, 1280 px) und „ganz angehört“ (G5). Ist eine Folge unverändert (gleiche SHA-256 wie bei der früheren Sichtung), genügt bei G5 **Ja** mit der Version dieser Sichtung in der Bemerkung; neue und geänderte Folgen werden ganz angehört (Entscheidung Product Owner 25.12.2026).
 - Anhang: die Punkte aus `urteil` in `docs/anhang-fakten.json` (G5). Fehlt einer davon in einer vorhandenen oder von Hand vorbereiteten Liste, bleibt G8 gesperrt; dann die Zeile nachtragen.
 

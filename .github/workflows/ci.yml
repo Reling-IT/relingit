@@ -70,6 +70,7 @@ jobs:
           node --check assets/js/pdf-viewer.js
           node --check assets/js/story-viewer.js
           node --check assets/js/supabase-config.js
+          node --check ringbuch/ringbuch.js
 
       - name: Git-Historie auf typische Geheimnisse prüfen
         shell: pwsh

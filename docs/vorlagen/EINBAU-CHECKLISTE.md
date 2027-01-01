@@ -28,6 +28,7 @@ Arbeitsweise: ein Kapitel einbauen, prüfen, erst dann das nächste.
 - [ ] **Mini-Inhaltsverzeichnis:** `nav.cover-toc` hat den neuen Eintrag in der richtigen Gruppe (Teil 1 Geschichten, Teil 2 Realer Bezug, Anhang), und `href` zeigt auf die neue ID.
 - [ ] **Drei Deckblatt-Boxen** sind vorhanden und aktuell: „Zur Einordnung“ (`p.disclaimer`), „Aufbau in zwei Teilen“ (`p.disclaimer`), „Ausgangslage“ (`div.intro`).
 - [ ] **Versionshistorie:** Am Ende von `#kap-versionen table.vtable tbody` steht eine neue Zeile mit derselben Version und demselben Datum wie in `div.cover-meta`.
+- [ ] **Ringbuch:** Die neue Geschichte hat eine feste Nummer in `REGISTER` (`scripts/web/build_ringbuch.py`), siehe [RINGBUCH.md](../RINGBUCH.md#neue-geschichte).
 - [ ] **Anker:** Jeder neue `href="#…"` hat ein Ziel (ci-check meldet sonst „Interner Story-Link hat kein Ziel“).
 
 ## 4. Prüfen
