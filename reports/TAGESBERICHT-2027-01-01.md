@@ -71,3 +71,46 @@ Roadmap:
   Sprints_bis_MVP: nicht berechenbar (kein Sprintplan für MVP im Repository)
   naechste: [03.01. Entscheidungen zu v1.45, 04.01. Wochenstart KW 1, danach Paket und Sichtung v1.45]
 ```
+
+## Nachtrag, zweiter Tagesabschluss (13:26 Uhr)
+
+Geht dem ersten Teil bei Abweichungen vor.
+
+- **Zusammengeführt nach Freigabe des Product Owners im Chat:** [Anhang-Prüfung (#167)](https://github.com/Reling-IT/relingit/pull/167) b0a14bc → edf6345, [Paketbau-Sperre (#170)](https://github.com/Reling-IT/relingit/pull/170) a19b3d4 → de96df8. Die Freigabe für #170 wurde vor dem letzten Push erteilt und galt dem angekündigten angeglichenen Stand; neu darin ist nur das Einholen von `main`. Zweitprüfung am Head ohne Muss und Soll, 359 Tests bestanden, CI grün.
+- **Offen:** [Systemlandschaft (#168)](https://github.com/Reling-IT/relingit/pull/168) 8292a21, Entscheidung am 03.01.; [Warteschlange: Prüfung des Anhangs (#171)](https://github.com/Reling-IT/relingit/pull/171) 64aac6d auf `ops/queue`, nicht aus dieser Sitzung, Zweitprüfung fehlt noch. Ein Platz ist frei.
+- **Technische Werkzeuge für v1.45** sind damit vollständig auf `main`. Vor dem Paketbau muss die Faktenliste `docs/anhang-fakten.json` auf 1.45 stehen.
+- **Nächstes Arbeitspaket (So 03.01.2027), ersetzt das im ersten Teil:** 1. Textfragen, Zeile 1.44, Datum, Systemlandschaft und Upload-Tag entscheiden. 2. Entscheidungen einbauen, PDF neu erzeugen, Zweitprüfung. 3. Vorschauen für die Sichtung erproben. Abnahme: alle Textfragen beantwortet, neuer Buchstand zweitgeprüft.
+
+```yaml
+tagesabschluss_bericht:
+  projekt: Reling IT (Reling-IT/relingit)
+  datum: 2027-01-01
+  stand: 2027-01-01T13:26+01:00
+  auftrag: 'Chat des Product Owners, 01.01.2027: 167 und 170 zusammenfuehren, danach Tagesabschluss'
+  soll_ist:
+    - block: Werkzeuge fuer den Upload v1.45
+      stand: erfuellt
+      beleg: 'PR 167 (edf6345), PR 169 (60603ab), PR 170 (de96df8) auf main'
+    - block: Dritter Probelauf, Entscheidungsblatt und Listen v1.45
+      stand: erfuellt
+      beleg: 'Uebergabeordner, Vorgaenge 2027-01-01-12 und 2027-01-01-29'
+    - block: Transkripte der drei Podcastfolgen
+      stand: teilweise
+      beleg: 'Rohentwuerfe im Uebergabeordner, Vorgang 2026-12-22-13'
+      rest: 'Gegenhoeren, Sprecher trennen, Anzeige festlegen'
+    - block: Paketbau v1.45
+      stand: offen
+      beleg: 'main de96df8, kein Paket gebaut'
+      rest: 'wartet auf die Entscheidungen am 03.01.2027 und die Rechtstexte'
+  ungeplant: []
+  zielcheck_eingehalten: ja
+  offene_fragen:
+    - 'Textfragen, Datum, Systemlandschaft und Upload-Tag fuer v1.45 (am 03.01.2027)'
+    - 'PR 171 auf ops/queue zusammenfuehren? (nach Zweitpruefung)'
+    - 'Lokale gemergte Zweige und Worktrees loeschen? (Annahme: bleiben liegen)'
+  zielbezug: 'M-2 P2 Unterwegs (v1.45), N1-K2 Verlaessliche Freigabe, N3-K2 Transkripte'
+  technische_schulden: 'live-pruefen.ps1 prueft drei von sechs Ringbuch-Dateien; admin.html bei 320 px; Hinweis zu Probepaketen fehlt in README und Einbau-Checkliste'
+  stunden_product_owner: 2
+  arbeitspaket: 'dieser Nachtrag'
+  protokoll: reports/TAGESBERICHT-2027-01-01.md auf ops/reports
+```

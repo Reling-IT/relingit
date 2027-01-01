@@ -1,4 +1,4 @@
-stand: 2027-01-01T12:58+01:00
+stand: 2027-01-01T13:26+01:00
 repo: Reling-IT/relingit
 quelle_queue: 'origin/ops/queue 71cfb3d (Stand 16.11. 06:10, Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert), vorher e94d7c5, vorher 103c0f6, vorher 25506ea, vorher 75c5d53, vorher 750ce73, 02cbacf (Planer Claude, Co-Authored-By und Claude-Session-Link; Commit nicht signiert); vorher origin/ops/queue 59aac02; vorher origin/ops/queue ab9e873 (vorher 3a99d68, a071da7, f355790, 0f77f9f) (Planer Claude, Cloud-Sitzung, Co-Authored-By und Claude-Session-Link; Commit nicht signiert)'
 hinweis_queue: 'Commit 08ec617 ("x", Konto claude, Signatur verifiziert) traegt weder Co-Authored-By noch Claude-Session-Link. Inhalt unauffaellig und deckungsgleich mit dem Owner-Auftrag vom 06.11.2026; ausgefuehrt auf ausdrueckliche Anweisung des Owners, als Abweichung gemeldet.'
@@ -838,6 +838,8 @@ planung_v140:
   lage_fuer_planer: 'reports/BERICHT-FUER-PLANER-2026-11-16.md (07:20, ersetzt LAGE-FUER-PLANER-2026-11-16.md)'
   pilot_nachtrag: 'Entscheidung Product Owner 16.11.: Zeile Entscheidung in docs/PILOT.md als Commit in #40, erst nach Sichtung von #40'
 leerlauf_ende:
+  - zeit: 2027-01-01T13:26+01:00
+    hinweis: 'Zweiter Tagesabschluss 01.01.2027; #167 (edf6345) und #170 (de96df8) auf main; offen #168 (Entscheidung 03.01.) und #171 auf ops/queue (Zweitpruefung fehlt). Tagesbericht reports/TAGESBERICHT-2027-01-01.md, Nachtrag'
   - zeit: 2027-01-01T12:58+01:00
     hinweis: 'Tagesabschluss 01.01.2027; #165 (844dc89) und #169 (60603ab) auf main; offen #167 (wartet auf Freigabe), #170 (nach #167), #168 (Entscheidung 03.01.), Grenze von drei erreicht; v1.45: dritter Probelauf technisch bestanden, Entscheidungen am 03.01.2027; Transkripte (N3-K2) als Rohentwurf, nicht gegengehoert. Tagesbericht reports/TAGESBERICHT-2027-01-01.md'
   - zeit: 2027-01-01T08:10+01:00
