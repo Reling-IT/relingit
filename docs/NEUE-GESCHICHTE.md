@@ -38,7 +38,7 @@ Alternativ übernimmt Schritt 3 das Rendern und die Layoutprüfung mit dem Schal
 ./scripts/publish-release.ps1
 ```
 
-Das Skript prüft die Buchquelle (Version, Datum, Versionshistorie, Inhaltsverzeichnis, Personenliste, Deckblatt-Boxen), liest die Seitenzahl aus der PDF, prüft die Version auf dem PDF-Deckblatt gegen die HTML-Quelle, aktualisiert `story/current` und die Rückfallwerte, ruft `scripts/ci-check.ps1` auf und baut das FTP-Paket unter `output/ftp`.
+Das Skript prüft die Buchquelle (Version, Datum, Versionshistorie, Inhaltsverzeichnis, Personenliste, Deckblatt-Boxen), liest die Seitenzahl aus der PDF, prüft die Version auf dem PDF-Deckblatt gegen die HTML-Quelle, aktualisiert `story/current` und die Rückfallwerte, ruft `scripts/ci-check.ps1` auf und baut das FTP-Paket unter `output/ftp`. Trägt das Buch auf dem Deckblatt oder in der letzten Zeile der Versionshistorie noch den Vermerk „Arbeitsfassung“, bricht es vorher ab; nur für Probeläufe gibt es `-ArbeitsfassungErlaubt`.
 
 Erwartetes Ergebnis: Die Ausgabe endet mit
 

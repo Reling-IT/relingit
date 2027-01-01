@@ -66,7 +66,7 @@ Describe "freigabe-pruefen.ps1" {
         # Legt unter output/ftp ein kleines Upload-Paket wie aus build-upload.ps1 an
         # (UPLOAD-MANIFEST.txt mit SHA-256 je Datei, index.html, optional die vier
         # Ersatz-MP3). -FalscherHash verfälscht die Prüfsumme von index.html.
-        function New-TestPaket([string]$Projekt, [string]$Name, [switch]$MitMp3, [switch]$OhneAudioZeile, [switch]$FalscherHash) {
+        function New-TestPaket([string]$Projekt, [string]$Name, [switch]$MitMp3, [switch]$OhneAudioZeile, [switch]$FalscherHash, [switch]$ArbeitsfassungZeile, [switch]$PdfZeile) {
             $ordner = Join-Path $TestDrive "paket-$Name"
             Write-Utf8Datei (Join-Path $ordner "index.html") "Platzhalter für Tests`n"
             if ($MitMp3) {
@@ -74,6 +74,8 @@ Describe "freigabe-pruefen.ps1" {
             }
             $manifest = @("RelingIT FTP-Upload-Paket", "Version: 1.02")
             if ($OhneAudioZeile) { $manifest += "Ohne Audio: Die Podcast-MP3 sind nicht enthalten, die Live-Dateien unter assets/audio bleiben unverändert." }
+            if ($ArbeitsfassungZeile) { $manifest += "Arbeitsfassung: Probepaket, nicht hochladen." }
+            if ($PdfZeile) { $manifest += "PDF-Deckblatt: nicht lesbar, Vermerk Arbeitsfassung nicht geprüft." }
             $manifest += ""
             foreach ($datei in (Get-ChildItem -LiteralPath $ordner -Recurse -File | Sort-Object FullName)) {
                 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $datei.FullName).Hash
@@ -426,6 +428,27 @@ Describe "freigabe-pruefen.ps1" {
         Assert-Fehlschlag $ergebnis "automatische Prüfung\(en\) nicht bestanden"
         $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
         if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| nicht bestanden \|[^\n]*pruefe-paket\.ps1 Exit 1') { throw "Abweichung nicht gemeldet:`n$bericht" }
+    }
+
+    It "meldet ein Probepaket einer Arbeitsfassung unter G6 als nicht bestanden: <Fall>" -TestCases @(
+        @{ Fall = "nur im Namen"; Kennung = "name"; Name = "relingit-upload-v1.02-2026-11-07-arbeitsfassung-ohne-audio"; Zeile = $false },
+        @{ Fall = "nur im Manifest (umbenannt)"; Kennung = "manifest"; Name = "relingit-upload-v1.02-2026-11-07-ohne-audio"; Zeile = $true }
+    ) {
+        param($Fall, $Kennung, $Name, $Zeile)
+        $projekt = New-FreigabeProjekt "$script:Basis-probepaket-$Kennung"
+        [void](New-TestPaket $projekt $Name -OhneAudioZeile -ArbeitsfassungZeile:$Zeile)
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh")
+        Assert-Fehlschlag $ergebnis "automatische Prüfung\(en\) nicht bestanden"
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| nicht bestanden \|[^\n]*Probepaket einer Arbeitsfassung') { throw "Probepaket nicht gemeldet:`n$bericht" }
+    }
+
+    It "lässt G6 offen, wenn das Deckblatt der PDF beim Bauen nicht lesbar war" {
+        $projekt = New-FreigabeProjekt "$script:Basis-pdfungeprueft"
+        [void](New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07-ohne-audio" -OhneAudioZeile -PdfZeile)
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| offen \|[^\n]*Deckblatt der PDF') { throw "Ungeprüftes Deckblatt nicht als offen gemeldet:`n$bericht" }
     }
 
     It "lässt die Paketprüfung ohne Paket offen und sperrt damit G8 (R68)" {

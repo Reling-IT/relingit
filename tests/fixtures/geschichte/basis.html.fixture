@@ -2,10 +2,11 @@
 <html lang="de">
 <head><meta charset="utf-8"><title>Mini-Geschichte für Tests</title></head>
 <body>
+<section class="cover">
 <div class="cover-meta">
 <span>Version 1.02</span>
 <span>07.11.2026</span>
-</div>
+</div></section>
 <p class="cover-whatsnew"><span class="tag">Neu in v1.02</span>Testfassung.</p>
 <nav class="cover-toc" aria-label="Inhaltsverzeichnis">
 <span class="cover-toc-label">Teil 1</span><a href="#kap-eins">Kapitel eins</a>
