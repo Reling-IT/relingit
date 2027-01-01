@@ -96,6 +96,9 @@ fieldset input:focus-visible+span{outline:3px solid #d1761b;outline-offset:2px}
 #liste h3{font-size:19px;margin:18px 0 6px}
 .recht{display:flex;flex-wrap:wrap;gap:4px 18px;margin:20px 0 0;font-size:15px}
 .schalter{display:flex;gap:12px;align-items:flex-start;min-height:44px;margin:0 0 18px;font-size:15px}.schalter input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--btn)}.schalter small{display:block;font-size:14px;opacity:.8}
+#anhang .zeile{color:inherit;text-decoration:none}#anhang .zeile span{flex:1;font:inherit;font-weight:700}
+.einstieg{display:block;margin:0 0 20px;padding:12px 16px;border-radius:10px;background:#0c756e;color:#fff;text-decoration:none}.einstieg b{display:block;font-size:17px}.einstieg span{font-size:14.5px}
+#fenster{width:min(1100px,100%);height:96dvh;max-height:96dvh;padding:0;overflow:hidden}#fenster[open]{display:flex;flex-direction:column}#fenster .kopf{padding:4px 20px}#fenster .kopf h2{font-size:20px}#fenster iframe{flex:1;width:100%;border:0;background:#f4f8f9}
 .recht a,.text a{color:inherit}.recht a{padding:10px 0}
 @media(max-height:480px){nav{padding-block:3px}button{height:42px}.blatt .text{inset-block:12px 30px}.fuss{bottom:7px}}
 #where>:only-child{white-space:normal}

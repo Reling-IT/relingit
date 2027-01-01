@@ -29,8 +29,13 @@
 <fieldset><legend>Schriftgröße</legend><label><input type="radio" name="schrift" id="s1" value="17" checked><span>Normal</span></label><label><input type="radio" name="schrift" id="s2" value="20"><span>Groß</span></label><label><input type="radio" name="schrift" id="s3" value="24"><span>Sehr groß</span></label></fieldset>
 <div class="regler"><label for="laut">Lautstärke beim Blättern</label><output id="lautwert" for="laut"></output><input type="range" id="laut" min="0" max="100" step="5"></div>
 <label class="schalter"><input type="checkbox" id="stelle"><span>Lesestelle merken<small>Beim nächsten Öffnen dort weiterlesen. Bleibt nur in diesem Browser.</small></span></label>
+<a class="einstieg" data-fenster href="../systemlandschaft.html"><b>Systemlandschaft</b><span>Wer weiß was bei Reling IT? Ein Bild zum Antippen.</span></a>
 <div id="liste"></div>
+<div id="anhang"><h3>Realer Bezug und Anhang</h3>{{ANHANG}}</div>
 <p class="recht"><a href="../buch.html">Ganzes Buch lesen</a> <a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
+</dialog>
+<dialog id="fenster" aria-labelledby="ft">
+<div class="kopf"><h2 id="ft"></h2><button id="fenster-zu" class="leer" aria-label="Zurück zum Ringbuch"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
 </dialog>
 <section id="deckel"><div class="logo">{{LOGO}}</div><h1>Die Fahrt zum Kunden</h1><p>Geschichten aus dem Alltag des Systemhauses Reling IT</p><div class="titelbild">{{TITELBILD}}</div><p class="ausgabe">Ringbuch-Ausgabe</p><p class="unten"><span>Bernd Marnau</span><span>frei erfunden</span></p></section>
 <div id="quelle">
