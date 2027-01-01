@@ -54,6 +54,24 @@ Describe 'Ringbuch für das Handy' {
         foreach ($ziel in $ziele) { if (-not (Test-Path -LiteralPath (Join-Path $script:RepoRoot $ziel))) { throw "Ziel fehlt: $ziel" } }
     }
 
+    It 'führt Teil 2, Anhang und Systemlandschaft auf und öffnet sie im Fenster' {
+        $rest = $script:Buch.Substring($script:Buch.IndexOf('class="part-divider"'))
+        $soll = @([regex]::Matches($rest, '\bid="kap-([\w-]+)"') | ForEach-Object { $_.Groups[1].Value } | Where-Object { $_ -cne 'versionen' })
+        $liste = [regex]::Match($script:Seite, '<div id="anhang">[\s\S]*?</div>').Value
+        $ist = @([regex]::Matches($liste, '<a class="zeile" data-fenster href="\.\./geschichten/([\w-]+)\.html">') | ForEach-Object { $_.Groups[1].Value })
+        if ($soll.Count -lt 15 -or ($soll -join ',') -cne ($ist -join ',')) { throw "Soll: $($soll -join ',')`nIst:  $($ist -join ',')" }
+
+        $landschaft = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'systemlandschaft.html') -Encoding utf8
+        $verweise = @([regex]::Matches($script:Seite, '<a [^>]*data-fenster href="\.\./systemlandschaft\.html(?:#([\w-]+))?"'))
+        if ($verweise.Count -lt 2) { throw 'Verweis auf die Systemlandschaft fehlt im Menü oder in der Geschichte.' }
+        foreach ($v in $verweise) {
+            $anker = $v.Groups[1].Value
+            if ($anker -and $landschaft -notmatch "id=`"$anker`"") { throw "systemlandschaft.html ohne Stelle #$anker" }
+        }
+        $regeln = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot '.htaccess') -Encoding utf8
+        if ($regeln -notmatch "frame-src 'self'" -or $regeln -notmatch "frame-ancestors 'self'") { throw '.htaccess sperrt das Fenster des Ringbuchs.' }
+    }
+
     It 'kommt ohne eingebettetes Skript, fremde Server und Cookies aus' {
         if ($script:Seite -match '<script(?![^>]*(src="ringbuch\.js"|type="application/json"))') { throw 'Eingebettetes Skript: die Content-Security-Policy sperrt es.' }
         if ($script:Seite -match '\son[a-z]+="') { throw 'Ereignis-Attribut im HTML.' }

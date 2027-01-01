@@ -1,6 +1,6 @@
 # Ringbuch für das Handy
 
-Seit v1.45 gibt es die Geschichten aus Teil 1 auch als Ringbuch zum Umblättern: `ringbuch/index.html`, Einstieg im Kasten „Lesen“ der Startseite. Die Seite ist für das Handy gemacht und lässt sich dort auf den Startbildschirm legen. Teil 2 und Anhang bleiben auf der Webseite: Am Ende einer Geschichte steht ein Verweis auf den passenden Abschnitt, das letzte Blatt verweist auf das ganze Buch (`buch.html`).
+Seit v1.45 gibt es die Geschichten aus Teil 1 auch als Ringbuch zum Umblättern: `ringbuch/index.html`, Einstieg im Kasten „Lesen“ der Startseite. Die Seite ist für das Handy gemacht und lässt sich dort auf den Startbildschirm legen. Teil 2 und Anhang stehen im Inhaltsverzeichnis unter den Geschichten, am Ende einer Geschichte außerdem ein Verweis auf den passenden Abschnitt. Sie öffnen sich wie die Systemlandschaft (`systemlandschaft.html`) in einem Fenster über dem Ringbuch. Das letzte Blatt verweist auf das ganze Buch (`buch.html`).
 
 ## Aufbau
 
@@ -33,15 +33,23 @@ flowchart LR
 - Ohne JavaScript ist die Seite ein langer, lesbarer Text.
 - Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht den Seitenwechsel ohne Bewegung.
 
+## Fenster für Anhang und Systemlandschaft
+
+- Das Fenster zeigt die vorhandenen Seiten der Webseite (`geschichten/<kennung>.html`, `systemlandschaft.html`) in einem `iframe`. `ringbuch.js` blendet dort Kopf und Fuß aus. Die Content-Security-Policy erlaubt das nur für Seiten derselben Domain (`frame-src 'self'`, `frame-ancestors 'self'`).
+- Ein Link auf eine Geschichte schließt das Fenster und öffnet sie im Ringbuch. Links zu anderen Seiten öffnen sich in einem neuen Tab.
+- Die Liste erzeugt `build_ringbuch.py` aus der Buchfassung. Ein neuer Abschnitt erscheint von selbst; was fehlen soll, steht in `OHNE_ANHANG` (die Versionshistorie).
+- Verweise aus einer Geschichte auf eine Stelle der Systemlandschaft stehen in `LANDSCHAFT`.
+- Ohne JavaScript und mit gedrückter Strg-Taste sind es gewöhnliche Links.
+
 ## Neue Geschichte
 
 1. In `scripts/web/build_ringbuch.py` die Kennung (Kapitel-ID ohne `kap-`) in `REGISTER` am Ende ihres Registers eintragen.
 2. Empfohlen: Szenenbild als `scripts/web/ringbuch/bilder/kap-<kennung>.svg` zeichnen, 420 Einheiten breit, Schrift ab Größe 19, damit sie auf dem Handy lesbar bleibt.
-3. Gibt es einen passenden Abschnitt in Teil 2 oder im Anhang, ihn in `BEZUG` eintragen. Der Verweis steht dann als „Realer Bezug dazu“ am Ende der Geschichte und öffnet die Einzelseite unter `geschichten/`.
+3. Gibt es einen passenden Abschnitt in Teil 2 oder im Anhang, ihn in `BEZUG` eintragen. Der Verweis steht dann als „Realer Bezug dazu“ am Ende der Geschichte und öffnet die Einzelseite unter `geschichten/` im Fenster.
 4. `scripts/publish-release.ps1` erzeugt die Seite mit der neuen Buchfassung. Fehlt die Nummer, bricht es ab, bevor `story/current` ersetzt wird.
 
 Nur neu erzeugen: `python scripts/web/build_ringbuch.py`.
 
 ## Prüfung
 
-`scripts/ci-check.ps1` vergleicht die Seite mit der Buchfassung (`--pruefen`), `tests/ringbuch.Tests.ps1` prüft Inhalt, Paketliste und Einstieg. Von Hand auf einem echten Handy: wischen, tippen, Schriftgröße ändern, Ton und Lautstärke, „Lesestelle merken“ einschalten und Seite neu laden (Lesestelle bleibt), Inhaltsverzeichnis.
+`scripts/ci-check.ps1` vergleicht die Seite mit der Buchfassung (`--pruefen`), `tests/ringbuch.Tests.ps1` prüft Inhalt, Paketliste und Einstieg. Von Hand auf einem echten Handy: wischen, tippen, Schriftgröße ändern, Ton und Lautstärke, „Lesestelle merken“ einschalten und Seite neu laden (Lesestelle bleibt), Inhaltsverzeichnis, einen Abschnitt aus dem Anhang und die Systemlandschaft öffnen und schließen.
