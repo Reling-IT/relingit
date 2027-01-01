@@ -1,0 +1,46 @@
+# Wochenziel einer ISO-Kalenderwoche. Eine Datei je Woche.
+# Format nach ADG-Vorschlag "Wochenziel verbindlich" (ai-development-governance #91, Entwurf,
+# Abschnitt 1.3); bis zur Übernahme gilt die Projektregel in CLAUDE.md, Abschnitt "Wochenziel".
+# Öffentliches Repository: nur Rollen (TP-09).
+# Vorschlag der KI vom 01.01.2027 (Planung KW 1 bis KW 8), nicht bestätigt. Termine sind Richtwerte;
+# jeder Wochenstart justiert neu. Projekterweiterung: Felder "arbeit" und "aufwand" (Schätzung der KI,
+# kein Eintrag für docs/PILOT.md; tatsächliche Stunden nennt nur der Product Owner).
+schema: adg-wochenziel/v1
+woche: 2027-KW08                  # 22.02. bis 28.02.2027
+projekt: Die Fahrt zum Kunden (Reling IT)
+status: vorgeschlagen
+wochenziel: >-
+  Bis Sonntag, 28.02.2027, ist P3 „Nora II“ live, live geprüft und getaggt; die nächsten
+  acht Wochen bis P4 sind geplant.
+abnahme: >-
+  Upload nach Checkliste (Vorschlag Di 23.02., Ausweichtermin Do 25.02.), Live-Prüfung ohne
+  Abweichung, Tag auf dem Build-Commit, M-3 dem Product Owner zur Abnahme vorgelegt; Plan KW
+  9 bis KW 16 als Entwurf.
+zielbezug:
+  kennung: M-3
+  text: Dritte Veröffentlichung nach v1.40 (P3)
+  fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[2]
+  commit: 4add546
+  weitere: [K-1, M-4]
+arbeit:
+  - 'Upload, Live-Prüfung, Tag'
+  - 'Plan KW 9 bis KW 16 (P4, Richttermin 11.04.2027), Platz für Hörfassungen und Ringbuch prüfen'
+aufwand:                          # Schätzung, Annahme
+  product_owner_stunden: 3.5
+  ki_sitzungen: 2                 # Anzahl, keine Stunden
+  product_owner_wofuer: 'Wochenstart 0,5; Upload 1; Sichtung live und Tag 0,5; Rückblick und Plan 1,5'
+abhaengig_von:
+  - 'G8 für P3 (KW 7)'
+bewusst_nicht:
+  - 'Hörfassungen: Entscheidung über Termine am Mo 01.03.2027, weil P3 Vorrang hat'
+grund_keines: ''
+vorgeschlagen_am: 2027-01-01
+bestaetigt_am: ''
+protokoll: ''
+aenderungen: []
+rueckblick:
+  bewertung: ''
+  belege: []
+  beitrag_zum_ziel: ''
+  bewertet_am: ''
+  bewertet_im: ''

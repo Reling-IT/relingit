@@ -1,0 +1,49 @@
+# Wochenziel einer ISO-Kalenderwoche. Eine Datei je Woche.
+# Format nach ADG-Vorschlag "Wochenziel verbindlich" (ai-development-governance #91, Entwurf,
+# Abschnitt 1.3); bis zur Übernahme gilt die Projektregel in CLAUDE.md, Abschnitt "Wochenziel".
+# Öffentliches Repository: nur Rollen (TP-09).
+# Vorschlag der KI vom 01.01.2027 (Planung KW 1 bis KW 8), nicht bestätigt. Termine sind Richtwerte;
+# jeder Wochenstart justiert neu. Projekterweiterung: Felder "arbeit" und "aufwand" (Schätzung der KI,
+# kein Eintrag für docs/PILOT.md; tatsächliche Stunden nennt nur der Product Owner).
+schema: adg-wochenziel/v1
+woche: 2027-KW05                  # 01.02. bis 07.02.2027
+projekt: Die Fahrt zum Kunden (Reling IT)
+status: vorgeschlagen
+wochenziel: >-
+  Bis Sonntag, 07.02.2027, liegt alles für die Abnahme von Gate G-K2 vor: Sprint S3 ist
+  geprüft und der Betriebsweg (R119) ist entscheidungsreif.
+abnahme: >-
+  Prüfbericht S3 ohne Muss-Befund; Entscheidungsvorlage R119 beim Product Owner; am Mo
+  01.02. ist entschieden, ob G-K2 bis 14.02. und P3 bis 28.02. erreichbar sind.
+zielbezug:
+  kennung: N2-K3
+  text: Gate G-K2 ist vom Product Owner abgenommen
+  fundstelle: docs/ZIELE.yaml, zielrahmen.nebenziele[1].kriterien[2]
+  commit: 4add546
+  weitere: [M-3, N3-K1, N3-K2]
+arbeit:
+  - 'S3 Sicherheits- und Datenschutzprüfung'
+  - 'R119 Entscheidungsvorlage'
+  - 'P3: Texte nach Zweitprüfung nachziehen'
+  - 'Transkripte auf die Website bringen (kleiner Upload), falls entschieden'
+aufwand:                          # Schätzung, Annahme
+  product_owner_stunden: 3
+  ki_sitzungen: 4                 # Anzahl, keine Stunden
+  product_owner_wofuer: 'Wochenstart mit Terminprüfung P3 1; R119 lesen und entscheiden 1; Wortlaut Anhang-Boxen 0,5; kleiner Upload 0,5'
+abhaengig_von:
+  - 'G-K1b abgenommen (KW 4)'
+  - 'Voraussetzungen außerhalb des Projekts (R119): Dauer nicht herleitbar'
+bewusst_nicht:
+  - 'Verträge oder Konten durch eine KI-Sitzung'
+  - 'Hörfassungen'
+grund_keines: ''
+vorgeschlagen_am: 2027-01-01
+bestaetigt_am: ''
+protokoll: ''
+aenderungen: []
+rueckblick:
+  bewertung: ''
+  belege: []
+  beitrag_zum_ziel: ''
+  bewertet_am: ''
+  bewertet_im: ''

@@ -62,9 +62,20 @@ aenderungen:
       Tag v1.43; die Obergrenze 14.02.2027 bleibt.
     grund: Entscheidungen zu v1.45, Nachtrag vom 26.12.2026 in queue/INDEX.yaml auf ops/queue
     entscheidung: Product Owner im Chat, 26.12.2026
-rueckblick:
-  bewertung: ''
-  belege: []
-  beitrag_zum_ziel: ''
+rueckblick:                       # Entwurf der KI vom 01.01.2027; der Wochenstart KW 1 (Mo 04.01.) bestätigt
+  bewertung: erreicht             # Vorschlag; die Standortbestimmung am So 03.01.2027 steht noch aus
+  belege:
+    - "Upload v1.43 am Di 29.12.2026 durch den Product Owner (geplant Mo 28.12.), reports/UPLOAD-CHECKLISTE-v1.43.md auf ops/reports"
+    - "PR #154 Live-Prüfung v1.43 bestanden am 31.12.2026 (ops/reports 2a22e74)"
+    - "Tag v1.43 auf edd4db3, gesetzt am 31.12.2026"
+    - "PR #140, #155 bis #160: Website-Punkte für v1.45 auf main (4beda6d)"
+  beitrag_zum_ziel: >-
+    M-1 ist mit v1.43 live, geprüft und getaggt; die Abnahme des Meilensteins durch den Product
+    Owner steht aus. Abweichungen: Upload einen Tag, Live-Prüfung und Tag drei Tage nach dem
+    geplanten Tag, aber vor der Frist 31.12. Noch offen: die vier alten MP3 und
+    UPLOAD-MANIFEST.txt auf dem Webspace löschen (Stand 01.01.2027). Die Übergabenotiz
+    (PR #103) ist überholt und ohne Zusammenführen geschlossen (Product Owner, 01.01.2027).
+    Die Arbeitsfassung v1.45 (P2 „Unterwegs“) liegt intern vor; das Ziel Upload 04.01.2027
+    entfällt, weil v1.45 auf die Handy-App wartet (Product Owner, 30.12.2026).
   bewertet_am: ''
   bewertet_im: ''
