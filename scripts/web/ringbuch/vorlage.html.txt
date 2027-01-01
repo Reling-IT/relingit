@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- {{KOPF}} -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ringbuch: Die Fahrt zum Kunden</title>
+<meta name="description" content="Die Geschichten aus „Die Fahrt zum Kunden“ als Ringbuch zum Umblättern, für das Handy gemacht: mit Registern, Inhaltsverzeichnis und einstellbarer Schriftgröße.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123b4e">
+<meta name="apple-mobile-web-app-title" content="Ringbuch">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="ringbuch.css">
+<script src="ringbuch.js"></script>
+</head>
+<body data-version="{{VERSION}}">
+<main id="view"><div id="book"></div><p id="warten">Das Ringbuch wird aufgeschlagen …</p></main>
+<nav aria-label="Blättern">
+<button id="ton" class="leer" aria-pressed="true" aria-label="Blättergeräusch"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.500v5h3l4.500 3.500v-12L6 7.500z" fill="currentColor"/><path class="w" d="M13.500 7a4 4 0 0 1 0 6M15.800 4.500a7.500 7.500 0 0 1 0 11"/><path class="x" d="m14 7.500 5 5m0-5-5 5"/></svg></button>
+<button id="prev" aria-label="Zurückblättern"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.500 4-6 6 6 6"/></svg></button>
+<span id="where" aria-live="polite"></span>
+<button id="next" aria-label="Weiterblättern"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6"/></svg></button>
+<button id="menue" class="leer" aria-label="Inhalt und Einstellungen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button>
+</nav>
+<dialog id="inhalt" aria-labelledby="it">
+<div class="kopf"><h2 id="it">Inhalt</h2><button id="zu" class="leer" aria-label="Schließen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+<fieldset><legend>Schriftgröße</legend><label><input type="radio" name="schrift" id="s1" value="17" checked><span>Normal</span></label><label><input type="radio" name="schrift" id="s2" value="20"><span>Groß</span></label><label><input type="radio" name="schrift" id="s3" value="24"><span>Sehr groß</span></label></fieldset>
+<div class="regler"><label for="laut">Lautstärke beim Blättern</label><output id="lautwert" for="laut"></output><input type="range" id="laut" min="0" max="100" step="5"></div>
+<div id="liste"></div>
+<p class="recht"><a href="../buch.html">Ganzes Buch lesen</a> <a href="../impressum.html">Impressum</a> <a href="../datenschutz.html">Datenschutz</a></p>
+</dialog>
+<section id="deckel"><div class="logo">{{LOGO}}</div><h1>Die Fahrt zum Kunden</h1><p>Geschichten aus dem Alltag des Systemhauses Reling IT</p><div class="titelbild">{{TITELBILD}}</div><p class="ausgabe">Ringbuch-Ausgabe</p><p class="unten"><span>Bernd Marnau</span><span>frei erfunden</span></p></section>
+<div id="quelle">
+{{ARTIKEL}}
+</div>
+<script type="application/json" id="plan">{{PLAN}}</script>
+</body>
+</html>

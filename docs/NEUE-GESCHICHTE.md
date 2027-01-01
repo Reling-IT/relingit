@@ -14,6 +14,7 @@ Pflicht bei jeder neuen Version:
 - `p.cover-whatsnew` auf „Neu in vX.YY“ der neuen Version setzen.
 - Neues Kapitel in `nav.cover-toc` eintragen.
 - Neue Zeile am Ende der Versionshistorie (`#kap-versionen`) mit derselben Version und demselben Datum.
+- Nummer der neuen Geschichte für das Ringbuch eintragen ([RINGBUCH.md](RINGBUCH.md#neue-geschichte)); ohne sie bricht Schritt 3 ab.
 
 Erwartetes Ergebnis: Die Datei öffnet im Browser ohne Fehler, das neue Kapitel ist über das Inhaltsverzeichnis erreichbar.
 
@@ -119,7 +120,7 @@ Wird gleichzeitig per FTP hochgeladen (FTP-Fall unten), ist der Admin-Bereich ei
 
 Über den Admin-Bereich gehen nur die Buchfassung (HTML und PDF), das Handout und die Versionsangaben. Alle anderen geänderten öffentlichen Dateien kommen nur per FTP live: `index.html`, `assets/js`, `assets/css`, `assets/fonts` (sobald vorhanden), `impressum.html`, `datenschutz.html` und weitere Seiten und Dateien, die nicht über den Admin-Bereich gehen (`lesen.html`, `anhang.html`, `pdf.html`, `handout.html`, `handout-pdf.html`, `admin.html`, `.htaccess`, `assets/img`, `assets/video`, `assets/audio`).
 
-Schritt 3 meldet Änderungen an `index.html`, `assets/js`, `assets/css`, `impressum.html`, `datenschutz.html` und den statischen Seiten (`werkstatt.html`, `buch.html`, `ueber.html`, `geschichten`, `sitemap.xml`, `llms.txt`, `assets/img/buch`) als „FTP-Upload nötig: ja“, die übrigen als „Hinweis: weitere öffentliche Dateien geändert“. In beiden Fällen zusätzlich das Paket aus `output/ftp` nach [docs/DOMAINFACTORY-DEPLOYMENT.md](DOMAINFACTORY-DEPLOYMENT.md#ftp-paket-hochladen) hochladen.
+Schritt 3 meldet Änderungen an `index.html`, `assets/js`, `assets/css`, `impressum.html`, `datenschutz.html` und den statischen Seiten (`werkstatt.html`, `buch.html`, `ueber.html`, `geschichten`, `ringbuch`, `sitemap.xml`, `llms.txt`, `assets/img/buch`) als „FTP-Upload nötig: ja“, die übrigen als „Hinweis: weitere öffentliche Dateien geändert“. In beiden Fällen zusätzlich das Paket aus `output/ftp` nach [docs/DOMAINFACTORY-DEPLOYMENT.md](DOMAINFACTORY-DEPLOYMENT.md#ftp-paket-hochladen) hochladen.
 
 ### Navigation und Kästen auf der Startseite
 
