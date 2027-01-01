@@ -93,6 +93,7 @@ fieldset input:checked+span{background:var(--btn);color:var(--on)}
 fieldset input:focus-visible+span{outline:3px solid #d1761b;outline-offset:2px}
 #liste h3{font-size:19px;margin:18px 0 6px}
 .recht{display:flex;flex-wrap:wrap;gap:4px 18px;margin:20px 0 0;font-size:15px}
+.schalter{display:flex;gap:12px;align-items:flex-start;min-height:44px;margin:0 0 18px;font-size:15px}.schalter input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--btn)}.schalter small{display:block;font-size:14px;opacity:.8}
 .recht a,.text a{color:inherit}.recht a{padding:10px 0}
 @media(max-height:480px){nav{padding-block:3px}button{height:42px}.blatt .text{inset-block:12px 30px}.fuss{bottom:7px}}
 #where>:only-child{white-space:normal}

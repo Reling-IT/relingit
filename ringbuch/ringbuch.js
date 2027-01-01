@@ -1,11 +1,11 @@
 // Handy-Ringbuch: teilt den Buchtext in Seiten für diesen Bildschirm und blättert sie um.
 // Die Seite index.html daneben erzeugt scripts/web/build_ringbuch.py aus der Buchfassung (docs/RINGBUCH.md).
-// Keine Bibliothek, keine fremden Server. Im Browser gemerkt: Ton, Lautstärke, Schriftgröße, Lesestelle.
+// Keine Bibliothek, keine fremden Server. Im Browser gemerkt: Ton, Lautstärke, Schriftgröße und, wenn eingeschaltet, die Lesestelle.
 document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', () => {
 const $ = i => document.getElementById(i), view = $('view'), book = $('book'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-const merk = { get(k) { try { return localStorage.getItem('ringbuch-' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('ringbuch-' + k, v); } catch {} } };
+const merk = { get(k) { try { return localStorage.getItem('ringbuch-' + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem('ringbuch-' + k, v); } catch {} }, weg(k) { try { localStorage.removeItem('ringbuch-' + k); } catch {} } };
 const plan = JSON.parse($('plan').textContent);
 const FARBE = ['#1d6f8c', '#2b7f8f', '#0c756e', '#8f6100', '#3f55bd'], PAPIER = ['#eaf3f7', '#e9f4f5', '#e8f5f3', '#fbf4e4', '#eceffa'], LINIE = ['#b3cfdb', '#b2d3d8', '#b0d6d1', '#d9c79c', '#bcc5e6'];
 const PFEIL = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.500 4 6 6-6 6"/></svg>';
@@ -131,9 +131,13 @@ function beschrifte() {
   const k = kapitel[ort.k], n = seiten(ort.k).length;
   $('where').replaceChildren(...k.art === 'geschichte' ? [el('b', '', k.name + ' '), el('span', '', `Seite ${ort.s + 1} von ${n}`)] : k.art === 'register' ? [el('b', '', plan[k.reg].name + ' '), el('span', '', 'Register ' + plan[k.reg].nr)] : [el('span', '', k.name)]);
   $('prev').disabled = !nachbar(ort, -1); $('next').disabled = !nachbar(ort, 1);
-  merk.set('stelle', JSON.stringify([k.id, seiten(ort.k)[ort.s].a]));
+  if ($('stelle').checked) merkeStelle();
   if (location.hash.slice(1) !== k.id) try { history.replaceState(null, '', '#' + k.id); } catch {}
 }
+// Die Lesestelle wird nur gemerkt, wenn der Schalter im Menü an ist; ohne Eintrag ist er aus.
+const merkeStelle = () => merk.set('stelle', JSON.stringify([kapitel[ort.k].id, seiten(ort.k)[ort.s].a]));
+$('stelle').checked = merk.get('stelle') !== null;
+$('stelle').addEventListener('change', () => { if ($('stelle').checked) merkeStelle(); else merk.weg('stelle'); });
 const ease = x => x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2;
 function gleite(von, bis, fertig) {
   if (still.matches) { fertig(); return; }

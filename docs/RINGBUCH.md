@@ -28,7 +28,7 @@ flowchart LR
 - Der Generator vergleicht jeden Text mit der Buchfassung und bricht bei einer Abweichung ab.
 - Beschriftungen in einem Szenenbild der Handyfassung müssen im Szenenbild der Buchfassung vorkommen. Fehlt eine Handyfassung, nimmt der Generator das Buchbild in hellen Farben und gibt einen Hinweis aus.
 - Die Nummern (Register.Geschichte, zum Beispiel 4.4) sind fest. Eine vergebene Nummer wird nicht neu belegt.
-- Keine Bibliothek, keine fremden Server, keine Cookies. Im Browser gemerkt (Local Storage) werden nur `ringbuch-ton`, `ringbuch-laut`, `ringbuch-schrift` und `ringbuch-stelle`. Kommt etwas dazu, `datenschutz.html` prüfen.
+- Keine Bibliothek, keine fremden Server, keine Cookies. Im Browser gemerkt (Local Storage) werden nur `ringbuch-ton`, `ringbuch-laut`, `ringbuch-schrift` und `ringbuch-stelle`, jeweils erst nach einer Wahl im Menü. Die Lesestelle wird nur bei eingeschaltetem Schalter „Lesestelle merken“ gespeichert (anfangs aus); beim Ausschalten wird der Eintrag gelöscht. Kommt etwas dazu, `datenschutz.html` prüfen.
 - Die Seite trägt `noindex`; Suchmaschinen sollen `buch.html` und die Einzelseiten zeigen ([AUFFINDBARKEIT.md](AUFFINDBARKEIT.md)).
 - Ohne JavaScript ist die Seite ein langer, lesbarer Text.
 - Wer im Gerät „Bewegung reduzieren“ eingestellt hat, sieht den Seitenwechsel ohne Bewegung.
@@ -44,4 +44,4 @@ Nur neu erzeugen: `python scripts/web/build_ringbuch.py`.
 
 ## Prüfung
 
-`scripts/ci-check.ps1` vergleicht die Seite mit der Buchfassung (`--pruefen`), `tests/ringbuch.Tests.ps1` prüft Inhalt, Paketliste und Einstieg. Von Hand auf einem echten Handy: wischen, tippen, Schriftgröße ändern, Ton und Lautstärke, Seite neu laden (Lesestelle bleibt), Inhaltsverzeichnis.
+`scripts/ci-check.ps1` vergleicht die Seite mit der Buchfassung (`--pruefen`), `tests/ringbuch.Tests.ps1` prüft Inhalt, Paketliste und Einstieg. Von Hand auf einem echten Handy: wischen, tippen, Schriftgröße ändern, Ton und Lautstärke, „Lesestelle merken“ einschalten und Seite neu laden (Lesestelle bleibt), Inhaltsverzeichnis.

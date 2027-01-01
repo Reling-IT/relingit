@@ -68,6 +68,7 @@ Describe 'Ringbuch für das Handy' {
         $skript = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'ringbuch/ringbuch.js') -Encoding utf8
         $werte = @([regex]::Matches($skript, "merk\.set\('(\w+)'") | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
         if (($werte -join ',') -cne 'laut,schrift,stelle,ton') { throw "Gespeichert wird: $($werte -join ','). docs/RINGBUCH.md und datenschutz.html anpassen." }
+        if ($skript -notmatch "if \(\$\('stelle'\)\.checked\) merkeStelle\(\);" -or $script:Seite -notmatch '<input type="checkbox" id="stelle">') { throw 'Lesestelle wird ohne eingeschalteten Schalter gespeichert.' }
         $datenschutz = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'datenschutz.html') -Encoding utf8
         if ($datenschutz -notmatch 'Ringbuch-Ansicht') { throw 'datenschutz.html nennt die Ringbuch-Ansicht nicht.' }
     }
