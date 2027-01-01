@@ -4,8 +4,10 @@
 @font-face{font-family:"Work Sans";font-weight:400;font-style:italic;font-display:swap;src:url("../assets/fonts/WorkSans-Italic.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../assets/fonts/IBMPlexMono-Regular.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("../assets/fonts/IBMPlexMono-Medium.woff2") format("woff2")}
-:root{color-scheme:light dark;--fs:17px;--desk:light-dark(#c9d8dd,#1c2f37);--ink:light-dark(#123b4e,#e6eef1);--btn:light-dark(#123b4e,#d5e2e7);--on:light-dark(#fff,#123b4e);--panel:light-dark(#fff,#16262e);--line:light-dark(#b9ced7,#3b545f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Ohne light-dark() (ältere Browser): helle Farben */
+:root{color-scheme:light;--fs:17px;--desk:#c9d8dd;--ink:#123b4e;--btn:#123b4e;--on:#fff;--panel:#fff;--line:#b9ced7}
+@supports (color:light-dark(#fff,#000)){:root{color-scheme:light dark;--desk:light-dark(#c9d8dd,#1c2f37);--ink:light-dark(#123b4e,#e6eef1);--btn:light-dark(#123b4e,#d5e2e7);--on:light-dark(#fff,#123b4e);--panel:light-dark(#fff,#16262e);--line:light-dark(#b9ced7,#3b545f)}}
+@supports (color:light-dark(#fff,#000)){:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.5 "Work Sans",system-ui,sans-serif}
 .serif,h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1}
@@ -30,9 +32,9 @@ body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.5 "Work Sans",
 .blatt .text{position:absolute;inset:20px 16px 38px var(--rl);overflow:hidden;font-size:var(--fs);line-height:1.5;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .blatt .text.roll{overflow-y:auto}
 .fuss{position:absolute;left:var(--rl);right:16px;bottom:11px;display:flex;justify-content:space-between;gap:8px;font:13px/1.3 "IBM Plex Mono",monospace;color:#4b6673;white-space:nowrap}
-.fuss b{font-weight:500;color:#123b4e}
+.fuss span{min-width:0;overflow:hidden;text-overflow:ellipsis}.fuss b{flex:none;font-weight:500;color:#123b4e}
 .text p{margin:0 0 .7em}
-.text h2,#quelle h2{font-size:min(1.65em,31px);color:#123b4e;margin:0 0 .5em;hyphens:manual;-webkit-hyphens:manual}
+.text h2,#quelle h2{font-size:min(1.65em,31px,8vw);color:#123b4e;margin:0 0 .5em;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:15 5 5}
 .reg{font:500 .8em "IBM Plex Mono",monospace;color:#1d6f8c}
 .text .reg{margin:0 0 .4em}
 .scene-fig{margin:0 0 1em;border:1px solid #b9ced7;border-radius:7px;overflow:hidden;color:#16303c}
@@ -44,14 +46,14 @@ body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.5 "Work Sans",
 .who{display:block;font-weight:500;color:#0c756e;margin-bottom:.25em}.lumen .who{color:#805600}
 .avatar{width:1.3em;height:1.3em;vertical-align:-.28em;margin-right:.4em}
 .register .nr{font-size:4.2em;line-height:1;color:var(--f)}
-.register h2{font-size:1.9em;margin:.1em 0 .6em}
+.register h2{font-size:min(1.9em,34px,7.6vw);margin:.1em 0 .6em}
 .bezug{margin-top:1.4em;padding-top:.8em;border-top:1px solid #b3cfdb}.bezug p{margin:0 0 .5em}.bezug a{display:block;padding:.35em 0;color:#155a73}
 .zeile{display:flex;gap:12px;width:100%;min-height:46px;height:auto;align-items:center;padding:8px 0;border:0;border-top:1px solid var(--l,var(--line));border-radius:0;background:none;color:inherit;font:inherit;line-height:1.25;text-align:left;place-items:normal}
 .zeile span:first-child{flex:none;font:500 .94em "IBM Plex Mono",monospace;color:var(--f,inherit)}
 .zeile span:nth-child(2){flex:1;min-width:0;font-weight:700}
 .zeile svg{width:18px;height:18px;flex:none}
-#deckel{color:#eef2fb;background:#123b4e;container-type:size}
-#book #deckel{inset:0 8px 0 0;max-width:none;margin:0;border-radius:4px 14px 14px 4px;padding:34px 26px 22px 46px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 24px rgba(10,30,40,.35)}
+#deckel{color:#eef2fb;background:#123b4e}
+#book #deckel{container-type:size;inset:0 8px 0 0;max-width:none;margin:0;border-radius:4px 14px 14px 4px;padding:34px 26px 22px 46px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 24px rgba(10,30,40,.35)}
 #deckel::before,.hinten.karton{background:linear-gradient(90deg,#0d2e3e 26px,#123b4e 26px)}
 #book #deckel::before{content:"";position:absolute;inset:0 auto 0 0;width:26px}
 #deckel .logo{width:44px;flex:none}#deckel svg{display:block;width:100%}

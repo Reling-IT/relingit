@@ -56,6 +56,7 @@ function fuelle(ziel, k, passt) {
   }
   return null;
 }
+const laenge = e => e.textContent.replace(/\s+/g, '').length; // ohne Leerraum, der am Seitenwechsel entfällt
 let schrift = +merk.get('schrift') || 17, bau = 0;
 function seiten(ki) {
   const k = kapitel[ki]; if (k.bau === bau) return k.seiten; k.bau = bau;
@@ -80,12 +81,12 @@ function seiten(ki) {
       t.append(r); const svg = r.querySelector('svg'), cap = r.querySelector('figcaption');
       const kleiner = () => { const h = svg.getBoundingClientRect().height - (t.scrollHeight - t.clientHeight) - 1; if (h < 96) return false; svg.style.height = h + 'px'; return passt(); };
       if (kleiner()) continue;
-      if (cap) { cap.remove(); if (passt() || kleiner()) { const f = r.cloneNode(false); f.classList.add('cont'); f.append(cap); teile.unshift(f); zeichen += t.textContent.length; neu(); continue; } r.append(cap); }
+      if (cap) { cap.remove(); if (passt() || kleiner()) { const f = r.cloneNode(false); f.classList.add('cont'); f.append(cap); teile.unshift(f); zeichen += laenge(t); neu(); continue; } r.append(cap); }
       r.remove();
     }
-    if (!t.childNodes.length) { t.append(r); t.classList.add('roll'); if (!teile.length) break; zeichen += t.textContent.length; neu(); continue; }
+    if (!t.childNodes.length) { t.append(r); t.classList.add('roll'); if (!teile.length) break; zeichen += laenge(t); neu(); continue; }
     const mit = []; while (t.lastElementChild?.matches('h2,h3,.reg') && t.children.length > 1) { mit.unshift(t.lastElementChild); t.lastElementChild.remove(); }
-    zeichen += t.textContent.length; teile.unshift(...mit, r); neu();
+    zeichen += laenge(t); teile.unshift(...mit, r); neu();
   }
   aus.forEach((s, i) => { s.e.lastChild.lastChild.textContent = `${k.nr} · ${i + 1}/${aus.length}`; s.e.remove(); s.e.style.visibility = ''; });
   return k.seiten = aus;
@@ -135,7 +136,8 @@ function beschrifte() {
   if (location.hash.slice(1) !== k.id) try { history.replaceState(null, '', '#' + k.id); } catch {}
 }
 // Die Lesestelle wird nur gemerkt, wenn der Schalter im Menü an ist; ohne Eintrag ist er aus.
-const merkeStelle = () => merk.set('stelle', JSON.stringify([kapitel[ort.k].id, seiten(ort.k)[ort.s].a]));
+const stelle = () => ort.a ?? seiten(ort.k)[ort.s].a; // ort.a: Stelle vor einem neuen Umbruch, gilt bis zum nächsten Blättern
+const merkeStelle = () => merk.set('stelle', JSON.stringify([kapitel[ort.k].id, stelle()]));
 $('stelle').checked = merk.get('stelle') !== null;
 $('stelle').addEventListener('change', () => { if ($('stelle').checked) merkeStelle(); else merk.weg('stelle'); });
 const ease = x => x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2;
@@ -157,11 +159,11 @@ function zu(id) { const k = wo(id); if (k >= 0) nach({ k, s: 0 }); }
 function aufbau() {
   const w = view.clientWidth, h = view.clientHeight; if (!w || !h || !bereit) return;
   cancelAnimationFrame(lauf); lauf = 0; zug = null;
-  const k = kapitel[ort.k], a = k.seiten?.[ort.s]?.a ?? ort.a ?? 0;
+  const a = ort.a ?? kapitel[ort.k].seiten?.[ort.s]?.a ?? 0;
   W = Math.min(w - 10, 640); book.style.width = W + 'px'; book.style.left = (w - W) / 2 + 'px';
   document.documentElement.style.setProperty('--fs', schrift + 'px'); book.style.setProperty('--bild', Math.round(h * (h < 480 ? .3 : .46)) + 'px');
   bau++; book.replaceChildren(); const s = seiten(ort.k); let i = s.length - 1; while (i && s[i].a > a) i--;
-  ort = { k: ort.k, s: i }; zeige(ort); beschrifte();
+  ort = { k: ort.k, s: i, a }; zeige(ort); beschrifte();
 }
 
 // ---- Geräusch: im Browser erzeugt, keine Tondatei
