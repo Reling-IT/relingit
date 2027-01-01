@@ -104,7 +104,7 @@
     {
       "id": "navis-risiken",
       "muster": "(?i)\\bNavis\\b.*\\b(bewertet|schätzt|priorisiert)\\b.*\\bRisik",
-      "ausser": "(?i)\\b(nicht|nichts|nie|kein\\w*|ohne|statt|wede|Mockup|Handout)\\b",
+      "ausser": "(?i)\\b(nicht|nichts|nie|kein\\w*|ohne|statt|weder|Mockup|Handout)\\b",
       "richtig": "Navis bewertet keine Risiken"
     },
     {
@@ -156,6 +156,12 @@
       "abschnitt": "kap-sysingboard-architektur",
       "muster": "Zur Einordnung",
       "richtig": "Einordnung des Mockups"
+    },
+    {
+      "id": "board-ablage",
+      "abschnitt": "kap-datenstand",
+      "muster": "auf dem Server eine Kopie.*vollständige Ablage auf dem Server ist geplant",
+      "richtig": "Beim Veröffentlichen entsteht eine Kopie auf dem Server, die vollständige Ablage dort ist geplant"
     }
   ],
   "bilder": [
@@ -211,7 +217,7 @@
       "pruefung": "lumen-nur-hub",
       "ort": "*",
       "offen_bis": "1.45",
-      "grund": "Älterer Satz in kap-infos, Wortlaut noch offen"
+      "grund": "Älterer Satz in kap-infos, neuer Wortlaut kommt mit v1.45"
     },
     {
       "pruefung": "einordnung-architektur-stand",
@@ -224,6 +230,12 @@
       "ort": "*",
       "offen_bis": "1.45",
       "grund": "Einordnung wird mit v1.45 ergänzt"
+    },
+    {
+      "pruefung": "board-ablage",
+      "ort": "*",
+      "offen_bis": "1.45",
+      "grund": "Neuer Wortlaut in der Box Datenstand kommt mit v1.45"
     },
     {
       "pruefung": "einordnung-mockup",

@@ -53,6 +53,7 @@ Describe "Anhang gegen Faktenliste" {
         @{ satz = "Lumen fragt nach Reportdaten ausschließlich beim Hub an." }
         @{ satz = "Im Mockup setzt Navis Prioritäten und schätzt Risiken ein." }
         @{ satz = "Navis schreibt nicht, bewertet keine Risiken." }
+        @{ satz = "Navis bewertet weder Risiken noch Termine." }
     ) {
         param($satz)
         Assert-Gleich (Get-Schluessel (Test-AnhangAussagen "<p>$satz</p>" "x.html" $script:Fakten)) ""
