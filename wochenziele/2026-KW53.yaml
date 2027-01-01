@@ -63,7 +63,7 @@ aenderungen:
     grund: Entscheidungen zu v1.45, Nachtrag vom 26.12.2026 in queue/INDEX.yaml auf ops/queue
     entscheidung: Product Owner im Chat, 26.12.2026
 rueckblick:                       # Entwurf der KI vom 01.01.2027; der Wochenstart KW 1 (Mo 04.01.) bestätigt
-  bewertung: erreicht             # Vorschlag; die Standortbestimmung am So 03.01.2027 steht noch aus
+  bewertung: ''                   # Vorschlag der KI: erreicht; einzutragen am Wochenstart, die Standortbestimmung am So 03.01.2027 steht noch aus
   belege:
     - "Upload v1.43 am Di 29.12.2026 durch den Product Owner (geplant Mo 28.12.), reports/UPLOAD-CHECKLISTE-v1.43.md auf ops/reports"
     - "PR #154 Live-Prüfung v1.43 bestanden am 31.12.2026 (ops/reports 2a22e74)"

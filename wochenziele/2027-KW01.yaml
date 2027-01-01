@@ -35,7 +35,8 @@ aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Pla
   product_owner_wofuer: 'Wochenstart 0,5; Gerätetest 1; Wortlaut Rechtsseiten und Buch 1,5; Freigaben je Änderungsvorschlag 1; Sichtung und G8 2'
 abhaengig_von:
   - 'Upload-Termin von P2: Entscheidung des Product Owners am So 03.01.2027; Di 12.01. ist ein Vorschlag der KI'
-  - 'Grenze von drei offenen KI-Änderungsvorschlägen: die Vorschläge zu v1.45 laufen nacheinander'
+  - 'Grenze von drei offenen KI-Änderungsvorschlägen, am 01.01.2027 erreicht. Reihenfolge der Plätze (Vorschlag): Rechtsseiten (#162), Handy-App, Buchfassung v1.45; Planung und Berichte nur auf freien Plätzen'
+  - 'Engste Woche, die Stunden liegen an der Obergrenze. Bei Verzug: P2 upload-bereit bis So 17.01., Upload Di 19.01., S2 und P3 rücken um bis zu eine Woche; P3 bis 28.02. ist dann ohne Puffer'
 bewusst_nicht:
   - 'Upload vor G8'
   - 'Arbeit an S2 und P3 vor P2 upload-bereit'

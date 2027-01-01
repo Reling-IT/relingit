@@ -96,7 +96,7 @@ zielrahmen:
             (siehe Meilenstein P4).
           beleg: Abnahmevermerk G-K2
           abnahme: Product Owner (G-K2)
-          termin: '2027-02-14'  # Entscheidung Product Owner 11.12.2026, damals zwei Wochen vor P3. Seit 01.01.2027 ist G-K2 Bedingung für P4, nicht für P3; ob der Termin bleibt, ist offen (Vorschlag der KI: 14.02. als Ziel behalten, spätestens 2027-03-25)
+          termin: '2027-02-14'  # Entscheidung Product Owner 11.12.2026, damals zwei Wochen vor P3. Seit 01.01.2027 ist G-K2 Bedingung für P4, nicht für P3; ob der Termin bleibt, ist offen (Vorschlag der KI: 14.02. als Ziel behalten, spätestens 2027-03-25, das sind wie bisher gut zwei Wochen vor der abhängigen Veröffentlichung, hier P4 am 2027-04-11, und vor den Osterfeiertagen)
           # G-K1b kommt als weiteres Kriterium dazu, sobald es geplant ist.
     - name: Barrierefreiheit Podcast
       nutzen: Zu jeder Podcast-Folge gibt es eine Textfassung (WCAG 1.2.1).
@@ -108,6 +108,7 @@ zielrahmen:
           stand: offen
           # Neu gefasst: nur Folgen, die online sind (Entscheidung Product Owner 01.01.2027); vorher die vier bis v1.40 veröffentlichten
           # Folgen, die seit v1.43 nicht mehr verlinkt sind. Stand 01.01.2027 sind das die drei Folgen zu Nora I.
+          # Abgrenzung: N3-K1 meint das Nachholen für Folgen, die schon online sind; N3-K2 das Erscheinen neuer Folgen.
           termin: '2027-02-14'  # mit P2; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2027-01-17 (Entscheidung Product Owner 11.12.2026)
         - kennung: N3-K2
           kriterium: Jede neue Folge ab P1 erscheint mit redaktionell geprüftem und verlinktem Transkript.
