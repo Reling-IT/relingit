@@ -26,6 +26,11 @@ begin
   ) then
     raise exception 'automatic rate-limit cleanup job is missing';
   end if;
+  if not exists (
+    select 1 from cron.job where jobname = 'purge-reader-feedback'
+  ) then
+    raise exception 'automatic reader feedback cleanup job is missing';
+  end if;
 end;
 $$;
 
