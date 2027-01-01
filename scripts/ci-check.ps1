@@ -552,6 +552,24 @@ if (Test-Path -LiteralPath $staticPagesScript -PathType Leaf) {
     }
 }
 
+# Ringbuch für das Handy (ringbuch/index.html, docs/RINGBUCH.md): muss zur Buchfassung
+# in story/current passen. Ohne Generator (Mini-Projekte der Tests) entfällt die Prüfung;
+# tests/ringbuch.Tests.ps1 verlangt ihn im echten Projekt.
+$ringbuchScript = "scripts/web/build_ringbuch.py"
+if (Test-Path -LiteralPath $ringbuchScript -PathType Leaf) {
+    $python = Get-Python3Aufruf
+    if (-not $python) {
+        $failures.Add("Python 3 fehlt: $ringbuchScript kann ringbuch/index.html nicht prüfen")
+    } else {
+        $ringbuchOutput = & $python.Befehl @($python.Vorab) -I $ringbuchScript --pruefen --root $projectRoot 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            $failures.Add("Ringbuch: $(($ringbuchOutput | ForEach-Object { "$_" }) -join ' | ')")
+        } else {
+            $ringbuchOutput | ForEach-Object { Write-Host "$_" }
+        }
+    }
+}
+
 # Prüft lokale Verweise und doppelte IDs in sämtlichen HTML-Dateien des Repos.
 # Lokal erzeugte, git-ignorierte Ordner (FTP-Paket unter output/, archive/, tmp/)
 # zählen nicht mit: Ihre Kopien würden doppelt gezählt und relative Verweise
