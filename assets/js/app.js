@@ -254,10 +254,23 @@ function zeigeHinweiskarte() {
   let zeitgeber;
 
   // Platz am Seitenende, damit die feste Karte keine Fußzeilenlinks verdeckt.
+  // Derselbe Abstand beim Scrollen hält Elemente, die per Tastatur den Fokus
+  // bekommen, über der Karte. Ohne Karte gilt beides nicht.
   function platzSchaffen() {
-    document.body.style.paddingBottom = karte.isConnected
-      ? `${karte.offsetHeight + 32}px`
-      : "";
+    const platz = karte.isConnected ? `${karte.offsetHeight + 32}px` : "";
+    document.body.style.paddingBottom = platz;
+    document.documentElement.style.scrollPaddingBottom = platz;
+  }
+
+  // Lag der Tastaturfokus schon dort, wo die Karte erscheint, rückt die Seite nach.
+  function fokusFreihalten() {
+    const fokus = document.querySelector(":focus-visible");
+    if (!fokus) return;
+    const ziel = fokus.getBoundingClientRect();
+    const flaeche = karte.getBoundingClientRect();
+    if (ziel.bottom > flaeche.top && ziel.right > flaeche.left) {
+      fokus.scrollIntoView({ block: "nearest" });
+    }
   }
 
   function schliessen(event) {
@@ -288,6 +301,7 @@ function zeigeHinweiskarte() {
     if (fusszeile) fusszeile.before(karte);
     else document.body.append(karte);
     platzSchaffen();
+    fokusFreihalten();
     document.addEventListener("keydown", beiTaste);
     window.addEventListener("resize", platzSchaffen, { passive: true });
   }

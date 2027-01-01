@@ -718,6 +718,17 @@ footer {
 footer p { margin: 0; }
 footer nav { text-align: right; }
 
+/* Nur für Vorleseprogramme, nicht sichtbar. */
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- PDF viewer ---------- */
 .viewer-page {
   display: grid;
@@ -770,6 +781,13 @@ footer nav { text-align: right; }
 .viewer-meta span {
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+/* Titel in handout.html: Hauptüberschrift, sieht aus wie die Versionszeile in lesen.html. */
+.viewer-meta h1 {
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
 }
 
 .reader-navigation {

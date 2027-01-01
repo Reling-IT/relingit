@@ -61,6 +61,8 @@ EINORDNUNG = (
 # Datum des Dezember-Trailers für VideoObject.uploadDate (docs/TRAILER.md: Abschnitt seit 16.12.2026).
 TRAILER_DATUM = "2026-12-16"
 KI_VERMERK = "Mit KI-gestützter Unterstützung (Claude, Anthropic) geschrieben; verantwortlich: Bernd Marnau."
+# Werkzeug der Podcastfolgen, englischer Name (docs/PODCAST.md).
+PODCAST_WERKZEUG = "Google Gemini Notebook"
 GERMAN_NUMBERS = {1: "einer Folge", 2: "zwei Folgen", 3: "drei Folgen", 4: "vier Folgen", 5: "fünf Folgen"}
 
 
@@ -259,6 +261,11 @@ def first_paragraph(markup: str) -> str:
 
 def attr(value: str) -> str:
     return html.escape(value, quote=True)
+
+
+def mit_sprache(text: str) -> str:
+    """Text maskieren und den englischen Produktnamen wie in index.html auszeichnen."""
+    return html.escape(text).replace(PODCAST_WERKZEUG, f'<span lang="en">{PODCAST_WERKZEUG}</span>')
 
 
 def json_ld(data: dict) -> str:
@@ -685,7 +692,7 @@ def build_about(text, landing, untitled, units, version, date_de, date_iso, book
             f'<li><b>Folge {e["number"]:02d}: {html.escape(e["name"])}</b> ({html.escape(e["length"])}). '
             f'{html.escape(e["description"])} <a href="{e["src"]}">Anhören (MP3)</a></li>' for e in episodes)
         media.append(f'<h3>Podcast: {len(episodes)} Folgen</h3>\n<p>{html.escape(podcast.get("description", ""))}</p>\n'
-                     f'<ul class="statisch-liste">\n{rows}\n</ul>\n<p>{html.escape(podcast.get("note", ""))}</p>')
+                     f'<ul class="statisch-liste">\n{rows}\n</ul>\n<p>{mit_sprache(podcast.get("note", ""))}</p>')
     media.append('<h3>Zum Lesen und Mitnehmen</h3>\n<ul class="statisch-liste">'
                  '<li><a href="buch.html">Die ganze Geschichte als Webseite</a></li>'
                  '<li><a href="story/current/geschichte.pdf">Die ganze Geschichte als PDF</a></li>'
