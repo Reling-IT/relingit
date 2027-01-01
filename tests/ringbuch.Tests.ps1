@@ -68,6 +68,13 @@ Describe 'Ringbuch für das Handy' {
             $anker = $v.Groups[1].Value
             if ($anker -and $landschaft -notmatch "id=`"$anker`"") { throw "systemlandschaft.html ohne Stelle #$anker" }
         }
+        foreach ($ziel in @($ist | ForEach-Object { "geschichten/$_.html" }) + 'systemlandschaft.html') {
+            if ((Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot $ziel) -Encoding utf8) -notmatch '<main\b') { throw "${ziel} ohne <main>: Das Fenster hielte die Seite für nicht geladen." }
+        }
+        $skript = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'ringbuch/ringbuch.js') -Encoding utf8
+        foreach ($teil in @("history.pushState({ fenster: true }", "addEventListener('popstate'", 'w.location.replace(l.href)', "e.key === 'Escape'")) {
+            if (-not $skript.Contains($teil)) { throw "ringbuch.js ohne ${teil}: Die Zurück-Taste oder Escape schließt das Fenster nicht." }
+        }
         $regeln = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot '.htaccess') -Encoding utf8
         if ($regeln -notmatch "frame-src 'self'" -or $regeln -notmatch "frame-ancestors 'self'") { throw '.htaccess sperrt das Fenster des Ringbuchs.' }
     }

@@ -36,10 +36,12 @@ flowchart LR
 ## Fenster für Anhang und Systemlandschaft
 
 - Das Fenster zeigt die vorhandenen Seiten der Webseite (`geschichten/<kennung>.html`, `systemlandschaft.html`) in einem `iframe`. `ringbuch.js` blendet dort Kopf und Fuß aus. Die Content-Security-Policy erlaubt das nur für Seiten derselben Domain (`frame-src 'self'`, `frame-ancestors 'self'`).
-- Ein Link auf eine Geschichte schließt das Fenster und öffnet sie im Ringbuch. Links zu anderen Seiten öffnen sich in einem neuen Tab.
+- Die Zurück-Taste, Escape und der Knopf schließen das Fenster; die Ringbuchseite bleibt. Dafür entsteht beim Öffnen ein Eintrag im Browserverlauf, der beim Schließen wieder entfällt. Links im Fenster ersetzen die Seite ohne eigenen Eintrag.
+- Ein Link auf eine Geschichte schließt das Fenster und öffnet sie im Ringbuch. Ist sie dort schon aufgeschlagen, bleibt die Seite stehen. Links zu anderen Seiten öffnen sich in einem neuen Tab.
+- Fehlt die Seite oder das Netz, steht im Fenster ein Hinweis mit Link. Erkannt wird das am fehlenden `<main>`; jede Seite im Fenster braucht eines.
 - Die Liste erzeugt `build_ringbuch.py` aus der Buchfassung. Ein neuer Abschnitt erscheint von selbst; was fehlen soll, steht in `OHNE_ANHANG` (die Versionshistorie).
 - Verweise aus einer Geschichte auf eine Stelle der Systemlandschaft stehen in `LANDSCHAFT`.
-- Ohne JavaScript und mit gedrückter Strg-Taste sind es gewöhnliche Links.
+- Mit gedrückter Strg-Taste sind es gewöhnliche Links. Ohne JavaScript gilt das für die Verweise am Ende der Geschichten; das Menü mit der Liste zum Anhang ist dann ausgeblendet.
 
 ## Neue Geschichte
 
@@ -52,4 +54,4 @@ Nur neu erzeugen: `python scripts/web/build_ringbuch.py`.
 
 ## Prüfung
 
-`scripts/ci-check.ps1` vergleicht die Seite mit der Buchfassung (`--pruefen`), `tests/ringbuch.Tests.ps1` prüft Inhalt, Paketliste und Einstieg. Von Hand auf einem echten Handy: wischen, tippen, Schriftgröße ändern, Ton und Lautstärke, „Lesestelle merken“ einschalten und Seite neu laden (Lesestelle bleibt), Inhaltsverzeichnis, einen Abschnitt aus dem Anhang und die Systemlandschaft öffnen und schließen.
+`scripts/ci-check.ps1` vergleicht die Seite mit der Buchfassung (`--pruefen`), `tests/ringbuch.Tests.ps1` prüft Inhalt, Paketliste und Einstieg. Von Hand auf einem echten Handy: wischen, tippen, Schriftgröße ändern, Ton und Lautstärke, „Lesestelle merken“ einschalten und Seite neu laden (Lesestelle bleibt), Inhaltsverzeichnis, einen Abschnitt aus dem Anhang und die Systemlandschaft öffnen und mit Knopf und Zurück-Taste schließen.
