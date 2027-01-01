@@ -103,7 +103,7 @@ Upload nicht löschen). Ohne den Schalter müssen die MP3 lokal vorliegen und zu
 `assets/audio/SHA256SUMS.txt` passen. Die Live-MP3 lassen sich ohne Download mit
 `./scripts/pruefe-podcast-live.ps1` prüfen (HTTP HEAD, siehe `docs/PODCAST.md`).
 
-Steht auf dem Deckblatt oder in der letzten Zeile der Versionshistorie noch
+Steht auf dem Deckblatt (HTML oder PDF) oder in der letzten Zeile der Versionshistorie noch
 „Arbeitsfassung“, brechen `publish-release.ps1` und `build-upload.ps1` ab und
 nennen die Fundstelle. Nur für Probeläufe baut `-ArbeitsfassungErlaubt` trotzdem;
 Paketname (`-arbeitsfassung`) und Manifest kennzeichnen das Probepaket, es wird

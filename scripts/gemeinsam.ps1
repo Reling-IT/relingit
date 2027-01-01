@@ -15,52 +15,92 @@ function Get-Python3Aufruf {
     return $null
 }
 
+# Entfernt Auszeichnung, löst Entities auf und fasst Leerraum zusammen, damit
+# der Vermerk unabhängig von der Schreibweise im HTML gefunden wird.
+function ConvertTo-Lesetext([string]$Html) {
+    $text = [regex]::Replace($Html, '(?i)</?(?:div|p|br|li|h[1-6]|section|span)\b[^>]*>', ' ') -replace '<[^>]+>', ''
+    $text = [System.Net.WebUtility]::HtmlDecode($text) -replace '[\u00AD\u200B]', ''
+    return ($text -replace '\s+', ' ').Trim()
+}
+
 # Sucht den Vermerk „Arbeitsfassung“ dort, wo er den Stand des Buchs angibt: auf
-# dem Deckblatt (div.cover-meta, p.cover-whatsnew) und in der letzten Zeile der
+# dem Deckblatt (section.cover, sonst div.cover-meta; p.cover-whatsnew) und in der letzten Zeile der
 # Versionshistorie. Buchtext, ältere Zeilen und HTML-Kommentare zählen nicht. In
-# der Historie zählt nur der Vermerk selbst (am Anfang des Eintrags oder als
-# „Arbeitsfassung, nicht veröffentlicht“), nicht eine Erwähnung wie in der Zeile
-# zu v1.43: „Vermerk ‚Arbeitsfassung‘ für die Veröffentlichung entfernt“.
-# Gibt je Treffer Zeile und Ort zurück. Einzige Regel für build-upload.ps1 und
-# publish-release.ps1; ci-check.ps1 prüft sie bewusst nicht, damit Arbeitsstände
-# prüfbar bleiben.
+# der Historie zählt nur der Vermerk selbst: am Anfang des Eintrags oder als
+# „Arbeitsfassung, nicht veröffentlicht“, aber nicht in Anführungszeichen wie in
+# der Zeile zu v1.43 („Vermerk ‚Arbeitsfassung‘ … entfernt“). Im Zweifel bricht
+# die Regel lieber laut ab. Gibt je Stelle Zeile und Ort zurück. Einzige Regel
+# für build-upload.ps1 und publish-release.ps1; ci-check.ps1 prüft sie bewusst
+# nicht, damit Arbeitsstände prüfbar bleiben.
 function Get-ArbeitsfassungFundstellen {
     param([Parameter(Mandatory)][string]$Pfad)
     $html = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $Pfad).ProviderPath)
     # Kommentare gleich lang leeren, damit die Zeilennummern stimmen.
     $html = [regex]::Replace($html, '(?s)<!--.*?-->', { param($m) $m.Value -replace '[^\r\n]', ' ' })
-    $wortMuster = '(?i)\bArbeitsfassung\b'
     $stellen = @()
     foreach ($bereich in @(
-        @{ Ort = "Deckblatt"; Muster = '(?s)<div\s+class="cover-meta">.*?</div>' },
-        @{ Ort = "Deckblatt, Kasten Neu in"; Muster = '(?s)<p\s+class="cover-whatsnew">.*?</p>' }
+        @{ Ort = "Deckblatt"; Muster = '(?s)<section\b[^>]*\bclass="cover"[^>]*>.*?</section>|<div\b[^>]*\bclass="cover-meta"[^>]*>.*?</div>' },
+        @{ Ort = "Deckblatt, Kasten Neu in"; Muster = '(?s)<p\b[^>]*\bclass="cover-whatsnew"[^>]*>.*?</p>' }
     )) {
-        foreach ($treffer in [regex]::Matches($html, $bereich.Muster)) { $stellen += @{ Ort = $bereich.Ort; Start = $treffer.Index; Text = $treffer.Value; Muster = $wortMuster } }
+        foreach ($treffer in [regex]::Matches($html, $bereich.Muster)) {
+            $stellen += @{ Ort = $bereich.Ort; Start = $treffer.Index; Text = $treffer.Value; Muster = '(?i)\bArbeitsfassung\b' }
+        }
     }
-    $zeilen = [regex]::Matches($html, '(?s)<tr>\s*<td>(?<v>\d+\.\d+)</td>\s*<td>\d{2}\.\d{2}\.\d{4}</td>.*?</tr>')
+    $zeilen = [regex]::Matches($html, '(?s)<tr\b[^>]*>\s*<td\b[^>]*>\s*(?<v>\d+\.\d+)\s*</td>\s*<td\b[^>]*>\s*\d{2}\.\d{2}\.\d{4}\s*</td>\s*<td\b[^>]*>(?<t>.*?)</td>')
     if ($zeilen.Count -gt 0) {
         $letzte = $zeilen[$zeilen.Count - 1]
-        $stellen += @{ Ort = "Versionshistorie, Zeile $($letzte.Groups['v'].Value)"; Start = $letzte.Index; Text = $letzte.Value; Muster = '(?i)(?<=<td>\s*)Arbeitsfassung\b|\bArbeitsfassung,\s+nicht\s+veröffentlicht' }
+        # U+201E, U+201A und " vor dem Wort: Erwähnung in Anführungszeichen.
+        $stellen += @{ Ort = "Versionshistorie, Zeile $($letzte.Groups['v'].Value)"; Start = $letzte.Groups['t'].Index; Text = $letzte.Groups['t'].Value
+            Muster = '(?i)^(?:Interne )?Arbeitsfassung\b|(?<![\u201E\u201A"])\bArbeitsfassung\b ?[,(.:\u2013-]? ?\(?nicht veröffentlicht' }
     }
     foreach ($stelle in $stellen) {
-        foreach ($wort in [regex]::Matches($stelle.Text, $stelle.Muster)) {
-            $zeile = ([regex]::Matches($html.Substring(0, $stelle.Start + $wort.Index), '\n')).Count + 1
-            [pscustomobject]@{ Zeile = $zeile; Ort = $stelle.Ort }
-        }
+        if ((ConvertTo-Lesetext $stelle.Text) -notmatch $stelle.Muster) { continue }
+        # Zeile des Worts, falls es unzerlegt im HTML steht, sonst Anfang des Bereichs.
+        $wort = [regex]::Match($stelle.Text, '(?i)\bArbeitsfassung\b')
+        $zeile = ([regex]::Matches($html.Substring(0, $stelle.Start + $(if ($wort.Success) { $wort.Index } else { 0 })), '\n')).Count + 1
+        [pscustomobject]@{ Zeile = $zeile; Ort = $stelle.Ort }
     }
 }
 
-# Bricht bei einer Arbeitsfassung ab; mit -Erlaubt nur Warnung. Gibt zurück, ob
-# das Buch eine Arbeitsfassung ist.
+# Abbruch oder, mit -Erlaubt, Warnung. Gemeinsam für HTML und PDF.
+function Write-ArbeitsfassungMeldung([string]$Liste, [switch]$Erlaubt) {
+    if (-not $Erlaubt) {
+        throw "Paket abgebrochen, das Buch ist noch eine Arbeitsfassung: $Liste. Vermerk mit der endgültigen Fassung entfernen und die PDF neu erzeugen; nur für Probeläufe -ArbeitsfassungErlaubt."
+    }
+    Write-Warning "PROBEPAKET, NICHT HOCHLADEN: Das Buch ist noch eine Arbeitsfassung: $Liste."
+}
+
+# Prüft die HTML-Fassung. Gibt zurück, ob sie eine Arbeitsfassung ist.
 function Test-Arbeitsfassung {
     param([Parameter(Mandatory)][string]$Pfad, [switch]$Erlaubt)
     $fundstellen = @(Get-ArbeitsfassungFundstellen -Pfad $Pfad)
     if ($fundstellen.Count -eq 0) { return $false }
-    $liste = ($fundstellen | ForEach-Object { "${Pfad}:$($_.Zeile) ($($_.Ort))" }) -join '; '
-    if (-not $Erlaubt) {
-        throw "Paket abgebrochen, das Buch ist noch eine Arbeitsfassung: $liste. Vermerk mit der endgültigen Fassung entfernen; nur für Probeläufe -ArbeitsfassungErlaubt."
+    Write-ArbeitsfassungMeldung -Liste (($fundstellen | ForEach-Object { "${Pfad}:$($_.Zeile) ($($_.Ort))" }) -join '; ') -Erlaubt:$Erlaubt
+    return $true
+}
+
+# Prüft das Deckblatt der PDF: Die Versionsnummer bleibt beim Fertigstellen
+# gleich, eine nicht neu erzeugte PDF fiele sonst nicht auf. Ohne lesbare Seite
+# (pdftotext fehlt) gibt es nur einen Hinweis.
+function Test-ArbeitsfassungPdf {
+    param([Parameter(Mandatory)][string]$Pfad, [string]$Anzeige = $Pfad, [switch]$Erlaubt)
+    $pdfToText = Get-Command pdftotext -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    $text = ""
+    $exit = -1
+    if ($pdfToText) {
+        $vorher = [Console]::OutputEncoding
+        [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+        try {
+            $text = (& $pdfToText.Source -f 1 -l 1 -enc UTF-8 $Pfad - 2>$null) -join "`n"
+            $exit = $LASTEXITCODE
+        } finally { [Console]::OutputEncoding = $vorher }
     }
-    Write-Warning "PROBEPAKET, NICHT HOCHLADEN: Das Buch ist noch eine Arbeitsfassung: $liste."
+    if ($exit -ne 0) {
+        Write-Warning "Deckblatt von $Anzeige nicht lesbar (pdftotext fehlt oder meldet einen Fehler). Bitte von Hand prüfen, dass dort nicht 'Arbeitsfassung' steht."
+        return $false
+    }
+    if (($text -replace '\u00AD', '') -notmatch '(?i)\bArbeitsfassung\b') { return $false }
+    Write-ArbeitsfassungMeldung -Liste "$Anzeige, Seite 1 (Deckblatt der PDF)" -Erlaubt:$Erlaubt
     return $true
 }
 

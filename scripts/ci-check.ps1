@@ -527,9 +527,11 @@ foreach ($platzhalter in [regex]::Matches($landingText, '\{\{[A-Z0-9_]+\}\}')) {
 # Geprüft wird die Angabe selbst (p.source-note im Abschnitt #podcast), nicht
 # irgendeine Nennung auf der Seite, zum Beispiel in den Fragen zum Podcast.
 $landingOhneTags = $landingText -replace '<[^>]+>', ''
-$podcastAbschnitt = [regex]::Match($landingText, '(?s)<section\b[^>]*\bid="podcast".*?</section>')
-$quellenBereich = if ($podcastAbschnitt.Success) { $podcastAbschnitt.Value } else { $landingText }
-$quellenAngaben = @([regex]::Matches($quellenBereich, '(?s)<p\b[^>]*\bclass="source-note"[^>]*>.*?</p>') | ForEach-Object { $_.Value -replace '<[^>]+>', '' })
+# Auskommentiertes zählt nicht als sichtbar.
+$landingSichtbar = [regex]::Replace($landingText, '(?s)<!--.*?-->', '')
+$podcastAbschnitt = [regex]::Match($landingSichtbar, '(?s)<section\b[^>]*\bid="podcast".*?</section>')
+$quellenBereich = if ($podcastAbschnitt.Success) { $podcastAbschnitt.Value } else { $landingSichtbar }
+$quellenAngaben = @([regex]::Matches($quellenBereich, '(?s)<p\b[^>]*\bclass="(?:[^"]*\s)?source-note(?:\s[^"]*)?"[^>]*>.*?</p>') | ForEach-Object { ($_.Value -replace '<[^>]+>', '') -replace '\s+', ' ' })
 if (@($quellenAngaben | Where-Object { $_ -match 'Google Gemini Notebook \(früher NotebookLM\)' -and $_ -match 'KI-generiert' }).Count -eq 0) {
     $failures.Add("Podcast enthält keine sichtbare Quellenangabe 'Google Gemini Notebook (früher NotebookLM)' und 'KI-generiert'")
 }

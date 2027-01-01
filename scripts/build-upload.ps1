@@ -18,6 +18,7 @@ Set-Location -LiteralPath $projectRoot
 # Eine Arbeitsfassung wird nicht paketiert (Befund S2 aus dem Probelauf v1.45).
 . (Join-Path $PSScriptRoot "gemeinsam.ps1")
 $istArbeitsfassung = Test-Arbeitsfassung -Pfad "story/current/fahrt-zum-kunden.html" -Erlaubt:$ArbeitsfassungErlaubt
+if (Test-ArbeitsfassungPdf -Pfad "story/current/geschichte.pdf" -Erlaubt:$ArbeitsfassungErlaubt) { $istArbeitsfassung = $true }
 
 # Ohne erfolgreiche Qualitäts- und Metadatenprüfung wird kein Paket gebaut.
 & "$PSScriptRoot/ci-check.ps1"

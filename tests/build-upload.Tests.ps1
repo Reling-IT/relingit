@@ -87,7 +87,9 @@ Describe "Paketbau bei einer Arbeitsfassung" {
         @{ Fall = "Deckblatt"; Kennung = "deckblatt"; Alt = "<span>07.11.2026</span>"; Neu = "<span>07.11.2026</span>`n<span>Arbeitsfassung, nicht veröffentlicht</span>"; Ort = "Deckblatt" },
         @{ Fall = "Kasten Neu in"; Kennung = "neu"; Alt = "</span>Testfassung."; Neu = "</span>Arbeitsfassung: neue Kapitel."; Ort = "Deckblatt, Kasten" },
         @{ Fall = "aktuelle Zeile der Historie"; Kennung = "historie"; Alt = "<td>Zweite Testfassung</td>"; Neu = "<td>Arbeitsfassung, nicht veröffentlicht.</td>"; Ort = "Versionshistorie, Zeile 1\.02" },
-        @{ Fall = "Vermerk mitten in der aktuellen Zeile"; Kennung = "mitten"; Alt = "<td>Zweite Testfassung</td>"; Neu = "<td>Zweite Testfassung (Arbeitsfassung, nicht veröffentlicht).</td>"; Ort = "Versionshistorie, Zeile 1\.02" }
+        @{ Fall = "Vermerk mitten in der aktuellen Zeile"; Kennung = "mitten"; Alt = "<td>Zweite Testfassung</td>"; Neu = "<td>Zweite Testfassung (Arbeitsfassung, nicht veröffentlicht).</td>"; Ort = "Versionshistorie, Zeile 1\.02" },
+        @{ Fall = "Deckblatt außerhalb von cover-meta, mit Trennstelle"; Kennung = "trennstelle"; Alt = "</div></section>"; Neu = "</div><p>Arbeits&shy;fassung</p></section>"; Ort = "Deckblatt" },
+        @{ Fall = "Historie mit Auszeichnung und Entities"; Kennung = "auszeichnung"; Alt = "<td>Zweite Testfassung</td>"; Neu = "<td class=`"x`">Neu. <strong>Arbeitsfassung</strong>, nicht&nbsp;ver&ouml;ffentlicht.</td>"; Ort = "Versionshistorie, Zeile 1\.02" }
     ) {
         param($Fall, $Kennung, $Alt, $Neu, $Ort)
         $projekt = New-MiniProjekt -Ziel "$script:Basis-$Kennung"
@@ -106,8 +108,9 @@ Describe "Paketbau bei einer Arbeitsfassung" {
         if ($zip.Count -ne 1) { throw "Erwartet: genau ein ZIP mit Zusatz -arbeitsfassung-ohne-audio, gefunden: $($zip.Count)." }
         $manifest = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $zip[0].FullName.Replace('.zip', '') "UPLOAD-MANIFEST.txt")
         if ($manifest -notmatch '(?m)^Arbeitsfassung: Probepaket, nicht hochladen') { throw "Manifest ohne Hinweis 'Arbeitsfassung:'.`n$manifest" }
-        $null = & (Get-PwshPfad) -NoProfile -File (Join-Path $script:RepoRoot "scripts/pruefe-paket.ps1") $zip[0].FullName
+        $pruefung = (& (Get-PwshPfad) -NoProfile -File (Join-Path $script:RepoRoot "scripts/pruefe-paket.ps1") $zip[0].FullName) -join "`n"
         if ($LASTEXITCODE -ne 0) { throw "pruefe-paket.ps1 lehnt das Probepaket ab (Exit $LASTEXITCODE)." }
+        if ($pruefung -notmatch 'nicht hochladen') { throw "pruefe-paket.ps1 nennt das Probepaket nicht.`n$pruefung" }
     }
 
     It "kennzeichnet eine endgültige Fassung auch mit dem Schalter nicht" {
@@ -120,8 +123,8 @@ Describe "Paketbau bei einer Arbeitsfassung" {
     It "löst bei dem Wort an harmloser Stelle nicht aus (Buchtext, Erwähnung in der Historie, ältere Zeile, Kommentar)" {
         $projekt = New-MiniProjekt -Ziel "$script:Basis-harmlos"
         Edit-Geschichte $projekt '<h2 id="kap-eins">Kapitel eins</h2>' '<h2 id="kap-eins">Kapitel eins</h2><p>Nora druckt die Arbeitsfassung aus.</p>'
-        # Wortlaut wie in der veröffentlichten Zeile zu v1.43.
-        Edit-Geschichte $projekt "<td>Zweite Testfassung</td>" "<td>Zweite Testfassung; Vermerk &bdquo;Arbeitsfassung&ldquo; für die Veröffentlichung entfernt.</td>"
+        # Wortlaut wie in den veröffentlichten Zeilen zu v1.43 und v1.41.
+        Edit-Geschichte $projekt "<td>Zweite Testfassung</td>" "<td>Zweite Testfassung; Vermerk &bdquo;Arbeitsfassung&ldquo; für die Veröffentlichung entfernt, vorher &bdquo;Arbeitsfassung, nicht veröffentlicht&ldquo;.</td>"
         Edit-Geschichte $projekt "<td>Erste Testfassung</td>" "<td>Arbeitsfassung, nicht veröffentlicht.</td>"
         Edit-Geschichte $projekt "<span>07.11.2026</span>" "<span>07.11.2026</span><!-- vorher: Arbeitsfassung -->"
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "build-upload.ps1" -Argumente @("-OhneAudio")
@@ -139,6 +142,26 @@ Describe "Paketbau bei einer Arbeitsfassung" {
 
         $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "publish-release.ps1" -Argumente @("-OhneAudio", "-ArbeitsfassungErlaubt")
         Assert-Enthaelt $ergebnis "PROBEPAKET, NICHT HOCHLADEN"
+        Assert-Enthaelt $ergebnis "OK: geprüftes Upload-Paket erstellt: .*-arbeitsfassung-ohne-audio\.zip"
+        Assert-Enthaelt $ergebnis "PROBELAUF, nichts davon ausführen"
+    }
+
+    It "erkennt eine nicht neu erzeugte PDF mit dem Vermerk: <Skript>" -Skip:(-not (Get-Command pdftotext -ErrorAction SilentlyContinue)) -TestCases @(
+        @{ Skript = "publish-release.ps1"; Pdf = "source/Die-Fahrt-zum-Kunden.pdf" },
+        @{ Skript = "build-upload.ps1"; Pdf = "story/current/geschichte.pdf" }
+    ) {
+        param($Skript, $Pdf)
+        $projekt = New-MiniProjekt -Ziel "$script:Basis-pdf-$($Skript.Split('-')[0])"
+        $story = Join-Path $projekt "story/current/geschichte.pdf"
+        $vorher = (Get-FileHash -LiteralPath $story).Hash
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot "fixtures/pdf/deckblatt-v1.02-arbeitsfassung.pdf") -Destination (Join-Path $projekt $Pdf) -Force
+        # ci-check.ps1 verlangt dieselbe PDF in source und story/current.
+        if ($Skript -eq "build-upload.ps1") { Copy-Item -LiteralPath $story -Destination (Join-Path $projekt "source/Die-Fahrt-zum-Kunden.pdf") -Force }
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript $Skript -Argumente @("-OhneAudio")
+        Assert-Fehlschlag $ergebnis "das Buch ist noch eine Arbeitsfassung: $([regex]::Escape($Pdf)), Seite 1"
+        if ($Skript -eq "publish-release.ps1" -and (Get-FileHash -LiteralPath $story).Hash -ne $vorher) { throw "story/current wurde trotz Abbruch ersetzt." }
+
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript $Skript -Argumente @("-OhneAudio", "-ArbeitsfassungErlaubt")
         Assert-Enthaelt $ergebnis "OK: geprüftes Upload-Paket erstellt: .*-arbeitsfassung-ohne-audio\.zip"
     }
 }
@@ -259,7 +282,8 @@ Describe "ci-check.ps1 (Podcast-Abschnitt der Startseite)" {
 
     It "verlangt die Quellenangabe am Podcast, auch wenn der Name an anderer Stelle steht: <Fall>" -TestCases @(
         @{ Fall = "Angabe fehlt"; Kennung = "ohne"; Neu = '' },
-        @{ Fall = "Angabe ohne KI-generiert"; Kennung = "ki"; Neu = '<p class="source-note">Mit Google Gemini Notebook (früher NotebookLM) erstellt.</p>' }
+        @{ Fall = "Angabe ohne KI-generiert"; Kennung = "ki"; Neu = '<p class="source-note">Mit Google Gemini Notebook (früher NotebookLM) erstellt.</p>' },
+        @{ Fall = "Angabe auskommentiert"; Kennung = "kommentar"; Neu = '<!-- <p class="source-note">Mit Google Gemini Notebook (früher NotebookLM) erstellt, KI-generiert.</p> -->' }
     ) {
         param($Fall, $Kennung, $Neu)
         $projekt = New-MiniProjekt -Ziel "$script:Basis-ort-$Kennung"

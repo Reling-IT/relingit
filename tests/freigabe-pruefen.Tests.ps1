@@ -66,7 +66,7 @@ Describe "freigabe-pruefen.ps1" {
         # Legt unter output/ftp ein kleines Upload-Paket wie aus build-upload.ps1 an
         # (UPLOAD-MANIFEST.txt mit SHA-256 je Datei, index.html, optional die vier
         # Ersatz-MP3). -FalscherHash verfälscht die Prüfsumme von index.html.
-        function New-TestPaket([string]$Projekt, [string]$Name, [switch]$MitMp3, [switch]$OhneAudioZeile, [switch]$FalscherHash) {
+        function New-TestPaket([string]$Projekt, [string]$Name, [switch]$MitMp3, [switch]$OhneAudioZeile, [switch]$FalscherHash, [switch]$ArbeitsfassungZeile) {
             $ordner = Join-Path $TestDrive "paket-$Name"
             Write-Utf8Datei (Join-Path $ordner "index.html") "Platzhalter für Tests`n"
             if ($MitMp3) {
@@ -74,6 +74,7 @@ Describe "freigabe-pruefen.ps1" {
             }
             $manifest = @("RelingIT FTP-Upload-Paket", "Version: 1.02")
             if ($OhneAudioZeile) { $manifest += "Ohne Audio: Die Podcast-MP3 sind nicht enthalten, die Live-Dateien unter assets/audio bleiben unverändert." }
+            if ($ArbeitsfassungZeile) { $manifest += "Arbeitsfassung: Probepaket, nicht hochladen." }
             $manifest += ""
             foreach ($datei in (Get-ChildItem -LiteralPath $ordner -Recurse -File | Sort-Object FullName)) {
                 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $datei.FullName).Hash
@@ -424,6 +425,15 @@ Describe "freigabe-pruefen.ps1" {
         Assert-Fehlschlag $ergebnis "automatische Prüfung\(en\) nicht bestanden"
         $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
         if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| nicht bestanden \|[^\n]*pruefe-paket\.ps1 Exit 1') { throw "Abweichung nicht gemeldet:`n$bericht" }
+    }
+
+    It "meldet ein Probepaket einer Arbeitsfassung unter G6 als nicht bestanden" {
+        $projekt = New-FreigabeProjekt "$script:Basis-probepaket"
+        [void](New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07-arbeitsfassung-ohne-audio" -OhneAudioZeile -ArbeitsfassungZeile)
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh")
+        Assert-Fehlschlag $ergebnis "automatische Prüfung\(en\) nicht bestanden"
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| nicht bestanden \|[^\n]*Probepaket einer Arbeitsfassung') { throw "Probepaket nicht gemeldet:`n$bericht" }
     }
 
     It "lässt die Paketprüfung ohne Paket offen und sperrt damit G8 (R68)" {

@@ -21,7 +21,7 @@ Quelle der Tore: Auftrag R43. Ein Entwurf `freigabe.yaml` bzw. der Reiter „Fre
 | G3 | Layout | nein | PDF: Deckblatt, neue Szene, Codebox, SVG-Seite, Mini-TOC, Seitenzahl | Sichtungsliste, Abschnitt PDF |
 | G4 | UI | nein | Startseite, Lesefassung, Handout, Datenschutz, Impressum, Podcast-Player je in 390, 768 und 1280 px; dazu Trailer, statische Seiten und Podcast-Folgen laut Abschnitt „Sichtung“, soweit vorhanden | Sichtungsliste, Abschnitt Webseiten |
 | G5 | Inhalt | nein | Neue Szene gelesen; Versionshistorie und „Neu in vX.YY“ zutreffend; dazu jede Podcast-Folge laut Abschnitt „Sichtung“ | Sichtungsliste, Abschnitt Inhalt |
-| G6 | Lokal | ja | Podcast-MP3 gegen `assets/audio/SHA256SUMS.txt` (bei einem Upload-Paket ohne Audio nicht zutreffend); lokale Vorschau möglich (`scripts/vorschau.ps1`, Python); Upload-Paket mit `scripts/pruefe-paket.ps1` gegen `UPLOAD-MANIFEST.txt` (SHA-256 des ZIP und Zahl der Einträge im Bericht; ohne Paket offen) | Freigabebericht |
+| G6 | Lokal | ja | Podcast-MP3 gegen `assets/audio/SHA256SUMS.txt` (bei einem Upload-Paket ohne Audio nicht zutreffend); lokale Vorschau möglich (`scripts/vorschau.ps1`, Python); Upload-Paket mit `scripts/pruefe-paket.ps1` gegen `UPLOAD-MANIFEST.txt` (SHA-256 des ZIP und Zahl der Einträge im Bericht; ohne Paket offen; Probepaket einer Arbeitsfassung nicht bestanden) | Freigabebericht |
 | G7 | Git | ja | `git status` sauber; Feature-Branch gleich `origin`; offener PR gegen `main`, kein Draft, alle Checks grün (per `gh`); auf `main` nicht zutreffend mit Verweis auf den gemergten PR | Freigabebericht |
 | G8 | Freigabe Bernd | nein | Ausdrückliche Freigabe, z. B. PR-Kommentar „Freigabe G8 vX.YY: ja“ | PR-Kommentar |
 
