@@ -70,8 +70,8 @@ rueckblick:                       # Entwurf der KI vom 01.01.2027; der Wochensta
     - "Tag v1.43 auf edd4db3, gesetzt am 31.12.2026"
     - "PR #140, #155 bis #160: Website-Punkte für v1.45 auf main (4beda6d)"
   beitrag_zum_ziel: >-
-    M-1 ist mit v1.43 live, geprüft und getaggt; die Abnahme des Meilensteins durch den Product
-    Owner steht aus. Abweichungen: Upload einen Tag, Live-Prüfung und Tag drei Tage nach dem
+    M-1 ist mit v1.43 live, geprüft und getaggt; abgenommen durch den Product Owner am
+    01.01.2027. Abweichungen: Upload einen Tag, Live-Prüfung und Tag drei Tage nach dem
     geplanten Tag, aber vor der Frist 31.12. Noch offen: die vier alten MP3 und
     UPLOAD-MANIFEST.txt auf dem Webspace löschen (Stand 01.01.2027). Die Übergabenotiz
     (PR #103) ist überholt und ohne Zusammenführen geschlossen (Product Owner, 01.01.2027).

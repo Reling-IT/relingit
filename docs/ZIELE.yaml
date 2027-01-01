@@ -9,10 +9,11 @@
 # zielrahmen.stand bleibt das Datum des Zielrahmens.
 # Termine der Meilensteine sind Richttermine (Ziele, keine Zusagen), solange fest leer ist.
 # Richttermine P1 bis P4: Entscheidung Product Owner 08.12.2026 (im Chat; vorher Vorschlag der KI); P1 und P2 geändert am 14.12.2026 (Entscheidung Product Owner im Chat).
-# P3 setzt Gate G-K2 voraus (N2-K3, Richttermin 14.02.2027). Ist G-K2 bis dahin nicht abgenommen,
-# verschieben sich P3 und P4.
+# P4 setzt Gate G-K2 voraus (N2-K3), P3 nicht mehr (Entscheidung Product Owner 01.01.2027; vorher galt die Bedingung
+# schon für P3). Wird G-K2 nicht rechtzeitig vor P4 abgenommen, verschiebt sich P4.
 # Wochenbelegung KW 1 bis KW 8 2027 (Vorschlag der KI, 01.01.2027): wochenziele/2027-KW01.yaml bis
-# 2027-KW08.yaml. Nachgezogen am 01.01.2027: Name und Stand P2, Stand und Nachweis P1, N1-K2, N2-K1.
+# 2027-KW08.yaml. Nachgezogen am 01.01.2027: Name und Stand P2, Nachweis N2-K1; nach
+# Entscheidung des Product Owners vom 01.01.2027: P1 und N1-K2 erfuellt, N3-K1 neu gefasst, Umfang P3, G-K2 vor P4.
 # Freigabe-Fassung (Entscheidung Product Owner 11.12.2026): jedes Kriterium hat einen Beleg oder
 # eine Abnahme und einen Richttermin (termin am Kriterium ist eine Projekterweiterung wie stand und
 # nachweis). Der Zielrahmen gilt mit dem Merge nach Freigabe des Product Owners je Head.
@@ -69,8 +70,8 @@ zielrahmen:
           beleg: Tests unter tests/freigabe-pruefen.Tests.ps1, Freigabebericht der nächsten Veröffentlichung
           abnahme: Product Owner (Freigabebericht)
           herkunft: Vorschlag der KI
-          stand: teilweise  # wartet auf Abnahme durch den Product Owner
-          nachweis: 'Tests zu G2, G7, Nein-, leeren und unlesbaren Punkten in tests/freigabe-pruefen.Tests.ps1, CI grün; Freigabeprüfung v1.43 am 22.12.2026 mit allen 135 Tests Exit 0 (reports/UPLOAD-CHECKLISTE-v1.43.md auf ops/reports); wartet auf Abnahme'
+          stand: erfuellt
+          nachweis: 'Tests zu G2, G7, Nein-, leeren und unlesbaren Punkten in tests/freigabe-pruefen.Tests.ps1, CI grün; Freigabeprüfung v1.43 am 22.12.2026 mit allen 135 Tests Exit 0 (reports/UPLOAD-CHECKLISTE-v1.43.md auf ops/reports); abgenommen am 01.01.2027 durch den Product Owner'
           termin: '2026-12-22'  # mit P1; Entscheidung Product Owner 14.12.2026 (Übergabenotiz am 22.12.; Upload bis 21.12., sonst P1 ab KW 2 2027 als Richtwert); vorher 2026-12-23 (Entscheidung Product Owner 14.12.2026, Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2026-12-20 (Entscheidung Product Owner 11.12.2026)
     - name: Agenten Navis und Lumen
       nutzen: Navis beantwortet Fragen nur lesend, mit Fundstelle und Stichtag.
@@ -91,22 +92,22 @@ zielrahmen:
           nachweis: 'abgenommen am 06.12.2026 durch den Product Owner; Auflage als Folgeauftrag R116'
         - kennung: N2-K3
           kriterium: >-
-            Gate G-K2 ist vom Product Owner abgenommen. Ohne G-K2 erscheint P3 nicht
-            (siehe Meilenstein P3).
+            Gate G-K2 ist vom Product Owner abgenommen. Ohne G-K2 erscheint P4 nicht
+            (siehe Meilenstein P4).
           beleg: Abnahmevermerk G-K2
           abnahme: Product Owner (G-K2)
-          termin: '2027-02-14'  # zwei Wochen vor P3; Entscheidung Product Owner 11.12.2026
+          termin: '2027-02-14'  # Entscheidung Product Owner 11.12.2026, damals zwei Wochen vor P3. Seit 01.01.2027 ist G-K2 Bedingung für P4, nicht für P3; ob der Termin bleibt, ist offen (Vorschlag der KI: 14.02. als Ziel behalten, spätestens 2027-03-25)
           # G-K1b kommt als weiteres Kriterium dazu, sobald es geplant ist.
     - name: Barrierefreiheit Podcast
       nutzen: Zu jeder Podcast-Folge gibt es eine Textfassung (WCAG 1.2.1).
       kriterien:
         - kennung: N3-K1
-          kriterium: Für die vier bisher veröffentlichten Folgen liegt je ein redaktionell geprüftes Transkript vor und ist verlinkt (Auftrag R42).
+          kriterium: Für jede Folge, die auf der Website online ist, liegt ein redaktionell geprüftes Transkript vor und ist verlinkt (Auftrag R42).
           beleg: Git-Stand, Verlinkung auf der Website
           abnahme: Product Owner (redaktionelle Prüfung)
           stand: offen
-          # Seit v1.43 sind die vier Folgen auf der Website nicht mehr verlinkt. Ob das Kriterium deshalb entfällt oder
-          # nur noch für Folgen gilt, die online sind, wartet auf die Bestätigung des Product Owners (Stand 01.01.2027).
+          # Neu gefasst: nur Folgen, die online sind (Entscheidung Product Owner 01.01.2027); vorher die vier bis v1.40 veröffentlichten
+          # Folgen, die seit v1.43 nicht mehr verlinkt sind. Stand 01.01.2027 sind das die drei Folgen zu Nora I.
           termin: '2027-02-14'  # mit P2; Entscheidung Product Owner 14.12.2026 (Pause 15. bis 17.12., kein Januar-Termindruck); vorher 2027-01-17 (Entscheidung Product Owner 11.12.2026)
         - kennung: N3-K2
           kriterium: Jede neue Folge ab P1 erscheint mit redaktionell geprüftem und verlinktem Transkript.
@@ -119,11 +120,11 @@ zielrahmen:
     - kennung: M-1
       name: Erste Veröffentlichung nach v1.40 (P1)
       inhalt: Nora I       # Kurzname (Entscheidung Product Owner 01.12.2026)
-      stand: teilweise  # alle Belege liegen vor; wartet auf Abnahme durch den Product Owner
+      stand: erfuellt
       nachweis: >-
         v1.43 live seit 29.12.2026; G8 am 22.12.2026 (Kommentar in PR #123); Live-Prüfung bestanden am
         31.12.2026 (PR #154, reports/R09-NACHPRUEFUNG-v1.43.md auf ops/reports); Tag v1.43 auf edd4db3
-        am 31.12.2026; wartet auf Abnahme
+        am 31.12.2026; abgenommen am 01.01.2027 durch den Product Owner
       kriterien:
         - kriterium: >-
             Die erste Veröffentlichung nach v1.40 (P1 aus Auftrag R107) ist live,
@@ -148,7 +149,7 @@ zielrahmen:
       fest: ''
     - kennung: M-3
       name: Dritte Veröffentlichung nach v1.40 (P3)
-      inhalt: 'Nora II, erst nach Gate G-K2'  # Kurzname (Entscheidung Product Owner 01.12.2026)
+      inhalt: Nora II  # Kurzname (Entscheidung Product Owner 01.12.2026). Umfang: eine neue Geschichte und zwei Anhang-Boxen; nicht mehr von Gate G-K2 abhängig (beides Entscheidung Product Owner 01.01.2027)
       kriterien:
         - kriterium: >-
             Die dritte Veröffentlichung nach v1.40 (P3) ist live, hat die Tore G1
@@ -156,11 +157,11 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: '2027-02-28'  # Richttermin, Entscheidung Product Owner 08.12.2026; setzt Gate G-K2 voraus
+      termin: '2027-02-28'  # Richttermin, Entscheidung Product Owner 08.12.2026
       fest: ''
     - kennung: M-4
       name: Vierte Veröffentlichung nach v1.40 (P4)
-      inhalt: Abschluss  # Kurzname (Entscheidung Product Owner 01.12.2026)
+      inhalt: 'Abschluss, erst nach Gate G-K2'  # Kurzname (Entscheidung Product Owner 01.12.2026); Bedingung G-K2 seit 01.01.2027 hier statt bei P3 (Entscheidung Product Owner)
       kriterien:
         - kriterium: >-
             Die vierte Veröffentlichung nach v1.40 (P4) ist live, hat die Tore G1
@@ -168,7 +169,7 @@ zielrahmen:
           beleg: 'Freigabebericht, PR-Kommentar „Freigabe G8 vX.YY: ja“, Git-Tag, Live-Prüfung'
           abnahme: Product Owner (G8)
           herkunft: Auftrag R107, Entscheidung Product Owner 28.11.2026 (Veröffentlichungen P1 bis P4)
-      termin: '2027-04-11'  # Richttermin, Entscheidung Product Owner 08.12.2026
+      termin: '2027-04-11'  # Richttermin, Entscheidung Product Owner 08.12.2026; setzt Gate G-K2 voraus
       fest: ''
   ideen_fuer_die_zukunft:
     # Vormerkung ohne Umsetzung und ohne Termin; kein Ziel und kein Kriterium.

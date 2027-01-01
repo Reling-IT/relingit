@@ -10,7 +10,7 @@ woche: 2027-KW04                  # 25.01. bis 31.01.2027
 projekt: Die Fahrt zum Kunden (Reling IT)
 status: vorgeschlagen
 wochenziel: >-
-  Bis Sonntag, 31.01.2027, ist Sprint S2 über Gate G-K1b abgenommen und die Anhang-Texte für
+  Bis Sonntag, 31.01.2027, ist Sprint S2 über Gate G-K1b abgenommen und die zwei Anhang-Boxen für
   P3 sind entworfen.
 abnahme: >-
   Abnahmevermerk G-K1b des Product Owners; Entwürfe der Anhang-Boxen mit Quellen und
@@ -27,7 +27,7 @@ arbeit:
   - 'Anhang-Boxen P3 entwerfen'
   - 'Transkripte der drei Folgen zu Nora I (46:32 Minuten Ton) aufbereiten'
   - 'Probedruck Ringbuch'
-aufwand:                          # Schätzung, Annahme
+aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 4
   ki_sitzungen: 4                 # Anzahl, keine Stunden
   product_owner_wofuer: 'Wochenstart 0,5; Abnahme G-K1b 1; Transkripte gegen den Ton prüfen 1,5; Transkript-Export 0,5; Probedruck 0,5'

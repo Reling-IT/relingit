@@ -23,13 +23,13 @@ zielbezug:
   text: Zweite Veröffentlichung nach v1.40 (P2)
   fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[1]
   commit: 4add546
-  weitere: [K-1, N1-K2]
+  weitere: [K-1, N2-K1, N3-K1]
 arbeit:
   - 'Handy-App: Befunde des Gerätetests beheben, eigener Änderungsvorschlag'
   - 'Rechtsseiten auf v1.45 und die Handy-App abstimmen, Wortlaut durch den Product Owner'
   - 'Buchfassung v1.45 übertragen, Zweitprüfung, Paketbau, Sichtungsliste, Upload-Checkliste'
-  - 'Abnahme N1-K2 und Beleg zu N2-K1 vorlegen; Entscheidung, ob und wann Transkripte zu Nora I entstehen (Wochenstart 04.01.)'
-aufwand:                          # Schätzung, Annahme
+  - 'Beleg zu N2-K1 vorlegen; Entscheidung, ob und wann Transkripte zu Nora I entstehen (Wochenstart 04.01.)'
+aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 6
   ki_sitzungen: 5                 # Anzahl, keine Stunden
   product_owner_wofuer: 'Wochenstart 0,5; Gerätetest 1; Wortlaut Rechtsseiten und Buch 1,5; Freigaben je Änderungsvorschlag 1; Sichtung und G8 2'

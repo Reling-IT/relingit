@@ -10,28 +10,32 @@ woche: 2027-KW06                  # 08.02. bis 14.02.2027
 projekt: Die Fahrt zum Kunden (Reling IT)
 status: vorgeschlagen
 wochenziel: >-
-  Bis Sonntag, 14.02.2027, ist Gate G-K2 vom Product Owner abgenommen.
+  Bis Sonntag, 14.02.2027, ist die Arbeitsfassung von P3 „Nora II“ vollständig und geprüft;
+  Gate G-K2 ist zur Abnahme vorgelegt.
 abnahme: >-
-  Abnahmevermerk G-K2. Zugleich letzter Tag für P2 (Obergrenze M-2) und für die Transkripte
-  (N3-K1). Wird G-K2 nicht abgenommen, verschieben sich P3 und P4 (Regel im Zielrahmen);
-  neue Termine nennt der Product Owner am Mo 15.02.
+  Zweitprüfung und Layoutprüfung von P3 ohne Muss-Befund, Buchtext durch den Product Owner
+  freigegeben; Abnahmevermerk G-K2 oder Liste der fehlenden Voraussetzungen. Zugleich letzter
+  Tag für P2 (Obergrenze M-2) und für die Transkripte (N3-K1). Wird G-K2 nicht abgenommen,
+  bleibt P3 davon unberührt; G-K2 muss vor P4 abgenommen sein, den neuen Termin nennt der
+  Product Owner am Mo 15.02.
 zielbezug:
-  kennung: N2-K3
-  text: Gate G-K2 ist vom Product Owner abgenommen
-  fundstelle: docs/ZIELE.yaml, zielrahmen.nebenziele[1].kriterien[2]
+  kennung: M-3
+  text: Dritte Veröffentlichung nach v1.40 (P3)
+  fundstelle: docs/ZIELE.yaml, zielrahmen.meilensteine[2]
   commit: 4add546
-  weitere: [M-2, N3-K1]
+  weitere: [N2-K3, M-2, M-4, N3-K1]
 arbeit:
-  - 'Abnahme G-K2 vorbereiten und begleiten'
   - 'P3: Arbeitsfassung vollständig, Zweitprüfung, Layoutprüfung'
-aufwand:                          # Schätzung, Annahme
+  - 'Abnahme G-K2 vorbereiten und begleiten'
+aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 3.5
   ki_sitzungen: 3                 # Anzahl, keine Stunden
   product_owner_wofuer: 'Wochenstart 0,5; Abnahme G-K2 2; Buchtext P3 lesen und freigeben 1'
 abhaengig_von:
-  - 'S3 und R119 (KW 5)'
+  - 'Geschichte und Anhang-Boxen (KW 3 bis KW 5)'
+  - 'für G-K2: S3 und R119 (KW 5)'
 bewusst_nicht:
-  - 'Veröffentlichung P3 vor G-K2'
+  - 'Veröffentlichung P3'
   - 'Hörfassungen'
 grund_keines: ''
 vorgeschlagen_am: 2027-01-01

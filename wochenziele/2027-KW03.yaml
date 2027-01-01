@@ -10,7 +10,7 @@ woche: 2027-KW03                  # 18.01. bis 24.01.2027
 projekt: Die Fahrt zum Kunden (Reling IT)
 status: vorgeschlagen
 wochenziel: >-
-  Bis Sonntag, 24.01.2027, liegt die erste Episode von P3 als geprüfte Arbeitsfassung vor
+  Bis Sonntag, 24.01.2027, liegt die neue Geschichte für P3 als geprüfte Arbeitsfassung vor
   und Sprint S2 (Lumen-Panel mit Fixtures) ist gebaut.
 abnahme: >-
   Arbeitsfassung im internen Repository mit Zweitprüfung ohne Muss-Befund, Wortlaut durch
@@ -23,16 +23,16 @@ zielbezug:
   commit: 4add546
   weitere: [N2-K3]
 arbeit:
-  - 'Episode einbauen, Zweitprüfung'
+  - 'Geschichte einbauen, Zweitprüfung'
   - 'S2 bauen, Testfragen und Browserlauf'
   - 'Druckvorlage für das Ringbuch beginnen (ohne Kennung im Zielrahmen, nachrangig)'
-aufwand:                          # Schätzung, Annahme
+aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 3
   ki_sitzungen: 5                 # Anzahl, keine Stunden
-  product_owner_wofuer: 'Wochenstart und Rückblick acht Wochen 1; Wortlaut der Episode 1; Voraussetzungen G-K2 (R119) 1'
+  product_owner_wofuer: 'Wochenstart und Rückblick acht Wochen 1; Wortlaut der Geschichte 1; Voraussetzungen G-K2 (R119) 1'
 abhaengig_von:
   - 'P2 live (KW 2)'
-  - 'Entscheidung zum Umfang von P3 (KW 2)'
+  - 'Umfang von P3: eine Geschichte und zwei Anhang-Boxen (Entscheidung Product Owner 01.01.2027)'
 bewusst_nicht:
   - 'Veröffentlichung oder Upload, außer P2 ist auf Di 19.01. gerückt'
   - 'Echtdaten in S2'

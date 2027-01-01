@@ -23,12 +23,12 @@ zielbezug:
   weitere: [K-1, N3-K2]
 arbeit:
   - 'Übertragung, Paketbau, Prüflauf, Sichtungsliste, Upload-Checkliste'
-aufwand:                          # Schätzung, Annahme
+aufwand:                          # Schätzung; 3 bis 6 Stunden je Woche als Planungsannahme bestätigt (Product Owner, 01.01.2027)
   product_owner_stunden: 3
   ki_sitzungen: 3                 # Anzahl, keine Stunden
   product_owner_wofuer: 'Wochenstart 0,5; Freigaben 0,5; Sichtung und G8 2'
 abhaengig_von:
-  - 'G-K2 abgenommen (KW 6), sonst entfällt dieses Wochenziel'
+  - 'Arbeitsfassung P3 vollständig und geprüft (KW 6); G-K2 ist keine Bedingung (Entscheidung Product Owner 01.01.2027)'
   - 'Podcast zu P3 nicht entschieden; mit Podcast kommen Anhören und Transkript dazu (N3-K2)'
 bewusst_nicht:
   - 'Neue Inhalte für P3'
