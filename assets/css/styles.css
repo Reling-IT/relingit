@@ -657,6 +657,8 @@ h2 {
 }
 
 .feedback > div > p:last-child { color: #53636d; }
+/* Dunkle Schrift auf hellem Grund, mindestens 4,5:1 (WCAG 2.2, 1.4.3). */
+.feedback .section-label { color: var(--panel); }
 .feedback form { display: grid; gap: 10px; }
 .feedback label { font-size: 0.88rem; font-weight: 700; }
 

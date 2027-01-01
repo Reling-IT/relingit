@@ -1,4 +1,4 @@
-﻿# Pester-Tests für assets/js/story-viewer.js: Anzeige „Abschnitt … von …“ der Lesefassung (R82).
+﻿# Pester-Tests für assets/js/story-viewer.js: Anzeige „Abschnitt … von …“ (R82), Tastaturfokus und externe Links.
 # Ausführen im Projektordner: Invoke-Pester -Path tests
 # Der Viewer läuft in Node.js mit nachgebautem Fenster (tests/fixtures/lesefassung/abschnittsanzeige.js),
 # ohne Browser und ohne Netz.
@@ -44,5 +44,17 @@ Describe "story-viewer.js (Abschnittsanzeige der Lesefassung)" {
 
     It "nennt nach dem Laden mit Sprungmarke den Abschnitt am Ziel" {
         Assert-Abschnittsanzeige "sprungmarke"
+    }
+
+    It "setzt den Tastaturfokus nach einem Sprung auf die Zielüberschrift, ohne den Sprung zu stören" {
+        Assert-Abschnittsanzeige "fokus"
+    }
+
+    It "lässt den Fokus beim Durchblättern mit den Pfeiltasten in der Kapitelauswahl" {
+        Assert-Abschnittsanzeige "pfeiltasten"
+    }
+
+    It "öffnet externe Links in einem neuen Tab mit noopener und lässt eigene Links unverändert" {
+        Assert-Abschnittsanzeige "extern"
     }
 }
