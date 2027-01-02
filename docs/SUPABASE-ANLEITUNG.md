@@ -76,6 +76,32 @@ Wichtig: MFA unmittelbar nach dem Einspielen der SQL-Änderung selbst
 einrichten. Das Administratorkonto darf nicht unbeaufsichtigt nur mit Passwort
 bleiben. Den Wiederherstellungszugang zur Authenticator-App sicher verwahren.
 
+### Testkonto anlegen und löschen
+
+Für eine Prüfung der ersten Anmeldung mit QR-Code, ohne das Administratorkonto
+zu verändern:
+
+1. **Authentication → Users** öffnen und wie in Abschnitt B ein Konto mit einer
+   eigenen Test-E-Mail-Adresse und einem neuen, starken Passwort anlegen.
+2. **Keinen** Eintrag in `public.admin_users` anlegen. Ohne ihn darf das Konto
+   nichts veröffentlichen.
+3. Anmelden, QR-Code mit der Authenticator-App scannen, Code bestätigen. Nichts
+   hochladen, kein Bildschirmfoto vom QR-Code. Danach **Abmelden**.
+4. In **Authentication → Users** das Testkonto löschen. Vorher die
+   E-Mail-Adresse vergleichen, damit es nicht das Administratorkonto ist.
+5. Den Testeintrag in der Authenticator-App löschen. Auch hier auf die
+   E-Mail-Adresse achten, weil beide Einträge denselben Herausgeber tragen.
+
+Das Löschen beendet eine laufende Anmeldung nicht sofort: Ein ausgestelltes
+Zugriffstoken gilt bis zu seinem Ablauf. Deshalb zuerst abmelden.
+
+Nachgelesen am 02.01.2027: Der Ort **Authentication → Users** und die
+Schaltfläche **Add user** stehen in der Supabase-Dokumentation
+([Users](https://supabase.com/docs/guides/auth/users),
+[User Management](https://supabase.com/docs/guides/auth/managing-user-data)).
+Ungeprüft sind der Eintrag **Create new user**, die Beschriftung für „E-Mail
+bestätigt“ und die der Schaltfläche zum Löschen; die Dokumentation nennt sie dort nicht.
+
 ## E. Rechtliches vervollständigen
 
 1. In `impressum.html` alle orange markierten Platzhalter ersetzen.

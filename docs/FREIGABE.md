@@ -93,6 +93,20 @@ Auswertung (R78): Das Skript liest die Spalten **Tor** und **Ergebnis** je Tabel
 
 Der Download-Link des Handouts liegt auf der Startseite (Abschnitt Handout) und auf `handout-pdf.html`, nicht auf `handout.html`; die Punkte W07 bis W09 prüfen das so (Entscheidung des Product Owners, 24.11.2026).
 
+#### Sichtung am Handy
+
+```powershell
+./scripts/vorschau.ps1 -WlanAdresse <WLAN-Adresse dieses Rechners>
+```
+
+Die Adresse zeigt `ipconfig` beim WLAN-Adapter als „IPv4-Adresse“; das Skript rät sie nicht. Erlaubt sind nur private IPv4-Adressen, 0.0.0.0 und öffentliche Adressen lehnt es ab. Die echte Adresse gehört in keine Datei des Repositorys.
+
+1. Handy ins selbe WLAN, nicht ins Gastnetz, VPN am Handy aus. Nur im eigenen WLAN starten: Solange die Vorschau läuft, kann sie jedes Gerät in diesem Netz öffnen.
+2. Die vom Skript genannte Adresse mit `http://` eintippen. „Nicht sicher“ in der Adresszeile ist hier normal.
+3. Fragt Windows, ob Python zugelassen werden soll: nur private Netzwerke zulassen, nicht abbrechen. Lädt die Seite nicht, die Firewall nicht abschalten, sondern die Ursache klären.
+
+In dieser Betriebsart liefert `scripts/vorschau-server.py` die Kopie aus, mit den Kopfzeilen aus `.htaccess` (ohne HSTS) und mit Teilabrufen, damit Ton und Video auch in Safari spielen. Supabase ist immer abgeschaltet. Der Server endet nach 120 Minuten von selbst oder mit Strg+C. Nicht prüfbar sind hier die Anmeldung, das Absenden einer Rückmeldung, die Umleitung auf HTTPS und die Installation des Ringbuchs als App.
+
 ### 4. Freigabe G8
 
 Ist G8 im Freigabebericht **offen** (nicht gesperrt), erteilt Bernd die Freigabe als Kommentar im Pull Request, z. B. „Freigabe G8 v1.38: ja“, und hängt Freigabebericht und Sichtungsliste an oder fasst sie zusammen. Danach folgen Merge und Veröffentlichung nach [NEUE-GESCHICHTE.md](NEUE-GESCHICHTE.md).

@@ -3,7 +3,8 @@ Zweck:
     Lokale Vorschau der Website aus dem aktuellen Zweig, damit Bernd eine
     Version vor der Freigabe selbst sichten kann (Tore G3 bis G5, siehe
     docs/FREIGABE.md). Kein FTP, keine Zugangsdaten, kein Netzwerkzugriff
-    außer dem lokalen Webserver auf 127.0.0.1.
+    außer dem lokalen Webserver auf 127.0.0.1 (mit -WlanAdresse: auf dieser
+    privaten Adresse, für die Sichtung am Handy).
 
 Eingabe:
     -Projekt     Projektordner (Standard: Ordner über scripts/).
@@ -11,6 +12,9 @@ Eingabe:
     -Pdf         Öffnet zusätzlich story/current/geschichte.pdf aus der Kopie.
     -OhneBrowser Startet nur den Server, öffnet keinen Browser.
     -NurBauen    Baut nur die Kopie, gibt den Pfad aus und startet keinen Server.
+    -WlanAdresse Private IPv4-Adresse dieses Rechners für die Sichtung am Handy.
+                 Das Skript rät sie nicht und lehnt 0.0.0.0 und öffentliche
+                 Adressen ab. Supabase bleibt auch hier abgeschaltet.
 
 Ablauf und Ausgabe:
     1. Kopiert die öffentlichen Dateien (Get-PaketDateien aus
@@ -23,6 +27,8 @@ Ablauf und Ausgabe:
        dieses Zweigs und rufen Supabase nicht auf.
     3. Startet python -m http.server nur auf 127.0.0.1 und öffnet
        http://127.0.0.1:<Port>/index.html im Standardbrowser.
+       Mit -WlanAdresse startet stattdessen scripts/vorschau-server.py nur auf
+       dieser Adresse und endet nach 120 Minuten von selbst.
     4. Strg+C beendet den Server; die temporäre Kopie wird gelöscht.
 #>
 param(
@@ -31,10 +37,19 @@ param(
     [int]$Port = 8043,
     [switch]$Pdf,
     [switch]$OhneBrowser,
-    [switch]$NurBauen
+    [switch]$NurBauen,
+    [string]$WlanAdresse = ""
 )
 
 $ErrorActionPreference = "Stop"
+# Nur mit -WlanAdresse: 127.0.0.1 (für Tests) oder ein privates Netz (10/8, 172.16/12, 192.168/16).
+$handy = $PSBoundParameters.ContainsKey("WlanAdresse")
+$handyMinuten = 120
+$ip = $null
+if ($handy -and ($WlanAdresse -notmatch '\A(127\.0\.0\.1|(10\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.[0-9]{1,3}\.[0-9]{1,3})\z' -or
+        -not [System.Net.IPAddress]::TryParse($WlanAdresse, [ref]$ip) -or $ip.ToString() -ne $WlanAdresse)) {
+    throw "-WlanAdresse: nur die private IPv4-Adresse dieses Rechners, nie 0.0.0.0 oder eine öffentliche Adresse."
+}
 if (-not $Projekt) { $Projekt = Split-Path -Parent $PSScriptRoot }
 $Projekt = (Resolve-Path -LiteralPath $Projekt).Path
 
@@ -93,16 +108,32 @@ if (-not $python) {
 }
 # Port frei? Probeweise auf 127.0.0.1 binden und sofort wieder freigeben.
 $belegt = $false
-$probe = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)
-try { $probe.Start() } catch { $belegt = $true } finally { $probe.Stop() }
+if ($handy) {
+    # Nur binden, nicht lauschen: Sonst könnte die Firewall nach PowerShell statt nach Python fragen.
+    $probe = [System.Net.Sockets.Socket]::new([System.Net.Sockets.AddressFamily]::InterNetwork, [System.Net.Sockets.SocketType]::Stream, [System.Net.Sockets.ProtocolType]::Tcp)
+    try { $probe.Bind([System.Net.IPEndPoint]::new($ip, $Port)) } catch { $belegt = $true } finally { $probe.Dispose() }
+    if ($belegt) {
+        Remove-Item -LiteralPath $ziel -Recurse -Force
+        throw "Port $Port ist auf dieser Adresse belegt, oder die Adresse gehört nicht zu diesem Rechner."
+    }
+} else {
+    $probe = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)
+    try { $probe.Start() } catch { $belegt = $true } finally { $probe.Stop() }
+}
 if ($belegt) {
     Remove-Item -LiteralPath $ziel -Recurse -Force
     throw "Port $Port ist belegt. Bitte mit -Port einen anderen Port wählen."
 }
 
-$server = Start-Process -FilePath $python.Source -ArgumentList @("-m", "http.server", "$Port", "--bind", "127.0.0.1", "--directory", "`"$ziel`"") -NoNewWindow -PassThru
+$hostName = "127.0.0.1"
+$argumente = @("-m", "http.server", "$Port", "--bind", "127.0.0.1", "--directory", "`"$ziel`"")
+if ($handy) {
+    $hostName = $WlanAdresse
+    $argumente = @("-X", "utf8", "`"$(Join-Path $PSScriptRoot "vorschau-server.py")`"", "`"$ziel`"", $WlanAdresse, "$Port", "$handyMinuten")
+}
+$server = Start-Process -FilePath $python.Source -ArgumentList $argumente -NoNewWindow -PassThru
 try {
-    $adresse = "http://127.0.0.1:$Port/index.html"
+    $adresse = "http://${hostName}:$Port/index.html"
     $bereit = $false
     for ($i = 0; $i -lt 50 -and -not $server.HasExited; $i++) {
         try {
@@ -111,10 +142,11 @@ try {
         } catch { Start-Sleep -Milliseconds 200 }
     }
     if (-not $bereit) { throw "Lokaler Server antwortet nicht unter $adresse." }
-    Write-Host "Vorschau läuft: $adresse (nur 127.0.0.1). Beenden mit Strg+C."
+    Write-Host "Vorschau läuft: $adresse (nur $hostName). Beenden mit Strg+C."
+    if ($handy) { Write-Host "Am Handy im selben WLAN öffnen: http://${hostName}:$Port/ (endet nach $handyMinuten Minuten von selbst)." }
     if (-not $OhneBrowser) {
         Start-Process $adresse
-        if ($Pdf) { Start-Process "http://127.0.0.1:$Port/story/current/geschichte.pdf" }
+        if ($Pdf) { Start-Process "http://${hostName}:$Port/story/current/geschichte.pdf" }
     }
     while (-not $server.HasExited) { Start-Sleep -Milliseconds 500 }
     Write-Host "Server wurde beendet."

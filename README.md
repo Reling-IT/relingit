@@ -133,7 +133,7 @@ Restrisiken stehen in [docs/SICHERHEIT.md](docs/SICHERHEIT.md).
 
 Die Website ist statisch und kann mit jedem lokalen Webserver ausgeliefert werden. Einstiegspunkt ist `index.html`.
 
-Für die Sichtung vor einer Freigabe startet `./scripts/vorschau.ps1` eine Kopie der öffentlichen Dateien aus dem aktuellen Zweig in einem temporären Ordner außerhalb des Repositorys, mit einem Webserver nur auf `127.0.0.1` und ohne Supabase-Zugriff (Beenden mit Strg+C). Details: [docs/FREIGABE.md](docs/FREIGABE.md#2-lokale-vorschau).
+Für die Sichtung vor einer Freigabe startet `./scripts/vorschau.ps1` eine Kopie der öffentlichen Dateien aus dem aktuellen Zweig in einem temporären Ordner außerhalb des Repositorys, mit einem Webserver nur auf `127.0.0.1` und ohne Supabase-Zugriff (Beenden mit Strg+C). Für die Sichtung am Handy lauscht sie mit `-WlanAdresse` auf der angegebenen privaten Adresse. Details: [docs/FREIGABE.md](docs/FREIGABE.md#2-lokale-vorschau).
 
 ## Öffentliche Ablagen: Verweise auf private Repositories prüfen
 
