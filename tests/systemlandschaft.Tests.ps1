@@ -56,7 +56,7 @@ Describe 'Systemlandschaft für Leser (systemlandschaft.html)' {
 
     It 'lädt Skript, Gestaltung und Bilder nur aus dem eigenen Projekt' {
         foreach ($treffer in [regex]::Matches($script:Seite, '(?:src|<link rel="(?:icon|stylesheet)" href)="([^"]+)"')) {
-            $pfad = $treffer.Groups[1].Value
+            $pfad = $treffer.Groups[1].Value -replace '\?v=[\w-]+$'
             if (-not (Test-Path -LiteralPath (Join-Path $script:RepoRoot $pfad) -PathType Leaf)) { throw "Datei fehlt oder ist extern: $pfad" }
         }
         if ($script:Seite -match '<script(?![^>]*\bsrc=)' -or $script:Seite -match '\son[a-z]+="') { throw 'JavaScript im HTML, die CSP blockiert es.' }
