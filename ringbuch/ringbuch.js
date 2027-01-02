@@ -226,7 +226,7 @@ for (const i of document.querySelectorAll('[name=schrift]')) { i.checked = +i.va
 // Beim Öffnen entsteht ein Eintrag im Verlauf, damit die Zurück-Taste das Fenster schließt. Links im Fenster ersetzen die Seite ohne eigenen Eintrag.
 const fenster = $('fenster'), hinweis = $('fenster-hinweis'), imVerlauf = () => history.state?.fenster === true;
 let danach = null; // was nach dem Schließen folgt, zum Beispiel der Sprung in eine Geschichte
-if (imVerlauf()) history.replaceState(null, ''); // neu geladen, während das Fenster offen war
+if (imVerlauf()) history.back(); // neu geladen, während das Fenster offen war
 const abgeschlossen = () => { const f = danach; danach = null; f?.(); };
 const titel = d => d.querySelector('main.landschaft') ? 'Systemlandschaft' : d.querySelector('main h2')?.textContent.trim();
 const decodiert = t => { try { return decodeURIComponent(t); } catch { return t; } };
@@ -252,12 +252,15 @@ document.addEventListener('click', e => {
   e.preventDefault(); dlg.close(); const f = el('iframe');
   f.title = $('ft').textContent = a.pathname.includes('/geschichten/') ? a.textContent : 'Systemlandschaft'; f.src = a.href;
   hinweis.hidden = true; hinweis.querySelector('a').href = a.href;
-  f.addEventListener('load', () => { const gut = eingerichtet(f); f.hidden = !gut; hinweis.hidden = gut; });
+  f.addEventListener('load', () => { const gut = eingerichtet(f); f.hidden = !gut; hinweis.hidden = gut; if (!gut) f.title = $('ft').textContent = 'Seite nicht geladen'; });
   fenster.append(f); try { history.pushState({ fenster: true }, ''); } catch {} fenster.showModal();
 });
 $('fenster-zu').addEventListener('click', () => fenster.close());
 fenster.addEventListener('close', () => { fenster.querySelector('iframe')?.remove(); if (imVerlauf()) history.back(); else abgeschlossen(); });
-addEventListener('popstate', () => { if (imVerlauf()) return; if (fenster.open) fenster.close(); else abgeschlossen(); });
+addEventListener('popstate', () => {
+  if (imVerlauf()) { if (!fenster.open) history.back(); return; } // Vorwärts nach dem Schließen: Eintrag ohne Fenster wieder verlassen
+  if (fenster.open) fenster.close(); else abgeschlossen();
+});
 
 // ---- Start: gemerkte Stelle oder Adresse öffnen, sobald die Schriften da sind
 let start = null; try { start = JSON.parse(merk.get('stelle')); } catch {}

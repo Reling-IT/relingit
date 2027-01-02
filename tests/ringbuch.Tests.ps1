@@ -72,7 +72,7 @@ Describe 'Ringbuch für das Handy' {
             if ((Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot $ziel) -Encoding utf8) -notmatch '<main\b') { throw "${ziel} ohne <main>: Das Fenster hielte die Seite für nicht geladen." }
         }
         $skript = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'ringbuch/ringbuch.js') -Encoding utf8
-        foreach ($teil in @("history.pushState({ fenster: true }", "addEventListener('popstate'", 'w.location.replace(l.href)', "e.key === 'Escape'")) {
+        foreach ($teil in @("history.pushState({ fenster: true }", "addEventListener('popstate'", 'if (!fenster.open) history.back()', 'w.location.replace(l.href)', "e.key === 'Escape'")) {
             if (-not $skript.Contains($teil)) { throw "ringbuch.js ohne ${teil}: Die Zurück-Taste oder Escape schließt das Fenster nicht." }
         }
         $regeln = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot '.htaccess') -Encoding utf8

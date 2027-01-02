@@ -36,7 +36,7 @@ flowchart LR
 ## Fenster für Anhang und Systemlandschaft
 
 - Das Fenster zeigt die vorhandenen Seiten der Webseite (`geschichten/<kennung>.html`, `systemlandschaft.html`) in einem `iframe`. `ringbuch.js` blendet dort Kopf und Fuß aus. Die Content-Security-Policy erlaubt das nur für Seiten derselben Domain (`frame-src 'self'`, `frame-ancestors 'self'`).
-- Die Zurück-Taste, Escape und der Knopf schließen das Fenster; die Ringbuchseite bleibt. Dafür entsteht beim Öffnen ein Eintrag im Browserverlauf, der beim Schließen wieder entfällt. Links im Fenster ersetzen die Seite ohne eigenen Eintrag.
+- Die Zurück-Taste, Escape und der Knopf schließen das Fenster; die Ringbuchseite bleibt. Dafür entsteht beim Öffnen ein Eintrag im Browserverlauf, der beim Schließen wieder entfällt. Die Vorwärts-Taste öffnet ein geschlossenes Fenster nicht wieder. Links im Fenster ersetzen die Seite ohne eigenen Eintrag.
 - Ein Link auf eine Geschichte schließt das Fenster und öffnet sie im Ringbuch. Ist sie dort schon aufgeschlagen, bleibt die Seite stehen. Links zu anderen Seiten öffnen sich in einem neuen Tab.
 - Fehlt die Seite oder das Netz, steht im Fenster ein Hinweis mit Link. Erkannt wird das am fehlenden `<main>`; jede Seite im Fenster braucht eines.
 - Die Liste erzeugt `build_ringbuch.py` aus der Buchfassung. Ein neuer Abschnitt erscheint von selbst; was fehlen soll, steht in `OHNE_ANHANG` (die Versionshistorie).
