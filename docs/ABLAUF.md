@@ -166,6 +166,7 @@ Vor einem Merge prüft `scripts/merge-pruefen.ps1` nur lesend, ob der Pull Reque
 | D: Prüfung der PDF-Kennung | scripts/publish-release.ps1 „keine gültige PDF-Kennung“ |
 | D: Seitenzahl per `pdfinfo`, ersatzweise `-PageCount` | scripts/publish-release.ps1 „Wenn pdfinfo vorhanden ist“ |
 | D: PDF-Version auf dem Deckblatt per `pdftotext` gegen die HTML-Quelle | scripts/publish-release.ps1 „Die PDF muss zur HTML-Quelle passen“; docs/NEUE-GESCHICHTE.md › 3. Bauen und prüfen „PDF-Version“ |
+| D: Kein Vermerk „Arbeitsfassung“ auf dem Deckblatt (HTML, PDF) und in der letzten Historienzeile | scripts/publish-release.ps1 und scripts/build-upload.ps1 „Test-Arbeitsfassung“; Regel in scripts/gemeinsam.ps1 |
 | E: Kopie nach `story/current` erst nach allen Eingangsprüfungen | scripts/publish-release.ps1 „Erst nach allen Eingangsprüfungen“ |
 | E: Rückfallwerte in `app.js`, `lesen.html`, Seitenzahl in `index.html` | scripts/publish-release.ps1 „$appPath“, „$readerPath“, „Die statische Seitenzahl der LP“; README.md › Empfohlener lokaler Ablauf |
 | F: `publish-release.ps1` ruft `ci-check.ps1` auf | scripts/publish-release.ps1 „ci-check.ps1“ |

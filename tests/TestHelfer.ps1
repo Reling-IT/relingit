@@ -18,10 +18,10 @@ $script:FixtureRoot = Join-Path $PSScriptRoot "fixtures"
 
 # Pflichtdateien aus ci-check.ps1, deren Inhalt dort nicht geprüft wird.
 $script:Platzhalter = @(
-    ".htaccess", "pdf.html", "handout.html", "handout-pdf.html", "impressum.html", "datenschutz.html", "werkstatt.html",
+    ".htaccess", "pdf.html", "handout.html", "handout-pdf.html", "impressum.html", "datenschutz.html", "werkstatt.html", "systemlandschaft.html",
     "story/current/workshop-handout.html",
     "assets/img/reling-it-logo.svg", "assets/img/favicon.png",
-    "assets/css/styles.css", "assets/css/legal.css",
+    "assets/css/styles.css", "assets/css/legal.css", "assets/css/systemlandschaft.css", "assets/js/systemlandschaft.js",
     "assets/js/pdf-viewer.js", "assets/js/story-viewer.js", "assets/js/handout-viewer.js",
     "assets/js/supabase-config.js", "supabase/tests/security-checks.sql",
     # Lokale Schriften (seit v1.38 in $publicFiles von build-upload.ps1).
@@ -65,7 +65,7 @@ function New-MiniProjekt {
     if (Test-Path -LiteralPath $Ziel) { Remove-Item -LiteralPath $Ziel -Recurse -Force }
     New-Item -ItemType Directory -Path (Join-Path $Ziel "scripts") -Force | Out-Null
 
-    foreach ($skript in @("ci-check.ps1", "publish-release.ps1", "build-upload.ps1", "gemeinsam.ps1")) {
+    foreach ($skript in @("ci-check.ps1", "publish-release.ps1", "build-upload.ps1", "gemeinsam.ps1", "anhang-auswerten.ps1")) {
         Copy-Item -LiteralPath (Join-Path $script:RepoRoot "scripts/$skript") -Destination (Join-Path $Ziel "scripts/$skript")
     }
 

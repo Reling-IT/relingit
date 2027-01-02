@@ -28,6 +28,10 @@ Eingabe:
                     in G6 nicht zutreffend. Ein ZIP wird mit
                     scripts/pruefe-paket.ps1 gegen UPLOAD-MANIFEST.txt geprüft
                     (G6); SHA-256 und Zahl der Einträge stehen im Bericht.
+    -Standards      Übersicht der Standards-Familie (data/standards.yaml) aus der
+                    lokalen Arbeitskopie. Standard: ../uebersicht neben dem
+                    Projektordner. Fehlt sie, bleibt G1 offen, denn die CI kann
+                    diese privaten Repositories nicht lesen (docs/ANHANG-PRUEFUNG.md).
     -OhnePester     Pester-Tests nicht ausführen (G1 dann offen).
     -OhneGh         Pull-Request-Stand nicht mit gh abfragen (Teile von G2
                     und G7 dann offen).
@@ -50,6 +54,7 @@ param(
     [string]$AusgabeOrdner = "",
     [string]$AudioOrdner = "",
     [string]$Paket = "",
+    [string]$Standards = "",
     [switch]$OhnePester,
     [switch]$OhneGh
 )
@@ -247,6 +252,32 @@ if (-not (Test-Path -LiteralPath $ciCheck)) {
     }
 }
 
+# Faktenliste des Anhangs gegen die Standards-Familie. Den Rest des Anhangs prüft ci-check.ps1.
+$anhangFakten = $null
+$anhangFaktenPfad = Join-Path $Projekt "docs/anhang-fakten.json"
+if (Test-Path -LiteralPath $anhangFaktenPfad) { $anhangFakten = Get-Content -Raw -Encoding utf8 -LiteralPath $anhangFaktenPfad | ConvertFrom-Json }
+if (-not $Standards) { $Standards = Join-Path (Split-Path -Parent $Projekt) "uebersicht/data/standards.yaml" }
+if (-not $anhangFakten) {
+    Add-Pruefung "G1" "Standards im Anhang" "nicht bestanden" "docs/anhang-fakten.json fehlt"
+} elseif (@($anhangFakten.standards.liste).Count -eq 0) {
+    Add-Pruefung "G1" "Standards im Anhang" "nicht zutreffend" "Faktenliste nennt keine Standards"
+} elseif (-not (Test-Path -LiteralPath $Standards -PathType Leaf)) {
+    Add-Pruefung "G1" "Standards im Anhang" "offen" "Übersicht der Standards nicht gefunden: $Standards (Schalter -Standards)"
+} else {
+    . (Join-Path $PSScriptRoot "anhang-auswerten.ps1")
+    $abweichung = @(Test-AnhangStandards (Get-Content -Raw -Encoding utf8 -LiteralPath $Standards) $anhangFakten | ForEach-Object Text)
+    $quellStand = "unbekannt, keine Git-Arbeitskopie"
+    if ($gitVorhanden) {
+        $quellLog = Invoke-Befehl "git" @("-C", (Split-Path -Parent $Standards), "log", "-1", "--format=%h vom %cs")
+        if ($quellLog.ExitCode -eq 0) { $quellStand = $quellLog.Ausgabe | Select-Object -First 1 }
+    }
+    if ($abweichung.Count -gt 0) {
+        Add-Pruefung "G1" "Standards im Anhang" "nicht bestanden" ($abweichung -join "; ")
+    } else {
+        Add-Pruefung "G1" "Standards im Anhang" "bestanden" "$(@($anhangFakten.standards.liste).Count) Standards gleich der Übersicht (Stand $quellStand; vorher git pull)"
+    }
+}
+
 $jsDateien = @(Get-ChildItem -LiteralPath (Join-Path $Projekt "assets/js") -Filter "*.js" -File -ErrorAction SilentlyContinue)
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
     Add-Pruefung "G1" "node --check" "offen" "node nicht gefunden"
@@ -323,6 +354,8 @@ if ($paketPfad -and (Test-Path -LiteralPath $paketPfad -PathType Container)) {
 }
 $paketName = if ($paketPfad) { Split-Path -Leaf $paketPfad } else { "" }
 $paketOhneAudio = $false
+$paketArbeitsfassung = $false
+$paketPdfUngeprueft = $false
 $paketMp3 = @()
 if ($paketPfad) {
     # Inhalt lesen: Dateiliste und UPLOAD-MANIFEST.txt, aus ZIP oder Ordner.
@@ -347,6 +380,10 @@ if ($paketPfad) {
     }
     $paketMp3 = @($paketDateien | Where-Object { $_ -like "assets/audio/*.mp3" })
     $paketOhneAudio = ($paketName -match '-ohne-audio(\.zip)?$') -or ($manifest -match '(?m)^Ohne Audio:')
+    # Probepaket aus build-upload.ps1 -ArbeitsfassungErlaubt: nie freigeben.
+    $paketArbeitsfassung = ($paketName -match '-arbeitsfassung(-|\.zip$|$)') -or ($manifest -match '(?m)^Arbeitsfassung:')
+    # build-upload.ps1 konnte das Deckblatt der PDF nicht lesen.
+    $paketPdfUngeprueft = $manifest -match '(?m)^PDF-Deckblatt:'
 }
 
 # Upload-Paket gegen UPLOAD-MANIFEST.txt (R68): scripts/pruefe-paket.ps1 liest das ZIP
@@ -367,7 +404,11 @@ if (-not $paketPfad) {
     $eintragZeile = $pp.Ausgabe | Where-Object { $_ -match '^\| Einträge \| \d+' } | Select-Object -First 1
     $eintraegeZahl = if ($eintragZeile -match '^\| Einträge \| (?<n>\d+)') { $Matches.n } else { "unbekannt" }
     $paketKennung = "$paketName, SHA-256 $zipHash, $eintraegeZahl Einträge"
-    if ($pp.ExitCode -eq 0) {
+    if ($paketArbeitsfassung) {
+        Add-Pruefung "G6" "Upload-Paket gegen Manifest" "nicht bestanden" "${paketKennung}; Probepaket einer Arbeitsfassung, nicht hochladen$paketOrdnerHinweis"
+    } elseif ($pp.ExitCode -eq 0 -and $paketPdfUngeprueft) {
+        Add-Pruefung "G6" "Upload-Paket gegen Manifest" "offen" "${paketKennung}; Deckblatt der PDF beim Bauen nicht lesbar, Vermerk 'Arbeitsfassung' ungeprüft; mit pdftotext neu bauen$paketOrdnerHinweis"
+    } elseif ($pp.ExitCode -eq 0) {
         Add-Pruefung "G6" "Upload-Paket gegen Manifest" "bestanden" "${paketKennung}; jede Datei gleich UPLOAD-MANIFEST.txt (pruefe-paket.ps1 Exit 0)$paketOrdnerHinweis"
     } else {
         $meldungen = ($pp.Ausgabe | Where-Object { $_ -match '^\s+- |^Abbruch' } | Select-Object -First 3) -join "; "
@@ -450,7 +491,9 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
         @("Buch-Seite", "buch.html"),
         @("Über-Seite", "ueber.html"),
         @("Geschichten-Übersicht", "geschichten/index.html"),
-        @("Werkstatt", "werkstatt.html")
+        @("Werkstatt", "werkstatt.html"),
+        @("Systemlandschaft", "systemlandschaft.html"),
+        @("Ringbuch", "ringbuch/index.html")
     )) {
         if (Test-Path -LiteralPath (Join-Path $Projekt $statisch[1]) -PathType Leaf) {
             $seiten += , @($statisch[0], "$($statisch[1]): vollständig lesbar, Links führen ans Ziel")
@@ -481,6 +524,8 @@ if (-not (Test-Path -LiteralPath $sichtungPfad)) {
     foreach ($folge in $erwartet.Keys) {
         $inhalt += , @("Podcast-Folge", "$folge (SHA-256 $($erwartet[$folge].Substring(0, 8).ToLowerInvariant())…) ganz angehört; unveränderte Folge (gleiche SHA-256): frühere Sichtung genügt, Version in die Bemerkung")
     }
+    # Was am Anhang Urteil braucht, steht als "urteil" in docs/anhang-fakten.json.
+    foreach ($punkt in @($anhangFakten.urteil | Where-Object { $_ })) { $inhalt += , @($punkt.titel, $punkt.pruefpunkt) }
     $zeilen = [System.Collections.Generic.List[string]]::new()
     $zeilen.Add("# Sichtungsliste v$Version")
     $zeilen.Add("")
@@ -562,6 +607,10 @@ foreach ($tor in @("G3", "G4", "G5")) {
         $sperrgruende += "$tor Sichtung unvollständig ($($s.Nein) Nein, $($s.Leer) leer$unlesbarText)"
     }
 }
+# Auch eine von Hand vorbereitete Sichtungsliste muss die Punkte zum Anhang enthalten.
+$sichtungText = Get-Content -Raw -Encoding utf8 -LiteralPath $sichtungPfad
+$anhangFehlt = @($anhangFakten.urteil | Where-Object { $_ -and $sichtungText -notmatch "(?m)^\|?.*\|\s*G5\s*\|.*$([regex]::Escape($_.titel))" } | ForEach-Object titel)
+if ($anhangFehlt.Count -gt 0) { $sperrgruende += "Sichtungsliste ohne Punkt (Tor G5): $($anhangFehlt -join ', ')" }
 if ($torUnbekannt.Count -gt 0) { $sperrgruende += "Sichtungsliste: Tor nicht erkannt bei $($torUnbekannt -join ', ')" }
 # R68: "nicht zutreffend" für G2 und G7 auf main öffnet G8 nie. Freigegeben wird
 # auf dem Feature-Branch vor dem Merge; ein Lauf auf main ist nur ein Nachweis.

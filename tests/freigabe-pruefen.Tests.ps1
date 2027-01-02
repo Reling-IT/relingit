@@ -9,8 +9,8 @@ Describe "freigabe-pruefen.ps1" {
         . (Join-Path $PSScriptRoot "TestHelfer.ps1")
         $script:Basis = Join-Path $TestDrive "freigabe"
         # Punkte der Sichtungsliste im Mini-Projekt: 6 Seiten in 3 Breiten und 3 Podcast-Folgen (G4),
-        # 6 PDF (G3), 2 Inhalt und 3 Podcast-Folgen (G5). Legt der Testhelfer werkstatt.html an, kommen 3 dazu.
-        $script:G4Punkte = 21 + $(if ($script:Platzhalter -contains "werkstatt.html") { 3 } else { 0 })
+        # 6 PDF (G3), 2 Inhalt und 3 Podcast-Folgen (G5). Legt der Testhelfer werkstatt.html oder systemlandschaft.html an, kommen je 3 dazu.
+        $script:G4Punkte = 21 + $(if ($script:Platzhalter -contains "werkstatt.html") { 3 } else { 0 }) + $(if ($script:Platzhalter -contains "systemlandschaft.html") { 3 } else { 0 })
         $script:AllePunkte = $script:G4Punkte + 6 + 5
 
         # Mini-Projekt als Git-Repository auf einem gepushten Feature-Branch.
@@ -22,7 +22,7 @@ Describe "freigabe-pruefen.ps1" {
                 Copy-Item -LiteralPath (Join-Path $script:RepoRoot "scripts/$skript") -Destination (Join-Path $projekt "scripts/$skript")
             }
             # Platzhalter-JS aus dem Helfer sind kein gültiges JavaScript; für node --check ersetzen.
-            foreach ($js in @("pdf-viewer.js", "story-viewer.js", "handout-viewer.js", "supabase-config.js")) {
+            foreach ($js in @("pdf-viewer.js", "story-viewer.js", "handout-viewer.js", "supabase-config.js", "systemlandschaft.js")) {
                 Write-Utf8Datei (Join-Path $projekt "assets/js/$js") "// Platzhalter für Tests`n"
             }
             Write-Utf8Datei (Join-Path $projekt ".gitignore") "reports/`noutput/`n"
@@ -66,7 +66,7 @@ Describe "freigabe-pruefen.ps1" {
         # Legt unter output/ftp ein kleines Upload-Paket wie aus build-upload.ps1 an
         # (UPLOAD-MANIFEST.txt mit SHA-256 je Datei, index.html, optional die vier
         # Ersatz-MP3). -FalscherHash verfälscht die Prüfsumme von index.html.
-        function New-TestPaket([string]$Projekt, [string]$Name, [switch]$MitMp3, [switch]$OhneAudioZeile, [switch]$FalscherHash) {
+        function New-TestPaket([string]$Projekt, [string]$Name, [switch]$MitMp3, [switch]$OhneAudioZeile, [switch]$FalscherHash, [switch]$ArbeitsfassungZeile, [switch]$PdfZeile) {
             $ordner = Join-Path $TestDrive "paket-$Name"
             Write-Utf8Datei (Join-Path $ordner "index.html") "Platzhalter für Tests`n"
             if ($MitMp3) {
@@ -74,6 +74,8 @@ Describe "freigabe-pruefen.ps1" {
             }
             $manifest = @("RelingIT FTP-Upload-Paket", "Version: 1.02")
             if ($OhneAudioZeile) { $manifest += "Ohne Audio: Die Podcast-MP3 sind nicht enthalten, die Live-Dateien unter assets/audio bleiben unverändert." }
+            if ($ArbeitsfassungZeile) { $manifest += "Arbeitsfassung: Probepaket, nicht hochladen." }
+            if ($PdfZeile) { $manifest += "PDF-Deckblatt: nicht lesbar, Vermerk Arbeitsfassung nicht geprüft." }
             $manifest += ""
             foreach ($datei in (Get-ChildItem -LiteralPath $ordner -Recurse -File | Sort-Object FullName)) {
                 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $datei.FullName).Hash
@@ -102,7 +104,7 @@ Describe "freigabe-pruefen.ps1" {
             $index = Join-Path $Projekt "index.html"
             $html = (Get-Content -Raw -Encoding utf8 -LiteralPath $index) -replace '</body>', "<section class=`"trailer`" id=`"trailer`"></section>`n</body>"
             Write-Utf8Datei $index $html
-            foreach ($seite in @("buch.html", "ueber.html", "werkstatt.html", "geschichten/index.html", "geschichten/a.html", "geschichten/b.html")) {
+            foreach ($seite in @("buch.html", "ueber.html", "werkstatt.html", "systemlandschaft.html", "ringbuch/index.html", "geschichten/index.html", "geschichten/a.html", "geschichten/b.html")) {
                 Write-Utf8Datei (Join-Path $Projekt $seite) "Platzhalter für Tests`n"
             }
         }
@@ -340,6 +342,8 @@ Describe "freigabe-pruefen.ps1" {
             @("Über-Seite", "ueber.html: vollständig lesbar", $alle),
             @("Geschichten-Übersicht", "geschichten/index.html: vollständig lesbar", $alle),
             @("Werkstatt", "werkstatt.html: vollständig lesbar", $alle),
+            @("Systemlandschaft", "systemlandschaft.html: vollständig lesbar", $alle),
+            @("Ringbuch", "ringbuch/index.html: vollständig lesbar", $alle),
             @("Einzelseite 1", "eine Seite unter geschichten/", $alle),
             @("Einzelseite 2", "eine andere Seite unter geschichten/", @("1280 px"))
         )) {
@@ -360,9 +364,9 @@ Describe "freigabe-pruefen.ps1" {
             if ($g4.Count -ne 1 -or $g5.Count -ne 1) { throw "Punkte zu $mp3 fehlen oder doppelt:`n$sichtung" }
         }
 
-        # sichtung-auswerten.ps1 zählt die neue Liste vollständig: 18 feste, 19 weitere und 3 Folgen (G4), 6 G3, 5 G5.
+        # sichtung-auswerten.ps1 zählt die neue Liste vollständig: 18 feste, 25 weitere und 3 Folgen (G4), 6 G3, 5 G5.
         . (Join-Path $script:RepoRoot "scripts/sichtung-auswerten.ps1")
-        $soll = @{ G3 = 6; G4 = 40; G5 = 5 }
+        $soll = @{ G3 = 6; G4 = 46; G5 = 5 }
         $leer = Get-SichtungAuswertung @($sichtung -split "`n")
         Set-SichtungErgebnis $projekt "Ja"
         $ja = Get-SichtungAuswertung @((Get-Bericht $projekt "SICHTUNG-v1.02.md") -split "`n")
@@ -372,7 +376,7 @@ Describe "freigabe-pruefen.ps1" {
         }
         if ($leer.TorUnbekannt.Count -ne 0 -or $ja.TorUnbekannt.Count -ne 0) { throw "Punkte ohne erkanntes Tor." }
         $nummern = @([regex]::Matches($sichtung, '(?m)^\| (?<nr>[WPI]\d+) \|') | ForEach-Object { $_.Groups['nr'].Value })
-        if ($nummern.Count -ne 51 -or @($nummern | Select-Object -Unique).Count -ne 51) { throw "Nummern nicht vollständig oder doppelt: $($nummern -join ', ')" }
+        if ($nummern.Count -ne 57 -or @($nummern | Select-Object -Unique).Count -ne 57) { throw "Nummern nicht vollständig oder doppelt: $($nummern -join ', ')" }
     }
 
     It "lässt den Punkt eines Bereichs weg, der im Projekt fehlt" {
@@ -380,13 +384,13 @@ Describe "freigabe-pruefen.ps1" {
         # Übersicht und nur eine Einzelseite: Die Übersicht zählt nicht als Einzelseite, Einzelseite 2 entfällt.
         Write-Utf8Datei (Join-Path $projekt "geschichten/index.html") "Platzhalter für Tests`n"
         Write-Utf8Datei (Join-Path $projekt "geschichten/a.html") "Platzhalter für Tests`n"
-        foreach ($datei in @("werkstatt.html", "assets/audio/SHA256SUMS.txt")) {
+        foreach ($datei in @("werkstatt.html", "systemlandschaft.html", "assets/audio/SHA256SUMS.txt")) {
             $pfad = Join-Path $projekt $datei
             if (Test-Path -LiteralPath $pfad) { Remove-Item -LiteralPath $pfad }
         }
         [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
         $sichtung = Get-Bericht $projekt "SICHTUNG-v1.02.md"
-        foreach ($bereich in @("Trailer", "Buch-Seite", "Über-Seite", "Werkstatt", "Einzelseite 2", "Podcast-Folge")) {
+        foreach ($bereich in @("Trailer", "Buch-Seite", "Über-Seite", "Werkstatt", "Systemlandschaft", "Einzelseite 2", "Podcast-Folge")) {
             if (@(Get-Punkte $sichtung $bereich).Count -ne 0) { throw "$bereich steht trotz fehlender Datei in der Liste:`n$sichtung" }
         }
         foreach ($bereich in @("Geschichten-Übersicht", "Einzelseite 1")) {
@@ -424,6 +428,27 @@ Describe "freigabe-pruefen.ps1" {
         Assert-Fehlschlag $ergebnis "automatische Prüfung\(en\) nicht bestanden"
         $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
         if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| nicht bestanden \|[^\n]*pruefe-paket\.ps1 Exit 1') { throw "Abweichung nicht gemeldet:`n$bericht" }
+    }
+
+    It "meldet ein Probepaket einer Arbeitsfassung unter G6 als nicht bestanden: <Fall>" -TestCases @(
+        @{ Fall = "nur im Namen"; Kennung = "name"; Name = "relingit-upload-v1.02-2026-11-07-arbeitsfassung-ohne-audio"; Zeile = $false },
+        @{ Fall = "nur im Manifest (umbenannt)"; Kennung = "manifest"; Name = "relingit-upload-v1.02-2026-11-07-ohne-audio"; Zeile = $true }
+    ) {
+        param($Fall, $Kennung, $Name, $Zeile)
+        $projekt = New-FreigabeProjekt "$script:Basis-probepaket-$Kennung"
+        [void](New-TestPaket $projekt $Name -OhneAudioZeile -ArbeitsfassungZeile:$Zeile)
+        $ergebnis = Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh")
+        Assert-Fehlschlag $ergebnis "automatische Prüfung\(en\) nicht bestanden"
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| nicht bestanden \|[^\n]*Probepaket einer Arbeitsfassung') { throw "Probepaket nicht gemeldet:`n$bericht" }
+    }
+
+    It "lässt G6 offen, wenn das Deckblatt der PDF beim Bauen nicht lesbar war" {
+        $projekt = New-FreigabeProjekt "$script:Basis-pdfungeprueft"
+        [void](New-TestPaket $projekt "relingit-upload-v1.02-2026-11-07-ohne-audio" -OhneAudioZeile -PdfZeile)
+        [void](Invoke-MiniSkript -Projekt $projekt -Skript "freigabe-pruefen.ps1" -Argumente @("-OhnePester", "-OhneGh"))
+        $bericht = Get-Bericht $projekt "FREIGABE-v1.02.md"
+        if ($bericht -notmatch '\| G6 \| Upload-Paket gegen Manifest \| offen \|[^\n]*Deckblatt der PDF') { throw "Ungeprüftes Deckblatt nicht als offen gemeldet:`n$bericht" }
     }
 
     It "lässt die Paketprüfung ohne Paket offen und sperrt damit G8 (R68)" {

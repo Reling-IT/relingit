@@ -28,6 +28,7 @@ Arbeitsweise: ein Kapitel einbauen, prüfen, erst dann das nächste.
 - [ ] **Mini-Inhaltsverzeichnis:** `nav.cover-toc` hat den neuen Eintrag in der richtigen Gruppe (Teil 1 Geschichten, Teil 2 Realer Bezug, Anhang), und `href` zeigt auf die neue ID.
 - [ ] **Drei Deckblatt-Boxen** sind vorhanden und aktuell: „Zur Einordnung“ (`p.disclaimer`), „Aufbau in zwei Teilen“ (`p.disclaimer`), „Ausgangslage“ (`div.intro`).
 - [ ] **Versionshistorie:** Am Ende von `#kap-versionen table.vtable tbody` steht eine neue Zeile mit derselben Version und demselben Datum wie in `div.cover-meta`.
+- [ ] **Ringbuch:** Die neue Geschichte hat eine feste Nummer in `REGISTER` (`scripts/web/build_ringbuch.py`), siehe [RINGBUCH.md](../RINGBUCH.md#neue-geschichte).
 - [ ] **Anker:** Jeder neue `href="#…"` hat ein Ziel (ci-check meldet sonst „Interner Story-Link hat kein Ziel“).
 
 ## 4. Prüfen
@@ -47,6 +48,7 @@ So stehen die Regeln im Buch (Stand v1.37):
 - [ ] **Keine Scores.** „Es gibt bewusst keine Gesamtampel und keinen Reifegrad-Score, der all das in eine einzige Zahl presst“ (Zeile 1876).
 - [ ] **Offen bleibt offen.** Offene Punkte werden nicht zu einem Ergebnis verdichtet. Was noch nicht geklärt ist, bleibt im Text ausdrücklich offen, zum Beispiel „Sechs bleibt offen, bis Ihre Rückmeldung da ist“ (Zeile 1309).
 - [ ] **Keine neue Fähigkeit:** Die neue Szene schreibt Navis oder Lumen keine Fähigkeit zu, die im Buch oder im realen Repo nicht belegt ist.
+- [ ] **Anhang geprüft:** `./scripts/anhang-pruefen.ps1 -Buch <neue HTML> -Standards <Übersicht>` ohne Fehler, derselbe Pfad auch bei `freigabe-pruefen.ps1`; Bilder im Anhang gegen den Text angesehen; neue Systeme, Standards oder Aufgaben stehen in `docs/anhang-fakten.json` ([ANHANG-PRUEFUNG.md](../ANHANG-PRUEFUNG.md)).
 
 ## 6. Abschluss
 
