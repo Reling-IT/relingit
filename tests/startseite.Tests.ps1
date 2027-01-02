@@ -55,6 +55,20 @@ Describe 'Startseite: Navigation und Kästen (index.html)' {
         }
     }
 
+    It 'bindet Gestaltung und Skript mit einer gemeinsamen Versionskennung ein' {
+        # Ohne neue Kennung zeigt der Browser nach einem Upload neue Seiten mit gespeicherter alter Gestaltung.
+        # impressum.html wurde für v1.45 nicht hochgeladen und bekommt die Kennung mit der nächsten Änderung.
+        $kennungen = foreach ($seite in Get-ChildItem -LiteralPath $script:RepoRoot -Filter '*.html' -File | Where-Object Name -ne 'impressum.html') {
+            $html = Get-Content -Raw -LiteralPath $seite.FullName -Encoding utf8
+            foreach ($treffer in [regex]::Matches($html, '"assets/(?:css/(?:styles|legal)\.css|js/app\.js)(?:\?v=(?<v>[\w-]+))?"')) {
+                if (-not $treffer.Groups['v'].Success) { throw "$($seite.Name) ohne Versionskennung: $($treffer.Value)" }
+                $treffer.Groups['v'].Value
+            }
+        }
+        $verschieden = @($kennungen | Sort-Object -Unique)
+        if ($verschieden.Count -ne 1) { throw "Eine gemeinsame Kennung erwartet, gefunden: $($verschieden -join ', ')" }
+    }
+
     It 'verlinkt die einfache Webseite des Buchs für Suchmaschinen' {
         if ($script:Start -notmatch 'href="buch\.html"') { throw 'Verweis auf buch.html fehlt.' }
     }

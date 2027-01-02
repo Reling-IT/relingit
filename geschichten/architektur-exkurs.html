@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://berndmarnau.de/relingit/geschichten/architektur-exkurs.html">
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="../assets/img/favicon.png" type="image/png">
-<link rel="stylesheet" href="../assets/css/buch.css">
+<link rel="stylesheet" href="../assets/css/buch.css?v=fafb55b2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -26,8 +26,8 @@
   "@type": "Person",
   "name": "Bernd Marnau"
  },
- "datePublished": "2026-12-09",
- "position": 24,
+ "datePublished": "2027-01-04",
+ "position": 26,
  "isPartOf": {
   "@type": "Book",
   "name": "Die Fahrt zum Kunden",
@@ -37,7 +37,7 @@
    "name": "Bernd Marnau"
   },
   "inLanguage": "de",
-  "bookEdition": "Version 1.43",
+  "bookEdition": "Version 1.45",
   "genre": "Kurzgeschichten",
   "isAccessibleForFree": true
  }
@@ -48,7 +48,7 @@
 <nav class="statisch-nav" aria-label="Navigation"><a href="index.html">Alle Geschichten</a><a href="../buch.html#kap-architektur-exkurs">An dieser Stelle im ganzen Buch</a><a href="../index.html">Startseite Reling IT</a></nav>
 <main class="wrap">
 <h1 class="statisch-kopf">Die Fahrt zum Kunden · Realer Bezug</h1>
-<p class="statisch-kopf">Version 1.43 vom 09.12.2026 · Bernd Marnau</p>
+<p class="statisch-kopf">Version 1.45 vom 04.01.2027 · Bernd Marnau</p>
 <p class="statisch-teaser">Bevor eine KI mit echten Systemen spricht, muss eine einfache Frage geklärt sein: Wer darf was lesen, wer darf was schreiben, und wer bestätigt es?</p>
 <div class="box-shell"><aside class="real">
     <span class="eyebrow">Realer Bezug</span>
@@ -92,8 +92,8 @@
       </svg>
       <figcaption>Fünf Ebenen, von den Daten bis zum Agenten &ndash; jede Ebene baut geprüft auf der vorigen auf, keine überspringt eine andere.</figcaption>
     </figure></div>
-    <p>Die beiden Systeme starten dabei nicht gleich. Sysingboard bringt bereits eine Benutzerverwaltung mit &ndash; Navis und Lumen bekämen dort im Grunde nur eine neue, eng begrenzte Rolle in einem bestehenden System. Die Report-Familie läuft dagegen bewusst nur im lokalen Netz, ohne eigene Benutzerverwaltung &ndash; aus guten Gründen, die mit dem Einsammeln der Reportdaten selbst zu tun haben. Für sie ist die Anbindung eine eigene Baustelle, die eigene Sorgfalt braucht.</p>
-    <p>Dazu kommt eine Standortfrage: Wo läuft das Sprachmodell, das hinter Navis und Lumen denkt? Läuft es in der Cloud, ist das datenschutzrechtlich eine Auftragsverarbeitung &ndash; mit Vertrag und Nachweis, wo verarbeitet wird. Sysingboard liegt ohnehin schon in der Cloud, ein Cloud-Modell mit nachweislichem EU-Betrieb passt dort organisch dazu. Für die Report-Familie gilt eher das Gegenteil: Kundendaten sollen das Haus nicht verlassen &ndash; also bräuchte es entweder ein Modell vor Ort oder nur eine schmale, bereits verdichtete Zusammenfassung, die nach außen geht.</p>
+    <p>Die beiden Systeme starten dabei nicht gleich. Sysingboard bringt bereits eine Benutzerverwaltung mit &ndash; Navis und Lumen bekämen dort im Grunde nur eine neue, eng begrenzte Rolle in einem bestehenden System. Die Report-Familie läuft dagegen bewusst nur lokal auf dem eigenen Rechner, ohne eigene Benutzerverwaltung &ndash; aus guten Gründen, die mit dem Einsammeln der Reportdaten selbst zu tun haben. Für sie ist die Anbindung eine eigene Baustelle, die eigene Sorgfalt braucht.</p>
+    <p>Dazu kommt eine Standortfrage: Wo läuft das Sprachmodell, das hinter Navis und Lumen denkt? Läuft es in der Cloud, ist das datenschutzrechtlich eine Auftragsverarbeitung &ndash; mit Vertrag und Nachweis, wo verarbeitet wird. Sysingboard liegt zum Teil schon in der Cloud, ein Cloud-Modell mit nachweislichem EU-Betrieb passt dort organisch dazu. Für die Report-Familie gilt eher das Gegenteil: Kundendaten sollen das Haus nicht verlassen &ndash; also bräuchte es entweder ein Modell vor Ort oder nur eine schmale, bereits verdichtete Zusammenfassung, die nach außen geht.</p>
     <p>Heute kommen dafür mehrere große Anbieter infrage, darunter Microsoft Azure OpenAI und Anthropic &ndash; beide lassen sich so betreiben, dass die Verarbeitung nachweislich in Europa bleibt. Wichtiger als die Wahl selbst: Navis und Lumen sind nie fest an einen bestimmten Anbieter gebunden, sondern laufen immer über den Vermittler aus der Skizze oben &ndash; der Anbieter dahinter bleibt austauschbar.</p>
     <p style="margin-top:16px;">Damit diese fünf Ebenen nicht nur in einer Skizze existieren, sondern nachvollziehbar bleiben, hält das Systemhaus zwei Arten von Dokumenten fest &ndash; knapp, versioniert, neben dem Code, nicht als schwere Prozess-Vorgabe:</p>
     <div class="box-shell"><div class="defbox">
@@ -136,7 +136,7 @@
       <div class="draftitem"><span class="n">2</span><span>Wie wird ein Entwurf technisch gespeichert und vom Menschen bestätigt?</span></div>
       <div class="draftitem"><span class="n">3</span><span>Welche eng begrenzte Rolle bekommt der Agent im Sysingboard-Rechtemodell?</span></div>
       <div class="draftitem"><span class="n">4</span><span>Wie wird protokolliert, was der Agent gelesen und vorgeschlagen hat?</span></div>
-      <div class="draftitem"><span class="n">5</span><span>Wie wird verhindert, dass manipulierte Kundendaten den Agenten in die Irre führen?</span></div>
+      <div class="draftitem"><span class="n">5</span><span>Wie wird verhindert, dass manipulierte Kundendaten den Agenten in die Irre führen? (Ein Beispiel erzählt &bdquo;<a href="kundentext-als-befehl.html">Der Kundentext als Befehl</a>&ldquo;, Hintergrund im Anhang &bdquo;<a href="fehlerklassen.html">Fehlerklassen</a>&ldquo;.)</span></div>
       <div class="draftitem"><span class="n">6</span><span>Wie sieht ein Probebetrieb vor dem echten Einsatz aus?</span></div>
       <div class="draftitem"><span class="n">7</span><span>Wer trägt im Systemhaus die Betriebsverantwortung und die Kosten?</span></div>
     </div></div>

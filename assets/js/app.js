@@ -5,9 +5,9 @@
  * Local story files remain available as an offline and failure fallback.
  */
 const fallbackRelease = {
-  version: "1.43",
-  date: "9. Dezember 2026",
-  pageCount: 96,
+  version: "1.45",
+  date: "4. Januar 2027",
+  pageCount: 94,
 };
 
 /* ===== PFLEGESTELLE Hinweiskarte „Neu bei Reling IT“ =====
@@ -17,15 +17,15 @@ const fallbackRelease = {
  * Ablauf: docs/NEUE-GESCHICHTE.md, Abschnitt „Hinweiskarte auf der Startseite“.
  */
 const neuigkeiten = {
-  fassung: "v1.43",
+  fassung: "v1.45",
   titel: "Neu bei Reling IT",
   neu: {
-    teil: "Nora I",
-    geschichten: ["Der Antrag", "Zurückspielen", "Die Übung"],
-    link: "lesen.html#kap-der-antrag",
+    teil: "Noras Abschlussprojekt",
+    geschichten: ["Der Kundentext als Befehl", "Finns Abkürzung"],
+    link: "lesen.html#kap-kundentext-als-befehl",
     linkText: "Jetzt lesen",
   },
-  demnaechst: { teil: "Fehler", wann: "voraussichtlich Januar 2027" },
+  demnaechst: { teil: "Nora II", wann: "voraussichtlich 2027" },
 };
 /* ===== Ende PFLEGESTELLE ===== */
 

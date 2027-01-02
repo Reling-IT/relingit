@@ -441,6 +441,12 @@ def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
                     "inLanguage": "de", "bookEdition": f"Version {version}",
                     "genre": "Kurzgeschichten", "isAccessibleForFree": True}
 
+    # --- Gestaltung: Die Kennung folgt dem Inhalt. Sonst zeigt der Browser nach einem
+    # Upload neue Seiten mit gespeicherter alter Gestaltung.
+    out[CSS_FILE] = ("/* Erzeugt von scripts/web/build_static_pages.py aus der Buchfassung. Nicht von Hand ändern. */\n"
+                     + rewrite_fonts(css_raw, "../fonts/") + "\n" + NAV_CSS).encode("utf-8")
+    css_href = f"{CSS_FILE}?v={hashlib.sha256(out[CSS_FILE]).hexdigest()[:8]}"
+
     # --- buch.html -------------------------------------------------------
     body = text[body_start_tag.end():body_end]
     body = extract_images(body, images, "")
@@ -455,14 +461,12 @@ def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
                                                  "url": f"{BASE_URL}geschichten/{u.slug}.html"}
                                                 for u in units]})
     book = (page_head(f"{BOOK_TITLE} – die ganze Geschichte | Reling IT", shorten(EINORDNUNG, 200), book_url,
-                      "assets/css/buch.css", "assets/img/favicon.png", "book", book_ld)
+                      css_href, "assets/img/favicon.png", "book", book_ld)
             + f"<body>\n{book_nav}\n<main>\n{body}\n</main>\n{book_nav}\n{page_footer('')}</body>\n</html>\n")
     out["buch.html"] = book.encode("utf-8")
 
     # --- Einzelseiten ------------------------------------------------------
-    css_sub = "../assets/css/buch.css"
-    out[CSS_FILE] = ("/* Erzeugt von scripts/web/build_static_pages.py aus der Buchfassung. Nicht von Hand ändern. */\n"
-                     + rewrite_fonts(css_raw, "../fonts/") + "\n" + NAV_CSS).encode("utf-8")
+    css_sub = f"../{css_href}"
 
     def rewrite_links(markup: str, unit: Unit | None, pages: str = "", book: str = "../buch.html") -> str:
         def replace(match: re.Match) -> str:
@@ -540,7 +544,7 @@ def build(root: Path, source_override: Path | None = None) -> dict[str, bytes]:
     landing_path = root / "index.html"
     landing = landing_path.read_text(encoding="utf-8") if landing_path.is_file() else ""
     out["ueber.html"] = build_about(text, landing, scanner.untitled, units, version, date_de, date_iso,
-                                    book_ld_base, images, rewrite_links).encode("utf-8")
+                                    book_ld_base, images, rewrite_links, css_href).encode("utf-8")
 
     # --- Kennungen, Bilder, Sitemap ---------------------------------------
     out[KENNUNGEN_FILE] = ("# Vergebene Kennungen = stabile Adressen geschichten/<kennung>.html.\n"
@@ -643,7 +647,7 @@ def landing_media(landing: str) -> tuple[list[dict], list[dict], dict]:
 
 
 def build_about(text, landing, untitled, units, version, date_de, date_iso, book_ld_base,
-                images, rewrite_links) -> str:
+                images, rewrite_links, css_href) -> str:
     def box(marker: str) -> str:
         for unit in untitled:
             markup = text[unit.start:unit.end]
@@ -734,7 +738,7 @@ def build_about(text, landing, untitled, units, version, date_de, date_iso, book
     nav = ('<nav class="statisch-nav" aria-label="Navigation"><a href="index.html">Startseite Reling IT</a>'
            '<a href="buch.html">Die ganze Geschichte</a><a href="geschichten/index.html">Alle Geschichten einzeln</a></nav>')
     return (page_head(f"Über das Buch: {BOOK_TITLE} – Figuren, Aufbau, Film und Podcast", shorten(EINORDNUNG, 200),
-                      url, "assets/css/buch.css", "assets/img/favicon.png", "website", ld)
+                      url, css_href, "assets/img/favicon.png", "website", ld)
             + "<body>\n" + nav + '\n<main class="wrap">\n'
             + f"<h1>Über das Buch: {BOOK_TITLE}</h1>\n"
             + f'<p class="statisch-kopf">Version {version} vom {date_de} · {AUTHOR}</p>\n'

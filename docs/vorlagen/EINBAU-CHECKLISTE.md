@@ -29,6 +29,12 @@ Arbeitsweise: ein Kapitel einbauen, prüfen, erst dann das nächste.
 - [ ] **Drei Deckblatt-Boxen** sind vorhanden und aktuell: „Zur Einordnung“ (`p.disclaimer`), „Aufbau in zwei Teilen“ (`p.disclaimer`), „Ausgangslage“ (`div.intro`).
 - [ ] **Versionshistorie:** Am Ende von `#kap-versionen table.vtable tbody` steht eine neue Zeile mit derselben Version und demselben Datum wie in `div.cover-meta`.
 - [ ] **Ringbuch:** Die neue Geschichte hat eine feste Nummer in `REGISTER` (`scripts/web/build_ringbuch.py`), siehe [RINGBUCH.md](../RINGBUCH.md#neue-geschichte).
+- [ ] **Versionskennung:** Ist eine Datei in `assets/css/` oder `assets/js/` geändert, `?v=JJJJMMTT-n` an ihr erhöhen oder ergänzen, in allen Seiten, die sie einbinden. Sonst sehen Besucher nach dem Upload die neue Seite mit alter Gestaltung oder altem Skript. Alle Stellen zeigt `git grep -nE "assets/(css|js)/" -- "*.html"`.
+  - `styles.css`, `legal.css`, `app.js`: überall dieselbe Kennung. `impressum.html` hat noch keine; bei der nächsten Änderung an dieser Seite oder an `styles.css` und `legal.css` ergänzen.
+  - `story-viewer.js`, `admin.js`: je eine eigene Kennung.
+  - `handout-viewer.js`, `pdf-viewer.js`, `supabase-config.js`, `systemlandschaft.css`, `systemlandschaft.js`: noch ohne Kennung, bei der ersten Änderung nach ihrer Veröffentlichung ergänzen.
+  - `ringbuch/ringbuch.css`, `ringbuch/ringbuch.js`: ebenso, aber in der Vorlage `scripts/web/ringbuch/vorlage.html.txt`, danach das Ringbuch neu erzeugen.
+  - `buch.css`: nichts zu tun, die Kennung setzt `scripts/web/build_static_pages.py` aus dem Inhalt.
 - [ ] **Anker:** Jeder neue `href="#…"` hat ein Ziel (ci-check meldet sonst „Interner Story-Link hat kein Ziel“).
 
 ## 4. Prüfen

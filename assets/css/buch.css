@@ -478,6 +478,8 @@
     .cover .subtitle{margin:0 auto 22px !important;}
     .cover-fig{max-width:440px !important; margin:0 auto 18px !important;}
     .appendix{break-inside:avoid;}
+    footer{margin-top:8px;}
+    #kap-reportfamilie-architektur img{width:78%; margin:0 auto;}
     .wrap{max-width:none; padding:0 24px;}
   }
 
@@ -626,6 +628,13 @@
   .vtable td:last-child{color:var(--ink-soft);}
   .vtable tr:last-child td{border-bottom:none;}
   .vtable tbody tr:last-child{break-inside:avoid;}
+  /* Handybreiten bis 480 px, Umbruch bis 320 px (WCAG 2.2, 1.4.10): lange Wörter umbrechen, Versionstabelle enger setzen. */
+  @media (max-width:480px){
+    .wrap{overflow-wrap:break-word}
+    .voice .say, .draftitem, .vtable td:last-child{overflow-wrap:anywhere; hyphens:auto}
+    .appendix{padding:24px 12px}
+    .vtable th, .vtable td{padding:8px 4px}
+  }
 
 
   .statisch-nav{max-width:860px;margin:0 auto;padding:14px 24px;font:15px/1.5 "Work Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}

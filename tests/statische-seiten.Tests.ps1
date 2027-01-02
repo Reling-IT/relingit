@@ -37,6 +37,28 @@ Describe "Statische Seiten (buch.html, geschichten/, sitemap.xml)" {
         if ($ergebnis.Exit -ne 0) { throw "Statische Seiten veraltet:`n$($ergebnis.Text)" }
     }
 
+    It "bindet buch.css mit einer Kennung aus dem Inhalt ein, damit nach einem Upload keine alte Gestaltung bleibt" {
+        function Get-Kennungen([string]$Wurzel) {
+            $seiten = @("buch.html", "ueber.html") + @(Get-ChildItem -LiteralPath (Join-Path $Wurzel "geschichten") -Filter "*.html" | ForEach-Object { "geschichten/$($_.Name)" })
+            foreach ($seite in $seiten) {
+                $html = Get-Content -Raw -LiteralPath (Join-Path $Wurzel $seite) -Encoding utf8
+                $treffer = [regex]::Match($html, '<link rel="stylesheet" href="(?:\.\./)?assets/css/buch\.css\?v=(?<v>[0-9a-f]{8})">')
+                if (-not $treffer.Success) { throw "$seite bindet buch.css ohne Kennung ein." }
+                $treffer.Groups["v"].Value
+            }
+        }
+        $vorher = @(Get-Kennungen $script:RepoRoot | Sort-Object -Unique)
+        if ($vorher.Count -ne 1) { throw "Eine gemeinsame Kennung erwartet, gefunden: $($vorher -join ', ')" }
+        $kopie = New-Kopie "kennung-css"
+        $buchPfad = Join-Path $kopie "story/current/fahrt-zum-kunden.html"
+        $text = [System.IO.File]::ReadAllText($buchPfad)
+        [System.IO.File]::WriteAllText($buchPfad, ([regex]"</style>").Replace($text, "/* Probe */</style>", 1))
+        $ergebnis = Invoke-Generator -Wurzel $kopie
+        if ($ergebnis.Exit -ne 0) { throw "Generator scheitert an der Kopie:`n$($ergebnis.Text)" }
+        $nachher = @(Get-Kennungen $kopie | Sort-Object -Unique)
+        if ($nachher.Count -ne 1 -or $nachher[0] -eq $vorher[0]) { throw "Kennung folgt einer geänderten Gestaltung nicht: $($nachher -join ', ')" }
+    }
+
     It "bricht lange Wörter und die Versionstabelle bis 480 px um (WCAG 1.4.10)" {
         $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot "assets/css/buch.css") -Encoding utf8
         $regel = [regex]::Match($css, '@media \(max-width:480px\)\{(?:[^{}]*\{[^{}]*\})+\s*\}').Value

@@ -74,7 +74,7 @@
   background: var(--night);
 }
 
-a.station:hover > span { background: #245f79; }
+a.station:not(.gewaehlt, .aktiv):hover > span { background: #245f79; }
 .station.gewaehlt > span, .station.aktiv > span { background: var(--gold); color: var(--paper-ink); }
 a.station:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; }
 
