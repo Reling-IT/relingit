@@ -10,7 +10,7 @@ Describe "vorschau.ps1 -WlanAdresse und vorschau-server.py" {
         $script:Python = Get-Python3Aufruf
         if (-not $script:Python) { throw "Python 3 wird für scripts/vorschau-server.py benötigt." }
         $script:ServerSkript = Join-Path $script:RepoRoot "scripts/vorschau-server.py"
-        $script:LeereKonfiguration = "// Lokale Vorschau (scripts/vorschau.ps1): ohne Supabase, Seiten zeigen die lokale Rückfallfassung.`nwindow.SUPABASE_CONFIG = Object.freeze({ url: `"`", publishableKey: `"`" });`n"
+        $script:LeereKonfiguration = "// Lokale Vorschau (scripts/vorschau.ps1): ohne Supabase, Seiten zeigen die lokale Kopie.`nwindow.SUPABASE_CONFIG = Object.freeze({ url: `"`", publishableKey: `"`" });`n"
 
         function Get-FreierPort {
             $probe = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)

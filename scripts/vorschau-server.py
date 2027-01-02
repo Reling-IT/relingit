@@ -46,7 +46,7 @@ for p in wurzel.rglob("*"):
         dateien["/" + relativ.as_posix()] = p
 
 # Genau der Inhalt, den vorschau.ps1 schreibt ($leereKonfiguration).
-LEER = ("// Lokale Vorschau (scripts/vorschau.ps1): ohne Supabase, Seiten zeigen die lokale Rückfallfassung.\n"
+LEER = ("// Lokale Vorschau (scripts/vorschau.ps1): ohne Supabase, Seiten zeigen die lokale Kopie.\n"
         'window.SUPABASE_CONFIG = Object.freeze({ url: "", publishableKey: "" });\n')
 konfiguration = dateien.get("/assets/js/supabase-config.js")
 if not konfiguration or konfiguration.read_bytes() != LEER.encode("utf-8"):

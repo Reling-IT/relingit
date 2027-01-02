@@ -88,8 +88,9 @@ foreach ($relativ in $dateien) {
     $kopiert++
 }
 
-# Leere Supabase-Konfiguration: Die Seiten nutzen die lokale Rückfallfassung.
-$leereKonfiguration = "// Lokale Vorschau (scripts/vorschau.ps1): ohne Supabase, Seiten zeigen die lokale Rückfallfassung.`nwindow.SUPABASE_CONFIG = Object.freeze({ url: `"`", publishableKey: `"`" });`n"
+# Leere Supabase-Konfiguration: Die Seiten nutzen die lokale Rückfallfassung. Text ohne Umlaute, weil
+# vorschau-server.py ihn bytegenau vergleicht und PowerShell 5.1 Umlaute in dieser Datei falsch liest.
+$leereKonfiguration = "// Lokale Vorschau (scripts/vorschau.ps1): ohne Supabase, Seiten zeigen die lokale Kopie.`nwindow.SUPABASE_CONFIG = Object.freeze({ url: `"`", publishableKey: `"`" });`n"
 [System.IO.File]::WriteAllText((Join-Path $ziel "assets/js/supabase-config.js"), $leereKonfiguration, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Host "Vorschau gebaut: $ziel ($kopiert Dateien, Supabase in der Kopie abgeschaltet)."
