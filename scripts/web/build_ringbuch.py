@@ -35,7 +35,7 @@ REGISTER = [
     ("Unterwegs", ["aufbruch", "navis-meldet-sich", "frage-an-lumen", "horst-avkk", "kunde-der-ging", "zwischenfall"]),
     ("Am Ziel", ["ankunft", "konferenztisch", "warum-navis-lumen"]),
     ("Danach", ["kurz-vor-neun", "erster-knoten", "haengen-bleibt", "veraltete-daten", "andere-fahrten"]),
-    ("Noras Abschlussprojekt", ["der-antrag", "zurueckspielen", "die-uebung"]),
+    ("Noras Abschlussprojekt", ["der-antrag", "zurueckspielen", "die-uebung", "kundentext-als-befehl", "finns-abkuerzung"]),
 ]
 # Passende Abschnitte aus „Realer Bezug“ und Anhang; ihr Verweis steht am Ende der Geschichte.
 # Grundlage: Der Abschnitt nennt die Geschichte, oder er erklärt den Gegenstand, um den sie sich dreht.
@@ -53,6 +53,8 @@ BEZUG = {
     "der-antrag": ["projektarbeit", "notfallhandbuch"],
     "zurueckspielen": ["notfallhandbuch"],
     "die-uebung": ["notfallhandbuch"],
+    "kundentext-als-befehl": ["fehlerklassen", "beitrag-agenten"],
+    "finns-abkuerzung": ["n8n", "fehlerklassen"],
 }
 # Dazu Verweise auf die Systemlandschaft (systemlandschaft.html): Stelle der Seite und Text.
 LANDSCHAFT = {"veraltete-daten": ("#fluss", "Der Weg einer Nachricht, Schritt für Schritt zum Durchklicken")}

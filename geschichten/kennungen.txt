@@ -38,3 +38,7 @@ notfallhandbuch
 isms
 projektarbeit
 versionen
+kundentext-als-befehl
+finns-abkuerzung
+fehlerklassen
+beitrag-agenten

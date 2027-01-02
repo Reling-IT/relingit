@@ -2,7 +2,7 @@
 
 > Frei erfundene Kurzgeschichten von Bernd Marnau über Reling IT, ein fiktives kleines IT-Systemhaus, in dem zwei KI-Assistenten mitarbeiten, aber nie entscheiden. Geschrieben als Begleitmaterial für Workshops zu KI im Arbeitsalltag; ein zweiter Teil zeigt die reale Technik dahinter.
 
-Stand: Version 1.43 vom 09.12.2026. Autor: Bernd Marnau. Sprache: Deutsch.
+Stand: Version 1.45 vom 04.01.2027. Autor: Bernd Marnau. Sprache: Deutsch.
 
 Reling IT, kurz relingit, ist das Projekt hinter „Die Fahrt zum Kunden“, einer Reihe frei erfundener Kurzgeschichten von Bernd Marnau. Erzählt wird vom Alltag in einem fiktiven kleinen IT-Systemhaus, in dem die KI-Assistenten Navis und Lumen mitarbeiten: Sie bereiten Kundentermine vor, finden Antworten in Berichten und weisen auf offene Punkte hin, doch entscheiden dürfen nur die Menschen. Die Geschichten sind Begleitmaterial für Workshops zu KI im Arbeitsalltag; ein zweiter Teil erklärt die reale Technik dahinter. Dazu gibt es einen Trailer, einen Podcast mit drei Folgen, ein PDF und ein Workshop-Handout.
 
@@ -43,6 +43,8 @@ Für einen Überblick zuerst ueber.html lesen, für den ganzen Text buch.html. J
 - [Der Antrag](https://berndmarnau.de/relingit/geschichten/der-antrag.html): Ein Kunde wird geprüft, und der Prüfer will sehen, wie es bei seinem IT-Dienstleister aussieht. „Haben wir so etwas?“, fragt Petra. Kilian schweigt, und das ist selten ein gutes Zeichen.
 - [Zurückspielen](https://berndmarnau.de/relingit/geschichten/zurueckspielen.html): Dreißig grüne Haken im Sicherungsprotokoll. Nora fragt nur: Wann haben wir zuletzt wirklich etwas zurückgeholt? Ein Samstagmorgen im leeren Büro.
 - [Die Übung](https://berndmarnau.de/relingit/geschichten/die-uebung.html): Zwei Geräte liegen mit dem Bildschirm nach unten auf dem Tisch, das ist die erste Regel. Nora hat zur Notfallübung geladen, und zum ersten Mal sitzen alle acht am selben Tisch.
+- [Der Kundentext als Befehl](https://berndmarnau.de/relingit/geschichten/kundentext-als-befehl.html): Um halb zehn will der Kunde wissen, wo er steht, und Mira hat zwanzig Minuten und einen Kaffee. Lumen fasst die Liste zusammen und meldet eine Auffälligkeit: In einem der Nachweise steht ein Absatz, der sich nicht an Menschen richtet.
+- [Finns Abkürzung](https://berndmarnau.de/relingit/geschichten/finns-abkuerzung.html): Finns Mail-Sortierung war harmlos und nützlich, und weil sie nützlich war, kam etwas dazu. Jetzt geht Kilian sie mit ihm durch, Knoten für Knoten, und fragt: „Mit welchem Zugang?“
 
 ## Realer Bezug
 
@@ -64,7 +66,9 @@ Für einen Überblick zuerst ueber.html lesen, für den ganzen Text buch.html. J
 - [Notfallhandbuch: was hineingehört](https://berndmarnau.de/relingit/geschichten/notfallhandbuch.html): Was tun, wenn die IT nicht mehr tut? Was in ein Notfallhandbuch gehört und warum es auch auf Papier liegen sollte.
 - [ISMS in Grundzügen – auch für kleine Häuser](https://berndmarnau.de/relingit/geschichten/isms.html): Informationssicherheit klingt nach Konzern, ist aber auch in kleinen Häusern machbar. Ein ISMS in Grundzügen, nach den Empfehlungen des BSI.
 - [Projektarbeit in Zahlen](https://berndmarnau.de/relingit/geschichten/projektarbeit.html): Die Hälfte der Abschlussprüfung, höchstens 40 Stunden: was die betriebliche Projektarbeit der IT-Kaufleute verlangt und warum jede Kammer eigene Hinweise gibt.
-- [Versionshistorie](https://berndmarnau.de/relingit/geschichten/versionen.html): Wie die Geschichten gewachsen sind: alle Änderungen von der ersten Fassung bis heute.
+- [Fehlerklassen: wo KI-Assistenten danebenliegen](https://berndmarnau.de/relingit/geschichten/fehlerklassen.html): Liegt ein KI-Assistent daneben, liegt es selten nur am Modell. Sieben Gruppen von Fehlern im Überblick, mit Beispielen aus den Geschichten, und was außerhalb des Modells dagegen hilft.
+- [Was Navis und Lumen beitragen – und was nicht](https://berndmarnau.de/relingit/geschichten/beitrag-agenten.html): Navis und Lumen helfen beim Aufschreiben, nicht beim Verantworten. Was die beiden zu einem Notfallhandbuch beitragen können, was sie bewusst nicht tun und warum es auch ohne sie funktionieren muss.
+- [Versionshistorie](https://berndmarnau.de/relingit/geschichten/versionen.html): Wie die Geschichten gewachsen sind: die Änderungen von der ersten Fassung bis heute, ältere zusammengefasst.
 
 ## Optional
 

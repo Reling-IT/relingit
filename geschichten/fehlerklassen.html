@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fehlerklassen: wo KI-Assistenten danebenliegen | Die Fahrt zum Kunden</title>
+<meta name="description" content="Liegt ein KI-Assistent daneben, liegt es selten nur am Modell. Sieben Gruppen von Fehlern im Überblick, mit Beispielen aus den Geschichten, und was außerhalb des Modells dagegen hilft.">
+<meta name="author" content="Bernd Marnau">
+<link rel="canonical" href="https://berndmarnau.de/relingit/geschichten/fehlerklassen.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fehlerklassen: wo KI-Assistenten danebenliegen | Die Fahrt zum Kunden">
+<meta property="og:description" content="Liegt ein KI-Assistent daneben, liegt es selten nur am Modell. Sieben Gruppen von Fehlern im Überblick, mit Beispielen aus den Geschichten, und was außerhalb des Modells dagegen hilft.">
+<meta property="og:url" content="https://berndmarnau.de/relingit/geschichten/fehlerklassen.html">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/css/buch.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Chapter",
+ "name": "Fehlerklassen: wo KI-Assistenten danebenliegen",
+ "url": "https://berndmarnau.de/relingit/geschichten/fehlerklassen.html",
+ "description": "Liegt ein KI-Assistent daneben, liegt es selten nur am Modell. Sieben Gruppen von Fehlern im Überblick, mit Beispielen aus den Geschichten, und was außerhalb des Modells dagegen hilft.",
+ "inLanguage": "de",
+ "author": {
+  "@type": "Person",
+  "name": "Bernd Marnau"
+ },
+ "datePublished": "2027-01-04",
+ "position": 40,
+ "isPartOf": {
+  "@type": "Book",
+  "name": "Die Fahrt zum Kunden",
+  "url": "https://berndmarnau.de/relingit/buch.html",
+  "author": {
+   "@type": "Person",
+   "name": "Bernd Marnau"
+  },
+  "inLanguage": "de",
+  "bookEdition": "Version 1.45",
+  "genre": "Kurzgeschichten",
+  "isAccessibleForFree": true
+ }
+}
+</script>
+</head>
+<body>
+<nav class="statisch-nav" aria-label="Navigation"><a href="index.html">Alle Geschichten</a><a href="../buch.html#kap-fehlerklassen">An dieser Stelle im ganzen Buch</a><a href="../index.html">Startseite Reling IT</a></nav>
+<main class="wrap">
+<h1 class="statisch-kopf">Die Fahrt zum Kunden · Anhang</h1>
+<p class="statisch-kopf">Version 1.45 vom 04.01.2027 · Bernd Marnau</p>
+<p class="statisch-teaser">Liegt ein KI-Assistent daneben, liegt es selten nur am Modell. Sieben Gruppen von Fehlern im Überblick, mit Beispielen aus den Geschichten, und was außerhalb des Modells dagegen hilft.</p>
+<div class="box-shell"><section class="appendix" id="kap-fehlerklassen">
+    <span class="eyebrow">Anhang</span>
+    <h2>Fehlerklassen: wo KI-Assistenten danebenliegen</h2>
+    <p>Liegt ein KI-Assistent daneben, liegt es selten nur am Modell. Meist liegt es an dem, was um das Modell herum gebaut ist: welches Ziel es bekommt, was es lesen kann, was es tun darf und wer hinsieht. Ein Überblick über Fehler von KI-Agenten aus dem Oktober 2026 ordnet das in sieben Gruppen:</p>
+    <p><b>Unscharfes Ziel:</b> Der Auftrag lässt offen, was eigentlich gewollt ist.</p>
+    <p><b>Schlechter Kontext:</b> Der Assistent liest richtig, aber die Quelle ist alt oder lückenhaft. Im Buch: &bdquo;<a href="veraltete-daten.html">Die veralteten Daten</a>&ldquo;.</p>
+    <p><b>Falscher Werkzeuggriff:</b> Ein Werkzeug wird falsch oder mit falschen Angaben aufgerufen.</p>
+    <p><b>Fehlschluss:</b> Die Antwort klingt schlüssig, eine Folgerung stimmt aber nicht.</p>
+    <p><b>Verlorener Stand:</b> Was vorher feststand, ist beim nächsten Schritt nicht mehr da.</p>
+    <p><b>Gekapert oder mit zu vielen Rechten:</b> Text in den Daten wird wie ein Auftrag behandelt, oder der Assistent darf mehr, als er braucht. Im Buch: &bdquo;<a href="kundentext-als-befehl.html">Der Kundentext als Befehl</a>&ldquo; (abgewehrt) und &bdquo;<a href="finns-abkuerzung.html">Finns Abkürzung</a>&ldquo; (zu viele Rechte). Finns Mail-Sortierung ist kein Assistent, sondern ein Workflow. Der Fehler ist derselbe.</p>
+    <p><b>Blindflug:</b> Niemand sieht, was der Assistent getan hat und warum.</p>
+    <p>Dazu kommt, was gegen alle sieben hilft: Fehler auswerten und Regeln danach anpassen.</p>
+    <p style="break-inside:avoid;">Das Kapern hat einen Fachnamen, indirekte Prompt Injection: Anweisungen, versteckt in einem Dokument oder auf einer Webseite, die ein Sprachmodell mitliest, zum Beispiel in weißer Schrift auf weißem Grund. Ein Sprachmodell allein kann nicht unterscheiden, was Auftrag und was bloß Inhalt ist, schreibt das BSI; es sieht alles als eine Kette von Zeichen. Eine Gegenmaßnahme, die das Problem vollständig beseitigt, gibt es nach Einschätzung des BSI nicht. Eine Ermahnung an das Modell reicht deshalb nicht.</p>
+    <p>Was hilft, steht außerhalb des Modells. Die Sicherheitsempfehlungen der OWASP-Stiftung raten, Funktionen und Rechte auf das Nötigste zu begrenzen, etwa nur lesenden Zugriff zu geben, und folgenreiche Schritte von einem Menschen bestätigen zu lassen. Bei Reling IT heißt das: Lumen liest nur, und angelegt wird erst nach &bdquo;So anlegen&ldquo;.</p>
+    <p class="fn">Quellen (abgerufen am 22.12.2026; das Video nur über die Zusammenfassung): John Savill, Video &bdquo;Why do AI Agents Fail&ldquo;, Oktober 2026, youtube.com/watch?v=xKgY5vnzjMQ, gegliedert nach der Zusammenfassung von HubSite 365 (28.10.2026); BSI, Cybersicherheitswarnung &bdquo;Indirect Prompt Injections &ndash; Intrinsic Vulnerability in Application-Integrated AI Language Models&ldquo;, Juli 2023; BSI, &bdquo;Basisschutz gegen Indirect Prompt Injections in dokumentbasierten LLM-Chats&ldquo;, Version 1.0 vom 14.09.2026; OWASP Gen AI Security Project, &bdquo;LLM06:2025 Excessive Agency&ldquo; (Stand 05.05.2025) und &bdquo;OWASP Top 10 for Agentic Applications&ldquo; (09.12.2025).</p>
+  </section></div>
+</main>
+<nav class="statisch-nav" aria-label="Weiterlesen"><a href="projektarbeit.html" rel="prev">← Projektarbeit in Zahlen</a><a href="beitrag-agenten.html" rel="next">Was Navis und Lumen beitragen – und was nicht →</a></nav>
+<p class="statisch-nav statisch-einordnung">Frei erfundene Kurzgeschichten von Bernd Marnau über Reling IT, ein fiktives kleines IT-Systemhaus, in dem zwei KI-Assistenten mitarbeiten, aber nie entscheiden. Geschrieben als Begleitmaterial für Workshops zu KI im Arbeitsalltag; ein zweiter Teil zeigt die reale Technik dahinter. <a href="../ueber.html">Über das Buch</a></p>
+<footer class="statisch-nav statisch-fuss"><span>Mit KI-gestützter Unterstützung (Claude, Anthropic) geschrieben; verantwortlich: Bernd Marnau.</span><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></footer>
+</body>
+</html>

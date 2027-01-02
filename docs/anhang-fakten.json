@@ -3,8 +3,8 @@
   "zweck": "Eine Quelle für die Angaben, in denen Anhang, Buchtext, Website und Systemlandschaft übereinstimmen müssen. Pflege: docs/ANHANG-PRUEFUNG.md. Öffentlich: nur Angaben, die auch im Buch stehen.",
   "standards": {
     "abschnitt": "kap-sieben-standards",
-    "abgeglichen_am": "2027-01-01",
-    "abgeglichen_fuer_version": "1.43",
+    "abgeglichen_am": "2027-01-02",
+    "abgeglichen_fuer_version": "1.45",
     "liste": [
       {
         "kuerzel": "ADG",
@@ -81,7 +81,7 @@
       "id": "report-cloud",
       "muster": "(?i)cloudbasiert|(Report-Familie|areport)\\b.*\\b(in der Cloud|Azure|SharePoint)\\b",
       "ausser": "(?i)\\b(nicht|nichts|nie|kein\\w*|ohne|statt|weder)\\b",
-      "richtig": "Die Report-Familie läuft im lokalen Netz"
+      "richtig": "Die Report-Familie läuft nur lokal auf dem eigenen Rechner"
     },
     {
       "id": "areport-verdichtet",
@@ -206,42 +206,5 @@
       "pruefpunkt": "Buch, anhang.html und Systemlandschaft (soweit vorhanden) sagen dasselbe über Navis, Lumen, Hub, Fachreports und Standards; neue Angaben stehen in docs/anhang-fakten.json"
     }
   ],
-  "bekannte_abweichungen": [
-    {
-      "pruefung": "standards-anzahl",
-      "ort": "anhang.html",
-      "offen_bis": "1.45",
-      "grund": "Seitenbeschreibung nennt noch neun Standards"
-    },
-    {
-      "pruefung": "lumen-nur-hub",
-      "ort": "*",
-      "offen_bis": "1.45",
-      "grund": "Älterer Satz in kap-infos, neuer Wortlaut kommt mit v1.45"
-    },
-    {
-      "pruefung": "einordnung-architektur-stand",
-      "ort": "*",
-      "offen_bis": "1.45",
-      "grund": "Einordnung wird mit v1.45 ergänzt"
-    },
-    {
-      "pruefung": "einordnung-handout",
-      "ort": "*",
-      "offen_bis": "1.45",
-      "grund": "Einordnung wird mit v1.45 ergänzt"
-    },
-    {
-      "pruefung": "board-ablage",
-      "ort": "*",
-      "offen_bis": "1.45",
-      "grund": "Neuer Wortlaut in der Box Datenstand kommt mit v1.45"
-    },
-    {
-      "pruefung": "einordnung-mockup",
-      "ort": "*",
-      "offen_bis": "1.45",
-      "grund": "Einordnung wird mit v1.45 ergänzt"
-    }
-  ]
+  "bekannte_abweichungen": []
 }

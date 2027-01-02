@@ -35,7 +35,7 @@ Describe 'Ringbuch für das Handy' {
         $teil1 = $script:Buch.Substring(0, $script:Buch.IndexOf('class="part-divider"'))
         $soll = @([regex]::Matches($teil1, '<section class="scene">[\s\S]*?<h2 id="kap-([\w-]+)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object)
         $ist = @([regex]::Matches($script:Seite, '<article id="([\w-]+)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object)
-        if ($soll.Count -lt 22 -or ($soll -join ',') -cne ($ist -join ',')) { throw "Soll: $($soll -join ',')`nIst:  $($ist -join ',')" }
+        if ($soll.Count -lt 24 -or ($soll -join ',') -cne ($ist -join ',')) { throw "Soll: $($soll -join ',')`nIst:  $($ist -join ',')" }
     }
 
     It 'erkennt geänderten Text und eine Geschichte ohne Nummer' {
@@ -50,7 +50,7 @@ Describe 'Ringbuch für das Handy' {
 
     It 'verweist am Ende einer Geschichte auf vorhandene Abschnitte' {
         $ziele = @([regex]::Matches($script:Seite, 'href="\.\./(geschichten/[\w-]+\.html)"') | ForEach-Object { $_.Groups[1].Value })
-        if ($ziele.Count -lt 13 -or 'geschichten/datenstand.html' -notin $ziele) { throw "Verweise: $($ziele -join ', ')" }
+        if ($ziele.Count -lt 21 -or 'geschichten/datenstand.html' -notin $ziele -or 'geschichten/fehlerklassen.html' -notin $ziele) { throw "Verweise: $($ziele -join ', ')" }
         foreach ($ziel in $ziele) { if (-not (Test-Path -LiteralPath (Join-Path $script:RepoRoot $ziel))) { throw "Ziel fehlt: $ziel" } }
     }
 
@@ -77,6 +77,12 @@ Describe 'Ringbuch für das Handy' {
         }
         $regeln = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot '.htaccess') -Encoding utf8
         if ($regeln -notmatch "frame-src 'self'" -or $regeln -notmatch "frame-ancestors 'self'") { throw '.htaccess sperrt das Fenster des Ringbuchs.' }
+    }
+
+    It 'behält das Leerzeichen vor kursivem Text, wenn ein Absatz über den Seitenwechsel geht' {
+        if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js wird für diesen Test benötigt.' }
+        $ausgabe = & node (Join-Path $PSScriptRoot 'fixtures/ringbuch/seitenwechsel.js') (Join-Path $script:RepoRoot 'ringbuch/ringbuch.js') 'leerzeichen' 2>&1
+        if ($LASTEXITCODE -ne 0) { throw (($ausgabe | ForEach-Object { "$_" }) -join "`n") }
     }
 
     It 'kommt ohne eingebettetes Skript, fremde Server und Cookies aus' {

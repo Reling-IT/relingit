@@ -35,7 +35,7 @@ const GANZ = '.bezug,figure,svg,h2,h3,.who,.reg,img,.n,.codebox-head,.drafttasks
 function fuelle(ziel, k, passt) {
   ziel.append(k); if (passt()) return null;
   if (k.nodeType === 3) {
-    const w = k.data.match(/\s*\S+/g) || []; let a = 0, z = w.length - 1;
+    const w = k.data.match(/\s*\S+(?:\s+$)?/g) || []; let a = 0, z = w.length - 1;
     while (a < z) { const m = (a + z + 1) >> 1; k.data = w.slice(0, m).join(''); if (passt()) a = m; else z = m - 1; }
     // keine einzelnen Wörter auf der nächsten Seite
     while (a > 14 && !k.nextSibling && w.slice(a).join('').length < 45) a--;
