@@ -10,7 +10,7 @@ Describe "vorschau.ps1 -WlanAdresse und vorschau-server.py" {
         $script:Python = Get-Python3Aufruf
         if (-not $script:Python) { throw "Python 3 wird für scripts/vorschau-server.py benötigt." }
         $script:ServerSkript = Join-Path $script:RepoRoot "scripts/vorschau-server.py"
-        $script:LeereKonfiguration = 'window.SUPABASE_CONFIG = Object.freeze({ url: "", publishableKey: "" });'
+        $script:LeereKonfiguration = "// Lokale Vorschau (scripts/vorschau.ps1): ohne Supabase, Seiten zeigen die lokale Rückfallfassung.`nwindow.SUPABASE_CONFIG = Object.freeze({ url: `"`", publishableKey: `"`" });`n"
 
         function Get-FreierPort {
             $probe = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
@@ -37,15 +37,15 @@ Describe "vorschau.ps1 -WlanAdresse und vorschau-server.py" {
                 -RedirectStandardOutput (Join-Path $TestDrive "$Name.out") -RedirectStandardError (Join-Path $TestDrive "$Name.err")
         }
         function Start-Server([string]$Ordner, [int]$Port, [string]$Minuten, [string]$Name) {
-            return Start-Hintergrund $script:Python.Befehl ($script:Python.Vorab + @("-X", "utf8", "`"$script:ServerSkript`"", "`"$Ordner`"", "127.0.0.1", "$Port", $Minuten)) $Name
+            return Start-Hintergrund $script:Python.Befehl ($script:Python.Vorab + @("-X", "utf8", "`"$script:ServerSkript`"", "`"$Ordner`"", "127.0.0.1", "$Port", $Minuten, "$PID")) $Name
         }
         # Startet den Server im Vordergrund; nur für Fälle, in denen er sofort ablehnen muss.
-        function Invoke-Server([string]$Ordner, [string]$Adresse) {
+        function Invoke-Server([string]$Ordner, [string]$Adresse, [string]$Minuten = "0.1") {
             $vorher = $ErrorActionPreference
             $ErrorActionPreference = "Continue"
             try {
                 $vorab = $script:Python.Vorab
-                $ausgabe = & $script:Python.Befehl @vorab -X utf8 $script:ServerSkript $Ordner $Adresse (Get-FreierPort) 0.1 2>&1 | ForEach-Object { "$_" }
+                $ausgabe = & $script:Python.Befehl @vorab -X utf8 $script:ServerSkript $Ordner $Adresse (Get-FreierPort) $Minuten $PID 2>&1 | ForEach-Object { "$_" }
                 return [pscustomobject]@{ ExitCode = $LASTEXITCODE; Ausgabe = ($ausgabe -join "`n") }
             } finally { $ErrorActionPreference = $vorher }
         }
@@ -78,8 +78,9 @@ Describe "vorschau.ps1 -WlanAdresse und vorschau-server.py" {
         }
 
         # Startet vorschau.ps1 im Mini-Projekt, ruft $Pruefung mit dem Port auf und beendet danach
-        # nur den Webserver; vorschau.ps1 muss dann selbst aufräumen. Liefert dessen Ausgabe.
-        function Invoke-Vorschau([string]$Name, [string[]]$Argumente, [scriptblock]$Pruefung) {
+        # nur den Webserver; vorschau.ps1 muss dann selbst aufräumen. Mit -Hart wird umgekehrt nur
+        # vorschau.ps1 beendet; der Webserver muss dann von selbst enden. Liefert die Ausgabe.
+        function Invoke-Vorschau([string]$Name, [string[]]$Argumente, [scriptblock]$Pruefung, [switch]$Hart) {
             $projekt = New-MiniProjekt -Ziel (Join-Path $TestDrive $Name)
             foreach ($datei in @("scripts/vorschau.ps1", "scripts/vorschau-server.py", ".htaccess", "assets/js/supabase-config.js")) {
                 Copy-Item -LiteralPath (Join-Path $script:RepoRoot $datei) -Destination (Join-Path $projekt $datei) -Force
@@ -94,13 +95,18 @@ Describe "vorschau.ps1 -WlanAdresse und vorschau-server.py" {
                 & $Pruefung $port
                 # Erst beenden, wenn vorschau.ps1 die Bereitschaft gemeldet hat.
                 for ($i = 0; $i -lt 50 -and (Get-Content -Raw -Encoding utf8 (Join-Path $TestDrive "$Name.out")) -notmatch '127\.0\.0\.1:'; $i++) { Start-Sleep -Milliseconds 200 }
+                if ($Hart) {
+                    Stop-Process -Id $prozess.Id -Force
+                    if (-not $server[0].WaitForExit(15000)) { throw "Webserver läuft nach dem harten Ende von vorschau.ps1 weiter." }
+                }
             } finally {
                 $server | Stop-Process -Force -ErrorAction SilentlyContinue
                 if (-not $prozess.WaitForExit(20000)) { $prozess.Kill($true) }
             }
             $ausgabe = Get-Content -Raw -Encoding utf8 (Join-Path $TestDrive "$Name.out")
             if ($ausgabe -notmatch 'Vorschau gebaut: (?<ziel>.+?) \(\d+ Dateien') { throw "Ordner der Kopie nicht gemeldet:`n$ausgabe" }
-            if (Test-Path -LiteralPath $Matches.ziel) { throw "Kopie nicht gelöscht: $($Matches.ziel)" }
+            if ($Hart) { Remove-Item -LiteralPath $Matches.ziel -Recurse -Force }
+            elseif (Test-Path -LiteralPath $Matches.ziel) { throw "Kopie nicht gelöscht: $($Matches.ziel)" }
             return $ausgabe
         }
 
@@ -193,9 +199,22 @@ Describe "vorschau.ps1 -WlanAdresse und vorschau-server.py" {
         $ordner = New-Ordner "konfiguration"
         Copy-Item -LiteralPath (Join-Path $script:RepoRoot "assets/js/supabase-config.js") -Destination (Join-Path $ordner "assets/js/supabase-config.js") -Force
         Assert-Fehlschlag (Invoke-Server $ordner "127.0.0.1") "Supabase ist in diesem Ordner nicht abgeschaltet"
+        # Leere Konfiguration nur im Kommentar, echte darunter.
+        Write-Utf8Datei (Join-Path $ordner "assets/js/supabase-config.js") "$($script:LeereKonfiguration -replace '(?m)^window', '// window')window.SUPABASE_CONFIG = Object.freeze({ url: `"https://beispiel.example`", publishableKey: `"x`" });`n"
+        Assert-Fehlschlag (Invoke-Server $ordner "127.0.0.1") "Supabase ist in diesem Ordner nicht abgeschaltet"
         $ordner = New-Ordner "kopfzeilen"
         Write-Utf8Datei (Join-Path $ordner ".htaccess") "Options -Indexes`n"
         Assert-Fehlschlag (Invoke-Server $ordner "127.0.0.1") "Keine Kopfzeilen in der \.htaccess"
+    }
+
+    It "begrenzt die Laufzeit auf mehr als 0 bis 120 Minuten" {
+        foreach ($minuten in @("0", "-1", "120.1", "inf", "nan")) {
+            Assert-Fehlschlag (Invoke-Server $script:Ordner "127.0.0.1" $minuten) "MINUTEN: .+ 120\."
+        }
+    }
+
+    It "endet, wenn vorschau.ps1 hart beendet wird" {
+        [void](Invoke-Vorschau "hart" @("-WlanAdresse", "127.0.0.1") { } -Hart)
     }
 
     It "endet nach der angegebenen Zeit von selbst" {

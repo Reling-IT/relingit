@@ -105,7 +105,7 @@ Die Adresse zeigt `ipconfig` beim WLAN-Adapter als „IPv4-Adresse“; das Skrip
 2. Die vom Skript genannte Adresse mit `http://` eintippen. „Nicht sicher“ in der Adresszeile ist hier normal.
 3. Fragt Windows, ob Python zugelassen werden soll: nur private Netzwerke zulassen, nicht abbrechen. Lädt die Seite nicht, die Firewall nicht abschalten, sondern die Ursache klären.
 
-In dieser Betriebsart liefert `scripts/vorschau-server.py` die Kopie aus, mit den Kopfzeilen aus `.htaccess` (ohne HSTS) und mit Teilabrufen, damit Ton und Video auch in Safari spielen. Supabase ist immer abgeschaltet. Der Server endet nach 120 Minuten von selbst oder mit Strg+C. Nicht prüfbar sind hier die Anmeldung, das Absenden einer Rückmeldung, die Umleitung auf HTTPS und die Installation des Ringbuchs als App.
+In dieser Betriebsart liefert `scripts/vorschau-server.py` die Kopie aus, mit den Kopfzeilen aus `.htaccess` (ohne HSTS) und mit Teilabrufen, damit Ton und Video auch in Safari spielen. Supabase ist immer abgeschaltet. Nach der Sichtung mit Strg+C beenden; spätestens nach 120 Minuten endet der Server von selbst. Wird das Terminalfenster geschlossen oder der Prozess hart beendet, endet der Server ebenfalls, aber die Kopie `relingit-vorschau-…` im Temp-Verzeichnis kann liegen bleiben; dann von Hand löschen. Nicht prüfbar sind hier die Anmeldung, das Absenden einer Rückmeldung, die Umleitung auf HTTPS und die Installation des Ringbuchs als App.
 
 ### 4. Freigabe G8
 

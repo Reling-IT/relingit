@@ -28,7 +28,8 @@ Ablauf und Ausgabe:
     3. Startet python -m http.server nur auf 127.0.0.1 und öffnet
        http://127.0.0.1:<Port>/index.html im Standardbrowser.
        Mit -WlanAdresse startet stattdessen scripts/vorschau-server.py nur auf
-       dieser Adresse und endet nach 120 Minuten von selbst.
+       dieser Adresse und endet nach 120 Minuten von selbst, ebenso wenn
+       dieses Skript hart beendet wird (dann bleibt die Kopie liegen).
     4. Strg+C beendet den Server; die temporäre Kopie wird gelöscht.
 #>
 param(
@@ -126,10 +127,13 @@ if ($belegt) {
 }
 
 $hostName = "127.0.0.1"
+$abruf = @{}
 $argumente = @("-m", "http.server", "$Port", "--bind", "127.0.0.1", "--directory", "`"$ziel`"")
 if ($handy) {
     $hostName = $WlanAdresse
-    $argumente = @("-X", "utf8", "`"$(Join-Path $PSScriptRoot "vorschau-server.py")`"", "`"$ziel`"", $WlanAdresse, "$Port", "$handyMinuten")
+    # Ein eingerichteter Proxy kennt die WLAN-Adresse nicht (Windows PowerShell 5.1 hat den Parameter nicht).
+    if ($PSVersionTable.PSVersion.Major -ge 6) { $abruf.NoProxy = $true }
+    $argumente = @("-X", "utf8", "`"$(Join-Path $PSScriptRoot "vorschau-server.py")`"", "`"$ziel`"", $WlanAdresse, "$Port", "$handyMinuten", "$PID")
 }
 $server = Start-Process -FilePath $python.Source -ArgumentList $argumente -NoNewWindow -PassThru
 try {
@@ -137,7 +141,7 @@ try {
     $bereit = $false
     for ($i = 0; $i -lt 50 -and -not $server.HasExited; $i++) {
         try {
-            $antwort = Invoke-WebRequest -Uri $adresse -UseBasicParsing -TimeoutSec 2
+            $antwort = Invoke-WebRequest -Uri $adresse -UseBasicParsing -TimeoutSec 2 @abruf
             if ($antwort.StatusCode -eq 200) { $bereit = $true; break }
         } catch { Start-Sleep -Milliseconds 200 }
     }

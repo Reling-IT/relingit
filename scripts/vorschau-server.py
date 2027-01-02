@@ -4,24 +4,30 @@ Liefert nur die Dateien, die beim Start im Ordner liegen: keine Ordnerlisten, ke
 Pfad nach außen, keine Punktdateien. Setzt die Kopfzeilen aus der .htaccess des
 Ordners und beantwortet Teilabrufe (Ton und Video in Safari). Lauscht nur auf einer
 privaten IPv4-Adresse, beantwortet nur Anfragen an genau diese Adresse, startet nur
-mit abgeschalteter Supabase-Konfiguration und endet nach der angegebenen Zeit.
+mit abgeschalteter Supabase-Konfiguration. Endet nach der angegebenen Zeit (höchstens
+120 Minuten) und auch dann, wenn der aufrufende Prozess (ELTERN-PID) endet.
 
-Aufruf: python scripts/vorschau-server.py ORDNER ADRESSE PORT MINUTEN
+Aufruf: python scripts/vorschau-server.py ORDNER ADRESSE PORT MINUTEN ELTERN-PID
 """
+import ctypes
 import ipaddress
 import mimetypes
 import os
 import re
 import sys
 import threading
+import time
 from email.utils import formatdate
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote, unquote
 
-if len(sys.argv) != 5:
-    sys.exit("Aufruf: python scripts/vorschau-server.py ORDNER ADRESSE PORT MINUTEN")
-wurzel, adresse, port, minuten = Path(sys.argv[1]).resolve(), sys.argv[2], int(sys.argv[3]), float(sys.argv[4])
+if len(sys.argv) != 6:
+    sys.exit("Aufruf: python scripts/vorschau-server.py ORDNER ADRESSE PORT MINUTEN ELTERN-PID")
+wurzel, adresse, port = Path(sys.argv[1]).resolve(), sys.argv[2], int(sys.argv[3])
+minuten, eltern = float(sys.argv[4]), int(sys.argv[5])
+if not 0 < minuten <= 120:  # lehnt auch nan und inf ab
+    sys.exit("MINUTEN: größer als 0, höchstens 120.")
 
 # Dieselbe Regel wie in vorschau.ps1. is_private aus ipaddress wäre zu weit (enthält 0.0.0.0).
 erlaubt = [ipaddress.ip_network(n) for n in ("127.0.0.1/32", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")]
@@ -39,8 +45,11 @@ for p in wurzel.rglob("*"):
     if p.is_file() and p.resolve().is_relative_to(wurzel) and not any(t.startswith(".") for t in relativ.parts):
         dateien["/" + relativ.as_posix()] = p
 
+# Genau der Inhalt, den vorschau.ps1 schreibt ($leereKonfiguration).
+LEER = ("// Lokale Vorschau (scripts/vorschau.ps1): ohne Supabase, Seiten zeigen die lokale Rückfallfassung.\n"
+        'window.SUPABASE_CONFIG = Object.freeze({ url: "", publishableKey: "" });\n')
 konfiguration = dateien.get("/assets/js/supabase-config.js")
-if not konfiguration or 'url: "", publishableKey: ""' not in konfiguration.read_text("utf-8"):
+if not konfiguration or konfiguration.read_bytes() != LEER.encode("utf-8"):
     sys.exit("Supabase ist in diesem Ordner nicht abgeschaltet. Bitte über scripts/vorschau.ps1 starten.")
 
 # HSTS gilt nur mit HTTPS und bleibt weg, ebenso die Umleitung auf HTTPS.
@@ -133,6 +142,27 @@ class Server(ThreadingHTTPServer):
         pass  # Abgebrochene Verbindungen des Handys sind kein Fehler.
 
 
+def elternprozess_lebt():
+    """Liefert eine Funktion, die prüft, ob der aufrufende Prozess noch läuft."""
+    if os.name != "nt":
+        return lambda: os.getppid() == eltern
+    kernel32 = ctypes.WinDLL("kernel32")
+    kernel32.OpenProcess.restype = ctypes.c_void_p
+    kernel32.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+    # 0x00100000 = SYNCHRONIZE; das Handle bleibt offen, damit die PID nicht neu vergeben wird.
+    handle = kernel32.OpenProcess(0x00100000, False, eltern)
+    return lambda: bool(handle) and kernel32.WaitForSingleObject(handle, 0) == 0x102  # WAIT_TIMEOUT
+
+
+def ende_mit_elternprozess(lebt):
+    while lebt():
+        time.sleep(1)
+    server.shutdown()
+
+
+lebt = elternprozess_lebt()
+if not lebt():
+    sys.exit("ELTERN-PID: Der aufrufende Prozess läuft nicht.")
 try:
     server = Server((adresse, port), Antwort)
 except OSError as fehler:
@@ -140,6 +170,7 @@ except OSError as fehler:
 uhr = threading.Timer(minuten * 60, server.shutdown)
 uhr.daemon = True
 uhr.start()
+threading.Thread(target=ende_mit_elternprozess, args=(lebt,), daemon=True).start()
 try:
     server.serve_forever()
 except KeyboardInterrupt:
