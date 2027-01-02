@@ -213,7 +213,7 @@ addEventListener('keydown', e => {
   if ($('inhalt').open || $('fenster').open || e.altKey || e.ctrlKey || e.metaKey) return;
   const d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); geh(d); }
 });
-addEventListener('hashchange', () => zu(location.hash.slice(1)));
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (!imVerlauf() && id !== kapitel[ort.k].id) zu(id); }); // nicht beim Eintrag eines geschlossenen Fensters
 
 // ---- Inhalt und Einstellungen
 const dlg = $('inhalt');
