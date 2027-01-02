@@ -69,7 +69,7 @@ function seiten(ki) {
   if (k.art === 'ende') {
     const b = blatt('Die Fahrt zum Kunden', 'Stand v' + document.body.dataset.version, '#eef3f5'), t = b.firstChild; t.classList.add('roll');
     const p = el('p'), a = el('a', '', 'Das ganze Buch auf der Webseite lesen'); a.href = '../buch.html'; p.append(a);
-    t.append(el('h2', '', 'Ende von Teil 1'), el('p', '', 'Realer Bezug und Anhang stehen im ganzen Buch.'), p);
+    t.append(el('h2', '', 'Ende von Teil 1'), el('p', '', 'Realer Bezug und Anhang stehen im Inhalt, unten nach den Geschichten.'), p);
     return k.seiten = [{ e: b, a: 0 }];
   }
   const aus = [], teile = [...k.quelle.cloneNode(true).childNodes].flatMap(n => n.nodeName === 'DIV' && !n.className ? [...n.childNodes] : [n]); let zeichen = 0, b, t;
@@ -210,10 +210,10 @@ view.addEventListener('pointerup', e => los(e, false)); view.addEventListener('p
 view.addEventListener('click', e => { const b = e.target.closest('[data-ziel]'); if (b) zu(b.dataset.ziel); });
 $('prev').addEventListener('click', () => geh(-1)); $('next').addEventListener('click', () => geh(1));
 addEventListener('keydown', e => {
-  if ($('inhalt').open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if ($('inhalt').open || $('fenster').open || e.altKey || e.ctrlKey || e.metaKey) return;
   const d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); geh(d); }
 });
-addEventListener('hashchange', () => zu(location.hash.slice(1)));
+addEventListener('hashchange', () => { const id = location.hash.slice(1); if (!imVerlauf() && id !== kapitel[ort.k].id) zu(id); }); // nicht beim Eintrag eines geschlossenen Fensters
 
 // ---- Inhalt und Einstellungen
 const dlg = $('inhalt');
@@ -221,6 +221,46 @@ plan.forEach((r, i) => { const h = el('h3', '', `${r.nr} ${r.name}`); $('liste')
 $('menue').addEventListener('click', () => dlg.showModal()); $('zu').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', e => { const b = e.target.closest('[data-ziel]'); if (b) { dlg.close(); zu(b.dataset.ziel); } else if (e.target === dlg && e.clientY < dlg.getBoundingClientRect().top) dlg.close(); });
 for (const i of document.querySelectorAll('[name=schrift]')) { i.checked = +i.value === schrift; i.addEventListener('change', () => { schrift = +i.value; merk.set('schrift', schrift); aufbau(); }); }
+
+// ---- Fenster über dem Ringbuch: Systemlandschaft und Abschnitte aus dem Anhang sind Seiten der Webseite. Ohne JavaScript ein normaler Link.
+// Beim Öffnen entsteht ein Eintrag im Verlauf, damit die Zurück-Taste das Fenster schließt. Links im Fenster ersetzen die Seite ohne eigenen Eintrag.
+const fenster = $('fenster'), hinweis = $('fenster-hinweis'), imVerlauf = () => history.state?.fenster === true;
+let danach = null; // was nach dem Schließen folgt, zum Beispiel der Sprung in eine Geschichte
+if (imVerlauf()) history.back(); // neu geladen, während das Fenster offen war
+const abgeschlossen = () => { const f = danach; danach = null; f?.(); };
+const titel = d => d.querySelector('main.landschaft') ? 'Systemlandschaft' : d.querySelector('main h2')?.textContent.trim();
+const decodiert = t => { try { return decodeURIComponent(t); } catch { return t; } };
+function eingerichtet(f) { // nach jedem Laden: ohne Kopf und Fuß der Webseite; false, wenn nicht die erwartete Seite kam
+  try {
+    const w = f.contentWindow, d = f.contentDocument; if (!d.querySelector('main')) return false;
+    const s = d.createElement('style'); s.textContent = '.site-header,.statisch-nav,.statisch-kopf,body>footer{display:none}'; d.head.append(s);
+    f.title = $('ft').textContent = titel(d) || 'Anhang';
+    d.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); fenster.close(); } });
+    d.addEventListener('click', e => {
+      const l = e.target.closest('a[href]'); if (!l || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const g = l.pathname.match(/\/geschichten\/([\w-]+)\.html$/), selbst = l.origin === location.origin, k = g ? wo(g[1]) : -1;
+      if (k >= 0 && (selbst || l.hostname === 'berndmarnau.de')) { e.preventDefault(); if (k !== ort.k) danach = () => zu(g[1]); fenster.close(); } // Geschichten im Ringbuch
+      else if (selbst && (g || l.pathname === w.location.pathname)) { e.preventDefault(); hinweis.querySelector('a').href = l.href; w.location.replace(l.href); } // Anhang und Landschaft im Fenster
+      else { l.target = '_blank'; l.rel = 'noopener'; } // alles andere in einem neuen Tab
+    });
+    d.getElementById(decodiert(w.location.hash.slice(1)))?.scrollIntoView();
+    return true;
+  } catch { return false; } // kein Netz: der Browser zeigt seine eigene Fehlerseite
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-fenster]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault(); dlg.close(); const f = el('iframe');
+  f.title = $('ft').textContent = a.pathname.includes('/geschichten/') ? a.textContent : 'Systemlandschaft'; f.src = a.href;
+  hinweis.hidden = true; hinweis.querySelector('a').href = a.href;
+  f.addEventListener('load', () => { const gut = eingerichtet(f); f.hidden = !gut; hinweis.hidden = gut; if (!gut) f.title = $('ft').textContent = 'Seite nicht geladen'; });
+  fenster.append(f); try { history.pushState({ fenster: true }, ''); } catch {} fenster.showModal();
+});
+$('fenster-zu').addEventListener('click', () => fenster.close());
+fenster.addEventListener('close', () => { fenster.querySelector('iframe')?.remove(); if (imVerlauf()) history.back(); else abgeschlossen(); });
+addEventListener('popstate', () => {
+  if (imVerlauf()) { if (!fenster.open) history.back(); return; } // Vorwärts nach dem Schließen: Eintrag ohne Fenster wieder verlassen
+  if (fenster.open) fenster.close(); else abgeschlossen();
+});
 
 // ---- Start: gemerkte Stelle oder Adresse öffnen, sobald die Schriften da sind
 let start = null; try { start = JSON.parse(merk.get('stelle')); } catch {}

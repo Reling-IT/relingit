@@ -54,6 +54,10 @@ BEZUG = {
     "zurueckspielen": ["notfallhandbuch"],
     "die-uebung": ["notfallhandbuch"],
 }
+# Dazu Verweise auf die Systemlandschaft (systemlandschaft.html): Stelle der Seite und Text.
+LANDSCHAFT = {"veraltete-daten": ("#fluss", "Der Weg einer Nachricht, Schritt für Schritt zum Durchklicken")}
+# Im Inhaltsverzeichnis des Ringbuchs nicht aufgeführt.
+OHNE_ANHANG = {"versionen"}
 # Ohne eigene Handyfassung: Farben des dunklen Szenenbilds für helles Papier umsetzen.
 FARBEN = {
     "#0e1728": "#eaf2f5", "#4fd1c5": "#0c756e", "#e8b34c": "#8f6100", "#8098ff": "#3f55bd",
@@ -97,15 +101,33 @@ def szenenbild(figur: str, kennung: str, bilder: Path, hinweise: list[str]) -> s
     return figur.replace(original, neu)
 
 
+def abschnittstitel(buch: str, ziel: str) -> str:
+    """Überschrift eines Abschnitts aus Teil 2 oder Anhang."""
+    stelle = buch.find(f'id="kap-{ziel}"')   # an der Überschrift oder am Abschnitt davor
+    kopf = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S).search(buch, buch.rfind("<", 0, stelle)) if stelle >= 0 else None
+    if not kopf:
+        raise Eingabefehler(f"Abschnitt kap-{ziel} fehlt in der Buchfassung")
+    return html.escape(klartext(kopf[1]), quote=False)
+
+
+def anhang(buch: str) -> str:
+    """Zeilen für alle Abschnitte aus Teil 2 und Anhang; ringbuch.js öffnet sie im Fenster."""
+    ziele = re.findall(r'\bid="kap-([\w-]+)"', buch[buch.find('class="part-divider"'):])
+    return "".join(
+        f'<a class="zeile" data-fenster href="../geschichten/{ziel}.html"><span>{abschnittstitel(buch, ziel)}</span></a>'
+        for ziel in ziele if ziel not in OHNE_ANHANG
+    )
+
+
 def bezug(buch: str, kennung: str) -> str:
     """Verweise auf die passenden Abschnitte (Einzelseiten unter geschichten/)."""
-    verweise = []
-    for ziel in BEZUG.get(kennung, []):
-        stelle = buch.find(f'id="kap-{ziel}"')   # an der Überschrift oder am Abschnitt davor
-        kopf = re.compile(r"<h2[^>]*>(.*?)</h2>", re.S).search(buch, buch.rfind("<", 0, stelle)) if stelle >= 0 else None
-        if not kopf:
-            raise Eingabefehler(f"BEZUG von {kennung}: Abschnitt kap-{ziel} fehlt in der Buchfassung")
-        verweise.append(f'<a href="../geschichten/{ziel}.html">{html.escape(klartext(kopf[1]), quote=False)}</a>')
+    verweise = [
+        f'<a data-fenster href="../geschichten/{ziel}.html">{abschnittstitel(buch, ziel)}</a>'
+        for ziel in BEZUG.get(kennung, [])
+    ]
+    if kennung in LANDSCHAFT:
+        anker, beschriftung = LANDSCHAFT[kennung]
+        verweise.append(f'<a data-fenster href="../systemlandschaft.html{anker}">{beschriftung}</a>')
     return f'<div class="bezug"><p class="reg">Realer Bezug dazu</p>{"".join(f"<p>{v}</p>" for v in verweise)}</div>' if verweise else ""
 
 
@@ -166,7 +188,7 @@ def erzeuge(buch: str, werkzeug: Path) -> tuple[str, str, int, list[str]]:
         plan.append({"nr": str(r), "name": name, "geschichten": eintraege})
     werte = {
         "KOPF": KOPF, "VERSION": version[1], "LOGO": grafiken[0], "TITELBILD": grafiken[1],
-        "ARTIKEL": "\n".join(seiten),
+        "ARTIKEL": "\n".join(seiten), "ANHANG": anhang(buch),
         "PLAN": json.dumps(plan, ensure_ascii=False).replace("<", "\\u003c"),
     }
     vorlage = (werkzeug / "vorlage.html.txt").read_text(encoding="utf-8")
