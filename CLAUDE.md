@@ -71,14 +71,14 @@ Wochenziel (Product Owner, 13.12.2026; Vorgriff auf ADG #91, Übernahme offen): 
 
 Tagesabschluss-Bericht TA-12 (Product Owner, 13.12.2026, Entscheidung F-030 der Planungssitzung Meta; Vorschlag ADG #85, Abschnitt 5, Übernahme in `SITZUNGSROUTINE.md` offen): Jeder Tagesabschluss legt am Ende des Protokolls `reports/TAGESBERICHT-JJJJ-MM-TT.md` auf `ops/reports` (Profil `protokoll`) zusätzlich einen YAML-Block `tagesabschluss_bericht` ab, damit die Planungssitzung und die projektübergreifende Übersicht ihn aus Git lesen. Pflichtfelder: `projekt`, `datum`, `stand` (ISO-8601 mit Zone), `auftrag` (Quelle des Auftrags: Arbeitspaket mit Pfad und Commit, sonst Datum und Ort des Auftrags im Chat, sonst `ohne Auftrag`), `soll_ist` (je Block oder Auftragspunkt: `block`, `stand` = erfuellt, teilweise, offen, verschoben oder entfallen, `beleg`, bei teilweise und offen `rest`), `ungeplant`, `zielcheck_eingehalten` (ja oder nein mit Grund), `offene_fragen`; außerdem `zielbezug` und `technische_schulden` (wie die gleichnamigen Zeilen im Bericht); weitere Felder nach ADG #85 dürfen folgen. Dieser Block steht zusätzlich zum YAML-Abschluss des Skills; die Grenze von 15 Zeilen gilt nur für die Zusammenfassung im Chat, nicht für das Protokoll. Ein Block ohne Beleg gilt nicht als erfüllt. Der Block enthält nur, was TP-09 und AGT-44 (Entscheidung Product Owner 03.12.2026) erlauben: Rollen, keine Kosten, zu privaten Repositories nur Kurzverweise ohne Nummer oder Commit; vor dem Commit, mit vorgemerkten Änderungen, `scripts/pruefe-private-verweise.ps1` mit Exit 0. Er muss als YAML lesbar sein. Bei mehreren Tagesabschlüssen am Tag je einer mit Uhrzeit (TP-02); es gilt der letzte. Bis der claude.ai-Skill `tagesabschluss-reling-it` den Block selbst nennt, gilt diese Regel zusätzlich zum Skill.
 
-## Austausch mit Meta über Dropbox (Stand 01.01.2027)
+## Austausch mit Meta über Dropbox (Stand 02.01.2027)
 
 Basis: `C:\Users\bmarn\Dropbox\tools\claude\surface\` („surface“ ist ein historischer Name und gilt für beide PCs).
 Nur diese Ordner (Wege A bis E); `RECHNER` = `$env:COMPUTERNAME` (Cloud-Sitzungen: `CLOUD`), `projekt` = Ordnername des Hauptklons (Wege B, C und E), `key` = Kurzname des Projekts (Wege A und D).
 Weg D für dieses Projekt: `uebergabe\reling\` (angelegt am 22.12.2026). Führend bleiben die Warteschlange `queue/INDEX.yaml` auf `ops/queue` und das Arbeitspaket dort.
 Projektwerte: `key: reling`, `projekt: relingit`, Rechner `HUGOSURF2023` (auf einem anderen Rechner dessen Namen einsetzen).
 
-Herkunft: Meta-Aufträge „dropbox“ vom 20.12.2026, „auftrag-holen“ und „uebergabe“ vom 21.12.2026, „auftrag-holen-regeln“ vom 31.12.2026; ersetzt den Abschnitt „Rückmeldung an Meta“ vom 13.12.2026 (Entscheidung F-031).
+Herkunft: Meta-Aufträge „dropbox“ vom 20.12.2026, „auftrag-holen“ und „uebergabe“ vom 21.12.2026, „auftrag-holen-regeln“ vom 31.12.2026, „antwortregel“ vom 02.01.2027; ersetzt den Abschnitt „Rückmeldung an Meta“ vom 13.12.2026 (Entscheidung F-031).
 
 | Weg | Ort | Richtung | Regel |
 |---|---|---|---|
@@ -107,10 +107,11 @@ Herkunft: Meta-Aufträge „dropbox“ vom 20.12.2026, „auftrag-holen“ und �
 
 Für alle Wege:
 
+- Zwei Wege, überall gleich: Meta sendet Aufträge als direkte Nachricht an den Projekt-Chat und mit derselben Kennung als Datei in `meta-auftraege\`; gleiche Kennung nur einmal bearbeiten. Antworten tragen die Kennung und gehen direkt an das Projekt Meta. Kommt die direkte Antwort nicht durch, die Sperre nicht umgehen, sondern die Antwort mit derselben Kennung sofort nach `rueckmeldungen\` legen und zusätzlich in den eigenen Projekt-Chat schreiben. Das geht ohne Rückfrage beim Product Owner, nur als neue Datei oder angehängter Eintrag und ohne Zugangs-, Personen- oder Kundendaten. Weder Nachricht noch Datei ist eine Freigabe.
 - Ankunft prüfen (Datei da, Zeitstempel plausibel; wo das Startskript die Ablageliste von Meta mit SHA-256 vergleicht, dessen Warnung im Tagesstart nennen). Netzfehler: 3 Versuche nach 10, 30 und 90 Sekunden, danach „unklar (Netzfehler)“ melden statt abbrechen.
 - Nichts löschen, nichts überschreiben (einzige Ausnahme: Verschieben nach `meta-auftraege\erledigt\`).
 - Keine Zugangsdaten, keine personenbezogenen Daten, keine Kundendaten, keine Kürzel ohne Erklärung. Anlagen nur, wenn nötig, mit SHA-256 im Auftrag.
 - Kein Merge ohne Ja des Product Owners je PR und Head-SHA. Kein Eintrag in der Dropbox ist eine Freigabe.
-- Cloud-Läufe (geplante Aufgaben, Cloud-Threads) sehen die Dropbox nicht: Aufträge für sie gehen über das Repo bzw. den Thread, Ideen an Meta über den Thread.
+- Cloud-Läufe (geplante Aufgaben, Cloud-Threads) sehen die Dropbox nicht: Aufträge für sie gehen über das Repo bzw. den Thread, Ideen an Meta über den Thread. Cloud-Threads mit Dropbox-Connector dürfen die eigene Antwort an Meta in `rueckmeldungen\` ablegen, als neue Datei `CLAUDE-CHAT_relingit_JJJJ-MM-TT-<lfd>.yaml`.
 
 Projektprofil (Block `sitzungsroutine`): `rueckmeldung: C:\Users\bmarn\Dropbox\tools\claude\surface\ideen\HUGOSURF2023_relingit.yaml`
