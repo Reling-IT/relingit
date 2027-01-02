@@ -351,6 +351,7 @@ h2 {
   flex: 1 0 auto;
   align-items: center;
   justify-content: space-between;
+  max-width: 100%; /* lange Linktexte brechen um, statt aus dem Kasten zu laufen */
   min-height: 48px;
   text-decoration: none;
 }

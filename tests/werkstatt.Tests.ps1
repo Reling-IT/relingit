@@ -80,6 +80,10 @@ Describe 'Seite Aus der Werkstatt (werkstatt.html)' {
         $css = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'assets/css/styles.css') -Encoding utf8
         if ($css -notmatch '@media \(max-width: 389\.98px\)\s*\{\s*h2,[^}]*font-size:\s*1\.85rem;[^}]*overflow-wrap:\s*anywhere') { throw 'styles.css ohne Umbruchregel für Überschriften unter 390 px.' }
         if ($css -notmatch '\.podcast-faq h2 \{[^}]*\}\s*\.ai-note h2 \{ font-size: 1\.4rem; \}') { throw 'styles.css: Überschrift im KI-Hinweis bricht unter 390 px mitten im Wort.' }
+        if ($css -notmatch '(?m)^\.ai-note h2 \{ font-size: clamp\(1\.4rem, 7vw, 2rem\); \}') { throw 'styles.css: Überschrift im KI-Hinweis wächst nicht mit der Bildschirmbreite.' }
+        if ($css -notmatch '(?m)^\.kasten li a \{[^}]*max-width:\s*100%;[^}]*min-height:\s*48px') { throw 'styles.css: Lange Links in den Kästen brechen nicht um oder die Tippfläche ist zu niedrig.' }
+        $legal = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot 'assets/css/legal.css') -Encoding utf8
+        if ($legal -notmatch '@media \(max-width: 389\.98px\)\s*\{\s*\.legal:not\(\.werkstatt, :has\(\.admin-form\)\) h1 \{ font-size: 2\.2rem; \}') { throw 'legal.css: Überschrift von Datenschutz und Impressum zu groß unter 390 px.' }
         foreach ($datei in @('styles.css', 'legal.css', 'buch.css')) {
             $inhalt = Get-Content -Raw -LiteralPath (Join-Path $script:RepoRoot "assets/css/$datei") -Encoding utf8
             if ($inhalt -match '(?m)(^|[\s,}])(html|body)\s*(,[^{}]*)?\{[^}]*overflow(-x)?:\s*(hidden|clip)') { throw "$datei verdeckt den Überlauf mit overflow auf html oder body." }
