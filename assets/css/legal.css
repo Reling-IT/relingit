@@ -12,6 +12,12 @@ main.legal {
   line-height: 1;
 }
 
+/* „Datenschutz“ passt sonst bis knapp 390 px mit breiten Ersatzschriften nicht in die
+   Spalte. Gilt nur für Datenschutz und Impressum, nicht für Verwaltung und Werkstatt. */
+@media (max-width: 389.98px) {
+  .legal:not(.werkstatt, :has(.admin-form)) h1 { font-size: 2.2rem; }
+}
+
 .legal h2 {
   margin-top: 42px;
   font-size: 1.55rem;

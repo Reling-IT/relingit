@@ -702,7 +702,7 @@ h2 {
   border: 1px solid var(--line);
 }
 
-.ai-note h2 { font-size: 2rem; }
+.ai-note h2 { font-size: clamp(1.4rem, 7vw, 2rem); }
 .ai-note p:last-child { max-width: 75ch; color: var(--muted); }
 
 footer {
