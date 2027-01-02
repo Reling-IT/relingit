@@ -62,6 +62,16 @@ Describe 'Systemlandschaft für Leser (systemlandschaft.html)' {
         if ($script:Seite -match '<script(?![^>]*\bsrc=)' -or $script:Seite -match '\son[a-z]+="') { throw 'JavaScript im HTML, die CSP blockiert es.' }
     }
 
+    It 'lässt die gewählte Station unter der Maus golden' {
+        # Dunkle Schrift auf dem dunklen Blau der Hover-Regel ist schlecht lesbar (Kontrast 2,35 zu 1).
+        $css = [regex]::Replace((Read-Datei 'assets/css/systemlandschaft.css'), '/\*[\s\S]*?\*/', '')
+        $hover = @([regex]::Matches($css, '([^{}]*\.station[^{}]*:hover[^{}]*)\{') | ForEach-Object { $_.Groups[1].Value.Trim() })
+        if ($hover.Count -eq 0) { throw 'Keine Hover-Regel für Stationen gefunden.' }
+        foreach ($regel in $hover) {
+            if (-not $regel.Contains(':not(.gewaehlt, .aktiv)')) { throw "Hover-Regel übersteuert die gewählte Station: $regel" }
+        }
+    }
+
     It 'ist vom Anhang verlinkt und steht in Paketliste, FTP-Pfaden, Sitemap und llms.txt' {
         if (-not (Read-Datei 'anhang.html').Contains('href="systemlandschaft.html"')) { throw 'anhang.html verlinkt die Seite nicht.' }
         . (Join-Path $script:RepoRoot 'scripts/gemeinsam.ps1')
